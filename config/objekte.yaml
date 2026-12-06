@@ -1,0 +1,87 @@
+# Objektsätze der Objekterkennung mit offenem Vokabular.
+# Jede Klasse nennt Beschriftungen für die Oberfläche und Beschreibungen für das Modell.
+# Klassen derselben Gruppe werden gemeinsam gezählt und gegeneinander bereinigt, damit
+# eine gelbe Blüte, die auch als Blütenkopf erkannt wird, nur einmal zählt.
+version: 1
+sets:
+  blueten:
+    description: Blüten und Blütenstände nach Farbe sowie Insekten auf Blüten
+    kind: FLOWER
+    prompt_set: blueten-v1
+    min_score: 0.05
+    display_threshold: 0.3
+    tile_size: 1024
+    tile_overlap: 0.25
+    nms_iou: 0.5
+    max_side: 4096
+    groups:
+      bluete:
+        label_de: Blüten
+        label_en: Flowers
+      insekt:
+        label_de: Insekten auf Blüten
+        label_en: Insects on flowers
+    classes:
+      gelb:
+        group: bluete
+        label_de: Gelbe Blüte
+        label_en: Yellow flower
+        prompts: [a yellow flower, a yellow blossom]
+      weiss:
+        group: bluete
+        label_de: Weiße Blüte
+        label_en: White flower
+        prompts: [a white flower, a white blossom]
+      violett_blau:
+        group: bluete
+        label_de: Violette oder blaue Blüte
+        label_en: Purple or blue flower
+        prompts: [a purple flower, a blue flower]
+      rot_rosa:
+        group: bluete
+        label_de: Rote oder rosa Blüte
+        label_en: Red or pink flower
+        prompts: [a red flower, a pink flower]
+      bluetenkopf:
+        group: bluete
+        label_de: Blütenkopf
+        label_en: Flower head
+        prompts: [a composite flower head, a daisy flower head]
+      dolde:
+        group: bluete
+        label_de: Dolde
+        label_en: Umbel
+        prompts: [an umbel of small flowers, a flat cluster of tiny white flowers]
+      insekt:
+        group: insekt
+        label_de: Insekt auf Blüte
+        label_en: Insect on flower
+        prompts: [an insect on a flower, a bee on a flower, a butterfly on a flower]
+  privatsphaere:
+    description: Personen, Gesichter und Kennzeichen, die in öffentlichen Ansichten unkenntlich werden
+    kind: OBJECT
+    prompt_set: privatsphaere-v1
+    min_score: 0.05
+    display_threshold: 0.2
+    tile_size: 1024
+    tile_overlap: 0.25
+    nms_iou: 0.5
+    max_side: 4096
+    groups:
+      person:
+        label_de: Personen
+        label_en: People
+      kennzeichen:
+        label_de: Kennzeichen
+        label_en: Licence plates
+    classes:
+      person:
+        group: person
+        label_de: Person
+        label_en: Person
+        prompts: [a person, a human face, a human hand]
+      kennzeichen:
+        group: kennzeichen
+        label_de: Kennzeichen
+        label_en: Licence plate
+        prompts: [a car licence plate, a vehicle registration plate]

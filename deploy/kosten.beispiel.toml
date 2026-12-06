@@ -1,0 +1,28 @@
+# Vorlage für die Kostenübersicht. Kopie anlegen, Werte eintragen, dann
+#
+#   feldblick kosten --annahmen kosten.toml > kosten.md
+#
+# Die Datei enthält mit Absicht keine Preise. Jeder Preis stammt aus der Preisliste des
+# Anbieters und gilt für Region, Maschinentyp und Datum, die unter quelle und stand stehen.
+# Fehlt ein Wert, nennt das Werkzeug ihn und rechnet nicht.
+
+[preise]
+# quelle = "Preisliste Compute Engine, europe-west3"
+# stand = "TT.MM.JJJJ"
+# Euro je Stunde für die Web-Instanz, etwa e2-standard-4
+# web_stunde =
+# Euro je Stunde für die GPU-Instanz, etwa g2-standard-8 mit einer L4
+# gpu_stunde =
+# Euro je GB und Monat für Datenträger pd-balanced
+# speicher_gb_monat =
+
+[betrieb]
+web_disk_gb = 50
+gpu_disk_gb = 100
+modelle_disk_gb = 40
+leerlauf_minuten = 10
+# Wie viele Fotos eine GPU-Sitzung im Mittel bearbeitet, bevor sie in den Leerlauf geht
+fotos_je_sitzung = 50
+# Aus docs/validierung/messung-gpu.md, sobald das Messpaket auf der GPU gelaufen ist
+# kaltstart_minuten =
+# gpu_sekunden_je_foto =

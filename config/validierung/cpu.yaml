@@ -1,0 +1,23 @@
+# yaml-language-server: $schema=../validierungslauf.schema.json
+#
+# Läufe mit echten Modellen auf der CPU, etwa in der Entwicklungsumgebung ohne GPU.
+name: cpu
+version: 1
+reason: Alle Analysen auf der CPU-Warteschlange für Messungen ohne GPU.
+seed: 20261201
+species:
+  candidate_list: gefaesspflanzen-de
+  prior: true
+  queue: CPU
+capture_kind:
+  queue: CPU
+crowns:
+  queue: CPU
+flowers:
+  object_set: blueten
+  queue: CPU
+structure:
+  seeds: [1, 2, 3]
+  quality: vorschau
+  limit: 10
+  queue: CPU

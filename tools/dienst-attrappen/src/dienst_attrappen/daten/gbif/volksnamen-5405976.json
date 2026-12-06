@@ -1,0 +1,849 @@
+{
+ "offset": 0,
+ "limit": 500,
+ "endOfRecords": true,
+ "results": [
+  {
+   "taxonKey": 5405976,
+   "vernacularName": "Almindelig guldblomme",
+   "language": "dan",
+   "source": "Catalogue of Life",
+   "sourceTaxonKey": 295023767
+  },
+  {
+   "taxonKey": 5405976,
+   "vernacularName": "Almindelig guldblomme",
+   "language": "dan",
+   "country": "DK",
+   "source": "National Checklist of all species occurring in Denmark",
+   "sourceTaxonKey": 334909536
+  },
+  {
+   "taxonKey": 5405976,
+   "vernacularName": "Arnica",
+   "language": "ita",
+   "source": "Catalogue of Life",
+   "sourceTaxonKey": 295023767
+  },
+  {
+   "taxonKey": 5405976,
+   "vernacularName": "Arnica",
+   "language": "fra",
+   "source": "Flora Helvetica - Asteraceae",
+   "sourceTaxonKey": 224052545
+  },
+  {
+   "taxonKey": 5405976,
+   "vernacularName": "Arnica",
+   "language": "ita",
+   "source": "Red List Vascular Plants (2016, Switzerland) - Rote Liste Gefässpflanzen (2016, Schweiz)",
+   "sourceTaxonKey": 320348415
+  },
+  {
+   "taxonKey": 5405976,
+   "vernacularName": "Arnica",
+   "language": "fra",
+   "source": "Red List Vascular Plants (2016, Switzerland) - Rote Liste Gefässpflanzen (2016, Schweiz)",
+   "sourceTaxonKey": 320348415
+  },
+  {
+   "taxonKey": 5405976,
+   "vernacularName": "Arnica",
+   "language": "fra",
+   "source": "Info Flora Schweiz - Asteraceae",
+   "sourceTaxonKey": 224774818
+  },
+  {
+   "taxonKey": 5405976,
+   "vernacularName": "Arnica des montagnes",
+   "language": "fra",
+   "source": "Catalogue of Life",
+   "sourceTaxonKey": 295023767
+  },
+  {
+   "taxonKey": 5405976,
+   "vernacularName": "Arnica des montagnes",
+   "language": "fra",
+   "country": "FR",
+   "source": "IUCN Red List Vascular Plants (2018, metropolitan France) - IUCN Liste Rouge de la Flore Vasculaire (2018, métropolitaine France)",
+   "sourceTaxonKey": 320340767
+  },
+  {
+   "taxonKey": 5405976,
+   "vernacularName": "Arnica des montagnes, Arnica, Herbe aux prêcheurs",
+   "language": "fra",
+   "country": "FR",
+   "area": "fra",
+   "source": "TAXREF",
+   "sourceTaxonKey": 221960215
+  },
+  {
+   "taxonKey": 5405976,
+   "vernacularName": "Arnika",
+   "language": "deu",
+   "source": "Catalogue of Life",
+   "sourceTaxonKey": 295023767
+  },
+  {
+   "taxonKey": 5405976,
+   "vernacularName": "Arnika",
+   "language": "deu",
+   "source": "Info Flora Schweiz - Asteraceae",
+   "sourceTaxonKey": 224774818
+  },
+  {
+   "taxonKey": 5405976,
+   "vernacularName": "Arnika",
+   "language": "deu",
+   "source": "Red List Vascular Plants (2016, Switzerland) - Rote Liste Gefässpflanzen (2016, Schweiz)",
+   "sourceTaxonKey": 320348415
+  },
+  {
+   "taxonKey": 5405976,
+   "vernacularName": "Arnika",
+   "language": "deu",
+   "source": "Flora Helvetica - Asteraceae",
+   "sourceTaxonKey": 224052545
+  },
+  {
+   "taxonKey": 5405976,
+   "vernacularName": "Arnika, Berg-Wohlverleih",
+   "language": "deu",
+   "source": "EUNIS Biodiversity Database",
+   "sourceTaxonKey": 101260118
+  },
+  {
+   "taxonKey": 5405976,
+   "vernacularName": "Berg-Wohlverleih",
+   "language": "deu",
+   "source": "Catalogue of Life",
+   "sourceTaxonKey": 295023767
+  },
+  {
+   "taxonKey": 5405976,
+   "vernacularName": "Berg-Wohlverleih",
+   "language": "deu",
+   "country": "DE",
+   "source": "Taxon list of vascular plants from Bavaria, Germany compiled in the context of the BFL project",
+   "sourceTaxonKey": 116782116
+  },
+  {
+   "taxonKey": 5405976,
+   "vernacularName": "Berg-Wohlverleih",
+   "language": "deu",
+   "country": "DE",
+   "source": "Red List Vascular Plants (2018, Germany) - Rote Liste Gefässpflanzen (2018, Deutschland)",
+   "sourceTaxonKey": 320335043
+  },
+  {
+   "taxonKey": 5405976,
+   "vernacularName": "Berg-Wohlverleih",
+   "language": "deu",
+   "source": "GRIN Taxonomy",
+   "sourceTaxonKey": 101325049
+  },
+  {
+   "taxonKey": 5405976,
+   "vernacularName": "European arnica",
+   "language": "eng",
+   "source": "GRIN Taxonomy",
+   "sourceTaxonKey": 101325049
+  },
+  {
+   "taxonKey": 5405976,
+   "vernacularName": "European arnica",
+   "language": "eng",
+   "source": "Catalogue of Life",
+   "sourceTaxonKey": 295023767
+  },
+  {
+   "taxonKey": 5405976,
+   "vernacularName": "Guldblomme",
+   "language": "dan",
+   "country": "DK",
+   "source": "National Checklist of all species occurring in Denmark",
+   "sourceTaxonKey": 334909536
+  },
+  {
+   "taxonKey": 5405976,
+   "vernacularName": "Guldblomme",
+   "language": "dan",
+   "country": "DK",
+   "source": "Red List Vascular Plants (Denmark) - Rødliste Karplanter (Danmark)",
+   "sourceTaxonKey": 320355796
+  },
+  {
+   "taxonKey": 5405976,
+   "vernacularName": "Guldblomme",
+   "language": "dan",
+   "source": "Catalogue of Life",
+   "sourceTaxonKey": 295023767
+  },
+  {
+   "taxonKey": 5405976,
+   "vernacularName": "Guldblomme",
+   "language": "dan",
+   "country": "DK",
+   "source": "Nordic Crop Wild Relative (CWR) Checklist",
+   "sourceTaxonKey": 127646722
+  },
+  {
+   "taxonKey": 5405976,
+   "vernacularName": "Hästfibbla",
+   "language": "swe",
+   "source": "Catalogue of Life",
+   "sourceTaxonKey": 295023767
+  },
+  {
+   "taxonKey": 5405976,
+   "vernacularName": "Leopard's Bane",
+   "language": "eng",
+   "source": "Catalogue of Life",
+   "sourceTaxonKey": 295023767
+  },
+  {
+   "taxonKey": 5405976,
+   "vernacularName": "Mountain Arnica",
+   "language": "eng",
+   "country": "GB",
+   "area": "eng",
+   "source": "TAXREF",
+   "sourceTaxonKey": 221960215
+  },
+  {
+   "taxonKey": 5405976,
+   "vernacularName": "Mountain Snuff",
+   "language": "eng",
+   "source": "Catalogue of Life",
+   "sourceTaxonKey": 295023767
+  },
+  {
+   "taxonKey": 5405976,
+   "vernacularName": "Mountain Tobacco",
+   "language": "eng",
+   "source": "Catalogue of Life",
+   "sourceTaxonKey": 295023767
+  },
+  {
+   "taxonKey": 5405976,
+   "vernacularName": "Solblom",
+   "language": "nor",
+   "source": "EUNIS Biodiversity Database",
+   "sourceTaxonKey": 101260118
+  },
+  {
+   "taxonKey": 5405976,
+   "vernacularName": "Valkruid",
+   "language": "nld",
+   "source": "Catalogue of Life",
+   "sourceTaxonKey": 295023767
+  },
+  {
+   "taxonKey": 5405976,
+   "vernacularName": "Volverlej",
+   "language": "dan",
+   "country": "DK",
+   "source": "National Checklist of all species occurring in Denmark",
+   "sourceTaxonKey": 334909536
+  },
+  {
+   "taxonKey": 5405976,
+   "vernacularName": "Volverlej",
+   "language": "dan",
+   "source": "Catalogue of Life",
+   "sourceTaxonKey": 295023767
+  },
+  {
+   "taxonKey": 5405976,
+   "vernacularName": "Wohlverleih",
+   "language": "deu",
+   "source": "Info Flora Schweiz - Asteraceae",
+   "sourceTaxonKey": 224774818
+  },
+  {
+   "taxonKey": 5405976,
+   "vernacularName": "Wohlverleih",
+   "language": "deu",
+   "source": "Catalogue of Life",
+   "sourceTaxonKey": 295023767
+  },
+  {
+   "taxonKey": 5405976,
+   "vernacularName": "Wohlverleih",
+   "language": "deu",
+   "source": "Flora Helvetica - Asteraceae",
+   "sourceTaxonKey": 224052545
+  },
+  {
+   "taxonKey": 5405976,
+   "vernacularName": "Wolf's Bane",
+   "language": "eng",
+   "source": "Catalogue of Life",
+   "sourceTaxonKey": 295023767
+  },
+  {
+   "taxonKey": 5405976,
+   "vernacularName": "arnica",
+   "language": "fra",
+   "country": "BE",
+   "source": "Belgian Species List",
+   "sourceTaxonKey": 100544936
+  },
+  {
+   "taxonKey": 5405976,
+   "vernacularName": "arnica",
+   "language": "eng",
+   "source": "GRIN Taxonomy",
+   "sourceTaxonKey": 101325049
+  },
+  {
+   "taxonKey": 5405976,
+   "vernacularName": "arnica-da-montanha",
+   "language": "",
+   "source": "GRIN Taxonomy",
+   "sourceTaxonKey": 101325049
+  },
+  {
+   "taxonKey": 5405976,
+   "vernacularName": "arnica-da-montanha",
+   "language": "por",
+   "source": "Catalogue of Life",
+   "sourceTaxonKey": 295023767
+  },
+  {
+   "taxonKey": 5405976,
+   "vernacularName": "echte Arnica",
+   "language": "deu",
+   "source": "Catalogue of Life",
+   "sourceTaxonKey": 295023767
+  },
+  {
+   "taxonKey": 5405976,
+   "vernacularName": "echte Arnica",
+   "language": "deu",
+   "source": "GRIN Taxonomy",
+   "sourceTaxonKey": 101325049
+  },
+  {
+   "taxonKey": 5405976,
+   "vernacularName": "etelänarnikki",
+   "language": "fin",
+   "country": "FI",
+   "source": "Nordic Crop Wild Relative (CWR) Checklist",
+   "sourceTaxonKey": 127646722
+  },
+  {
+   "taxonKey": 5405976,
+   "vernacularName": "etelänarnikki",
+   "language": "fin",
+   "source": "Catalogue of Life",
+   "sourceTaxonKey": 295023767
+  },
+  {
+   "taxonKey": 5405976,
+   "vernacularName": "etelänarnikki",
+   "language": "swe",
+   "country": "FI",
+   "source": "Nordic Crop Wild Relative (CWR) Checklist",
+   "sourceTaxonKey": 127646722
+  },
+  {
+   "taxonKey": 5405976,
+   "vernacularName": "etelänarnikki",
+   "language": "fin",
+   "country": "FI",
+   "source": "The FinBIF checklist of Finnish species",
+   "sourceTaxonKey": 258021715
+  },
+  {
+   "taxonKey": 5405976,
+   "vernacularName": "heste-soløy",
+   "language": "nor",
+   "source": "Nordic plant uses from Gunnerus and Høeg",
+   "sourceTaxonKey": 164940452
+  },
+  {
+   "taxonKey": 5405976,
+   "vernacularName": "jonsokblom",
+   "language": "",
+   "source": "Nordic plant uses from Gunnerus and Høeg",
+   "sourceTaxonKey": 164940446
+  },
+  {
+   "taxonKey": 5405976,
+   "vernacularName": "jonsokblom",
+   "language": "",
+   "source": "Nordic plant uses from Gunnerus and Høeg",
+   "sourceTaxonKey": 164940453
+  },
+  {
+   "taxonKey": 5405976,
+   "vernacularName": "jonsokblom",
+   "language": "",
+   "source": "Nordic plant uses from Gunnerus and Høeg",
+   "sourceTaxonKey": 164940444
+  },
+  {
+   "taxonKey": 5405976,
+   "vernacularName": "jonsokblom",
+   "language": "",
+   "source": "Nordic plant uses from Gunnerus and Høeg",
+   "sourceTaxonKey": 164940451
+  },
+  {
+   "taxonKey": 5405976,
+   "vernacularName": "jonsokblom",
+   "language": "",
+   "source": "Nordic plant uses from Gunnerus and Høeg",
+   "sourceTaxonKey": 164940450
+  },
+  {
+   "taxonKey": 5405976,
+   "vernacularName": "jonsokblom",
+   "language": "",
+   "source": "Nordic plant uses from Gunnerus and Høeg",
+   "sourceTaxonKey": 164940449
+  },
+  {
+   "taxonKey": 5405976,
+   "vernacularName": "jonsokblom",
+   "language": "",
+   "source": "Nordic plant uses from Gunnerus and Høeg",
+   "sourceTaxonKey": 164940447
+  },
+  {
+   "taxonKey": 5405976,
+   "vernacularName": "jonsokblommen",
+   "language": "",
+   "source": "Nordic plant uses from Gunnerus and Høeg",
+   "sourceTaxonKey": 164940445
+  },
+  {
+   "taxonKey": 5405976,
+   "vernacularName": "jønsokblom",
+   "language": "",
+   "source": "Nordic plant uses from Gunnerus and Høeg",
+   "sourceTaxonKey": 164940444
+  },
+  {
+   "taxonKey": 5405976,
+   "vernacularName": "jønsokblom",
+   "language": "",
+   "source": "Nordic plant uses from Gunnerus and Høeg",
+   "sourceTaxonKey": 164940446
+  },
+  {
+   "taxonKey": 5405976,
+   "vernacularName": "jønsokblom",
+   "language": "",
+   "source": "Nordic plant uses from Gunnerus and Høeg",
+   "sourceTaxonKey": 164940449
+  },
+  {
+   "taxonKey": 5405976,
+   "vernacularName": "jønsokblom",
+   "language": "",
+   "source": "Nordic plant uses from Gunnerus and Høeg",
+   "sourceTaxonKey": 164940453
+  },
+  {
+   "taxonKey": 5405976,
+   "vernacularName": "leopardsbane",
+   "language": "eng",
+   "source": "GRIN Taxonomy",
+   "sourceTaxonKey": 101325049
+  },
+  {
+   "taxonKey": 5405976,
+   "vernacularName": "leopardsbane",
+   "language": "eng",
+   "source": "Catalogue of Life",
+   "sourceTaxonKey": 295023767
+  },
+  {
+   "taxonKey": 5405976,
+   "vernacularName": "mountain arnica",
+   "language": "eng",
+   "source": "Catalogue of Life",
+   "sourceTaxonKey": 295023767
+  },
+  {
+   "taxonKey": 5405976,
+   "vernacularName": "mountain arnica",
+   "language": "eng",
+   "source": "Integrated Taxonomic Information System (ITIS)",
+   "sourceTaxonKey": 102229810
+  },
+  {
+   "taxonKey": 5405976,
+   "vernacularName": "mountain arnica",
+   "language": "eng",
+   "source": "GRIN Taxonomy",
+   "sourceTaxonKey": 101325049
+  },
+  {
+   "taxonKey": 5405976,
+   "vernacularName": "mountain-tobacco",
+   "language": "eng",
+   "source": "GRIN Taxonomy",
+   "sourceTaxonKey": 101325049
+  },
+  {
+   "taxonKey": 5405976,
+   "vernacularName": "mountain-tobacco",
+   "language": "eng",
+   "source": "Catalogue of Life",
+   "sourceTaxonKey": 295023767
+  },
+  {
+   "taxonKey": 5405976,
+   "vernacularName": "sankthansblom",
+   "language": "",
+   "source": "Nordic plant uses from Gunnerus and Høeg",
+   "sourceTaxonKey": 164940453
+  },
+  {
+   "taxonKey": 5405976,
+   "vernacularName": "sankthansblom",
+   "language": "",
+   "source": "Nordic plant uses from Gunnerus and Høeg",
+   "sourceTaxonKey": 164940446
+  },
+  {
+   "taxonKey": 5405976,
+   "vernacularName": "sankthansblom",
+   "language": "",
+   "source": "Nordic plant uses from Gunnerus and Høeg",
+   "sourceTaxonKey": 164940444
+  },
+  {
+   "taxonKey": 5405976,
+   "vernacularName": "sankthansblom",
+   "language": "",
+   "source": "Nordic plant uses from Gunnerus and Høeg",
+   "sourceTaxonKey": 164940449
+  },
+  {
+   "taxonKey": 5405976,
+   "vernacularName": "slåttergubbe",
+   "language": "swe",
+   "source": "Catalogue of Life",
+   "sourceTaxonKey": 295023767
+  },
+  {
+   "taxonKey": 5405976,
+   "vernacularName": "slåttergubbe",
+   "language": "swe",
+   "source": "GRIN Taxonomy",
+   "sourceTaxonKey": 101325049
+  },
+  {
+   "taxonKey": 5405976,
+   "vernacularName": "slåttergubbe",
+   "language": "swe",
+   "country": "SE",
+   "source": "Nordic Crop Wild Relative (CWR) Checklist",
+   "sourceTaxonKey": 127646722
+  },
+  {
+   "taxonKey": 5405976,
+   "vernacularName": "slåttmann",
+   "language": "",
+   "source": "Nordic plant uses from Gunnerus and Høeg",
+   "sourceTaxonKey": 164940445
+  },
+  {
+   "taxonKey": 5405976,
+   "vernacularName": "solblom",
+   "language": "",
+   "source": "Nordic plant uses from Gunnerus and Høeg",
+   "sourceTaxonKey": 164940448
+  },
+  {
+   "taxonKey": 5405976,
+   "vernacularName": "solblom",
+   "language": "nob",
+   "source": "Catalogue of Life",
+   "sourceTaxonKey": 295023767
+  },
+  {
+   "taxonKey": 5405976,
+   "vernacularName": "solblom",
+   "language": "nno",
+   "country": "NO",
+   "source": "Nordic Crop Wild Relative (CWR) Checklist",
+   "sourceTaxonKey": 127646722
+  },
+  {
+   "taxonKey": 5405976,
+   "vernacularName": "solblom",
+   "language": "nob",
+   "country": "NO",
+   "source": "Nordic Crop Wild Relative (CWR) Checklist",
+   "sourceTaxonKey": 127646722
+  },
+  {
+   "taxonKey": 5405976,
+   "vernacularName": "solblom",
+   "language": "",
+   "source": "Nordic plant uses from Gunnerus and Høeg",
+   "sourceTaxonKey": 164940445
+  },
+  {
+   "taxonKey": 5405976,
+   "vernacularName": "solblom",
+   "language": "nor",
+   "country": "NO",
+   "source": "Red List Vascular Plants (2021, Norway) - Rødlista Karplanter (2021, Norge)",
+   "sourceTaxonKey": 320351316
+  },
+  {
+   "taxonKey": 5405976,
+   "vernacularName": "stok-svæve",
+   "language": "nor",
+   "source": "Nordic plant uses from Gunnerus and Høeg",
+   "sourceTaxonKey": 164940452
+  },
+  {
+   "taxonKey": 5405976,
+   "vernacularName": "stokksvæe",
+   "language": "",
+   "source": "Nordic plant uses from Gunnerus and Høeg",
+   "sourceTaxonKey": 164940451
+  },
+  {
+   "taxonKey": 5405976,
+   "vernacularName": "stokksvæe",
+   "language": "",
+   "source": "Nordic plant uses from Gunnerus and Høeg",
+   "sourceTaxonKey": 164940447
+  },
+  {
+   "taxonKey": 5405976,
+   "vernacularName": "stokksvæe",
+   "language": "",
+   "source": "Nordic plant uses from Gunnerus and Høeg",
+   "sourceTaxonKey": 164940450
+  },
+  {
+   "taxonKey": 5405976,
+   "vernacularName": "valkruid",
+   "language": "nld",
+   "country": "BE",
+   "source": "Belgian Species List",
+   "sourceTaxonKey": 100544936
+  },
+  {
+   "taxonKey": 5405976,
+   "vernacularName": "Árnica",
+   "language": "",
+   "source": "Atlas y Libro Rojo de la Flora Vascular Amenazada de España Adenda 2017",
+   "sourceTaxonKey": 343159936
+  },
+  {
+   "taxonKey": 5405976,
+   "vernacularName": "øll-konge",
+   "language": "nor",
+   "source": "Nordic plant uses from Gunnerus and Høeg",
+   "sourceTaxonKey": 164940452
+  },
+  {
+   "taxonKey": 5405976,
+   "vernacularName": "Арніка гірська",
+   "language": "ukr",
+   "country": "UA",
+   "source": "List of representatives of fauna and flora species protected according to the Annex V of the Council Directive 92/43/EEC on the Conservation of natural habitats and of wild fauna and flora (Habitats Directive)",
+   "sourceTaxonKey": 221283817
+  },
+  {
+   "taxonKey": 5405976,
+   "vernacularName": "Арніка гірська",
+   "language": "ukr",
+   "country": "UA",
+   "source": "Red list of flora and fauna of Ivano-Frankivsk region of Ukraine",
+   "sourceTaxonKey": 221747614
+  },
+  {
+   "taxonKey": 5405976,
+   "vernacularName": "Арніка гірська",
+   "language": "ukr",
+   "country": "UA",
+   "source": "Red list of flora and fauna of Lviv region of Ukraine",
+   "sourceTaxonKey": 221812064
+  },
+  {
+   "taxonKey": 5405976,
+   "vernacularName": "Арніка гірська",
+   "language": "ukr",
+   "country": "UA",
+   "source": "Red list of flora and fauna of Zhytomyr region of Ukraine",
+   "sourceTaxonKey": 221660754
+  },
+  {
+   "taxonKey": 5405976,
+   "vernacularName": "Arnica des montagnes",
+   "language": "fra",
+   "source": "The IUCN Red List of Threatened Species",
+   "sourceTaxonKey": 176793983,
+   "preferred": true
+  },
+  {
+   "taxonKey": 5405976,
+   "vernacularName": "Valkruid",
+   "language": "nld",
+   "source": "Checklist Dutch Species Register - Nederlands Soortenregister",
+   "sourceTaxonKey": 124614022,
+   "preferred": true
+  },
+  {
+   "taxonKey": 5405976,
+   "vernacularName": "slåttergubbe",
+   "language": "swe",
+   "country": "SE",
+   "source": "Dyntaxa. Svensk taxonomisk databas",
+   "sourceTaxonKey": 160013679,
+   "preferred": true
+  },
+  {
+   "taxonKey": 5405976,
+   "vernacularName": "slåttergubbe",
+   "language": "swe",
+   "country": "SE",
+   "source": "The Swedish Red List 2020",
+   "sourceTaxonKey": 164689909,
+   "preferred": true
+  },
+  {
+   "taxonKey": 5405976,
+   "vernacularName": "slåttergubbe",
+   "language": "swe",
+   "country": "SE",
+   "source": "The Swedish Red List 2025",
+   "sourceTaxonKey": 320320175,
+   "preferred": true
+  },
+  {
+   "taxonKey": 5405976,
+   "vernacularName": "solblom",
+   "language": "nno",
+   "country": "NO",
+   "sourceTaxonKey": 168090497,
+   "preferred": true
+  },
+  {
+   "taxonKey": 5405976,
+   "vernacularName": "solblom",
+   "language": "nob",
+   "country": "NO",
+   "sourceTaxonKey": 168090497,
+   "preferred": true
+  },
+  {
+   "taxonKey": 5405976,
+   "vernacularName": "Arnica",
+   "language": "ita",
+   "source": "The IUCN Red List of Threatened Species",
+   "sourceTaxonKey": 176793983,
+   "preferred": false
+  },
+  {
+   "taxonKey": 5405976,
+   "vernacularName": "Arnica",
+   "language": "eng",
+   "source": "World Register of Marine Species",
+   "sourceTaxonKey": 154788110,
+   "preferred": false
+  },
+  {
+   "taxonKey": 5405976,
+   "vernacularName": "Berg-Wohlverleih",
+   "language": "deu",
+   "source": "The IUCN Red List of Threatened Species",
+   "sourceTaxonKey": 176793983,
+   "preferred": false
+  },
+  {
+   "taxonKey": 5405976,
+   "vernacularName": "Guldblomme",
+   "language": "dan",
+   "source": "The IUCN Red List of Threatened Species",
+   "sourceTaxonKey": 176793983,
+   "preferred": false
+  },
+  {
+   "taxonKey": 5405976,
+   "vernacularName": "Hästfibbla",
+   "language": "swe",
+   "country": "SE",
+   "source": "Dyntaxa. Svensk taxonomisk databas",
+   "sourceTaxonKey": 160013679,
+   "preferred": false
+  },
+  {
+   "taxonKey": 5405976,
+   "vernacularName": "Hästfibbla",
+   "language": "swe",
+   "country": "SE",
+   "source": "The Swedish Red List 2025",
+   "sourceTaxonKey": 320320175,
+   "preferred": false
+  },
+  {
+   "taxonKey": 5405976,
+   "vernacularName": "Hästfibbla",
+   "language": "swe",
+   "country": "SE",
+   "source": "The Swedish Red List 2020",
+   "sourceTaxonKey": 164689909,
+   "preferred": false
+  },
+  {
+   "taxonKey": 5405976,
+   "vernacularName": "Leopard's Bane",
+   "language": "eng",
+   "source": "The IUCN Red List of Threatened Species",
+   "sourceTaxonKey": 176793983,
+   "preferred": false
+  },
+  {
+   "taxonKey": 5405976,
+   "vernacularName": "Mountain Snuff",
+   "language": "eng",
+   "source": "The IUCN Red List of Threatened Species",
+   "sourceTaxonKey": 176793983,
+   "preferred": false
+  },
+  {
+   "taxonKey": 5405976,
+   "vernacularName": "Mountain Tobacco",
+   "language": "eng",
+   "source": "The IUCN Red List of Threatened Species",
+   "sourceTaxonKey": 176793983,
+   "preferred": false
+  },
+  {
+   "taxonKey": 5405976,
+   "vernacularName": "Slåttergubbe",
+   "language": "swe",
+   "source": "The IUCN Red List of Threatened Species",
+   "sourceTaxonKey": 176793983,
+   "preferred": false
+  },
+  {
+   "taxonKey": 5405976,
+   "vernacularName": "Solblom",
+   "language": "nor",
+   "source": "The IUCN Red List of Threatened Species",
+   "sourceTaxonKey": 176793983,
+   "preferred": false
+  },
+  {
+   "taxonKey": 5405976,
+   "vernacularName": "Wolf's Bane",
+   "language": "eng",
+   "source": "The IUCN Red List of Threatened Species",
+   "sourceTaxonKey": 176793983,
+   "preferred": false
+  }
+ ]
+}

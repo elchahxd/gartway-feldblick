@@ -1,0 +1,15 @@
+{
+  "version": 8,
+  "name": "Leere Karte",
+  "metadata": {
+    "beschreibung": "Neutraler Hintergrund ohne Kartendaten für den Betrieb ohne Netz und für Tests."
+  },
+  "sources": {},
+  "layers": [
+    {
+      "id": "hintergrund",
+      "type": "background",
+      "paint": { "background-color": "#eef0ee" }
+    }
+  ]
+}

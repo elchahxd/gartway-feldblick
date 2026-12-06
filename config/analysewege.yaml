@@ -1,0 +1,239 @@
+# yaml-language-server: $schema=analysewege.schema.json
+#
+# Analysewege von Feldblick. Die Datei wird beim Start von Anwendung und App-Worker
+# geprüft, eine ungültige Datei verhindert den Start. Das Schema steht in
+# analysewege.schema.json und wird mit `make schemata` erzeugt.
+version: 1
+
+# Bildzuordnung per Zero-Shot. Je Klasse mehrere Beschreibungen in Englisch und
+# Deutsch, deren Textmerkmale gemittelt werden. Die Bildzuordnung läuft auf der CPU.
+capture_kind:
+  prompt_set: v1
+  # Unter dieser Wahrscheinlichkeit erhält das Foto den Hinweis zuordnung_unsicher.
+  min_confidence: 0.5
+  prompts:
+    CLOSEUP:
+      - a close-up photo of a single flower, leaf or insect
+      - a macro photograph of a plant
+      - eine Nahaufnahme einer einzelnen Blüte, eines Blattes oder eines Insekts
+      - ein Makrofoto einer Pflanze
+    TOPDOWN:
+      - a photo of vegetation taken from directly above, looking straight down at the ground
+      - a top-down view of a small plot of grassland
+      - ein Foto der Vegetation senkrecht von oben auf den Boden
+      - eine Draufsicht auf eine kleine Probefläche im Grünland
+    OBLIQUE:
+      - an oblique photo of a meadow seen at an angle from standing height
+      - a photo of flowering plants in a field taken at an angle
+      - eine Schrägaufnahme einer Wiese aus Stehhöhe
+      - ein schräg aufgenommenes Foto blühender Pflanzen auf einer Fläche
+    LANDSCAPE:
+      - a landscape photo with the horizon and the sky
+      - a wide view of fields, hedges and trees
+      - ein Landschaftsfoto mit Horizont und Himmel
+      - ein weiter Blick über Felder, Hecken und Bäume
+    AERIAL:
+      - an aerial photo taken by a drone high above the ground
+      - an orthophoto of fields and tree crowns seen from the air
+      - ein Luftbild, aufgenommen von einer Drohne hoch über dem Boden
+      - ein Orthofoto von Feldern und Baumkronen aus der Luft
+  # Hinweise aus den Metadaten. Trifft eine Bedingung zu, werden die Wahrscheinlichkeiten
+  # der genannten Klassen mit dem Faktor multipliziert und danach neu normiert.
+  hints:
+    - id: geotiff
+      description: Ein GeoTIFF mit Bezugssystem ist ein Orthofoto aus der Luft.
+      when: {geotiff: true}
+      factors: {AERIAL: 50}
+    - id: drohne_senkrecht_hoch
+      description: Drohnenkamera nahezu senkrecht nach unten aus mindestens 15 m Höhe.
+      when: {camera_pitch_max: -70, flight_height_min: 15}
+      factors: {AERIAL: 8}
+    - id: drohne_senkrecht_tief
+      description: Drohnenkamera nahezu senkrecht nach unten aus weniger als 15 m Höhe.
+      when: {camera_pitch_max: -70, flight_height_max: 15}
+      factors: {TOPDOWN: 4}
+    - id: drohne_schraeg
+      description: Drohnenkamera schräg nach unten aus mindestens 15 m Höhe.
+      when: {camera_pitch_min: -70, camera_pitch_max: -15, flight_height_min: 15}
+      factors: {AERIAL: 3}
+    - id: lange_brennweite
+      description: Kleinbildäquivalente Brennweite ab 90 mm spricht für eine Nahaufnahme.
+      when: {focal_35mm_min: 90}
+      factors: {CLOSEUP: 2}
+    - id: weitwinkel
+      description: Kleinbildäquivalente Brennweite bis 20 mm spricht für eine Landschaft.
+      when: {focal_35mm_max: 20}
+      factors: {LANDSCAPE: 1.5}
+
+
+# Lebensraumvorschlag per Zero-Shot mit SigLIP 2. Der Vorschlag wird mit der
+# Landbedeckung am Ort (ESA WorldCover) abgeglichen. Passt der wahrscheinlichste
+# Lebensraumtyp zu keiner Klasse am Ort und zu keiner Klasse mit mindestens
+# min_share Flächenanteil im Umkreis, zeigt die Ansicht beide Angaben und den
+# Widerspruch. Unter min_confidence wird nicht abgeglichen.
+habitat:
+  prompt_set: v1
+  min_confidence: 0.4
+  min_share: 0.2
+  prompts:
+    gruenland:
+      - a photo of a meadow or pasture with grasses and wild flowers
+      - a photo of permanent grassland used for hay or grazing
+      - ein Foto einer Wiese oder Weide mit Gräsern und Wildblumen
+      - ein Foto von Dauergrünland, das gemäht oder beweidet wird
+    acker:
+      - a photo of an arable field with crops in rows
+      - a photo of a ploughed field or a cereal field
+      - ein Foto eines Ackers mit Feldfrüchten in Reihen
+      - ein Foto eines gepflügten Feldes oder eines Getreidefeldes
+    bluehstreifen:
+      - a photo of a sown flower strip along the edge of a field
+      - a photo of a colourful wildflower strip next to crops
+      - ein Foto eines angesäten Blühstreifens am Feldrand
+      - ein Foto eines bunten Blühstreifens neben einem Acker
+    saum_hecke:
+      - a photo of a hedgerow with shrubs along a field margin
+      - a photo of a grassy field margin next to bushes
+      - ein Foto einer Hecke mit Sträuchern an einem Feldrand
+      - ein Foto eines krautigen Saumes vor Gebüsch
+    wald:
+      - a photo taken in a forest with tree trunks and canopy
+      - a photo of the edge of a woodland
+      - ein Foto in einem Wald mit Baumstämmen und Kronendach
+      - ein Foto eines Waldrandes
+    feuchtgebiet:
+      - a photo of a wetland with reeds, sedges and standing water
+      - a photo of a fen, bog or wet meadow
+      - ein Foto eines Feuchtgebiets mit Schilf, Seggen und offenem Wasser
+      - ein Foto eines Moores oder einer Nasswiese
+    siedlung:
+      - a photo of a village or town with buildings, streets and gardens
+      - a photo of an urban park or a garden next to houses
+      - ein Foto eines Dorfes oder einer Stadt mit Gebäuden, Straßen und Gärten
+      - ein Foto einer Grünanlage oder eines Gartens zwischen Häusern
+  # Lebensraumtypen, die zu den Klassen von ESA WorldCover 2021 passen.
+  landcover:
+    10: [wald, saum_hecke]
+    20: [saum_hecke, wald]
+    30: [gruenland, bluehstreifen, saum_hecke]
+    40: [acker, bluehstreifen]
+    50: [siedlung]
+    60: [acker, siedlung]
+    70: []
+    80: [feuchtgebiet]
+    90: [feuchtgebiet, gruenland]
+    95: [feuchtgebiet, wald]
+    100: [gruenland]
+
+# Schwellen der Bildprüfung. Befunde sind Hinweise und verändern die Analysen nicht.
+quality:
+  analysis_max_side_px: 1024
+  blur_laplace_min: 60
+  bright_level: 250
+  overexposed_share_max: 0.25
+  dark_level: 12
+  underexposed_share_max: 0.5
+  min_side_px: 800
+
+# Wahl der Kandidatenliste je Artbestimmung. Vorrang hat die Gruppe einer Markierung,
+# aus der ein Ausschnitt stammt, dann die Liste, die ein Projekt festlegt, dann das Motiv
+# der Bildzuordnung bei den Aufnahmearten in capture_kinds. Sonst gilt default. Ist die
+# gewählte Liste nicht geladen, gilt ebenfalls default, der Auftrag nennt den Grund.
+species_lists:
+  default: gefaesspflanzen-de
+  min_confidence: 0.6
+  capture_kinds: [CLOSEUP]
+  subjects:
+    pflanze:
+      candidate_list: gefaesspflanzen-de
+      prompts:
+        - a close-up photo of a flowering plant or its leaves
+        - a photo of a wild flower
+        - eine Nahaufnahme einer blühenden Pflanze oder ihrer Blätter
+        - ein Foto einer Wildblume
+    bestaeuber:
+      candidate_list: bestaeuber-de
+      prompts:
+        - a close-up photo of a bee, hoverfly or butterfly
+        - a macro photo of an insect visiting a flower
+        - eine Nahaufnahme einer Biene, Schwebfliege oder eines Schmetterlings
+        - ein Makrofoto eines Insekts auf einer Blüte
+    pilz:
+      candidate_list: grosspilze-de
+      prompts:
+        - a photo of a mushroom with cap and stem
+        - a close-up photo of a bracket fungus on wood
+        - ein Foto eines Pilzes mit Hut und Stiel
+        - eine Nahaufnahme eines Baumpilzes an Holz
+    moos:
+      candidate_list: moose-de
+      prompts:
+        - a close-up photo of moss
+        - a macro photo of a liverwort or a cushion of moss
+        - eine Nahaufnahme von Moos
+        - ein Makrofoto eines Lebermooses oder eines Moospolsters
+  detection_groups:
+    insekt: bestaeuber-de
+    bluete: gefaesspflanzen-de
+
+# Analysen, die eine Bildzuordnung anstoßen kann. `then` nennt Folgeanalysen, die nach
+# erfolgreichem Abschluss angelegt werden.
+analyses:
+  species:
+    description: Artbestimmung mit Kandidatenliste und Vorhersagemenge
+    kind: species
+    queue: GPU
+    priority: 100
+  structure_plot:
+    description: Strukturanalyse einer Draufsicht, danach Vegetationszusammensetzung
+    kind: structure
+    queue: GPU
+    priority: 120
+    then: [composition]
+  structure_aerial:
+    description: Strukturanalyse eines Luftbilds
+    kind: structure
+    queue: GPU
+    priority: 120
+  composition:
+    description: Vegetationszusammensetzung aus den Clustern der Strukturanalyse
+    kind: composition
+    queue: APP
+    priority: 130
+  flower_count:
+    description: Blütenzählung mit Erkennung nach offenem Vokabular
+    kind: detection
+    queue: GPU
+    priority: 110
+    params: {object_set: blueten}
+  crowns:
+    description: Baumkronen im Luftbild
+    kind: crowns
+    queue: GPU
+    priority: 120
+  habitat:
+    description: Lebensraumvorschlag per Zero-Shot aus dem Foto
+    kind: habitat
+    queue: CPU
+    priority: 140
+  habitat_context:
+    description: Lebensraumkontext aus Landbedeckung und Schutzgebieten am Ort
+    kind: habitat_context
+    queue: APP
+    priority: 150
+  # Braucht das Modell qwen3-vl-2b-instruct und eine GPU. Es wird nur auf Wunsch geladen
+  # (`modelle-laden.sh --nur qwen3-vl-2b-instruct`). Danach `image_description` an die Wege
+  # TOPDOWN, OBLIQUE und LANDSCAPE anhängen.
+  image_description:
+    description: Kurze Bildbeschreibung durch ein Bild-Sprach-Modell, als ungeprüfter Beleg
+    kind: image_description
+    queue: GPU
+    priority: 160
+
+# Analysen je Aufnahmeart.
+pathways:
+  CLOSEUP: [species, habitat_context]
+  TOPDOWN: [structure_plot, flower_count, habitat_context]
+  OBLIQUE: [flower_count, species, habitat, habitat_context]
+  LANDSCAPE: [habitat, habitat_context]
+  AERIAL: [crowns, structure_aerial, habitat_context]

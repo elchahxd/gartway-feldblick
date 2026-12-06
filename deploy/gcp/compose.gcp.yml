@@ -1,0 +1,37 @@
+# Ergänzung zu compose.yml für die Web-Instanz in Google Cloud. Abbilder aus der Artifact
+# Registry, GPU-Steuerung über die Compute-Schnittstelle. 5-web-instanz.sh legt die Datei mit
+# compose.yml und einer .env auf der Instanz ab, web-start.sh startet beide.
+#
+#   docker compose -f compose.yml -f compose.gcp.yml up -d --no-build
+#
+# Die Anwendung meldet sich ohne Schlüsseldatei über den Metadatendienst der Instanz mit dem
+# Dienstkonto feldblick-app an. Der Analyse-Worker der Web-Instanz bedient nur die
+# CPU-Warteschlange, Aufträge für die GPU übernimmt die GPU-Instanz.
+
+x-gpu: &gpu
+  GPU_PROVIDER: gce
+  GCE_PROJECT: ${GCE_PROJECT:?GCE_PROJECT fehlt in .env}
+  GCE_ZONE: ${GCE_ZONE:?GCE_ZONE fehlt in .env}
+  GCE_INSTANCE: ${GCE_INSTANCE:?GCE_INSTANCE fehlt in .env}
+  GPU_IDLE_MINUTES: ${GPU_IDLE_MINUTES:-10}
+  GPU_BUDGET_EUR_MONTH: ${GPU_BUDGET_EUR_MONTH:-30}
+  GPU_PRICE_EUR_HOUR: ${GPU_PRICE_EUR_HOUR:-0}
+  GPU_MAX_SESSION_MINUTES: ${GPU_MAX_SESSION_MINUTES:-240}
+
+services:
+  geheimnisse:
+    image: ${REGISTRY:?REGISTRY fehlt in .env}/feldblick-app:${FELDBLICK_VERSION:-0.1.0}
+  db:
+    image: ${REGISTRY}/feldblick-db:16-${FELDBLICK_VERSION:-0.1.0}
+  app:
+    image: ${REGISTRY}/feldblick-app:${FELDBLICK_VERSION:-0.1.0}
+    environment: *gpu
+  app-worker:
+    image: ${REGISTRY}/feldblick-app:${FELDBLICK_VERSION:-0.1.0}
+    environment: *gpu
+  analyse:
+    image: ${REGISTRY}/feldblick-analyse:${FELDBLICK_VERSION:-0.1.0}-cpu
+    environment:
+      ANALYSE_QUEUES: CPU
+  modelle:
+    image: ${REGISTRY}/feldblick-analyse:${FELDBLICK_VERSION:-0.1.0}-cpu

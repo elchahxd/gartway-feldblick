@@ -1,0 +1,20 @@
+{
+ "lauf": "c81953e1-8a1a-41e9-90b0-b87af039b79b",
+ "ablauf": "kronen",
+ "art_der_pruefung": "mit echtem Modell auf CPU gemessen",
+ "simulator": false,
+ "pruefsatz": "baumkronen-neon",
+ "pruefsatz_version": "20261201",
+ "pruefsatz_art": "CROWNS",
+ "konfiguration": "cpu@1",
+ "startwert": 20261201,
+ "modelle": [
+  "deepforest-tree@cc21436bc5d572dde8ff5f93c1e71a32f563cace"
+ ],
+ "geraete": [
+  "cpu Intel(R) Xeon(R) Processor @ 2.30GHz (4 Threads, 16 GB)"
+ ],
+ "codeversion": "0.1.0",
+ "begonnen": "2026-12-01T22:47:44.553013+00:00",
+ "abgeschlossen": "2026-12-02T05:37:57.312829+00:00"
+}

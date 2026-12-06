@@ -1,0 +1,40 @@
+{
+ "columns": [
+  "source_taxon_name",
+  "interaction_type",
+  "target_taxon_name",
+  "target_taxon_path",
+  "study_citation",
+  "study_source_citation",
+  "study_doi"
+ ],
+ "data": [
+  [
+   "Arnica montana",
+   "hasParasite",
+   "Pronotalia carlinarum",
+   "Eukaryota | Animalia | Arthropoda | Hexapoda | Insecta | Hymenoptera | Apocrita | Terebrantes | Chalcidoidea | Eulophidae | Tetrastichinae | Pronotalia | Pronotalia carlinarum",
+   "Scaltr985 via Universal Chalcidoidea Database",
+   "Ed Baker; Ian J. Kitching; George W. Beccaloni; Amoret Whitaker et al. (2016). Dataset: NHM Interactions Bank. Natural History Museum Data Portal (data.nhm.ac.uk). https://doi.org/10.5519/0060767",
+   null
+  ],
+  [
+   "Arnica montana",
+   "hasParasite",
+   "Pteromalus arnicae",
+   "Eukaryota | Animalia | Arthropoda | Hexapoda | Insecta | Hymenoptera | Apocrita | Terebrantes | Chalcidoidea | Pteromalidae | Pteromalinae | Pteromalini | Pteromalus | Pteromalus arnicae",
+   "Janzon984b via Universal Chalcidoidea Database",
+   "Ed Baker; Ian J. Kitching; George W. Beccaloni; Amoret Whitaker et al. (2016). Dataset: NHM Interactions Bank. Natural History Museum Data Portal (data.nhm.ac.uk). https://doi.org/10.5519/0060767",
+   null
+  ],
+  [
+   "Arnica montana",
+   "hasParasite",
+   "Pteromalus albipennis",
+   "Eukaryota | Animalia | Arthropoda | Hexapoda | Insecta | Hymenoptera | Apocrita | Terebrantes | Chalcidoidea | Pteromalidae | Pteromalinae | Pteromalini | Pteromalus | Pteromalus albipennis",
+   "Scaltr985 via Universal Chalcidoidea Database",
+   "Ed Baker; Ian J. Kitching; George W. Beccaloni; Amoret Whitaker et al. (2016). Dataset: NHM Interactions Bank. Natural History Museum Data Portal (data.nhm.ac.uk). https://doi.org/10.5519/0060767",
+   null
+  ]
+ ]
+}

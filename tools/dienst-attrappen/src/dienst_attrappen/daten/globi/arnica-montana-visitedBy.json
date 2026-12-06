@@ -1,0 +1,553 @@
+{
+ "columns": [
+  "source_taxon_name",
+  "interaction_type",
+  "target_taxon_name",
+  "target_taxon_path",
+  "study_citation",
+  "study_source_citation",
+  "study_doi"
+ ],
+ "data": [
+  [
+   "Arnica montana",
+   "flowersVisitedBy",
+   "Bombus",
+   "root | cellular organisms | Eukaryota | Opisthokonta | Metazoa | Eumetazoa | Bilateria | Protostomia | Ecdysozoa | Panarthropoda | Arthropoda | Mandibulata | Pancrustacea | Hexapoda | Insecta | Dicondylia | Pterygota | Neoptera | Endopterygota | Hymenoptera | Apocrita | Aculeata | Apoidea | Apidae | Apinae | Bombini | Bombus",
+   "L.A. Aguirre, R.R. Junker, 2024. Floral and pollinator functional diversity mediate network structure along an elevational gradient, Alpine botany, 134.",
+   "Balfour NJ, Castellanos MC, Goulson D, Philippides A, Johnson C. DoPI: The Database of Pollinator Interactions. Ecology. 2022 Nov;103(11):e3801. DOI: 10.1002/ecy.3801. PMID: 35754095; PMCID: PMC9786240.",
+   "10.1007/s00035-024-00308-w"
+  ],
+  [
+   "Arnica montana",
+   "flowersVisitedBy",
+   "Lycaena virgaureae",
+   "Eukaryota | Animalia | Arthropoda | Hexapoda | Insecta | Lepidoptera | Papilionoidea | Lycaenidae | Lycaeninae | Lycaena | Lycaena virgaureae",
+   "J.M. Bennett, A. Thompson, I. Goia, R. Feldmann, V. Ştefan, A. Bogdan, T.M. Knight, 2018. A review of European studies on pollination networks and pollen limitation, and a case study designed to fill in a gap, AoB Plants, 10.",
+   "Balfour NJ, Castellanos MC, Goulson D, Philippides A, Johnson C. DoPI: The Database of Pollinator Interactions. Ecology. 2022 Nov;103(11):e3801. DOI: 10.1002/ecy.3801. PMID: 35754095; PMCID: PMC9786240.",
+   "10.1093/aobpla/"
+  ],
+  [
+   "Arnica montana",
+   "flowersVisitedBy",
+   "Lycaena virgaureae",
+   "Eukaryota | Animalia | Arthropoda | Hexapoda | Insecta | Lepidoptera | Papilionoidea | Lycaenidae | Lycaeninae | Lycaena | Lycaena virgaureae",
+   "J.M. Bennett, A. Thompson, I. Goia, R. Feldmann, V. Ştefan, A. Bogdan, T.M. Knight, 2018. A review of European studies on pollination networks and pollen limitation, and a case study designed to fill in a gap, AoB Plants, 10.",
+   "Balfour NJ, Castellanos MC, Goulson D, Philippides A, Johnson C. DoPI: The Database of Pollinator Interactions. Ecology. 2022 Nov;103(11):e3801. DOI: 10.1002/ecy.3801. PMID: 35754095; PMCID: PMC9786240.",
+   "10.1093/aobpla/"
+  ],
+  [
+   "Arnica montana",
+   "flowersVisitedBy",
+   "Lycaena virgaureae",
+   "Eukaryota | Animalia | Arthropoda | Hexapoda | Insecta | Lepidoptera | Papilionoidea | Lycaenidae | Lycaeninae | Lycaena | Lycaena virgaureae",
+   "J.M. Bennett, A. Thompson, I. Goia, R. Feldmann, V. Ştefan, A. Bogdan, T.M. Knight, 2018. A review of European studies on pollination networks and pollen limitation, and a case study designed to fill in a gap, AoB Plants, 10.",
+   "Balfour NJ, Castellanos MC, Goulson D, Philippides A, Johnson C. DoPI: The Database of Pollinator Interactions. Ecology. 2022 Nov;103(11):e3801. DOI: 10.1002/ecy.3801. PMID: 35754095; PMCID: PMC9786240.",
+   "10.1093/aobpla/"
+  ],
+  [
+   "Arnica montana",
+   "flowersVisitedBy",
+   "Eristalis tenax",
+   "Life | Cellular Organisms | Eukaryota | Opisthokonta | Metazoa | Bilateria | Protostomia | Ecdysozoa | Arthropoda | Pancrustacea | Hexapoda | Insecta | Pterygota | Neoptera | Endopterygota | Diptera | Brachycera | Cyclorrhapha | Syrphidae | Eristalis | Eristalis tenax",
+   "J.M. Bennett, A. Thompson, I. Goia, R. Feldmann, V. Ştefan, A. Bogdan, T.M. Knight, 2018. A review of European studies on pollination networks and pollen limitation, and a case study designed to fill in a gap, AoB Plants, 10.",
+   "Balfour NJ, Castellanos MC, Goulson D, Philippides A, Johnson C. DoPI: The Database of Pollinator Interactions. Ecology. 2022 Nov;103(11):e3801. DOI: 10.1002/ecy.3801. PMID: 35754095; PMCID: PMC9786240.",
+   "10.1093/aobpla/"
+  ],
+  [
+   "Arnica montana",
+   "flowersVisitedBy",
+   "Lycaena virgaureae",
+   "Eukaryota | Animalia | Arthropoda | Hexapoda | Insecta | Lepidoptera | Papilionoidea | Lycaenidae | Lycaeninae | Lycaena | Lycaena virgaureae",
+   "J.M. Bennett, A. Thompson, I. Goia, R. Feldmann, V. Ştefan, A. Bogdan, T.M. Knight, 2018. A review of European studies on pollination networks and pollen limitation, and a case study designed to fill in a gap, AoB Plants, 10.",
+   "Balfour NJ, Castellanos MC, Goulson D, Philippides A, Johnson C. DoPI: The Database of Pollinator Interactions. Ecology. 2022 Nov;103(11):e3801. DOI: 10.1002/ecy.3801. PMID: 35754095; PMCID: PMC9786240.",
+   "10.1093/aobpla/"
+  ],
+  [
+   "Arnica montana",
+   "flowersVisitedBy",
+   "Melanargia galathea",
+   "Eukaryota | Animalia | Arthropoda | Hexapoda | Insecta | Lepidoptera | Papilionoidea | Nymphalidae | Satyrinae | Satyrini | Melanargia | Melanargia galathea",
+   "J.M. Bennett, A. Thompson, I. Goia, R. Feldmann, V. Ştefan, A. Bogdan, T.M. Knight, 2018. A review of European studies on pollination networks and pollen limitation, and a case study designed to fill in a gap, AoB Plants, 10.",
+   "Balfour NJ, Castellanos MC, Goulson D, Philippides A, Johnson C. DoPI: The Database of Pollinator Interactions. Ecology. 2022 Nov;103(11):e3801. DOI: 10.1002/ecy.3801. PMID: 35754095; PMCID: PMC9786240.",
+   "10.1093/aobpla/"
+  ],
+  [
+   "Arnica montana",
+   "flowersVisitedBy",
+   "Lycaena virgaureae",
+   "Eukaryota | Animalia | Arthropoda | Hexapoda | Insecta | Lepidoptera | Papilionoidea | Lycaenidae | Lycaeninae | Lycaena | Lycaena virgaureae",
+   "J.M. Bennett, A. Thompson, I. Goia, R. Feldmann, V. Ştefan, A. Bogdan, T.M. Knight, 2018. A review of European studies on pollination networks and pollen limitation, and a case study designed to fill in a gap, AoB Plants, 10.",
+   "Balfour NJ, Castellanos MC, Goulson D, Philippides A, Johnson C. DoPI: The Database of Pollinator Interactions. Ecology. 2022 Nov;103(11):e3801. DOI: 10.1002/ecy.3801. PMID: 35754095; PMCID: PMC9786240.",
+   "10.1093/aobpla/"
+  ],
+  [
+   "Arnica montana",
+   "flowersVisitedBy",
+   "Lycaena virgaureae",
+   "Eukaryota | Animalia | Arthropoda | Hexapoda | Insecta | Lepidoptera | Papilionoidea | Lycaenidae | Lycaeninae | Lycaena | Lycaena virgaureae",
+   "J.M. Bennett, A. Thompson, I. Goia, R. Feldmann, V. Ştefan, A. Bogdan, T.M. Knight, 2018. A review of European studies on pollination networks and pollen limitation, and a case study designed to fill in a gap, AoB Plants, 10.",
+   "Balfour NJ, Castellanos MC, Goulson D, Philippides A, Johnson C. DoPI: The Database of Pollinator Interactions. Ecology. 2022 Nov;103(11):e3801. DOI: 10.1002/ecy.3801. PMID: 35754095; PMCID: PMC9786240.",
+   "10.1093/aobpla/"
+  ],
+  [
+   "Arnica montana",
+   "flowersVisitedBy",
+   "Lycaena virgaureae",
+   "Eukaryota | Animalia | Arthropoda | Hexapoda | Insecta | Lepidoptera | Papilionoidea | Lycaenidae | Lycaeninae | Lycaena | Lycaena virgaureae",
+   "J.M. Bennett, A. Thompson, I. Goia, R. Feldmann, V. Ştefan, A. Bogdan, T.M. Knight, 2018. A review of European studies on pollination networks and pollen limitation, and a case study designed to fill in a gap, AoB Plants, 10.",
+   "Balfour NJ, Castellanos MC, Goulson D, Philippides A, Johnson C. DoPI: The Database of Pollinator Interactions. Ecology. 2022 Nov;103(11):e3801. DOI: 10.1002/ecy.3801. PMID: 35754095; PMCID: PMC9786240.",
+   "10.1093/aobpla/"
+  ],
+  [
+   "Arnica montana",
+   "flowersVisitedBy",
+   "Lycaena virgaureae",
+   "Eukaryota | Animalia | Arthropoda | Hexapoda | Insecta | Lepidoptera | Papilionoidea | Lycaenidae | Lycaeninae | Lycaena | Lycaena virgaureae",
+   "J.M. Bennett, A. Thompson, I. Goia, R. Feldmann, V. Ştefan, A. Bogdan, T.M. Knight, 2018. A review of European studies on pollination networks and pollen limitation, and a case study designed to fill in a gap, AoB Plants, 10.",
+   "Balfour NJ, Castellanos MC, Goulson D, Philippides A, Johnson C. DoPI: The Database of Pollinator Interactions. Ecology. 2022 Nov;103(11):e3801. DOI: 10.1002/ecy.3801. PMID: 35754095; PMCID: PMC9786240.",
+   "10.1093/aobpla/"
+  ],
+  [
+   "Arnica montana",
+   "flowersVisitedBy",
+   "Eristalis tenax",
+   "Life | Cellular Organisms | Eukaryota | Opisthokonta | Metazoa | Bilateria | Protostomia | Ecdysozoa | Arthropoda | Pancrustacea | Hexapoda | Insecta | Pterygota | Neoptera | Endopterygota | Diptera | Brachycera | Cyclorrhapha | Syrphidae | Eristalis | Eristalis tenax",
+   "J.M. Bennett, A. Thompson, I. Goia, R. Feldmann, V. Ştefan, A. Bogdan, T.M. Knight, 2018. A review of European studies on pollination networks and pollen limitation, and a case study designed to fill in a gap, AoB Plants, 10.",
+   "Balfour NJ, Castellanos MC, Goulson D, Philippides A, Johnson C. DoPI: The Database of Pollinator Interactions. Ecology. 2022 Nov;103(11):e3801. DOI: 10.1002/ecy.3801. PMID: 35754095; PMCID: PMC9786240.",
+   "10.1093/aobpla/"
+  ],
+  [
+   "Arnica montana",
+   "flowersVisitedBy",
+   "Lycaena virgaureae",
+   "Eukaryota | Animalia | Arthropoda | Hexapoda | Insecta | Lepidoptera | Papilionoidea | Lycaenidae | Lycaeninae | Lycaena | Lycaena virgaureae",
+   "J.M. Bennett, A. Thompson, I. Goia, R. Feldmann, V. Ştefan, A. Bogdan, T.M. Knight, 2018. A review of European studies on pollination networks and pollen limitation, and a case study designed to fill in a gap, AoB Plants, 10.",
+   "Balfour NJ, Castellanos MC, Goulson D, Philippides A, Johnson C. DoPI: The Database of Pollinator Interactions. Ecology. 2022 Nov;103(11):e3801. DOI: 10.1002/ecy.3801. PMID: 35754095; PMCID: PMC9786240.",
+   "10.1093/aobpla/"
+  ],
+  [
+   "Arnica montana",
+   "flowersVisitedBy",
+   "Lycaena virgaureae",
+   "Eukaryota | Animalia | Arthropoda | Hexapoda | Insecta | Lepidoptera | Papilionoidea | Lycaenidae | Lycaeninae | Lycaena | Lycaena virgaureae",
+   "J.M. Bennett, A. Thompson, I. Goia, R. Feldmann, V. Ştefan, A. Bogdan, T.M. Knight, 2018. A review of European studies on pollination networks and pollen limitation, and a case study designed to fill in a gap, AoB Plants, 10.",
+   "Balfour NJ, Castellanos MC, Goulson D, Philippides A, Johnson C. DoPI: The Database of Pollinator Interactions. Ecology. 2022 Nov;103(11):e3801. DOI: 10.1002/ecy.3801. PMID: 35754095; PMCID: PMC9786240.",
+   "10.1093/aobpla/"
+  ],
+  [
+   "Arnica montana",
+   "flowersVisitedBy",
+   "Lycaena virgaureae",
+   "Eukaryota | Animalia | Arthropoda | Hexapoda | Insecta | Lepidoptera | Papilionoidea | Lycaenidae | Lycaeninae | Lycaena | Lycaena virgaureae",
+   "J.M. Bennett, A. Thompson, I. Goia, R. Feldmann, V. Ştefan, A. Bogdan, T.M. Knight, 2018. A review of European studies on pollination networks and pollen limitation, and a case study designed to fill in a gap, AoB Plants, 10.",
+   "Balfour NJ, Castellanos MC, Goulson D, Philippides A, Johnson C. DoPI: The Database of Pollinator Interactions. Ecology. 2022 Nov;103(11):e3801. DOI: 10.1002/ecy.3801. PMID: 35754095; PMCID: PMC9786240.",
+   "10.1093/aobpla/"
+  ],
+  [
+   "Arnica montana",
+   "flowersVisitedBy",
+   "Lycaena virgaureae",
+   "Eukaryota | Animalia | Arthropoda | Hexapoda | Insecta | Lepidoptera | Papilionoidea | Lycaenidae | Lycaeninae | Lycaena | Lycaena virgaureae",
+   "J.M. Bennett, A. Thompson, I. Goia, R. Feldmann, V. Ştefan, A. Bogdan, T.M. Knight, 2018. A review of European studies on pollination networks and pollen limitation, and a case study designed to fill in a gap, AoB Plants, 10.",
+   "Balfour NJ, Castellanos MC, Goulson D, Philippides A, Johnson C. DoPI: The Database of Pollinator Interactions. Ecology. 2022 Nov;103(11):e3801. DOI: 10.1002/ecy.3801. PMID: 35754095; PMCID: PMC9786240.",
+   "10.1093/aobpla/"
+  ],
+  [
+   "Arnica montana",
+   "flowersVisitedBy",
+   "Lycaena virgaureae",
+   "Eukaryota | Animalia | Arthropoda | Hexapoda | Insecta | Lepidoptera | Papilionoidea | Lycaenidae | Lycaeninae | Lycaena | Lycaena virgaureae",
+   "J.M. Bennett, A. Thompson, I. Goia, R. Feldmann, V. Ştefan, A. Bogdan, T.M. Knight, 2018. A review of European studies on pollination networks and pollen limitation, and a case study designed to fill in a gap, AoB Plants, 10.",
+   "Balfour NJ, Castellanos MC, Goulson D, Philippides A, Johnson C. DoPI: The Database of Pollinator Interactions. Ecology. 2022 Nov;103(11):e3801. DOI: 10.1002/ecy.3801. PMID: 35754095; PMCID: PMC9786240.",
+   "10.1093/aobpla/"
+  ],
+  [
+   "Arnica montana",
+   "flowersVisitedBy",
+   "Melanargia galathea",
+   "Eukaryota | Animalia | Arthropoda | Hexapoda | Insecta | Lepidoptera | Papilionoidea | Nymphalidae | Satyrinae | Satyrini | Melanargia | Melanargia galathea",
+   "J.M. Bennett, A. Thompson, I. Goia, R. Feldmann, V. Ştefan, A. Bogdan, T.M. Knight, 2018. A review of European studies on pollination networks and pollen limitation, and a case study designed to fill in a gap, AoB Plants, 10.",
+   "Balfour NJ, Castellanos MC, Goulson D, Philippides A, Johnson C. DoPI: The Database of Pollinator Interactions. Ecology. 2022 Nov;103(11):e3801. DOI: 10.1002/ecy.3801. PMID: 35754095; PMCID: PMC9786240.",
+   "10.1093/aobpla/"
+  ],
+  [
+   "Arnica montana",
+   "flowersVisitedBy",
+   "Lycaena virgaureae",
+   "Eukaryota | Animalia | Arthropoda | Hexapoda | Insecta | Lepidoptera | Papilionoidea | Lycaenidae | Lycaeninae | Lycaena | Lycaena virgaureae",
+   "J.M. Bennett, A. Thompson, I. Goia, R. Feldmann, V. Ştefan, A. Bogdan, T.M. Knight, 2018. A review of European studies on pollination networks and pollen limitation, and a case study designed to fill in a gap, AoB Plants, 10.",
+   "Balfour NJ, Castellanos MC, Goulson D, Philippides A, Johnson C. DoPI: The Database of Pollinator Interactions. Ecology. 2022 Nov;103(11):e3801. DOI: 10.1002/ecy.3801. PMID: 35754095; PMCID: PMC9786240.",
+   "10.1093/aobpla/"
+  ],
+  [
+   "Arnica montana",
+   "flowersVisitedBy",
+   "Lycaena virgaureae",
+   "Eukaryota | Animalia | Arthropoda | Hexapoda | Insecta | Lepidoptera | Papilionoidea | Lycaenidae | Lycaeninae | Lycaena | Lycaena virgaureae",
+   "J.M. Bennett, A. Thompson, I. Goia, R. Feldmann, V. Ştefan, A. Bogdan, T.M. Knight, 2018. A review of European studies on pollination networks and pollen limitation, and a case study designed to fill in a gap, AoB Plants, 10.",
+   "Balfour NJ, Castellanos MC, Goulson D, Philippides A, Johnson C. DoPI: The Database of Pollinator Interactions. Ecology. 2022 Nov;103(11):e3801. DOI: 10.1002/ecy.3801. PMID: 35754095; PMCID: PMC9786240.",
+   "10.1093/aobpla/"
+  ],
+  [
+   "Arnica montana",
+   "flowersVisitedBy",
+   "Lycaena virgaureae",
+   "Eukaryota | Animalia | Arthropoda | Hexapoda | Insecta | Lepidoptera | Papilionoidea | Lycaenidae | Lycaeninae | Lycaena | Lycaena virgaureae",
+   "J.M. Bennett, A. Thompson, I. Goia, R. Feldmann, V. Ştefan, A. Bogdan, T.M. Knight, 2018. A review of European studies on pollination networks and pollen limitation, and a case study designed to fill in a gap, AoB Plants, 10.",
+   "Balfour NJ, Castellanos MC, Goulson D, Philippides A, Johnson C. DoPI: The Database of Pollinator Interactions. Ecology. 2022 Nov;103(11):e3801. DOI: 10.1002/ecy.3801. PMID: 35754095; PMCID: PMC9786240.",
+   "10.1093/aobpla/"
+  ],
+  [
+   "Arnica montana",
+   "flowersVisitedBy",
+   "Eristalis tenax",
+   "Life | Cellular Organisms | Eukaryota | Opisthokonta | Metazoa | Bilateria | Protostomia | Ecdysozoa | Arthropoda | Pancrustacea | Hexapoda | Insecta | Pterygota | Neoptera | Endopterygota | Diptera | Brachycera | Cyclorrhapha | Syrphidae | Eristalis | Eristalis tenax",
+   "J.M. Bennett, A. Thompson, I. Goia, R. Feldmann, V. Ştefan, A. Bogdan, T.M. Knight, 2018. A review of European studies on pollination networks and pollen limitation, and a case study designed to fill in a gap, AoB Plants, 10.",
+   "Balfour NJ, Castellanos MC, Goulson D, Philippides A, Johnson C. DoPI: The Database of Pollinator Interactions. Ecology. 2022 Nov;103(11):e3801. DOI: 10.1002/ecy.3801. PMID: 35754095; PMCID: PMC9786240.",
+   "10.1093/aobpla/"
+  ],
+  [
+   "Arnica montana",
+   "flowersVisitedBy",
+   "Lycaena virgaureae",
+   "Eukaryota | Animalia | Arthropoda | Hexapoda | Insecta | Lepidoptera | Papilionoidea | Lycaenidae | Lycaeninae | Lycaena | Lycaena virgaureae",
+   "J.M. Bennett, A. Thompson, I. Goia, R. Feldmann, V. Ştefan, A. Bogdan, T.M. Knight, 2018. A review of European studies on pollination networks and pollen limitation, and a case study designed to fill in a gap, AoB Plants, 10.",
+   "Balfour NJ, Castellanos MC, Goulson D, Philippides A, Johnson C. DoPI: The Database of Pollinator Interactions. Ecology. 2022 Nov;103(11):e3801. DOI: 10.1002/ecy.3801. PMID: 35754095; PMCID: PMC9786240.",
+   "10.1093/aobpla/"
+  ],
+  [
+   "Arnica montana",
+   "flowersVisitedBy",
+   "Lycaena virgaureae",
+   "Eukaryota | Animalia | Arthropoda | Hexapoda | Insecta | Lepidoptera | Papilionoidea | Lycaenidae | Lycaeninae | Lycaena | Lycaena virgaureae",
+   "J.M. Bennett, A. Thompson, I. Goia, R. Feldmann, V. Ştefan, A. Bogdan, T.M. Knight, 2018. A review of European studies on pollination networks and pollen limitation, and a case study designed to fill in a gap, AoB Plants, 10.",
+   "Balfour NJ, Castellanos MC, Goulson D, Philippides A, Johnson C. DoPI: The Database of Pollinator Interactions. Ecology. 2022 Nov;103(11):e3801. DOI: 10.1002/ecy.3801. PMID: 35754095; PMCID: PMC9786240.",
+   "10.1093/aobpla/"
+  ],
+  [
+   "Arnica montana",
+   "flowersVisitedBy",
+   "Melanargia galathea",
+   "Eukaryota | Animalia | Arthropoda | Hexapoda | Insecta | Lepidoptera | Papilionoidea | Nymphalidae | Satyrinae | Satyrini | Melanargia | Melanargia galathea",
+   "J.M. Bennett, A. Thompson, I. Goia, R. Feldmann, V. Ştefan, A. Bogdan, T.M. Knight, 2018. A review of European studies on pollination networks and pollen limitation, and a case study designed to fill in a gap, AoB Plants, 10.",
+   "Balfour NJ, Castellanos MC, Goulson D, Philippides A, Johnson C. DoPI: The Database of Pollinator Interactions. Ecology. 2022 Nov;103(11):e3801. DOI: 10.1002/ecy.3801. PMID: 35754095; PMCID: PMC9786240.",
+   "10.1093/aobpla/"
+  ],
+  [
+   "Arnica montana",
+   "flowersVisitedBy",
+   "Aphantopus hyperantus",
+   "Eukaryota | Animalia | Arthropoda | Hexapoda | Insecta | Lepidoptera | Papilionoidea | Nymphalidae | Satyrinae | Satyrini | Aphantopus | Aphantopus hyperantus",
+   "J.M. Bennett, A. Thompson, I. Goia, R. Feldmann, V. Ştefan, A. Bogdan, T.M. Knight, 2018. A review of European studies on pollination networks and pollen limitation, and a case study designed to fill in a gap, AoB Plants, 10.",
+   "Balfour NJ, Castellanos MC, Goulson D, Philippides A, Johnson C. DoPI: The Database of Pollinator Interactions. Ecology. 2022 Nov;103(11):e3801. DOI: 10.1002/ecy.3801. PMID: 35754095; PMCID: PMC9786240.",
+   "10.1093/aobpla/"
+  ],
+  [
+   "Arnica montana",
+   "flowersVisitedBy",
+   "Aphantopus hyperantus",
+   "Eukaryota | Animalia | Arthropoda | Hexapoda | Insecta | Lepidoptera | Papilionoidea | Nymphalidae | Satyrinae | Satyrini | Aphantopus | Aphantopus hyperantus",
+   "J.M. Bennett, A. Thompson, I. Goia, R. Feldmann, V. Ştefan, A. Bogdan, T.M. Knight, 2018. A review of European studies on pollination networks and pollen limitation, and a case study designed to fill in a gap, AoB Plants, 10.",
+   "Balfour NJ, Castellanos MC, Goulson D, Philippides A, Johnson C. DoPI: The Database of Pollinator Interactions. Ecology. 2022 Nov;103(11):e3801. DOI: 10.1002/ecy.3801. PMID: 35754095; PMCID: PMC9786240.",
+   "10.1093/aobpla/"
+  ],
+  [
+   "Arnica montana",
+   "flowersVisitedBy",
+   "Aphantopus hyperantus",
+   "Eukaryota | Animalia | Arthropoda | Hexapoda | Insecta | Lepidoptera | Papilionoidea | Nymphalidae | Satyrinae | Satyrini | Aphantopus | Aphantopus hyperantus",
+   "J.M. Bennett, A. Thompson, I. Goia, R. Feldmann, V. Ştefan, A. Bogdan, T.M. Knight, 2018. A review of European studies on pollination networks and pollen limitation, and a case study designed to fill in a gap, AoB Plants, 10.",
+   "Balfour NJ, Castellanos MC, Goulson D, Philippides A, Johnson C. DoPI: The Database of Pollinator Interactions. Ecology. 2022 Nov;103(11):e3801. DOI: 10.1002/ecy.3801. PMID: 35754095; PMCID: PMC9786240.",
+   "10.1093/aobpla/"
+  ],
+  [
+   "Arnica montana",
+   "flowersVisitedBy",
+   "Aphantopus hyperantus",
+   "Eukaryota | Animalia | Arthropoda | Hexapoda | Insecta | Lepidoptera | Papilionoidea | Nymphalidae | Satyrinae | Satyrini | Aphantopus | Aphantopus hyperantus",
+   "J.M. Bennett, A. Thompson, I. Goia, R. Feldmann, V. Ştefan, A. Bogdan, T.M. Knight, 2018. A review of European studies on pollination networks and pollen limitation, and a case study designed to fill in a gap, AoB Plants, 10.",
+   "Balfour NJ, Castellanos MC, Goulson D, Philippides A, Johnson C. DoPI: The Database of Pollinator Interactions. Ecology. 2022 Nov;103(11):e3801. DOI: 10.1002/ecy.3801. PMID: 35754095; PMCID: PMC9786240.",
+   "10.1093/aobpla/"
+  ],
+  [
+   "Arnica montana",
+   "flowersVisitedBy",
+   "Aphantopus hyperantus",
+   "Eukaryota | Animalia | Arthropoda | Hexapoda | Insecta | Lepidoptera | Papilionoidea | Nymphalidae | Satyrinae | Satyrini | Aphantopus | Aphantopus hyperantus",
+   "J.M. Bennett, A. Thompson, I. Goia, R. Feldmann, V. Ştefan, A. Bogdan, T.M. Knight, 2018. A review of European studies on pollination networks and pollen limitation, and a case study designed to fill in a gap, AoB Plants, 10.",
+   "Balfour NJ, Castellanos MC, Goulson D, Philippides A, Johnson C. DoPI: The Database of Pollinator Interactions. Ecology. 2022 Nov;103(11):e3801. DOI: 10.1002/ecy.3801. PMID: 35754095; PMCID: PMC9786240.",
+   "10.1093/aobpla/"
+  ],
+  [
+   "Arnica montana",
+   "flowersVisitedBy",
+   "Aphantopus hyperantus",
+   "Eukaryota | Animalia | Arthropoda | Hexapoda | Insecta | Lepidoptera | Papilionoidea | Nymphalidae | Satyrinae | Satyrini | Aphantopus | Aphantopus hyperantus",
+   "J.M. Bennett, A. Thompson, I. Goia, R. Feldmann, V. Ştefan, A. Bogdan, T.M. Knight, 2018. A review of European studies on pollination networks and pollen limitation, and a case study designed to fill in a gap, AoB Plants, 10.",
+   "Balfour NJ, Castellanos MC, Goulson D, Philippides A, Johnson C. DoPI: The Database of Pollinator Interactions. Ecology. 2022 Nov;103(11):e3801. DOI: 10.1002/ecy.3801. PMID: 35754095; PMCID: PMC9786240.",
+   "10.1093/aobpla/"
+  ],
+  [
+   "Arnica montana",
+   "flowersVisitedBy",
+   "Aphantopus hyperantus",
+   "Eukaryota | Animalia | Arthropoda | Hexapoda | Insecta | Lepidoptera | Papilionoidea | Nymphalidae | Satyrinae | Satyrini | Aphantopus | Aphantopus hyperantus",
+   "J.M. Bennett, A. Thompson, I. Goia, R. Feldmann, V. Ştefan, A. Bogdan, T.M. Knight, 2018. A review of European studies on pollination networks and pollen limitation, and a case study designed to fill in a gap, AoB Plants, 10.",
+   "Balfour NJ, Castellanos MC, Goulson D, Philippides A, Johnson C. DoPI: The Database of Pollinator Interactions. Ecology. 2022 Nov;103(11):e3801. DOI: 10.1002/ecy.3801. PMID: 35754095; PMCID: PMC9786240.",
+   "10.1093/aobpla/"
+  ],
+  [
+   "Arnica montana",
+   "flowersVisitedBy",
+   "Aphantopus hyperantus",
+   "Eukaryota | Animalia | Arthropoda | Hexapoda | Insecta | Lepidoptera | Papilionoidea | Nymphalidae | Satyrinae | Satyrini | Aphantopus | Aphantopus hyperantus",
+   "J.M. Bennett, A. Thompson, I. Goia, R. Feldmann, V. Ştefan, A. Bogdan, T.M. Knight, 2018. A review of European studies on pollination networks and pollen limitation, and a case study designed to fill in a gap, AoB Plants, 10.",
+   "Balfour NJ, Castellanos MC, Goulson D, Philippides A, Johnson C. DoPI: The Database of Pollinator Interactions. Ecology. 2022 Nov;103(11):e3801. DOI: 10.1002/ecy.3801. PMID: 35754095; PMCID: PMC9786240.",
+   "10.1093/aobpla/"
+  ],
+  [
+   "Arnica montana",
+   "flowersVisitedBy",
+   "Aphantopus hyperantus",
+   "Eukaryota | Animalia | Arthropoda | Hexapoda | Insecta | Lepidoptera | Papilionoidea | Nymphalidae | Satyrinae | Satyrini | Aphantopus | Aphantopus hyperantus",
+   "J.M. Bennett, A. Thompson, I. Goia, R. Feldmann, V. Ştefan, A. Bogdan, T.M. Knight, 2018. A review of European studies on pollination networks and pollen limitation, and a case study designed to fill in a gap, AoB Plants, 10.",
+   "Balfour NJ, Castellanos MC, Goulson D, Philippides A, Johnson C. DoPI: The Database of Pollinator Interactions. Ecology. 2022 Nov;103(11):e3801. DOI: 10.1002/ecy.3801. PMID: 35754095; PMCID: PMC9786240.",
+   "10.1093/aobpla/"
+  ],
+  [
+   "Arnica montana",
+   "flowersVisitedBy",
+   "Sphaerophoria scripta",
+   "Life | Cellular Organisms | Eukaryota | Opisthokonta | Metazoa | Bilateria | Protostomia | Ecdysozoa | Arthropoda | Pancrustacea | Hexapoda | Insecta | Pterygota | Neoptera | Endopterygota | Diptera | Brachycera | Cyclorrhapha | Syrphidae | Sphaerophoria | Sphaerophoria scripta",
+   "J.M. Bennett, A. Thompson, I. Goia, R. Feldmann, V. Ştefan, A. Bogdan, T.M. Knight, 2018. A review of European studies on pollination networks and pollen limitation, and a case study designed to fill in a gap, AoB Plants, 10.",
+   "Balfour NJ, Castellanos MC, Goulson D, Philippides A, Johnson C. DoPI: The Database of Pollinator Interactions. Ecology. 2022 Nov;103(11):e3801. DOI: 10.1002/ecy.3801. PMID: 35754095; PMCID: PMC9786240.",
+   "10.1093/aobpla/"
+  ],
+  [
+   "Arnica montana",
+   "flowersVisitedBy",
+   "Aphantopus hyperantus",
+   "Eukaryota | Animalia | Arthropoda | Hexapoda | Insecta | Lepidoptera | Papilionoidea | Nymphalidae | Satyrinae | Satyrini | Aphantopus | Aphantopus hyperantus",
+   "J.M. Bennett, A. Thompson, I. Goia, R. Feldmann, V. Ştefan, A. Bogdan, T.M. Knight, 2018. A review of European studies on pollination networks and pollen limitation, and a case study designed to fill in a gap, AoB Plants, 10.",
+   "Balfour NJ, Castellanos MC, Goulson D, Philippides A, Johnson C. DoPI: The Database of Pollinator Interactions. Ecology. 2022 Nov;103(11):e3801. DOI: 10.1002/ecy.3801. PMID: 35754095; PMCID: PMC9786240.",
+   "10.1093/aobpla/"
+  ],
+  [
+   "Arnica montana",
+   "flowersVisitedBy",
+   "Aphantopus hyperantus",
+   "Eukaryota | Animalia | Arthropoda | Hexapoda | Insecta | Lepidoptera | Papilionoidea | Nymphalidae | Satyrinae | Satyrini | Aphantopus | Aphantopus hyperantus",
+   "J.M. Bennett, A. Thompson, I. Goia, R. Feldmann, V. Ştefan, A. Bogdan, T.M. Knight, 2018. A review of European studies on pollination networks and pollen limitation, and a case study designed to fill in a gap, AoB Plants, 10.",
+   "Balfour NJ, Castellanos MC, Goulson D, Philippides A, Johnson C. DoPI: The Database of Pollinator Interactions. Ecology. 2022 Nov;103(11):e3801. DOI: 10.1002/ecy.3801. PMID: 35754095; PMCID: PMC9786240.",
+   "10.1093/aobpla/"
+  ],
+  [
+   "Arnica montana",
+   "flowersVisitedBy",
+   "Aphantopus hyperantus",
+   "Eukaryota | Animalia | Arthropoda | Hexapoda | Insecta | Lepidoptera | Papilionoidea | Nymphalidae | Satyrinae | Satyrini | Aphantopus | Aphantopus hyperantus",
+   "J.M. Bennett, A. Thompson, I. Goia, R. Feldmann, V. Ştefan, A. Bogdan, T.M. Knight, 2018. A review of European studies on pollination networks and pollen limitation, and a case study designed to fill in a gap, AoB Plants, 10.",
+   "Balfour NJ, Castellanos MC, Goulson D, Philippides A, Johnson C. DoPI: The Database of Pollinator Interactions. Ecology. 2022 Nov;103(11):e3801. DOI: 10.1002/ecy.3801. PMID: 35754095; PMCID: PMC9786240.",
+   "10.1093/aobpla/"
+  ],
+  [
+   "Arnica montana",
+   "flowersVisitedBy",
+   "Aphantopus hyperantus",
+   "Eukaryota | Animalia | Arthropoda | Hexapoda | Insecta | Lepidoptera | Papilionoidea | Nymphalidae | Satyrinae | Satyrini | Aphantopus | Aphantopus hyperantus",
+   "J.M. Bennett, A. Thompson, I. Goia, R. Feldmann, V. Ştefan, A. Bogdan, T.M. Knight, 2018. A review of European studies on pollination networks and pollen limitation, and a case study designed to fill in a gap, AoB Plants, 10.",
+   "Balfour NJ, Castellanos MC, Goulson D, Philippides A, Johnson C. DoPI: The Database of Pollinator Interactions. Ecology. 2022 Nov;103(11):e3801. DOI: 10.1002/ecy.3801. PMID: 35754095; PMCID: PMC9786240.",
+   "10.1093/aobpla/"
+  ],
+  [
+   "Arnica montana",
+   "flowersVisitedBy",
+   "Aphantopus hyperantus",
+   "Eukaryota | Animalia | Arthropoda | Hexapoda | Insecta | Lepidoptera | Papilionoidea | Nymphalidae | Satyrinae | Satyrini | Aphantopus | Aphantopus hyperantus",
+   "J.M. Bennett, A. Thompson, I. Goia, R. Feldmann, V. Ştefan, A. Bogdan, T.M. Knight, 2018. A review of European studies on pollination networks and pollen limitation, and a case study designed to fill in a gap, AoB Plants, 10.",
+   "Balfour NJ, Castellanos MC, Goulson D, Philippides A, Johnson C. DoPI: The Database of Pollinator Interactions. Ecology. 2022 Nov;103(11):e3801. DOI: 10.1002/ecy.3801. PMID: 35754095; PMCID: PMC9786240.",
+   "10.1093/aobpla/"
+  ],
+  [
+   "Arnica montana",
+   "flowersVisitedBy",
+   "Aphantopus hyperantus",
+   "Eukaryota | Animalia | Arthropoda | Hexapoda | Insecta | Lepidoptera | Papilionoidea | Nymphalidae | Satyrinae | Satyrini | Aphantopus | Aphantopus hyperantus",
+   "J.M. Bennett, A. Thompson, I. Goia, R. Feldmann, V. Ştefan, A. Bogdan, T.M. Knight, 2018. A review of European studies on pollination networks and pollen limitation, and a case study designed to fill in a gap, AoB Plants, 10.",
+   "Balfour NJ, Castellanos MC, Goulson D, Philippides A, Johnson C. DoPI: The Database of Pollinator Interactions. Ecology. 2022 Nov;103(11):e3801. DOI: 10.1002/ecy.3801. PMID: 35754095; PMCID: PMC9786240.",
+   "10.1093/aobpla/"
+  ],
+  [
+   "Arnica montana",
+   "flowersVisitedBy",
+   "Aphantopus hyperantus",
+   "Eukaryota | Animalia | Arthropoda | Hexapoda | Insecta | Lepidoptera | Papilionoidea | Nymphalidae | Satyrinae | Satyrini | Aphantopus | Aphantopus hyperantus",
+   "J.M. Bennett, A. Thompson, I. Goia, R. Feldmann, V. Ştefan, A. Bogdan, T.M. Knight, 2018. A review of European studies on pollination networks and pollen limitation, and a case study designed to fill in a gap, AoB Plants, 10.",
+   "Balfour NJ, Castellanos MC, Goulson D, Philippides A, Johnson C. DoPI: The Database of Pollinator Interactions. Ecology. 2022 Nov;103(11):e3801. DOI: 10.1002/ecy.3801. PMID: 35754095; PMCID: PMC9786240.",
+   "10.1093/aobpla/"
+  ],
+  [
+   "Arnica montana",
+   "flowersVisitedBy",
+   "Aphantopus hyperantus",
+   "Eukaryota | Animalia | Arthropoda | Hexapoda | Insecta | Lepidoptera | Papilionoidea | Nymphalidae | Satyrinae | Satyrini | Aphantopus | Aphantopus hyperantus",
+   "J.M. Bennett, A. Thompson, I. Goia, R. Feldmann, V. Ştefan, A. Bogdan, T.M. Knight, 2018. A review of European studies on pollination networks and pollen limitation, and a case study designed to fill in a gap, AoB Plants, 10.",
+   "Balfour NJ, Castellanos MC, Goulson D, Philippides A, Johnson C. DoPI: The Database of Pollinator Interactions. Ecology. 2022 Nov;103(11):e3801. DOI: 10.1002/ecy.3801. PMID: 35754095; PMCID: PMC9786240.",
+   "10.1093/aobpla/"
+  ],
+  [
+   "Arnica montana",
+   "flowersVisitedBy",
+   "Aphantopus hyperantus",
+   "Eukaryota | Animalia | Arthropoda | Hexapoda | Insecta | Lepidoptera | Papilionoidea | Nymphalidae | Satyrinae | Satyrini | Aphantopus | Aphantopus hyperantus",
+   "J.M. Bennett, A. Thompson, I. Goia, R. Feldmann, V. Ştefan, A. Bogdan, T.M. Knight, 2018. A review of European studies on pollination networks and pollen limitation, and a case study designed to fill in a gap, AoB Plants, 10.",
+   "Balfour NJ, Castellanos MC, Goulson D, Philippides A, Johnson C. DoPI: The Database of Pollinator Interactions. Ecology. 2022 Nov;103(11):e3801. DOI: 10.1002/ecy.3801. PMID: 35754095; PMCID: PMC9786240.",
+   "10.1093/aobpla/"
+  ],
+  [
+   "Arnica montana",
+   "flowersVisitedBy",
+   "Aphantopus hyperantus",
+   "Eukaryota | Animalia | Arthropoda | Hexapoda | Insecta | Lepidoptera | Papilionoidea | Nymphalidae | Satyrinae | Satyrini | Aphantopus | Aphantopus hyperantus",
+   "J.M. Bennett, A. Thompson, I. Goia, R. Feldmann, V. Ştefan, A. Bogdan, T.M. Knight, 2018. A review of European studies on pollination networks and pollen limitation, and a case study designed to fill in a gap, AoB Plants, 10.",
+   "Balfour NJ, Castellanos MC, Goulson D, Philippides A, Johnson C. DoPI: The Database of Pollinator Interactions. Ecology. 2022 Nov;103(11):e3801. DOI: 10.1002/ecy.3801. PMID: 35754095; PMCID: PMC9786240.",
+   "10.1093/aobpla/"
+  ],
+  [
+   "Arnica montana",
+   "flowersVisitedBy",
+   "Aphantopus hyperantus",
+   "Eukaryota | Animalia | Arthropoda | Hexapoda | Insecta | Lepidoptera | Papilionoidea | Nymphalidae | Satyrinae | Satyrini | Aphantopus | Aphantopus hyperantus",
+   "J.M. Bennett, A. Thompson, I. Goia, R. Feldmann, V. Ştefan, A. Bogdan, T.M. Knight, 2018. A review of European studies on pollination networks and pollen limitation, and a case study designed to fill in a gap, AoB Plants, 10.",
+   "Balfour NJ, Castellanos MC, Goulson D, Philippides A, Johnson C. DoPI: The Database of Pollinator Interactions. Ecology. 2022 Nov;103(11):e3801. DOI: 10.1002/ecy.3801. PMID: 35754095; PMCID: PMC9786240.",
+   "10.1093/aobpla/"
+  ],
+  [
+   "Arnica montana",
+   "flowersVisitedBy",
+   "Aphantopus hyperantus",
+   "Eukaryota | Animalia | Arthropoda | Hexapoda | Insecta | Lepidoptera | Papilionoidea | Nymphalidae | Satyrinae | Satyrini | Aphantopus | Aphantopus hyperantus",
+   "J.M. Bennett, A. Thompson, I. Goia, R. Feldmann, V. Ştefan, A. Bogdan, T.M. Knight, 2018. A review of European studies on pollination networks and pollen limitation, and a case study designed to fill in a gap, AoB Plants, 10.",
+   "Balfour NJ, Castellanos MC, Goulson D, Philippides A, Johnson C. DoPI: The Database of Pollinator Interactions. Ecology. 2022 Nov;103(11):e3801. DOI: 10.1002/ecy.3801. PMID: 35754095; PMCID: PMC9786240.",
+   "10.1093/aobpla/"
+  ],
+  [
+   "Arnica montana",
+   "flowersVisitedBy",
+   "Aphantopus hyperantus",
+   "Eukaryota | Animalia | Arthropoda | Hexapoda | Insecta | Lepidoptera | Papilionoidea | Nymphalidae | Satyrinae | Satyrini | Aphantopus | Aphantopus hyperantus",
+   "J.M. Bennett, A. Thompson, I. Goia, R. Feldmann, V. Ştefan, A. Bogdan, T.M. Knight, 2018. A review of European studies on pollination networks and pollen limitation, and a case study designed to fill in a gap, AoB Plants, 10.",
+   "Balfour NJ, Castellanos MC, Goulson D, Philippides A, Johnson C. DoPI: The Database of Pollinator Interactions. Ecology. 2022 Nov;103(11):e3801. DOI: 10.1002/ecy.3801. PMID: 35754095; PMCID: PMC9786240.",
+   "10.1093/aobpla/"
+  ],
+  [
+   "Arnica montana",
+   "flowersVisitedBy",
+   "Aphantopus hyperantus",
+   "Eukaryota | Animalia | Arthropoda | Hexapoda | Insecta | Lepidoptera | Papilionoidea | Nymphalidae | Satyrinae | Satyrini | Aphantopus | Aphantopus hyperantus",
+   "J.M. Bennett, A. Thompson, I. Goia, R. Feldmann, V. Ştefan, A. Bogdan, T.M. Knight, 2018. A review of European studies on pollination networks and pollen limitation, and a case study designed to fill in a gap, AoB Plants, 10.",
+   "Balfour NJ, Castellanos MC, Goulson D, Philippides A, Johnson C. DoPI: The Database of Pollinator Interactions. Ecology. 2022 Nov;103(11):e3801. DOI: 10.1002/ecy.3801. PMID: 35754095; PMCID: PMC9786240.",
+   "10.1093/aobpla/"
+  ],
+  [
+   "Arnica montana",
+   "flowersVisitedBy",
+   "Aphantopus hyperantus",
+   "Eukaryota | Animalia | Arthropoda | Hexapoda | Insecta | Lepidoptera | Papilionoidea | Nymphalidae | Satyrinae | Satyrini | Aphantopus | Aphantopus hyperantus",
+   "J.M. Bennett, A. Thompson, I. Goia, R. Feldmann, V. Ştefan, A. Bogdan, T.M. Knight, 2018. A review of European studies on pollination networks and pollen limitation, and a case study designed to fill in a gap, AoB Plants, 10.",
+   "Balfour NJ, Castellanos MC, Goulson D, Philippides A, Johnson C. DoPI: The Database of Pollinator Interactions. Ecology. 2022 Nov;103(11):e3801. DOI: 10.1002/ecy.3801. PMID: 35754095; PMCID: PMC9786240.",
+   "10.1093/aobpla/"
+  ],
+  [
+   "Arnica montana",
+   "flowersVisitedBy",
+   "Aphantopus hyperantus",
+   "Eukaryota | Animalia | Arthropoda | Hexapoda | Insecta | Lepidoptera | Papilionoidea | Nymphalidae | Satyrinae | Satyrini | Aphantopus | Aphantopus hyperantus",
+   "J.M. Bennett, A. Thompson, I. Goia, R. Feldmann, V. Ştefan, A. Bogdan, T.M. Knight, 2018. A review of European studies on pollination networks and pollen limitation, and a case study designed to fill in a gap, AoB Plants, 10.",
+   "Balfour NJ, Castellanos MC, Goulson D, Philippides A, Johnson C. DoPI: The Database of Pollinator Interactions. Ecology. 2022 Nov;103(11):e3801. DOI: 10.1002/ecy.3801. PMID: 35754095; PMCID: PMC9786240.",
+   "10.1093/aobpla/"
+  ],
+  [
+   "Arnica montana",
+   "flowersVisitedBy",
+   "Aphantopus hyperantus",
+   "Eukaryota | Animalia | Arthropoda | Hexapoda | Insecta | Lepidoptera | Papilionoidea | Nymphalidae | Satyrinae | Satyrini | Aphantopus | Aphantopus hyperantus",
+   "J.M. Bennett, A. Thompson, I. Goia, R. Feldmann, V. Ştefan, A. Bogdan, T.M. Knight, 2018. A review of European studies on pollination networks and pollen limitation, and a case study designed to fill in a gap, AoB Plants, 10.",
+   "Balfour NJ, Castellanos MC, Goulson D, Philippides A, Johnson C. DoPI: The Database of Pollinator Interactions. Ecology. 2022 Nov;103(11):e3801. DOI: 10.1002/ecy.3801. PMID: 35754095; PMCID: PMC9786240.",
+   "10.1093/aobpla/"
+  ],
+  [
+   "Arnica montana",
+   "flowersVisitedBy",
+   "Aphantopus hyperantus",
+   "Eukaryota | Animalia | Arthropoda | Hexapoda | Insecta | Lepidoptera | Papilionoidea | Nymphalidae | Satyrinae | Satyrini | Aphantopus | Aphantopus hyperantus",
+   "J.M. Bennett, A. Thompson, I. Goia, R. Feldmann, V. Ştefan, A. Bogdan, T.M. Knight, 2018. A review of European studies on pollination networks and pollen limitation, and a case study designed to fill in a gap, AoB Plants, 10.",
+   "Balfour NJ, Castellanos MC, Goulson D, Philippides A, Johnson C. DoPI: The Database of Pollinator Interactions. Ecology. 2022 Nov;103(11):e3801. DOI: 10.1002/ecy.3801. PMID: 35754095; PMCID: PMC9786240.",
+   "10.1093/aobpla/"
+  ],
+  [
+   "Arnica montana",
+   "flowersVisitedBy",
+   "Aphantopus hyperantus",
+   "Eukaryota | Animalia | Arthropoda | Hexapoda | Insecta | Lepidoptera | Papilionoidea | Nymphalidae | Satyrinae | Satyrini | Aphantopus | Aphantopus hyperantus",
+   "J.M. Bennett, A. Thompson, I. Goia, R. Feldmann, V. Ştefan, A. Bogdan, T.M. Knight, 2018. A review of European studies on pollination networks and pollen limitation, and a case study designed to fill in a gap, AoB Plants, 10.",
+   "Balfour NJ, Castellanos MC, Goulson D, Philippides A, Johnson C. DoPI: The Database of Pollinator Interactions. Ecology. 2022 Nov;103(11):e3801. DOI: 10.1002/ecy.3801. PMID: 35754095; PMCID: PMC9786240.",
+   "10.1093/aobpla/"
+  ],
+  [
+   "Arnica montana",
+   "flowersVisitedBy",
+   "Aphantopus hyperantus",
+   "Eukaryota | Animalia | Arthropoda | Hexapoda | Insecta | Lepidoptera | Papilionoidea | Nymphalidae | Satyrinae | Satyrini | Aphantopus | Aphantopus hyperantus",
+   "J.M. Bennett, A. Thompson, I. Goia, R. Feldmann, V. Ştefan, A. Bogdan, T.M. Knight, 2018. A review of European studies on pollination networks and pollen limitation, and a case study designed to fill in a gap, AoB Plants, 10.",
+   "Balfour NJ, Castellanos MC, Goulson D, Philippides A, Johnson C. DoPI: The Database of Pollinator Interactions. Ecology. 2022 Nov;103(11):e3801. DOI: 10.1002/ecy.3801. PMID: 35754095; PMCID: PMC9786240.",
+   "10.1093/aobpla/"
+  ],
+  [
+   "Arnica montana",
+   "flowersVisitedBy",
+   "Aphantopus hyperantus",
+   "Eukaryota | Animalia | Arthropoda | Hexapoda | Insecta | Lepidoptera | Papilionoidea | Nymphalidae | Satyrinae | Satyrini | Aphantopus | Aphantopus hyperantus",
+   "J.M. Bennett, A. Thompson, I. Goia, R. Feldmann, V. Ştefan, A. Bogdan, T.M. Knight, 2018. A review of European studies on pollination networks and pollen limitation, and a case study designed to fill in a gap, AoB Plants, 10.",
+   "Balfour NJ, Castellanos MC, Goulson D, Philippides A, Johnson C. DoPI: The Database of Pollinator Interactions. Ecology. 2022 Nov;103(11):e3801. DOI: 10.1002/ecy.3801. PMID: 35754095; PMCID: PMC9786240.",
+   "10.1093/aobpla/"
+  ],
+  [
+   "Arnica montana",
+   "flowersVisitedBy",
+   "Aphantopus hyperantus",
+   "Eukaryota | Animalia | Arthropoda | Hexapoda | Insecta | Lepidoptera | Papilionoidea | Nymphalidae | Satyrinae | Satyrini | Aphantopus | Aphantopus hyperantus",
+   "J.M. Bennett, A. Thompson, I. Goia, R. Feldmann, V. Ştefan, A. Bogdan, T.M. Knight, 2018. A review of European studies on pollination networks and pollen limitation, and a case study designed to fill in a gap, AoB Plants, 10.",
+   "Balfour NJ, Castellanos MC, Goulson D, Philippides A, Johnson C. DoPI: The Database of Pollinator Interactions. Ecology. 2022 Nov;103(11):e3801. DOI: 10.1002/ecy.3801. PMID: 35754095; PMCID: PMC9786240.",
+   "10.1093/aobpla/"
+  ],
+  [
+   "Arnica montana",
+   "flowersVisitedBy",
+   "Aphantopus hyperantus",
+   "Eukaryota | Animalia | Arthropoda | Hexapoda | Insecta | Lepidoptera | Papilionoidea | Nymphalidae | Satyrinae | Satyrini | Aphantopus | Aphantopus hyperantus",
+   "J.M. Bennett, A. Thompson, I. Goia, R. Feldmann, V. Ştefan, A. Bogdan, T.M. Knight, 2018. A review of European studies on pollination networks and pollen limitation, and a case study designed to fill in a gap, AoB Plants, 10.",
+   "Balfour NJ, Castellanos MC, Goulson D, Philippides A, Johnson C. DoPI: The Database of Pollinator Interactions. Ecology. 2022 Nov;103(11):e3801. DOI: 10.1002/ecy.3801. PMID: 35754095; PMCID: PMC9786240.",
+   "10.1093/aobpla/"
+  ],
+  [
+   "Arnica montana",
+   "flowersVisitedBy",
+   "Aphantopus hyperantus",
+   "Eukaryota | Animalia | Arthropoda | Hexapoda | Insecta | Lepidoptera | Papilionoidea | Nymphalidae | Satyrinae | Satyrini | Aphantopus | Aphantopus hyperantus",
+   "J.M. Bennett, A. Thompson, I. Goia, R. Feldmann, V. Ştefan, A. Bogdan, T.M. Knight, 2018. A review of European studies on pollination networks and pollen limitation, and a case study designed to fill in a gap, AoB Plants, 10.",
+   "Balfour NJ, Castellanos MC, Goulson D, Philippides A, Johnson C. DoPI: The Database of Pollinator Interactions. Ecology. 2022 Nov;103(11):e3801. DOI: 10.1002/ecy.3801. PMID: 35754095; PMCID: PMC9786240.",
+   "10.1093/aobpla/"
+  ],
+  [
+   "Arnica montana",
+   "flowersVisitedBy",
+   "Aphantopus hyperantus",
+   "Eukaryota | Animalia | Arthropoda | Hexapoda | Insecta | Lepidoptera | Papilionoidea | Nymphalidae | Satyrinae | Satyrini | Aphantopus | Aphantopus hyperantus",
+   "J.M. Bennett, A. Thompson, I. Goia, R. Feldmann, V. Ştefan, A. Bogdan, T.M. Knight, 2018. A review of European studies on pollination networks and pollen limitation, and a case study designed to fill in a gap, AoB Plants, 10.",
+   "Balfour NJ, Castellanos MC, Goulson D, Philippides A, Johnson C. DoPI: The Database of Pollinator Interactions. Ecology. 2022 Nov;103(11):e3801. DOI: 10.1002/ecy.3801. PMID: 35754095; PMCID: PMC9786240.",
+   "10.1093/aobpla/"
+  ]
+ ]
+}

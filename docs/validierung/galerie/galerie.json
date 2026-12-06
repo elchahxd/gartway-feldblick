@@ -1,0 +1,82 @@
+[
+ {
+  "datei": "gbif-6147533867.jpg",
+  "erwartet": "Corylus avellana",
+  "vorhergesagt": "Corylus maxima",
+  "teil": "pruefung",
+  "urheber": "Andrea",
+  "lizenz": "CC-BY-4.0",
+  "quelle": "https://inaturalist-open-data.s3.amazonaws.com/photos/613697695/medium.jpg",
+  "datensatz": "iNaturalist Research-grade Observations, doi:10.15468/ab3s5x"
+ },
+ {
+  "datei": "gbif-6163010107.jpg",
+  "erwartet": "Picea abies",
+  "vorhergesagt": "Picea glauca",
+  "teil": "pruefung",
+  "urheber": "Elias Freyhof",
+  "lizenz": "CC-BY-4.0",
+  "quelle": "https://inaturalist-open-data.s3.amazonaws.com/photos/618121458/medium.jpg",
+  "datensatz": "iNaturalist Research-grade Observations, doi:10.15468/ab3s5x"
+ },
+ {
+  "datei": "gbif-6163416944.jpg",
+  "erwartet": "Alnus glutinosa",
+  "vorhergesagt": "Alnus glutinosa x incana",
+  "teil": "pruefung",
+  "urheber": "Jana",
+  "lizenz": "CC-BY-4.0",
+  "quelle": "https://inaturalist-open-data.s3.amazonaws.com/photos/617712857/medium.jpg",
+  "datensatz": "iNaturalist Research-grade Observations, doi:10.15468/ab3s5x"
+ },
+ {
+  "datei": "gbif-6170814852.jpg",
+  "erwartet": "Urtica dioica",
+  "vorhergesagt": "Lamium hybridum",
+  "teil": "pruefung",
+  "urheber": "Jonas V.",
+  "lizenz": "CC-BY-4.0",
+  "quelle": "https://inaturalist-open-data.s3.amazonaws.com/photos/619900991/medium.jpg",
+  "datensatz": "iNaturalist Research-grade Observations, doi:10.15468/ab3s5x"
+ },
+ {
+  "datei": "gbif-6171120368.jpg",
+  "erwartet": "Phragmites australis",
+  "vorhergesagt": "Festuca altissima",
+  "teil": "pruefung",
+  "urheber": "Stephan Kleinfelder",
+  "lizenz": "CC0-1.0",
+  "quelle": "https://inaturalist-open-data.s3.amazonaws.com/photos/619575525/medium.jpg",
+  "datensatz": "iNaturalist Research-grade Observations, doi:10.15468/ab3s5x"
+ },
+ {
+  "datei": "gbif-6171213764.jpg",
+  "erwartet": "Ficaria verna",
+  "vorhergesagt": "Ranunculus ficaria",
+  "teil": "pruefung",
+  "urheber": "Andrea",
+  "lizenz": "CC-BY-4.0",
+  "quelle": "https://inaturalist-open-data.s3.amazonaws.com/photos/619551227/medium.jpg",
+  "datensatz": "iNaturalist Research-grade Observations, doi:10.15468/ab3s5x"
+ },
+ {
+  "datei": "gbif-6171253851.jpg",
+  "erwartet": "Galium aparine",
+  "vorhergesagt": "Galium verrucosum",
+  "teil": "pruefung",
+  "urheber": "Alexis Tinker-Tsavalas",
+  "lizenz": "CC-BY-4.0",
+  "quelle": "https://inaturalist-open-data.s3.amazonaws.com/photos/619918214/medium.jpg",
+  "datensatz": "iNaturalist Research-grade Observations, doi:10.15468/ab3s5x"
+ },
+ {
+  "datei": "gbif-6171402585.jpg",
+  "erwartet": "Cirsium arvense",
+  "vorhergesagt": "Carduus acanthoides",
+  "teil": "pruefung",
+  "urheber": "Alexis Tinker-Tsavalas",
+  "lizenz": "CC-BY-4.0",
+  "quelle": "https://inaturalist-open-data.s3.amazonaws.com/photos/619917789/medium.jpg",
+  "datensatz": "iNaturalist Research-grade Observations, doi:10.15468/ab3s5x"
+ }
+]

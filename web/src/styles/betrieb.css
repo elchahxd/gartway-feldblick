@@ -1,0 +1,898 @@
+/* Betrieb und Verwaltung. Ruhige Tafeln, tabellarische Ziffern, Zustand immer mit Wort. */
+
+.betrieb-inhalt {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--r6);
+  align-content: start;
+}
+
+/* Diagramme stehen im Betrieb auf derselben Tafel wie die übrigen Abschnitte. */
+.betrieb-inhalt .diagramm-tafel {
+  padding: var(--r5);
+  border: var(--linie);
+  border-radius: var(--radius-l);
+  background: var(--flaeche);
+}
+
+.betrieb-raster {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+  align-items: start;
+  gap: var(--r6);
+}
+
+/* Tafeln mit breiten Tabellen stehen untereinander und nutzen die ganze Breite. */
+.betrieb-stapel {
+  display: grid;
+  gap: var(--r6);
+}
+
+.betrieb-stapel > * {
+  min-width: 0;
+}
+
+/* Breite Tabellen rollen in ihrem Rahmen, statt die Tafel über den Rand zu schieben. */
+.betrieb-raster > * {
+  min-width: 0;
+}
+
+/* --- Leiste der Bereiche ----------------------------------------------------------------- */
+/* Die Grundlinie ist ein Schatten innen, so liegt die Markierung des aktiven Bereichs auf ihr,
+   ohne über den Rand zu ragen. Sonst entstünde ein senkrechter Rollbalken. */
+.bereichsleiste {
+  box-shadow: inset 0 -1px 0 var(--rand);
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: thin;
+}
+
+.bereichsleiste ul {
+  display: flex;
+  gap: var(--r1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bereichsleiste a {
+  display: block;
+  padding: var(--r2) var(--r3);
+  border-bottom: 2px solid transparent;
+  color: var(--text-zwei);
+  font-size: var(--text-m);
+  font-weight: 500;
+  white-space: nowrap;
+  text-decoration: none;
+  transition:
+    color var(--dauer) var(--kurve),
+    border-color var(--dauer) var(--kurve);
+}
+
+.bereichsleiste a:hover {
+  color: var(--text);
+  border-bottom-color: var(--rand-stark);
+}
+
+.bereichsleiste a[aria-current="page"] {
+  color: var(--text);
+  font-weight: 600;
+  border-bottom-color: var(--akzent);
+}
+
+.bereichsleiste a:focus-visible {
+  outline: none;
+  box-shadow: var(--fokus);
+  border-radius: var(--radius-s);
+}
+
+/* --- GPU ------------------------------------------------------------------------------- */
+.gpu-zustand,
+.gpu-budget {
+  display: grid;
+  gap: var(--r4);
+  align-content: start;
+}
+
+.gpu-zustand-kern {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--r4);
+  padding: var(--r4);
+  border-radius: var(--radius-m);
+  background: var(--flaeche-zwei);
+}
+
+.gpu-zustand-kern p {
+  margin: 0;
+}
+
+.gpu-zustand-symbol {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  color: var(--text-leise);
+}
+
+.gpu-zustand[data-zustand="READY"] .gpu-zustand-symbol {
+  color: var(--erfolg);
+}
+
+.gpu-zustand[data-zustand="STARTING"] .gpu-zustand-symbol,
+.gpu-zustand[data-zustand="STOPPING"] .gpu-zustand-symbol {
+  color: var(--hinweis);
+}
+
+.gpu-zustand[data-zustand="GESPERRT"] .gpu-zustand-symbol {
+  color: var(--warnung);
+}
+
+.gpu-zustand[data-zustand="FAILED"] .gpu-zustand-symbol {
+  color: var(--fehler);
+}
+
+.gpu-zustand-symbol[data-dreht] {
+  animation: gpu-dreht 1.4s linear infinite;
+}
+
+@keyframes gpu-dreht {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.gpu-warten {
+  margin-top: var(--r1);
+  font-size: var(--text-s);
+  color: var(--text);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gpu-zustand-symbol[data-dreht] {
+    animation: none;
+  }
+}
+
+.gpu-zustand-wort {
+  font-size: var(--text-xl);
+  font-weight: 600;
+  line-height: var(--zeile-eng);
+}
+
+.gpu-countdown {
+  display: grid;
+  justify-items: end;
+  gap: 2px;
+  text-align: right;
+}
+
+.gpu-countdown-wert {
+  font-size: var(--text-xl);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.gpu-countdown-text {
+  font-size: var(--text-xs);
+  color: var(--text-zwei);
+}
+
+.budget-zahlen {
+  margin: 0;
+  color: var(--text-zwei);
+  font-variant-numeric: tabular-nums;
+}
+
+.budget-zahlen strong {
+  margin-right: var(--r1);
+  color: var(--text);
+  font-size: var(--text-2xl);
+  font-weight: 600;
+}
+
+/* Füllbalken für Budget und Platte. Die Stufe steht zusätzlich als Wort im Abzeichen. */
+.budget-balken {
+  position: relative;
+  height: 8px;
+  border-radius: 4px;
+  background: var(--flaeche-tief);
+  overflow: hidden;
+}
+
+.budget-balken > span {
+  display: block;
+  height: 100%;
+  min-inline-size: 2px;
+  max-inline-size: 100%;
+  border-radius: 4px;
+  background: var(--akzent);
+  transition: inline-size var(--dauer) var(--kurve);
+}
+
+.budget-balken[data-stufe="warnung"] > span {
+  background: var(--warnung);
+}
+
+.budget-balken[data-stufe="ueberschritten"] > span {
+  background: var(--fehler);
+}
+
+.budget-formular {
+  display: grid;
+  gap: var(--r3);
+  padding-top: var(--r4);
+  border-top: var(--linie-leise);
+}
+
+/* --- Warteschlange --------------------------------------------------------------------- */
+.queue-matrix th,
+.queue-matrix td {
+  text-align: right;
+}
+
+.queue-matrix th:first-child,
+.queue-matrix td:first-child {
+  text-align: left;
+}
+
+.zahl-knopf {
+  min-width: 40px;
+  padding: 2px var(--r2);
+  border: 1px solid transparent;
+  border-radius: var(--radius-s);
+  background: none;
+  color: var(--akzent-auf-hell);
+  font: inherit;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  text-decoration: underline;
+  text-decoration-color: var(--akzent-mittel);
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.zahl-knopf:hover {
+  background: var(--akzent-schwach);
+}
+
+.zahl-knopf[aria-pressed="true"] {
+  border-color: var(--akzent);
+  background: var(--akzent-schwach);
+  text-decoration: none;
+}
+
+.zahl-knopf:focus-visible {
+  outline: none;
+  box-shadow: var(--fokus);
+}
+
+.zellenliste-fliessend {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 var(--r2);
+}
+
+.auftrag-fehler {
+  display: -webkit-box;
+  max-width: 36ch;
+  overflow: hidden;
+  color: var(--fehler);
+  font-size: var(--text-s);
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.seitenwahl {
+  justify-content: flex-end;
+}
+
+/* --- Modelle --------------------------------------------------------------------------- */
+.register-gruppe {
+  display: grid;
+  gap: var(--r2);
+}
+
+.register-gruppe + .register-gruppe {
+  padding-top: var(--r4);
+  border-top: var(--linie-leise);
+}
+
+.fassungen {
+  display: grid;
+  gap: var(--r2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.fassung {
+  display: grid;
+  gap: var(--r2);
+  padding: var(--r3) var(--r4);
+  border: var(--linie-leise);
+  border-left: 3px solid var(--rand);
+  border-radius: var(--radius-m);
+}
+
+.fassung[data-aktiv] {
+  border-left-color: var(--akzent);
+  background: var(--akzent-schwach);
+}
+
+.fassung-kopf {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--r2);
+}
+
+.fassung-name {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--r2);
+  font-weight: 600;
+}
+
+.fassung-werte {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--r1) var(--r6);
+  margin: 0;
+  font-size: var(--text-s);
+}
+
+.fassung-werte div {
+  display: flex;
+  gap: var(--r1);
+}
+
+.fassung-werte dt {
+  color: var(--text-leise);
+}
+
+.fassung-werte dd {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.befehl {
+  margin: 0;
+  padding: var(--r3) var(--r4);
+  border-radius: var(--radius-m);
+  background: var(--lichttisch);
+  color: var(--text-auf-dunkel);
+  font-family: var(--schrift-mono);
+  font-size: var(--text-s);
+  line-height: var(--zeile);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.schluessel-geheim {
+  user-select: all;
+}
+
+/* --- Formulare ------------------------------------------------------------------------- */
+.formular-raster {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+  align-items: start;
+  gap: var(--r4) var(--r5);
+}
+
+.formular-schmal {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.formular-fuss {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--r3);
+  grid-column: 1 / -1;
+}
+
+.einstellungsabschnitt {
+  gap: var(--r5);
+}
+
+.einstellungsabschnitt > * + * {
+  padding-top: var(--r5);
+  border-top: var(--linie-leise);
+}
+
+.auswahlgruppe {
+  display: grid;
+  gap: var(--r2);
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.auswahlgruppe legend {
+  margin-bottom: var(--r2);
+  padding: 0;
+  font-size: var(--text-s);
+  font-weight: 600;
+}
+
+/* Akzentfarbe mit Live-Vorschau */
+.akzentwahl {
+  display: grid;
+  grid-template-columns: minmax(0, 280px) minmax(0, 1fr);
+  align-items: start;
+  gap: var(--r4) var(--r8);
+}
+
+.akzentwahl-eingabe {
+  display: grid;
+  gap: var(--r2);
+}
+
+.akzentwahl-eingabe .reihe-eng {
+  flex-wrap: nowrap;
+  align-items: end;
+}
+
+.akzentwahl-probe {
+  display: grid;
+  gap: var(--r3);
+}
+
+.farbwahl {
+  inline-size: 40px;
+  block-size: 36px;
+  padding: 2px;
+  border: var(--linie);
+  border-radius: var(--radius-m);
+  background: var(--flaeche);
+  cursor: pointer;
+}
+
+.farbwahl::-webkit-color-swatch-wrapper {
+  padding: 0;
+}
+
+.farbwahl::-webkit-color-swatch {
+  border: 0;
+  border-radius: var(--radius-s);
+}
+
+.farbwahl::-moz-color-swatch {
+  border: 0;
+  border-radius: var(--radius-s);
+}
+
+.farbwahl:focus-visible {
+  outline: none;
+  box-shadow: var(--fokus);
+}
+
+.akzent-muster {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--r4);
+  padding: var(--r4);
+  border: var(--linie-leise);
+  border-radius: var(--radius-m);
+  background: var(--grund);
+}
+
+.akzent-knopf {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 0 var(--r4);
+  border-radius: var(--radius-m);
+  font-weight: 600;
+}
+
+.akzent-verweis {
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.kontrastliste {
+  display: grid;
+  gap: var(--r2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--text-s);
+  color: var(--text-zwei);
+}
+
+.kontrastliste .abzeichen {
+  min-width: 64px;
+  justify-content: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.logowahl {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  align-items: start;
+  gap: var(--r5);
+}
+
+.logo-vorschau {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  padding: var(--r3);
+  border: var(--linie-leise);
+  border-radius: var(--radius-l);
+  background: var(--grund);
+}
+
+.logo-vorschau img,
+.logo-vorschau svg {
+  inline-size: 64px;
+  block-size: 64px;
+  object-fit: contain;
+}
+
+/* --- Externe Dienste ------------------------------------------------------------------- */
+.offline-tafel {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--r4);
+}
+
+.offline-tafel h2 {
+  font-size: var(--text-l);
+}
+
+.offline-symbol {
+  inline-size: 24px;
+  block-size: 24px;
+  color: var(--text-leise);
+}
+
+.offline-tafel[data-an] {
+  border-color: var(--warnung);
+  background: var(--warnung-flaeche);
+}
+
+.offline-tafel[data-an] .offline-symbol {
+  color: var(--warnung);
+}
+
+/* Kippschalter mit role="switch". Der Zustand steht zusätzlich im Abzeichen. */
+.kippschalter {
+  flex: none;
+  padding: 2px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  cursor: pointer;
+}
+
+.kippschalter-spur {
+  position: relative;
+  display: block;
+  inline-size: 40px;
+  block-size: 24px;
+  border: 1px solid var(--rand-stark);
+  border-radius: 999px;
+  background: var(--flaeche-tief);
+  transition:
+    background var(--dauer) var(--kurve),
+    border-color var(--dauer) var(--kurve);
+}
+
+.kippschalter-knopf {
+  position: absolute;
+  inset-block-start: 2px;
+  inset-inline-start: 2px;
+  inline-size: 18px;
+  block-size: 18px;
+  border-radius: 50%;
+  background: var(--flaeche);
+  box-shadow: var(--schatten-1);
+  transition: transform var(--dauer) var(--kurve);
+}
+
+.kippschalter[aria-checked="true"] .kippschalter-spur {
+  border-color: var(--akzent);
+  background: var(--akzent);
+}
+
+.kippschalter[aria-checked="true"] .kippschalter-knopf {
+  transform: translateX(16px);
+}
+
+.kippschalter:focus-visible {
+  outline: none;
+  box-shadow: var(--fokus);
+}
+
+.kippschalter:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.dienstliste {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 440px), 1fr));
+  gap: var(--r4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dienst {
+  display: grid;
+  gap: var(--r4);
+  align-content: start;
+  border-left: 3px solid var(--rand);
+}
+
+.dienst[data-aktiv] {
+  border-left-color: var(--erfolg);
+}
+
+.dienst-kopf {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: var(--r3);
+}
+
+.dienst-schaltung {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--r2);
+}
+
+.dienst-kopf h3 {
+  font-size: var(--text-l);
+}
+
+.dienst-zweck {
+  margin: var(--r1) 0 0;
+  color: var(--text-zwei);
+  font-size: var(--text-s);
+}
+
+.dienst-werte {
+  display: grid;
+  gap: var(--r2);
+  margin: 0;
+  font-size: var(--text-s);
+}
+
+.dienst-werte > div {
+  display: grid;
+  grid-template-columns: 136px minmax(0, 1fr);
+  align-items: baseline;
+  gap: var(--r3);
+}
+
+.dienst-werte > div:has(.dienst-pruefung) {
+  align-items: center;
+}
+
+.dienst-werte dt {
+  color: var(--text-leise);
+}
+
+.dienst-werte dd {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--r1) var(--r2);
+  margin: 0;
+}
+
+.dienst-werte code {
+  font-size: var(--text-xs);
+}
+
+.dienst-pruefung {
+  justify-content: space-between;
+}
+
+.text-fehler {
+  color: var(--fehler);
+  font-weight: 600;
+}
+
+/* --- Wertlisten im Systemstatus -------------------------------------------------------- */
+.wertliste {
+  display: grid;
+  gap: 0;
+  margin: 0;
+}
+
+.wertliste > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--r4);
+  padding: var(--r2) 0;
+  border-bottom: var(--linie-leise);
+}
+
+.wertliste > div:last-child {
+  border-bottom: 0;
+}
+
+.wertliste dt {
+  color: var(--text-zwei);
+}
+
+.wertliste dd {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.wertliste-reihe {
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: var(--r4);
+}
+
+.wertliste-reihe > div {
+  display: grid;
+  justify-content: start;
+  gap: var(--r1);
+  border-bottom: 0;
+}
+
+.wertliste-reihe dd {
+  font-size: var(--text-xl);
+  font-weight: 600;
+  text-align: left;
+}
+
+.wertliste dd[data-stufe="fehler"] {
+  color: var(--fehler);
+}
+
+/* --- Protokoll ------------------------------------------------------------------------- */
+.aenderungsliste {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--text-s);
+}
+
+.aenderung-feld {
+  color: var(--text-leise);
+  font-family: var(--schrift-mono);
+  font-size: var(--text-xs);
+}
+
+.aenderung-vorher {
+  color: var(--text-zwei);
+  text-decoration: line-through;
+  text-decoration-color: var(--rand-stark);
+}
+
+.aenderung-nachher {
+  font-weight: 600;
+}
+
+.aenderung-vorher,
+.aenderung-nachher {
+  display: inline-block;
+  max-width: 32ch;
+  overflow: hidden;
+  vertical-align: bottom;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* --- Schmale Bildschirme ------------------------------------------------------------- */
+@media (width < 720px) {
+  .gpu-zustand-kern {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .gpu-countdown {
+    grid-column: 1 / -1;
+    justify-items: start;
+    text-align: left;
+  }
+
+  .akzentwahl,
+  .logowahl {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .logo-vorschau {
+    inline-size: 96px;
+  }
+
+  .offline-tafel {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .offline-tafel .kippschalter {
+    grid-column: 2;
+    justify-self: start;
+  }
+
+  .dienst-werte > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
+  }
+}
+
+/* Liste sensibler Taxa */
+.sensibel {
+  display: grid;
+  gap: var(--r5);
+}
+
+.sensibel-eingaben {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  gap: var(--r6);
+  padding-top: var(--r4);
+  border-top: var(--linie-leise);
+}
+
+.sensibel-formular {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: var(--r3);
+}
+
+.sensibel-felder {
+  display: grid;
+  gap: var(--r3);
+  width: 100%;
+}
+
+.sensibel-stand {
+  color: var(--text-zwei);
+  font-size: var(--text-s);
+}
+
+/* --- Überwachung -------------------------------------------------------------------------- */
+
+.stoerungen {
+  display: grid;
+  gap: var(--r2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.stoerungen li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--r3);
+  padding: var(--r2) 0;
+  border-bottom: var(--linie);
+}
+
+.stoerungen li:not([data-aktiv]) {
+  color: var(--text-zwei);
+}
+
+@media (width < 720px) {
+  .stoerungen li {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .stoerungen li .ergebnis-fein {
+    grid-column: 2;
+  }
+}
+

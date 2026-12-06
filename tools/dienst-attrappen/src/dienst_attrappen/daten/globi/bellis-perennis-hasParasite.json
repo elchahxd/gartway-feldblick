@@ -1,0 +1,229 @@
+{
+ "columns": [
+  "source_taxon_name",
+  "interaction_type",
+  "target_taxon_name",
+  "target_taxon_path",
+  "study_citation",
+  "study_source_citation",
+  "study_doi"
+ ],
+ "data": [
+  [
+   "Bellis perennis",
+   "hasParasite",
+   "no name",
+   null,
+   "Ellis, M.B. & J.P.. 1997. Microfungi on Land Plants: An Identification Handbook. The Richmond Publishing Co. Ltd. 2nd (New Enlarged)",
+   "Food Webs and Species Interactions in the Biodiversity of UK and Ireland (Online). 2017. Data provided by Malcolm Storey. Also available from http://bioinfo.org.uk.",
+   null
+  ],
+  [
+   "Bellis perennis",
+   "hasParasite",
+   "no name",
+   null,
+   "Legon, N.W. & Henrici, A. with Roberts, P.J., Spooner, B.M. & Watling, R.. 2005. Checklist of the British and Irish Basidiomycota. Royal Botanic Gardens, Kew",
+   "Food Webs and Species Interactions in the Biodiversity of UK and Ireland (Online). 2017. Data provided by Malcolm Storey. Also available from http://bioinfo.org.uk.",
+   null
+  ],
+  [
+   "Bellis perennis",
+   "hasParasite",
+   "no name",
+   null,
+   "Ellis, M.B. & J.P.. 1997. Microfungi on Land Plants: An Identification Handbook. The Richmond Publishing Co. Ltd. 2nd (New Enlarged)",
+   "Food Webs and Species Interactions in the Biodiversity of UK and Ireland (Online). 2017. Data provided by Malcolm Storey. Also available from http://bioinfo.org.uk.",
+   null
+  ],
+  [
+   "Bellis perennis",
+   "hasParasite",
+   "no name",
+   null,
+   "Legon, N.W. & Henrici, A. with Roberts, P.J., Spooner, B.M. & Watling, R.. 2005. Checklist of the British and Irish Basidiomycota. Royal Botanic Gardens, Kew",
+   "Food Webs and Species Interactions in the Biodiversity of UK and Ireland (Online). 2017. Data provided by Malcolm Storey. Also available from http://bioinfo.org.uk.",
+   null
+  ],
+  [
+   "Bellis perennis",
+   "hasParasite",
+   "no name",
+   null,
+   "Weber, R.W.S., Webster, J., Wakley, G.E. & Al-Gharabally, D.H.. 1998. Puccinia distincta, cause of a Devastating Rust Disease of Daisies. Mycologist. Vol Vol 12 (2). pp 87-90",
+   "Food Webs and Species Interactions in the Biodiversity of UK and Ireland (Online). 2017. Data provided by Malcolm Storey. Also available from http://bioinfo.org.uk.",
+   null
+  ],
+  [
+   "Bellis perennis",
+   "hasParasite",
+   "no name",
+   null,
+   "Legon, N.W. & Henrici, A. with Roberts, P.J., Spooner, B.M. & Watling, R.. 2005. Checklist of the British and Irish Basidiomycota. Royal Botanic Gardens, Kew",
+   "Food Webs and Species Interactions in the Biodiversity of UK and Ireland (Online). 2017. Data provided by Malcolm Storey. Also available from http://bioinfo.org.uk.",
+   null
+  ],
+  [
+   "Bellis perennis",
+   "hasParasite",
+   "no name",
+   null,
+   "Weber, R.W.S., Webster, J., Wakley, G.E. & Al-Gharabally, D.H.. 1998. Puccinia distincta, cause of a Devastating Rust Disease of Daisies. Mycologist. Vol Vol 12 (2). pp 87-90",
+   "Food Webs and Species Interactions in the Biodiversity of UK and Ireland (Online). 2017. Data provided by Malcolm Storey. Also available from http://bioinfo.org.uk.",
+   null
+  ],
+  [
+   "Bellis perennis",
+   "hasParasite",
+   "no name",
+   null,
+   "Legon, N.W. & Henrici, A. with Roberts, P.J., Spooner, B.M. & Watling, R.. 2005. Checklist of the British and Irish Basidiomycota. Royal Botanic Gardens, Kew",
+   "Food Webs and Species Interactions in the Biodiversity of UK and Ireland (Online). 2017. Data provided by Malcolm Storey. Also available from http://bioinfo.org.uk.",
+   null
+  ],
+  [
+   "Bellis perennis",
+   "hasParasite",
+   "no name",
+   null,
+   "Legon, N.W. & Henrici, A. with Roberts, P.J., Spooner, B.M. & Watling, R.. 2005. Checklist of the British and Irish Basidiomycota. Royal Botanic Gardens, Kew",
+   "Food Webs and Species Interactions in the Biodiversity of UK and Ireland (Online). 2017. Data provided by Malcolm Storey. Also available from http://bioinfo.org.uk.",
+   null
+  ],
+  [
+   "Bellis perennis",
+   "hasParasite",
+   "no name",
+   null,
+   "Legon, N.W. & Henrici, A. with Roberts, P.J., Spooner, B.M. & Watling, R.. 2005. Checklist of the British and Irish Basidiomycota. Royal Botanic Gardens, Kew",
+   "Food Webs and Species Interactions in the Biodiversity of UK and Ireland (Online). 2017. Data provided by Malcolm Storey. Also available from http://bioinfo.org.uk.",
+   null
+  ],
+  [
+   "Bellis perennis",
+   "hasParasite",
+   "no name",
+   null,
+   "Weber, R.W.S., Webster, J., Wakley, G.E. & Al-Gharabally, D.H.. 1998. Puccinia distincta, cause of a Devastating Rust Disease of Daisies. Mycologist. Vol Vol 12 (2). pp 87-90",
+   "Food Webs and Species Interactions in the Biodiversity of UK and Ireland (Online). 2017. Data provided by Malcolm Storey. Also available from http://bioinfo.org.uk.",
+   null
+  ],
+  [
+   "Bellis perennis",
+   "hasParasite",
+   "no name",
+   null,
+   "Weber, R.W.S., Webster, J., Wakley, G.E. & Al-Gharabally, D.H.. 1998. Puccinia distincta, cause of a Devastating Rust Disease of Daisies. Mycologist. Vol Vol 12 (2). pp 87-90",
+   "Food Webs and Species Interactions in the Biodiversity of UK and Ireland (Online). 2017. Data provided by Malcolm Storey. Also available from http://bioinfo.org.uk.",
+   null
+  ],
+  [
+   "Bellis perennis",
+   "hasParasite",
+   "no name",
+   null,
+   "Wurzell, B.. 1999. Common daisies under threat. BSBI News. Vol Vol 80. pp 20-22",
+   "Food Webs and Species Interactions in the Biodiversity of UK and Ireland (Online). 2017. Data provided by Malcolm Storey. Also available from http://bioinfo.org.uk.",
+   null
+  ],
+  [
+   "Bellis perennis",
+   "hasParasite",
+   "no name",
+   null,
+   "Legon, N.W. & Henrici, A. with Roberts, P.J., Spooner, B.M. & Watling, R.. 2005. Checklist of the British and Irish Basidiomycota. Royal Botanic Gardens, Kew",
+   "Food Webs and Species Interactions in the Biodiversity of UK and Ireland (Online). 2017. Data provided by Malcolm Storey. Also available from http://bioinfo.org.uk.",
+   null
+  ],
+  [
+   "Bellis perennis",
+   "hasParasite",
+   "no name",
+   null,
+   "Legon, N.W. & Henrici, A. with Roberts, P.J., Spooner, B.M. & Watling, R.. 2005. Checklist of the British and Irish Basidiomycota. Royal Botanic Gardens, Kew",
+   "Food Webs and Species Interactions in the Biodiversity of UK and Ireland (Online). 2017. Data provided by Malcolm Storey. Also available from http://bioinfo.org.uk.",
+   null
+  ],
+  [
+   "Bellis perennis",
+   "hasParasite",
+   "no name",
+   null,
+   "Weber, R.W.S., Webster, J., Wakley, G.E. & Al-Gharabally, D.H.. 1998. Puccinia distincta, cause of a Devastating Rust Disease of Daisies. Mycologist. Vol Vol 12 (2). pp 87-90",
+   "Food Webs and Species Interactions in the Biodiversity of UK and Ireland (Online). 2017. Data provided by Malcolm Storey. Also available from http://bioinfo.org.uk.",
+   null
+  ],
+  [
+   "Bellis perennis",
+   "hasParasite",
+   "no name",
+   null,
+   "Ellis, M.B. & J.P.. 1997. Microfungi on Land Plants: An Identification Handbook. The Richmond Publishing Co. Ltd. 2nd (New Enlarged)",
+   "Food Webs and Species Interactions in the Biodiversity of UK and Ireland (Online). 2017. Data provided by Malcolm Storey. Also available from http://bioinfo.org.uk.",
+   null
+  ],
+  [
+   "Bellis perennis",
+   "hasParasite",
+   "no name",
+   null,
+   "Ing, B.. 1990. An Introduction to British Powdery Mildews. Mycologist. Vol Vol 4 (1) et seq",
+   "Food Webs and Species Interactions in the Biodiversity of UK and Ireland (Online). 2017. Data provided by Malcolm Storey. Also available from http://bioinfo.org.uk.",
+   null
+  ],
+  [
+   "Bellis perennis",
+   "hasParasite",
+   "Puccinia lagenophorae",
+   "Life | Cellular Organisms | Eukaryota | Opisthokonta | Nucletmycea | Fungi | Dikarya | Basidiomycota | Pucciniomycetes | Pucciniales | Pucciniaceae | Puccinia | Puccinia lagenophorae",
+   "https://www.inaturalist.org/observations/311121712",
+   "http://iNaturalist.org is a place where you can record what you see in nature, meet other nature lovers, and learn about the natural world.",
+   null
+  ],
+  [
+   "Bellis perennis",
+   "hasParasite",
+   "Puccinia obscura",
+   "Eukaryota | Fungi | Basidiomycota | Pucciniomycetes | Pucciniales | Pucciniaceae | Puccinia | Puccinia obscura",
+   "Vanderweyen, A., & Fraiture, A. (2009). Catalogue des Uredinales de Belgique, 1re partie, Chaconiaceae, Coleosporiaceae, Cronartiaceae, Melampsoraceae, Phragmidiaceae, Pucciniastraceae, Raveneliaceae et Uropyxidaceae. Lejeunia, Revue de Botanique|Vanderweyen, A., & Fraiture, A. (2009). Catalogue des Uredinales de Belgique, 2ème partie, Pucciniaceae (sauf Puccinia)(suite 2). Lejeunia, Revue de Botanique.|Vanderweyen, A., & Fraiture, A. (2012). CATALOGUE DES UREDINALES DE Belgique 3ème partie Pucciniaceae (genre Puccinia). Lejeunia, Revue de Botanique. Accessed at <https://github.com/jhpoelen/uredinales-belgium-checklist/archive/4d452ac12bf20a5d9a8ccd6a87e9fc7984a86bdb.zip> on 23 Nov 2026.",
+   "Vanderweyen, A., & Fraiture, A. (2009). Catalogue des Uredinales de Belgique, 1re partie, Chaconiaceae, Coleosporiaceae, Cronartiaceae, Melampsoraceae, Phragmidiaceae, Pucciniastraceae, Raveneliaceae et Uropyxidaceae. Lejeunia, Revue de Botanique|Vanderweyen, A., & Fraiture, A. (2009). Catalogue des Uredinales de Belgique, 2ème partie, Pucciniaceae (sauf Puccinia)(suite 2). Lejeunia, Revue de Botanique.|Vanderweyen, A., & Fraiture, A. (2012). CATALOGUE DES UREDINALES DE Belgique 3ème partie Pucciniaceae (genre Puccinia). Lejeunia, Revue de Botanique.",
+   null
+  ],
+  [
+   "Bellis perennis",
+   "hasParasite",
+   "Puccinia obscura",
+   "Eukaryota | Fungi | Basidiomycota | Pucciniomycetes | Pucciniales | Pucciniaceae | Puccinia | Puccinia obscura",
+   "Vanderweyen, A., & Fraiture, A. (2009). Catalogue des Uredinales de Belgique, 1re partie, Chaconiaceae, Coleosporiaceae, Cronartiaceae, Melampsoraceae, Phragmidiaceae, Pucciniastraceae, Raveneliaceae et Uropyxidaceae. Lejeunia, Revue de Botanique|Vanderweyen, A., & Fraiture, A. (2009). Catalogue des Uredinales de Belgique, 2ème partie, Pucciniaceae (sauf Puccinia)(suite 2). Lejeunia, Revue de Botanique.|Vanderweyen, A., & Fraiture, A. (2012). CATALOGUE DES UREDINALES DE Belgique 3ème partie Pucciniaceae (genre Puccinia). Lejeunia, Revue de Botanique. Accessed at <https://github.com/jhpoelen/uredinales-belgium-checklist/archive/4d452ac12bf20a5d9a8ccd6a87e9fc7984a86bdb.zip> on 23 Nov 2026.",
+   "Vanderweyen, A., & Fraiture, A. (2009). Catalogue des Uredinales de Belgique, 1re partie, Chaconiaceae, Coleosporiaceae, Cronartiaceae, Melampsoraceae, Phragmidiaceae, Pucciniastraceae, Raveneliaceae et Uropyxidaceae. Lejeunia, Revue de Botanique|Vanderweyen, A., & Fraiture, A. (2009). Catalogue des Uredinales de Belgique, 2ème partie, Pucciniaceae (sauf Puccinia)(suite 2). Lejeunia, Revue de Botanique.|Vanderweyen, A., & Fraiture, A. (2012). CATALOGUE DES UREDINALES DE Belgique 3ème partie Pucciniaceae (genre Puccinia). Lejeunia, Revue de Botanique.",
+   null
+  ],
+  [
+   "Bellis perennis",
+   "hasParasite",
+   "Puccinia lagenophorae",
+   "Eukaryota | Fungi | Basidiomycota | Pucciniomycetes | Pucciniales | Pucciniaceae | Puccinia | Puccinia lagenophorae",
+   "Vanderweyen, A., & Fraiture, A. (2009). Catalogue des Uredinales de Belgique, 1re partie, Chaconiaceae, Coleosporiaceae, Cronartiaceae, Melampsoraceae, Phragmidiaceae, Pucciniastraceae, Raveneliaceae et Uropyxidaceae. Lejeunia, Revue de Botanique|Vanderweyen, A., & Fraiture, A. (2009). Catalogue des Uredinales de Belgique, 2ème partie, Pucciniaceae (sauf Puccinia)(suite 2). Lejeunia, Revue de Botanique.|Vanderweyen, A., & Fraiture, A. (2012). CATALOGUE DES UREDINALES DE Belgique 3ème partie Pucciniaceae (genre Puccinia). Lejeunia, Revue de Botanique. Accessed at <https://github.com/jhpoelen/uredinales-belgium-checklist/archive/4d452ac12bf20a5d9a8ccd6a87e9fc7984a86bdb.zip> on 23 Nov 2026.",
+   "Vanderweyen, A., & Fraiture, A. (2009). Catalogue des Uredinales de Belgique, 1re partie, Chaconiaceae, Coleosporiaceae, Cronartiaceae, Melampsoraceae, Phragmidiaceae, Pucciniastraceae, Raveneliaceae et Uropyxidaceae. Lejeunia, Revue de Botanique|Vanderweyen, A., & Fraiture, A. (2009). Catalogue des Uredinales de Belgique, 2ème partie, Pucciniaceae (sauf Puccinia)(suite 2). Lejeunia, Revue de Botanique.|Vanderweyen, A., & Fraiture, A. (2012). CATALOGUE DES UREDINALES DE Belgique 3ème partie Pucciniaceae (genre Puccinia). Lejeunia, Revue de Botanique.",
+   null
+  ],
+  [
+   "Bellis perennis",
+   "hasParasite",
+   "Puccinia lagenophorae",
+   "Eukaryota | Fungi | Basidiomycota | Pucciniomycetes | Pucciniales | Pucciniaceae | Puccinia | Puccinia lagenophorae",
+   "Vanderweyen, A., & Fraiture, A. (2009). Catalogue des Uredinales de Belgique, 1re partie, Chaconiaceae, Coleosporiaceae, Cronartiaceae, Melampsoraceae, Phragmidiaceae, Pucciniastraceae, Raveneliaceae et Uropyxidaceae. Lejeunia, Revue de Botanique|Vanderweyen, A., & Fraiture, A. (2009). Catalogue des Uredinales de Belgique, 2ème partie, Pucciniaceae (sauf Puccinia)(suite 2). Lejeunia, Revue de Botanique.|Vanderweyen, A., & Fraiture, A. (2012). CATALOGUE DES UREDINALES DE Belgique 3ème partie Pucciniaceae (genre Puccinia). Lejeunia, Revue de Botanique. Accessed at <https://github.com/jhpoelen/uredinales-belgium-checklist/archive/4d452ac12bf20a5d9a8ccd6a87e9fc7984a86bdb.zip> on 23 Nov 2026.",
+   "Vanderweyen, A., & Fraiture, A. (2009). Catalogue des Uredinales de Belgique, 1re partie, Chaconiaceae, Coleosporiaceae, Cronartiaceae, Melampsoraceae, Phragmidiaceae, Pucciniastraceae, Raveneliaceae et Uropyxidaceae. Lejeunia, Revue de Botanique|Vanderweyen, A., & Fraiture, A. (2009). Catalogue des Uredinales de Belgique, 2ème partie, Pucciniaceae (sauf Puccinia)(suite 2). Lejeunia, Revue de Botanique.|Vanderweyen, A., & Fraiture, A. (2012). CATALOGUE DES UREDINALES DE Belgique 3ème partie Pucciniaceae (genre Puccinia). Lejeunia, Revue de Botanique.",
+   null
+  ],
+  [
+   "Bellis perennis",
+   "hasParasite",
+   "Puccinia lagenophorae",
+   "Eukaryota | Fungi | Basidiomycota | Pucciniomycetes | Pucciniales | Pucciniaceae | Puccinia | Puccinia lagenophorae",
+   "Vanderweyen, A., & Fraiture, A. (2009). Catalogue des Uredinales de Belgique, 1re partie, Chaconiaceae, Coleosporiaceae, Cronartiaceae, Melampsoraceae, Phragmidiaceae, Pucciniastraceae, Raveneliaceae et Uropyxidaceae. Lejeunia, Revue de Botanique|Vanderweyen, A., & Fraiture, A. (2009). Catalogue des Uredinales de Belgique, 2ème partie, Pucciniaceae (sauf Puccinia)(suite 2). Lejeunia, Revue de Botanique.|Vanderweyen, A., & Fraiture, A. (2012). CATALOGUE DES UREDINALES DE Belgique 3ème partie Pucciniaceae (genre Puccinia). Lejeunia, Revue de Botanique. Accessed at <https://github.com/jhpoelen/uredinales-belgium-checklist/archive/4d452ac12bf20a5d9a8ccd6a87e9fc7984a86bdb.zip> on 23 Nov 2026.",
+   "Vanderweyen, A., & Fraiture, A. (2009). Catalogue des Uredinales de Belgique, 1re partie, Chaconiaceae, Coleosporiaceae, Cronartiaceae, Melampsoraceae, Phragmidiaceae, Pucciniastraceae, Raveneliaceae et Uropyxidaceae. Lejeunia, Revue de Botanique|Vanderweyen, A., & Fraiture, A. (2009). Catalogue des Uredinales de Belgique, 2ème partie, Pucciniaceae (sauf Puccinia)(suite 2). Lejeunia, Revue de Botanique.|Vanderweyen, A., & Fraiture, A. (2012). CATALOGUE DES UREDINALES DE Belgique 3ème partie Pucciniaceae (genre Puccinia). Lejeunia, Revue de Botanique.",
+   null
+  ]
+ ]
+}

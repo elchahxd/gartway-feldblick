@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="360" viewBox="0 0 480 360" role="img" aria-label="Zuverlässigkeit vor und nach der Kalibrierung" font-family="sans-serif" font-size="12">
+<rect width="480" height="360" fill="#ffffff"/>
+<text x="56" y="20" fill="#1f1f1f" font-size="14">Zuverlässigkeit vor und nach der Kalibrierung</text>
+<line x1="56" y1="308.0" x2="460" y2="308.0" stroke="#e3e3e3" stroke-width="1"/>
+<text x="48" y="312.0" fill="#595959" text-anchor="end">0,0</text>
+<text x="56.0" y="326" fill="#595959" text-anchor="middle">0,0</text>
+<line x1="56" y1="255.2" x2="460" y2="255.2" stroke="#e3e3e3" stroke-width="1"/>
+<text x="48" y="259.2" fill="#595959" text-anchor="end">0,2</text>
+<text x="136.8" y="326" fill="#595959" text-anchor="middle">0,2</text>
+<line x1="56" y1="202.4" x2="460" y2="202.4" stroke="#e3e3e3" stroke-width="1"/>
+<text x="48" y="206.4" fill="#595959" text-anchor="end">0,4</text>
+<text x="217.6" y="326" fill="#595959" text-anchor="middle">0,4</text>
+<line x1="56" y1="149.6" x2="460" y2="149.6" stroke="#e3e3e3" stroke-width="1"/>
+<text x="48" y="153.6" fill="#595959" text-anchor="end">0,6</text>
+<text x="298.4" y="326" fill="#595959" text-anchor="middle">0,6</text>
+<line x1="56" y1="96.8" x2="460" y2="96.8" stroke="#e3e3e3" stroke-width="1"/>
+<text x="48" y="100.8" fill="#595959" text-anchor="end">0,8</text>
+<text x="379.2" y="326" fill="#595959" text-anchor="middle">0,8</text>
+<line x1="56" y1="44.0" x2="460" y2="44.0" stroke="#e3e3e3" stroke-width="1"/>
+<text x="48" y="48.0" fill="#595959" text-anchor="end">1,0</text>
+<text x="460.0" y="326" fill="#595959" text-anchor="middle">1,0</text>
+<text x="258.0" y="348" fill="#595959" text-anchor="middle">mittlere Wahrscheinlichkeit des besten Kandidaten</text>
+<text x="14" y="176.0" fill="#595959" text-anchor="middle" transform="rotate(-90 14 176.0)">Anteil richtig</text>
+<line x1="56.0" y1="308.0" x2="460.0" y2="44.0" stroke="#595959" stroke-width="1"/>
+<path d="M158.3,98.5h6M161.3,98.5V308.0M158.3,308.0h6" stroke="#0072B2" stroke-width="1" fill="none" opacity="0.6"/>
+<path d="M180.0,98.5h6M183.0,98.5V308.0M180.0,308.0h6" stroke="#0072B2" stroke-width="1" fill="none" opacity="0.6"/>
+<path d="M187.7,98.5h6M190.7,98.5V308.0M187.7,308.0h6" stroke="#0072B2" stroke-width="1" fill="none" opacity="0.6"/>
+<path d="M227.6,98.8h6M230.6,98.8V291.8M227.6,291.8h6" stroke="#0072B2" stroke-width="1" fill="none" opacity="0.6"/>
+<path d="M256.9,100.4h6M259.9,100.4V222.0M256.9,222.0h6" stroke="#0072B2" stroke-width="1" fill="none" opacity="0.6"/>
+<path d="M280.9,138.4h6M283.9,138.4V255.7M280.9,255.7h6" stroke="#0072B2" stroke-width="1" fill="none" opacity="0.6"/>
+<path d="M312.8,84.0h6M315.8,84.0V214.6M312.8,214.6h6" stroke="#0072B2" stroke-width="1" fill="none" opacity="0.6"/>
+<path d="M338.2,123.5h6M341.2,123.5V242.5M338.2,242.5h6" stroke="#0072B2" stroke-width="1" fill="none" opacity="0.6"/>
+<path d="M363.1,57.6h6M366.1,57.6V169.9M363.1,169.9h6" stroke="#0072B2" stroke-width="1" fill="none" opacity="0.6"/>
+<path d="M392.7,57.6h6M395.7,57.6V169.9M392.7,169.9h6" stroke="#0072B2" stroke-width="1" fill="none" opacity="0.6"/>
+<path d="M417.8,74.4h6M420.8,74.4V158.7M417.8,158.7h6" stroke="#0072B2" stroke-width="1" fill="none" opacity="0.6"/>
+<path d="M456.4,46.9h6M459.4,46.9V50.2M456.4,50.2h6" stroke="#0072B2" stroke-width="1" fill="none" opacity="0.6"/>
+<polyline points="161.3,308.0 183.0,308.0 190.7,308.0 230.6,220.0 259.9,157.1 283.9,202.4 315.8,140.0 341.2,184.8 366.1,92.0 395.7,92.0 420.8,107.4 459.4,48.2" fill="none" stroke="#0072B2" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="161.3" cy="308.0" r="4" fill="#0072B2" stroke="#ffffff" stroke-width="2"><title>vor der Kalibrierung, 0,261 / 0,000</title></circle>
+<circle cx="183.0" cy="308.0" r="4" fill="#0072B2" stroke="#ffffff" stroke-width="2"><title>vor der Kalibrierung, 0,314 / 0,000</title></circle>
+<circle cx="190.7" cy="308.0" r="4" fill="#0072B2" stroke="#ffffff" stroke-width="2"><title>vor der Kalibrierung, 0,333 / 0,000</title></circle>
+<circle cx="230.6" cy="220.0" r="4" fill="#0072B2" stroke="#ffffff" stroke-width="2"><title>vor der Kalibrierung, 0,432 / 0,333</title></circle>
+<circle cx="259.9" cy="157.1" r="4" fill="#0072B2" stroke="#ffffff" stroke-width="2"><title>vor der Kalibrierung, 0,505 / 0,571</title></circle>
+<circle cx="283.9" cy="202.4" r="4" fill="#0072B2" stroke="#ffffff" stroke-width="2"><title>vor der Kalibrierung, 0,564 / 0,400</title></circle>
+<circle cx="315.8" cy="140.0" r="4" fill="#0072B2" stroke="#ffffff" stroke-width="2"><title>vor der Kalibrierung, 0,643 / 0,636</title></circle>
+<circle cx="341.2" cy="184.8" r="4" fill="#0072B2" stroke="#ffffff" stroke-width="2"><title>vor der Kalibrierung, 0,706 / 0,467</title></circle>
+<circle cx="366.1" cy="92.0" r="4" fill="#0072B2" stroke="#ffffff" stroke-width="2"><title>vor der Kalibrierung, 0,767 / 0,818</title></circle>
+<circle cx="395.7" cy="92.0" r="4" fill="#0072B2" stroke="#ffffff" stroke-width="2"><title>vor der Kalibrierung, 0,841 / 0,818</title></circle>
+<circle cx="420.8" cy="107.4" r="4" fill="#0072B2" stroke="#ffffff" stroke-width="2"><title>vor der Kalibrierung, 0,903 / 0,760</title></circle>
+<circle cx="459.4" cy="48.2" r="4" fill="#0072B2" stroke="#ffffff" stroke-width="2"><title>vor der Kalibrierung, 0,998 / 0,984</title></circle>
+<path d="M120.4,98.5h6M123.4,98.5V308.0M120.4,308.0h6" stroke="#D55E00" stroke-width="1" fill="none" opacity="0.6"/>
+<path d="M142.3,98.5h6M145.3,98.5V308.0M142.3,308.0h6" stroke="#D55E00" stroke-width="1" fill="none" opacity="0.6"/>
+<path d="M168.2,123.4h6M171.2,123.4V296.0M168.2,296.0h6" stroke="#D55E00" stroke-width="1" fill="none" opacity="0.6"/>
+<path d="M198.1,75.1h6M201.1,75.1V247.1M198.1,247.1h6" stroke="#D55E00" stroke-width="1" fill="none" opacity="0.6"/>
+<path d="M226.3,106.5h6M229.3,106.5V245.5M226.3,245.5h6" stroke="#D55E00" stroke-width="1" fill="none" opacity="0.6"/>
+<path d="M255.1,139.1h6M258.1,139.1V250.9M255.1,250.9h6" stroke="#D55E00" stroke-width="1" fill="none" opacity="0.6"/>
+<path d="M280.3,115.1h6M283.3,115.1V216.5M280.3,216.5h6" stroke="#D55E00" stroke-width="1" fill="none" opacity="0.6"/>
+<path d="M310.8,54.6h6M313.8,54.6V149.4M310.8,149.4h6" stroke="#D55E00" stroke-width="1" fill="none" opacity="0.6"/>
+<path d="M336.2,72.1h6M339.2,72.1V163.0M336.2,163.0h6" stroke="#D55E00" stroke-width="1" fill="none" opacity="0.6"/>
+<path d="M366.0,100.2h6M369.0,100.2V234.1M366.0,234.1h6" stroke="#D55E00" stroke-width="1" fill="none" opacity="0.6"/>
+<path d="M388.6,46.6h6M391.6,46.6V112.0M388.6,112.0h6" stroke="#D55E00" stroke-width="1" fill="none" opacity="0.6"/>
+<path d="M417.3,61.3h6M420.3,61.3V109.6M417.3,109.6h6" stroke="#D55E00" stroke-width="1" fill="none" opacity="0.6"/>
+<path d="M455.0,45.6h6M458.0,45.6V48.3M455.0,48.3h6" stroke="#D55E00" stroke-width="1" fill="none" opacity="0.6"/>
+<polyline points="123.4,308.0 145.3,308.0 171.2,242.0 201.1,149.6 229.3,176.0 258.1,199.3 283.3,164.0 313.8,81.7 339.2,106.9 369.0,164.0 391.6,58.7 420.3,78.9 458.0,46.6" fill="none" stroke="#D55E00" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="123.4" cy="308.0" r="4" fill="#D55E00" stroke="#ffffff" stroke-width="2"><title>nach der Kalibrierung, 0,167 / 0,000</title></circle>
+<circle cx="145.3" cy="308.0" r="4" fill="#D55E00" stroke="#ffffff" stroke-width="2"><title>nach der Kalibrierung, 0,221 / 0,000</title></circle>
+<circle cx="171.2" cy="242.0" r="4" fill="#D55E00" stroke="#ffffff" stroke-width="2"><title>nach der Kalibrierung, 0,285 / 0,250</title></circle>
+<circle cx="201.1" cy="149.6" r="4" fill="#D55E00" stroke="#ffffff" stroke-width="2"><title>nach der Kalibrierung, 0,359 / 0,600</title></circle>
+<circle cx="229.3" cy="176.0" r="4" fill="#D55E00" stroke="#ffffff" stroke-width="2"><title>nach der Kalibrierung, 0,429 / 0,500</title></circle>
+<circle cx="258.1" cy="199.3" r="4" fill="#D55E00" stroke="#ffffff" stroke-width="2"><title>nach der Kalibrierung, 0,500 / 0,412</title></circle>
+<circle cx="283.3" cy="164.0" r="4" fill="#D55E00" stroke="#ffffff" stroke-width="2"><title>nach der Kalibrierung, 0,563 / 0,545</title></circle>
+<circle cx="313.8" cy="81.7" r="4" fill="#D55E00" stroke="#ffffff" stroke-width="2"><title>nach der Kalibrierung, 0,638 / 0,857</title></circle>
+<circle cx="339.2" cy="106.9" r="4" fill="#D55E00" stroke="#ffffff" stroke-width="2"><title>nach der Kalibrierung, 0,701 / 0,762</title></circle>
+<circle cx="369.0" cy="164.0" r="4" fill="#D55E00" stroke="#ffffff" stroke-width="2"><title>nach der Kalibrierung, 0,775 / 0,545</title></circle>
+<circle cx="391.6" cy="58.7" r="4" fill="#D55E00" stroke="#ffffff" stroke-width="2"><title>nach der Kalibrierung, 0,831 / 0,944</title></circle>
+<circle cx="420.3" cy="78.9" r="4" fill="#D55E00" stroke="#ffffff" stroke-width="2"><title>nach der Kalibrierung, 0,902 / 0,868</title></circle>
+<circle cx="458.0" cy="46.6" r="4" fill="#D55E00" stroke="#ffffff" stroke-width="2"><title>nach der Kalibrierung, 0,995 / 0,990</title></circle>
+<rect x="56" y="28" width="12" height="4" rx="2" fill="#0072B2"/>
+<text x="74" y="34" fill="#1f1f1f">vor der Kalibrierung</text>
+<rect x="258" y="28" width="12" height="4" rx="2" fill="#D55E00"/>
+<text x="276" y="34" fill="#1f1f1f">nach der Kalibrierung</text>
+</svg>

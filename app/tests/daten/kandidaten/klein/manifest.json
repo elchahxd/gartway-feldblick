@@ -1,0 +1,38 @@
+{
+ "group": "gefaesspflanzen",
+ "id": "klein",
+ "list_sha256": "3c66d4f7dbe2f06d6d3f09d1dbd359a5b3879a13b68f9592bc1dcc7a534b0fb0",
+ "name": "Kleine Testliste",
+ "note": "Teilmenge der Liste gefaesspflanzen-de mit mehreren Arten je Gattung für Tests.",
+ "query": {
+  "endpoint": "https://api.gbif.org/v1/occurrence/search",
+  "facet": "speciesKey",
+  "params": {
+   "basis_of_record": "HUMAN_OBSERVATION",
+   "country": "DE",
+   "occurrence_status": "PRESENT",
+   "taxon_key": 7707728,
+   "year": "2000,2026"
+  },
+  "sort": "Zahl der Nachweise, absteigend"
+ },
+ "requested_size": 30,
+ "retrieved_at": "2026-12-01T18:54:54+00:00",
+ "size": 30,
+ "sources": [
+  {
+   "citation": "GBIF.org (01.12.2026) GBIF Occurrence Search, https://www.gbif.org",
+   "name": "GBIF Occurrence Search, Facette speciesKey",
+   "note": "Gezählt werden Nachweise, nicht Individuen."
+  },
+  {
+   "citation": "GBIF Secretariat: GBIF Backbone Taxonomy. https://doi.org/10.15468/39omei",
+   "license": "CC-BY-4.0",
+   "name": "GBIF Backbone Taxonomy"
+  },
+  {
+   "name": "Volksnamen aus den Checklisten im GBIF-Artenindex",
+   "note": "Quelle je Name in name_sources."
+  }
+ ]
+}

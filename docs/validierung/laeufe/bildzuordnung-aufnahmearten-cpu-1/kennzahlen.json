@@ -1,0 +1,245 @@
+{
+ "ablauf": "bildzuordnung",
+ "ergebnisse": 278,
+ "fehlgeschlagen": 0,
+ "modelle": [
+  "siglip2-base-patch16-224@75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2"
+ ],
+ "kennzahlen": {
+  "anzahl": {
+   "pruefteil": 166,
+   "kalibrierteil": 112
+  },
+  "genauigkeit": 0.6807,
+  "genauigkeit_ki": {
+   "unten": 0.6024,
+   "oben": 0.747
+  },
+  "makro_f1": 0.6854,
+  "klassen": [
+   "CLOSEUP",
+   "TOPDOWN",
+   "OBLIQUE",
+   "LANDSCAPE",
+   "AERIAL"
+  ],
+  "verwechslungsmatrix": [
+   [
+    15,
+    8,
+    9,
+    0,
+    0
+   ],
+   [
+    0,
+    26,
+    7,
+    0,
+    0
+   ],
+   [
+    1,
+    1,
+    25,
+    1,
+    1
+   ],
+   [
+    0,
+    0,
+    21,
+    17,
+    0
+   ],
+   [
+    0,
+    4,
+    0,
+    0,
+    30
+   ]
+  ],
+  "je_klasse": {
+   "CLOSEUP": {
+    "anzahl": 32,
+    "trefferquote": 0.4688
+   },
+   "TOPDOWN": {
+    "anzahl": 33,
+    "trefferquote": 0.7879
+   },
+   "OBLIQUE": {
+    "anzahl": 29,
+    "trefferquote": 0.8621
+   },
+   "LANDSCAPE": {
+    "anzahl": 38,
+    "trefferquote": 0.4474
+   },
+   "AERIAL": {
+    "anzahl": 34,
+    "trefferquote": 0.8824
+   }
+  },
+  "ece": 0.173,
+  "fehler": [
+   {
+    "eintrag": "oblique-commons-55d37a84",
+    "erwartet": "LANDSCAPE",
+    "vorhergesagt": "OBLIQUE",
+    "wahrscheinlichkeit": 0.9978
+   },
+   {
+    "eintrag": "oblique-commons-46438e50",
+    "erwartet": "LANDSCAPE",
+    "vorhergesagt": "OBLIQUE",
+    "wahrscheinlichkeit": 0.9954
+   },
+   {
+    "eintrag": "oblique-commons-cb52479d",
+    "erwartet": "LANDSCAPE",
+    "vorhergesagt": "OBLIQUE",
+    "wahrscheinlichkeit": 0.9952
+   },
+   {
+    "eintrag": "oblique-commons-bcac2f67",
+    "erwartet": "LANDSCAPE",
+    "vorhergesagt": "OBLIQUE",
+    "wahrscheinlichkeit": 0.9949
+   },
+   {
+    "eintrag": "oblique-commons-95210fa5",
+    "erwartet": "LANDSCAPE",
+    "vorhergesagt": "OBLIQUE",
+    "wahrscheinlichkeit": 0.9918
+   },
+   {
+    "eintrag": "oblique-commons-694c2d96",
+    "erwartet": "LANDSCAPE",
+    "vorhergesagt": "OBLIQUE",
+    "wahrscheinlichkeit": 0.9908
+   },
+   {
+    "eintrag": "closeup-gbif-6334516465",
+    "erwartet": "CLOSEUP",
+    "vorhergesagt": "OBLIQUE",
+    "wahrscheinlichkeit": 0.9907
+   },
+   {
+    "eintrag": "landscape-commons-bbb73925",
+    "erwartet": "LANDSCAPE",
+    "vorhergesagt": "OBLIQUE",
+    "wahrscheinlichkeit": 0.9786
+   },
+   {
+    "eintrag": "oblique-commons-020b86ed",
+    "erwartet": "CLOSEUP",
+    "vorhergesagt": "OBLIQUE",
+    "wahrscheinlichkeit": 0.9778
+   },
+   {
+    "eintrag": "landscape-commons-a59c9553",
+    "erwartet": "CLOSEUP",
+    "vorhergesagt": "TOPDOWN",
+    "wahrscheinlichkeit": 0.9679
+   },
+   {
+    "eintrag": "oblique-commons-396caaa4",
+    "erwartet": "LANDSCAPE",
+    "vorhergesagt": "OBLIQUE",
+    "wahrscheinlichkeit": 0.9601
+   },
+   {
+    "eintrag": "closeup-gbif-6185459794",
+    "erwartet": "CLOSEUP",
+    "vorhergesagt": "TOPDOWN",
+    "wahrscheinlichkeit": 0.9599
+   },
+   {
+    "eintrag": "closeup-gbif-6253009670",
+    "erwartet": "CLOSEUP",
+    "vorhergesagt": "TOPDOWN",
+    "wahrscheinlichkeit": 0.9445
+   },
+   {
+    "eintrag": "oblique-commons-e73f59d6",
+    "erwartet": "LANDSCAPE",
+    "vorhergesagt": "OBLIQUE",
+    "wahrscheinlichkeit": 0.9439
+   },
+   {
+    "eintrag": "oblique-commons-bca8e3be",
+    "erwartet": "LANDSCAPE",
+    "vorhergesagt": "OBLIQUE",
+    "wahrscheinlichkeit": 0.9435
+   },
+   {
+    "eintrag": "landscape-commons-fbab1f31",
+    "erwartet": "LANDSCAPE",
+    "vorhergesagt": "OBLIQUE",
+    "wahrscheinlichkeit": 0.9358
+   },
+   {
+    "eintrag": "landscape-commons-362f58d3",
+    "erwartet": "LANDSCAPE",
+    "vorhergesagt": "OBLIQUE",
+    "wahrscheinlichkeit": 0.9332
+   },
+   {
+    "eintrag": "topdown-ewd-20210711081743-Urban",
+    "erwartet": "TOPDOWN",
+    "vorhergesagt": "OBLIQUE",
+    "wahrscheinlichkeit": 0.9284
+   },
+   {
+    "eintrag": "landscape-commons-c509d003",
+    "erwartet": "LANDSCAPE",
+    "vorhergesagt": "OBLIQUE",
+    "wahrscheinlichkeit": 0.9263
+   },
+   {
+    "eintrag": "closeup-gbif-6251812799",
+    "erwartet": "CLOSEUP",
+    "vorhergesagt": "TOPDOWN",
+    "wahrscheinlichkeit": 0.9257
+   },
+   {
+    "eintrag": "oblique-commons-3aaec9ae",
+    "erwartet": "LANDSCAPE",
+    "vorhergesagt": "OBLIQUE",
+    "wahrscheinlichkeit": 0.924
+   },
+   {
+    "eintrag": "oblique-commons-e680ef87",
+    "erwartet": "LANDSCAPE",
+    "vorhergesagt": "OBLIQUE",
+    "wahrscheinlichkeit": 0.9199
+   },
+   {
+    "eintrag": "topdown-ewd-20210624193644-Urban",
+    "erwartet": "TOPDOWN",
+    "vorhergesagt": "OBLIQUE",
+    "wahrscheinlichkeit": 0.915
+   },
+   {
+    "eintrag": "oblique-commons-6e494c88",
+    "erwartet": "LANDSCAPE",
+    "vorhergesagt": "OBLIQUE",
+    "wahrscheinlichkeit": 0.9087
+   }
+  ]
+ },
+ "laufzeit": {
+  "je_geraet": {
+   "cpu Intel(R) Xeon(R) Processor @ 2.30GHz (4 Threads, 16 GB)": {
+    "auftraege": 278,
+    "median_ms": 792.1,
+    "p90_ms": 1183.5,
+    "durchsatz_je_stunde": 4333.9
+   }
+  },
+  "kosten_je_100_eur": null,
+  "kosten_hinweis": "Kosten nur für Läufe auf der GPU mit eingestelltem Preis"
+ }
+}

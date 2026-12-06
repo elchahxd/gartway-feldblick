@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="360" viewBox="0 0 480 360" role="img" aria-label="Genauigkeit gegen Abdeckung bei Enthaltung" font-family="sans-serif" font-size="12">
+<rect width="480" height="360" fill="#ffffff"/>
+<text x="56" y="20" fill="#1f1f1f" font-size="14">Genauigkeit gegen Abdeckung bei Enthaltung</text>
+<line x1="56" y1="308.0" x2="460" y2="308.0" stroke="#e3e3e3" stroke-width="1"/>
+<text x="48" y="312.0" fill="#595959" text-anchor="end">0,0</text>
+<text x="56.0" y="326" fill="#595959" text-anchor="middle">0,0</text>
+<line x1="56" y1="255.2" x2="460" y2="255.2" stroke="#e3e3e3" stroke-width="1"/>
+<text x="48" y="259.2" fill="#595959" text-anchor="end">0,2</text>
+<text x="136.8" y="326" fill="#595959" text-anchor="middle">0,2</text>
+<line x1="56" y1="202.4" x2="460" y2="202.4" stroke="#e3e3e3" stroke-width="1"/>
+<text x="48" y="206.4" fill="#595959" text-anchor="end">0,4</text>
+<text x="217.6" y="326" fill="#595959" text-anchor="middle">0,4</text>
+<line x1="56" y1="149.6" x2="460" y2="149.6" stroke="#e3e3e3" stroke-width="1"/>
+<text x="48" y="153.6" fill="#595959" text-anchor="end">0,6</text>
+<text x="298.4" y="326" fill="#595959" text-anchor="middle">0,6</text>
+<line x1="56" y1="96.8" x2="460" y2="96.8" stroke="#e3e3e3" stroke-width="1"/>
+<text x="48" y="100.8" fill="#595959" text-anchor="end">0,8</text>
+<text x="379.2" y="326" fill="#595959" text-anchor="middle">0,8</text>
+<line x1="56" y1="44.0" x2="460" y2="44.0" stroke="#e3e3e3" stroke-width="1"/>
+<text x="48" y="48.0" fill="#595959" text-anchor="end">1,0</text>
+<text x="460.0" y="326" fill="#595959" text-anchor="middle">1,0</text>
+<text x="258.0" y="348" fill="#595959" text-anchor="middle">Anteil der Bilder mit Antwort</text>
+<text x="14" y="176.0" fill="#595959" text-anchor="middle" transform="rotate(-90 14 176.0)">Top-1 auf diesem Anteil</text>
+<polyline points="96.4,169.7 136.8,196.9 177.2,219.8 217.6,230.4 258.0,240.2 298.4,247.6 338.8,253.9 379.2,258.9 419.6,262.8 460.0,266.1" fill="none" stroke="#0072B2" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="96.4" cy="169.7" r="4" fill="#0072B2" stroke="#ffffff" stroke-width="2"><title>Top-1, 0,100 / 0,524</title></circle>
+<circle cx="136.8" cy="196.9" r="4" fill="#0072B2" stroke="#ffffff" stroke-width="2"><title>Top-1, 0,200 / 0,421</title></circle>
+<circle cx="177.2" cy="219.8" r="4" fill="#0072B2" stroke="#ffffff" stroke-width="2"><title>Top-1, 0,300 / 0,334</title></circle>
+<circle cx="217.6" cy="230.4" r="4" fill="#0072B2" stroke="#ffffff" stroke-width="2"><title>Top-1, 0,400 / 0,294</title></circle>
+<circle cx="258.0" cy="240.2" r="4" fill="#0072B2" stroke="#ffffff" stroke-width="2"><title>Top-1, 0,500 / 0,257</title></circle>
+<circle cx="298.4" cy="247.6" r="4" fill="#0072B2" stroke="#ffffff" stroke-width="2"><title>Top-1, 0,600 / 0,229</title></circle>
+<circle cx="338.8" cy="253.9" r="4" fill="#0072B2" stroke="#ffffff" stroke-width="2"><title>Top-1, 0,700 / 0,205</title></circle>
+<circle cx="379.2" cy="258.9" r="4" fill="#0072B2" stroke="#ffffff" stroke-width="2"><title>Top-1, 0,800 / 0,186</title></circle>
+<circle cx="419.6" cy="262.8" r="4" fill="#0072B2" stroke="#ffffff" stroke-width="2"><title>Top-1, 0,900 / 0,171</title></circle>
+<circle cx="460.0" cy="266.1" r="4" fill="#0072B2" stroke="#ffffff" stroke-width="2"><title>Top-1, 1,000 / 0,159</title></circle>
+</svg>

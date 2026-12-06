@@ -1,0 +1,23 @@
+# Positivliste: nur Quellen, Sperrdateien und Daten gelangen in den Baukontext.
+*
+!pyproject.toml
+!uv.lock
+!package.json
+!pnpm-lock.yaml
+!pnpm-workspace.yaml
+!app
+!protokoll
+!analyse
+!tools
+!web
+!config
+!docs
+!daten
+!deploy
+**/__pycache__
+**/.pytest_cache
+**/.mypy_cache
+**/.ruff_cache
+**/node_modules
+web/dist
+**/*.log

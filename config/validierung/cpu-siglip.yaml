@@ -1,0 +1,13 @@
+# yaml-language-server: $schema=../validierungslauf.schema.json
+#
+# Modellvergleich der Artbestimmung auf der CPU. SigLIP 2 ist ein allgemeines Modell und dient als
+# Vergleichsgröße für BioCLIP 2 auf demselben Prüfteil, mit derselben Kandidatenliste und Kalibrierung.
+name: cpu-siglip
+version: 1
+reason: SigLIP 2 als allgemeine Vergleichsgröße der Artbestimmung auf der CPU.
+seed: 20261201
+species:
+  candidate_list: gefaesspflanzen-de
+  model: siglip2-base-patch16-224
+  prior: true
+  queue: CPU

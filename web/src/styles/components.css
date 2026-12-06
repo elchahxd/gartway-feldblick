@@ -1,0 +1,1692 @@
+/* Bausteine. Klassen sind nach Baustein benannt, Zustände über data-Attribute oder ARIA. */
+
+/* --- Schaltfläche ---------------------------------------------------------------------- */
+.knopf {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--r2);
+  min-height: 36px;
+  padding: 0 var(--r4);
+  border: 1px solid transparent;
+  border-radius: var(--radius-m);
+  font-size: var(--text-m);
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color var(--dauer) var(--kurve),
+    border-color var(--dauer) var(--kurve),
+    color var(--dauer) var(--kurve);
+}
+
+/* Verweise in Knopfform sehen aus wie Knöpfe, ohne Unterstreichung. */
+a.knopf,
+a.knopf:hover {
+  text-decoration: none;
+}
+
+.knopf svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+
+.knopf[data-art="haupt"] {
+  background: var(--akzent);
+  color: var(--akzent-text);
+}
+
+.knopf[data-art="haupt"]:hover:not(:disabled) {
+  background: var(--akzent-stark);
+}
+
+.knopf[data-art="zweit"] {
+  background: var(--flaeche);
+  border-color: var(--rand);
+  color: var(--text);
+}
+
+.knopf[data-art="zweit"]:hover:not(:disabled) {
+  border-color: var(--rand-stark);
+  background: var(--grau-25);
+}
+
+.knopf[data-art="leise"] {
+  background: transparent;
+  color: var(--text-zwei);
+}
+
+.knopf[data-art="leise"]:hover:not(:disabled) {
+  background: var(--flaeche-tief);
+  color: var(--text);
+}
+
+.knopf[data-art="gefahr"] {
+  background: var(--flaeche);
+  border-color: color-mix(in oklab, var(--fehler) 45%, white);
+  color: var(--fehler);
+}
+
+.knopf[data-art="gefahr"]:hover:not(:disabled) {
+  background: var(--fehler-flaeche);
+}
+
+.knopf[data-groesse="klein"] {
+  min-height: 28px;
+  padding: 0 var(--r3);
+  font-size: var(--text-s);
+}
+
+.knopf[data-nur-symbol] {
+  width: 36px;
+  padding: 0;
+}
+
+.knopf[data-groesse="klein"][data-nur-symbol] {
+  width: 28px;
+}
+
+/* Gesperrte Knöpfe sind grau statt durchscheinend, so bleibt ihre Schrift lesbar. */
+.knopf:disabled {
+  cursor: not-allowed;
+  border-color: var(--grau-200);
+  background: var(--grau-100);
+  color: var(--grau-600);
+}
+
+/* Leise Knöpfe bleiben gesperrt ohne Fläche, sonst wirken sie hervorgehoben. */
+.knopf[data-art="leise"]:disabled {
+  border-color: transparent;
+  background: transparent;
+  color: var(--grau-500);
+}
+
+.knopf[aria-busy="true"] {
+  cursor: progress;
+}
+
+.knopf:focus-visible {
+  outline: none;
+  box-shadow: var(--fokus);
+}
+
+.knopf-dreher {
+  width: 14px;
+  height: 14px;
+  border: 2px solid currentcolor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: drehen 800ms linear infinite;
+}
+
+@keyframes drehen {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* --- Felder ------------------------------------------------------------------------------ */
+.feld {
+  display: grid;
+  align-content: start;
+  gap: var(--r1);
+  min-width: 0;
+}
+
+.feld-beschriftung {
+  font-size: var(--text-s);
+  font-weight: 600;
+  color: var(--text);
+}
+
+.feld-hilfe {
+  font-size: var(--text-s);
+  color: var(--text-leise);
+}
+
+.feld-fehler {
+  display: flex;
+  align-items: center;
+  gap: var(--r1);
+  font-size: var(--text-s);
+  color: var(--fehler);
+}
+
+.feld-fehler svg {
+  width: 14px;
+  height: 14px;
+  flex: none;
+}
+
+/* Der Rand der Felder hat mindestens 3 zu 1 Kontrast zur Fläche, wie es Bedienelemente brauchen. */
+.eingabe {
+  width: 100%;
+  min-height: 36px;
+  padding: 0 var(--r3);
+  border: 1px solid var(--rand-stark);
+  border-radius: var(--radius-m);
+  background: var(--flaeche);
+  font-size: var(--text-m);
+  transition:
+    border-color var(--dauer) var(--kurve),
+    box-shadow var(--dauer) var(--kurve);
+}
+
+textarea.eingabe {
+  min-height: 88px;
+  padding: var(--r2) var(--r3);
+  resize: vertical;
+  line-height: var(--zeile);
+}
+
+.eingabe::placeholder {
+  color: var(--text-leise);
+}
+
+.eingabe:hover:not(:disabled) {
+  border-color: var(--text-zwei);
+}
+
+.eingabe:focus-visible {
+  outline: none;
+  border-color: var(--akzent);
+  box-shadow: 0 0 0 3px var(--akzent-mittel);
+}
+
+.eingabe[aria-invalid="true"] {
+  border-color: var(--fehler);
+}
+
+.eingabe:disabled {
+  background: var(--flaeche-zwei);
+  color: var(--text-leise);
+  cursor: not-allowed;
+}
+
+select.eingabe {
+  appearance: none;
+  padding-right: var(--r8);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%234b5550' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right var(--r2) center;
+}
+
+input[type="date"].eingabe::-webkit-calendar-picker-indicator {
+  opacity: 0.7;
+  cursor: pointer;
+}
+
+.auswahl-reihe {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--r2);
+}
+
+.kontrollkasten {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--r2);
+  font-size: var(--text-m);
+  cursor: pointer;
+}
+
+.kontrollkasten input {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--akzent);
+}
+
+/* --- Reiter ------------------------------------------------------------------------------ */
+/* Die Grundlinie ist ein Schatten innen. Die Markierung des aktiven Reiters liegt auf ihr, ohne
+   über den Rand zu ragen, sonst entstünde ein senkrechter Rollbalken. */
+.reiter-leiste {
+  display: flex;
+  gap: var(--r1);
+  box-shadow: inset 0 -1px 0 var(--rand);
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+}
+
+.reiter-rahmen {
+  position: relative;
+  min-width: 0;
+}
+
+/* Pfeile an den Rändern, wenn weitere Reiter außerhalb der Breite liegen. */
+.reiter-blaettern {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  bottom: 1px;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  padding: 0;
+  border: 0;
+  background: var(--reiter-grund, var(--grund));
+  color: var(--text-zwei);
+  cursor: pointer;
+}
+
+.reiter-blaettern[data-seite="links"] {
+  left: 0;
+  border-right: var(--linie-leise);
+}
+
+.reiter-blaettern[data-seite="rechts"] {
+  right: 0;
+  border-left: var(--linie-leise);
+}
+
+.reiter-blaettern:hover {
+  color: var(--text);
+}
+
+.reiter-blaettern svg {
+  width: 18px;
+  height: 18px;
+}
+
+.reiter {
+  position: relative;
+  padding: var(--r2) var(--r3);
+  border: 0;
+  background: transparent;
+  color: var(--text-zwei);
+  font-size: var(--text-m);
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.reiter::after {
+  content: "";
+  position: absolute;
+  inset: auto var(--r2) 0;
+  height: 2px;
+  border-radius: 2px;
+  background: transparent;
+  transition: background-color var(--dauer) var(--kurve);
+}
+
+.reiter:hover {
+  color: var(--text);
+}
+
+.reiter[aria-selected="true"] {
+  color: var(--text);
+}
+
+.reiter[aria-selected="true"]::after {
+  background: var(--akzent);
+}
+
+.reiter:focus-visible {
+  outline: none;
+  box-shadow: inset 0 0 0 2px var(--akzent);
+}
+
+.reiter-zahl {
+  margin-left: var(--r1);
+  color: var(--text-leise);
+  font-weight: 400;
+}
+
+.reiter-inhalt:focus-visible {
+  outline-offset: 4px;
+}
+
+/* --- Dialog ------------------------------------------------------------------------------ */
+.dialog {
+  width: min(560px, calc(100vw - 2 * var(--r4)));
+  max-height: calc(100dvh - 2 * var(--r8));
+  padding: 0;
+  border: var(--linie);
+  border-radius: var(--radius-l);
+  background: var(--flaeche);
+  color: var(--text);
+  box-shadow: var(--schatten-2);
+}
+
+.dialog::backdrop {
+  background: rgb(14 17 16 / 40%);
+}
+
+.dialog[open] {
+  animation: dialog-auf var(--dauer) var(--kurve);
+}
+
+@keyframes dialog-auf {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+
+.dialog-kopf {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--r4);
+  padding: var(--r4) var(--r4) var(--r3) var(--r6);
+}
+
+.dialog-inhalt {
+  padding: 0 var(--r6) var(--r4);
+  overflow: auto;
+}
+
+.dialog-fuss {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--r2);
+  padding: var(--r3) var(--r6) var(--r4);
+  border-top: var(--linie-leise);
+}
+
+/* --- Statusmeldung ----------------------------------------------------------------------- */
+.meldung {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: start;
+  gap: var(--r2) var(--r3);
+  padding: var(--r3) var(--r4);
+  border: 1px solid;
+  border-radius: var(--radius-m);
+  font-size: var(--text-m);
+}
+
+.meldung > svg {
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+}
+
+.meldung-titel {
+  font-weight: 600;
+}
+
+.meldung[data-art="hinweis"] {
+  background: var(--hinweis-flaeche);
+  border-color: color-mix(in oklab, var(--hinweis) 30%, white);
+  color: var(--hinweis);
+}
+
+.meldung[data-art="erfolg"] {
+  background: var(--erfolg-flaeche);
+  border-color: color-mix(in oklab, var(--erfolg) 30%, white);
+  color: var(--erfolg);
+}
+
+.meldung[data-art="warnung"] {
+  background: var(--warnung-flaeche);
+  border-color: color-mix(in oklab, var(--warnung) 30%, white);
+  color: var(--warnung);
+}
+
+.meldung[data-art="fehler"] {
+  background: var(--fehler-flaeche);
+  border-color: color-mix(in oklab, var(--fehler) 30%, white);
+  color: var(--fehler);
+}
+
+.meldung-text {
+  color: var(--text);
+}
+
+.meldungen-bereich {
+  position: fixed;
+  right: var(--r4);
+  bottom: var(--r4);
+  z-index: 50;
+  display: grid;
+  gap: var(--r2);
+  width: min(400px, calc(100vw - 2 * var(--r4)));
+}
+
+.meldungen-bereich .meldung {
+  box-shadow: var(--schatten-2);
+}
+
+/* --- Tabelle ----------------------------------------------------------------------------- */
+/* Der Rahmen ist Bezugsrahmen, damit Vorlesetext in Zellen mit der Tabelle rollt und nicht
+   neben der Seite liegt. */
+.tabelle-rahmen {
+  position: relative;
+  overflow: auto;
+  scrollbar-width: thin;
+  border: var(--linie);
+  border-radius: var(--radius-l);
+  background: var(--flaeche);
+}
+
+.tabelle {
+  width: 100%;
+  font-size: var(--text-m);
+}
+
+.tabelle th,
+.tabelle td {
+  padding: var(--r2) var(--r3);
+  text-align: left;
+  vertical-align: middle;
+  border-bottom: var(--linie-leise);
+}
+
+.tabelle thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--flaeche-zwei);
+  font-size: var(--text-s);
+  font-weight: 600;
+  color: var(--text-zwei);
+  border-bottom: var(--linie);
+  white-space: nowrap;
+}
+
+.tabelle td[data-zahl],
+.tabelle th[data-zahl] {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.tabelle tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.tabelle tbody tr:hover td {
+  background: var(--grau-25);
+}
+
+.tabelle tbody tr[aria-selected="true"] td {
+  background: var(--akzent-schwach);
+}
+
+.sortier-knopf {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--r1);
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+.sortier-knopf svg {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  color: var(--text-leise);
+}
+
+/* Gestapelte Tabelle: unter 640 Pixeln wird jede Zeile eine Karte, die Spaltentitel stehen
+   vor den Werten. Die Rollen halten die Tabellensemantik für Vorleser. */
+@media (width < 640px) {
+  .tabelle[data-stapeln] thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .tabelle[data-stapeln],
+  .tabelle[data-stapeln] tbody,
+  .tabelle[data-stapeln] tr,
+  .tabelle[data-stapeln] td {
+    display: block;
+  }
+
+  .tabelle[data-stapeln] tr {
+    padding: var(--r2) 0;
+    border-bottom: var(--linie-leise);
+  }
+
+  .tabelle[data-stapeln] tbody tr:last-child {
+    border-bottom: 0;
+  }
+
+  .tabelle[data-stapeln] td {
+    display: grid;
+    grid-template-columns: minmax(96px, 36%) minmax(0, 1fr);
+    gap: var(--r3);
+    padding: var(--r1) var(--r3);
+    border: 0;
+    text-align: left;
+  }
+
+  .tabelle[data-stapeln] td[data-zahl] {
+    text-align: left;
+    white-space: normal;
+  }
+
+  .tabelle[data-stapeln] td::before {
+    content: attr(data-titel);
+    font-size: var(--text-s);
+    color: var(--text-zwei);
+    white-space: normal;
+    overflow-wrap: break-word;
+  }
+}
+
+th[aria-sort="ascending"] .sortier-knopf svg,
+th[aria-sort="descending"] .sortier-knopf svg {
+  opacity: 1;
+  color: var(--akzent-auf-hell);
+}
+
+/* --- Abzeichen und Chips ----------------------------------------------------------------- */
+.abzeichen {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--r1);
+  height: 22px;
+  padding: 0 var(--r2);
+  border-radius: var(--radius-s);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  background: var(--flaeche-tief);
+  color: var(--text-zwei);
+}
+
+.abzeichen svg {
+  width: 12px;
+  height: 12px;
+}
+
+.abzeichen[data-art="erfolg"] {
+  background: var(--erfolg-flaeche);
+  color: var(--erfolg);
+}
+
+.abzeichen[data-art="warnung"] {
+  background: var(--warnung-flaeche);
+  color: var(--warnung);
+}
+
+.abzeichen[data-art="fehler"] {
+  background: var(--fehler-flaeche);
+  color: var(--fehler);
+}
+
+.abzeichen[data-art="hinweis"] {
+  background: var(--hinweis-flaeche);
+  color: var(--hinweis);
+}
+
+.abzeichen[data-art="unsicher"] {
+  background: var(--unsicher-flaeche);
+  color: var(--unsicher);
+}
+
+.abzeichen[data-art="automatisch"] {
+  background: var(--flaeche);
+  border: 1px solid var(--rand);
+  color: var(--text-zwei);
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--r1);
+  min-height: 28px;
+  padding: 0 var(--r3);
+  border: var(--linie);
+  border-radius: 14px;
+  background: var(--flaeche);
+  font-size: var(--text-s);
+  color: var(--text);
+  cursor: pointer;
+  transition:
+    background-color var(--dauer) var(--kurve),
+    border-color var(--dauer) var(--kurve);
+}
+
+.chip:hover {
+  border-color: var(--rand-stark);
+}
+
+.chip[aria-pressed="true"] {
+  background: var(--akzent-schwach);
+  border-color: var(--akzent);
+  color: var(--akzent-auf-hell);
+}
+
+.chip svg {
+  width: 14px;
+  height: 14px;
+}
+
+.chip:focus-visible {
+  outline: none;
+  box-shadow: var(--fokus);
+}
+
+/* --- Tooltip ----------------------------------------------------------------------------- */
+.tooltip-anker {
+  position: relative;
+  display: inline-flex;
+}
+
+.tooltip {
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 50%;
+  z-index: 30;
+  width: max-content;
+  max-width: 280px;
+  padding: var(--r1) var(--r2);
+  border-radius: var(--radius-s);
+  background: var(--grau-900);
+  color: var(--text-auf-dunkel);
+  font-size: var(--text-s);
+  font-weight: 400;
+  line-height: 1.35;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, 2px);
+  transition:
+    opacity var(--dauer) var(--kurve),
+    transform var(--dauer) var(--kurve);
+}
+
+.tooltip-anker:hover .tooltip,
+.tooltip-anker:focus-within .tooltip {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* --- Zustände ---------------------------------------------------------------------------- */
+.skelett {
+  border-radius: var(--radius-s);
+  background: linear-gradient(90deg, var(--grau-100) 0%, var(--grau-50) 50%, var(--grau-100) 100%);
+  background-size: 200% 100%;
+  animation: schimmern 1.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skelett {
+    animation: none;
+  }
+}
+
+@keyframes schimmern {
+  from {
+    background-position: 100% 0;
+  }
+
+  to {
+    background-position: -100% 0;
+  }
+}
+
+.zustand {
+  display: grid;
+  justify-items: start;
+  gap: var(--r3);
+  padding: var(--r6);
+  border: 1px dashed var(--rand);
+  border-radius: var(--radius-l);
+  background: var(--flaeche);
+}
+
+.zustand > svg {
+  width: 24px;
+  height: 24px;
+  color: var(--text-leise);
+}
+
+.zustand-titel {
+  font-size: var(--text-m);
+  font-weight: 600;
+}
+
+.zustand-text {
+  max-width: 60ch;
+  color: var(--text-zwei);
+}
+
+.zustand-technik {
+  font-family: var(--schrift-mono);
+  font-size: var(--text-xs);
+  color: var(--text-zwei);
+  font-variant-numeric: tabular-nums;
+}
+
+.zustand[data-art="fehler"] {
+  border-style: solid;
+  border-color: color-mix(in oklab, var(--fehler) 30%, white);
+  background: var(--fehler-flaeche);
+}
+
+.zustand[data-art="fehler"] > svg {
+  color: var(--fehler);
+}
+
+.zustand[data-art="gpu"] {
+  border-style: solid;
+  background: var(--flaeche-zwei);
+}
+
+.zustand[data-art="gpu"] > svg {
+  color: var(--akzent);
+}
+
+.zustand-fortschritt {
+  width: min(320px, 100%);
+  height: 4px;
+  overflow: hidden;
+  border-radius: 2px;
+  background: var(--grau-100);
+}
+
+.zustand-fortschritt span {
+  display: block;
+  width: 30%;
+  height: 100%;
+  border-radius: 2px;
+  background: var(--akzent);
+  animation: wandern 1.6s var(--kurve) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .zustand-fortschritt span {
+    width: 100%;
+    animation: none;
+    opacity: 0.5;
+  }
+}
+
+@keyframes wandern {
+  from {
+    transform: translateX(-100%);
+  }
+
+  to {
+    transform: translateX(340%);
+  }
+}
+
+/* --- Schieberegler ----------------------------------------------------------------------- */
+.regler {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: var(--r1) var(--r3);
+}
+
+.regler label {
+  grid-column: 1 / -1;
+  font-size: var(--text-s);
+  font-weight: 600;
+}
+
+.regler-wert {
+  min-width: 4ch;
+  font-size: var(--text-s);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-zwei);
+}
+
+input[type="range"] {
+  width: 100%;
+  height: 20px;
+  margin: 0;
+  background: transparent;
+  appearance: none;
+  cursor: pointer;
+}
+
+input[type="range"]::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 2px;
+  background: linear-gradient(
+    90deg,
+    var(--akzent) var(--anteil, 50%),
+    var(--grau-200) var(--anteil, 50%)
+  );
+}
+
+input[type="range"]::-moz-range-track {
+  height: 4px;
+  border-radius: 2px;
+  background: var(--grau-200);
+}
+
+input[type="range"]::-moz-range-progress {
+  height: 4px;
+  border-radius: 2px;
+  background: var(--akzent);
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  width: 16px;
+  height: 16px;
+  margin-top: -6px;
+  border: 2px solid var(--akzent);
+  border-radius: 50%;
+  background: var(--flaeche);
+  appearance: none;
+  box-shadow: var(--schatten-1);
+}
+
+input[type="range"]::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border: 2px solid var(--akzent);
+  border-radius: 50%;
+  background: var(--flaeche);
+}
+
+input[type="range"]:focus-visible {
+  outline: none;
+}
+
+/* Ein gesperrter Regler, etwa einer ausgeblendeten Ebene, trägt keine Akzentfarbe. */
+input[type="range"]:disabled {
+  --akzent: var(--grau-400);
+  cursor: default;
+}
+
+input[type="range"]:focus-visible::-webkit-slider-thumb {
+  box-shadow: var(--fokus);
+}
+
+/* --- Ebenenwahl -------------------------------------------------------------------------- */
+.ebenen {
+  display: grid;
+  gap: var(--r1);
+  padding: var(--r2);
+  border: var(--linie);
+  border-radius: var(--radius-l);
+  background: var(--flaeche);
+}
+
+.ebenen-titel {
+  padding: var(--r1) var(--r2);
+  font-size: var(--text-s);
+  font-weight: 600;
+  color: var(--text-zwei);
+}
+
+.ebene {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) 88px 4ch;
+  align-items: center;
+  gap: var(--r2);
+  padding: var(--r1) var(--r2);
+  border-radius: var(--radius-s);
+}
+
+.ebene:hover {
+  background: var(--grau-25);
+}
+
+.ebene-name {
+  font-size: var(--text-m);
+}
+
+.ebene-name[data-aus] {
+  color: var(--text-leise);
+}
+
+.ebene-hinweis {
+  display: block;
+  font-size: var(--text-s);
+  color: var(--text-zwei);
+}
+
+/* Ohne Inhalt entfallen Regler und Wert, Name und Hinweis nutzen deren Breite mit. */
+.ebene-name[data-breit] {
+  grid-column: span 3;
+}
+
+.ebene-wert {
+  font-size: var(--text-s);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  color: var(--text-zwei);
+}
+
+.ebene-wert[data-aus] {
+  color: var(--text-leise);
+}
+
+/* --- Legende ----------------------------------------------------------------------------- */
+.legende {
+  display: grid;
+  gap: var(--r1);
+  font-size: var(--text-s);
+}
+
+.legende-titel {
+  font-weight: 600;
+  color: var(--text-zwei);
+}
+
+.legende-liste {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--r1) var(--r4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.legende-eintrag {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--r2);
+}
+
+/* Der feine dunkle Rand hält auch helle Farben wie Gelb vom Grund ab. */
+.legende-marke {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  flex: none;
+  box-shadow: inset 0 0 0 1px rgb(14 17 16 / 35%);
+}
+
+.legende-marke[data-form="strich"],
+.legende-marke[data-form="linie"] {
+  box-shadow: none;
+}
+
+.legende-marke[data-form="linie"] {
+  height: 3px;
+  border-radius: 2px;
+}
+
+/* Gestrichelte Linie, wie Umkreise auf Karten. */
+.legende-marke[data-form="strich"] {
+  width: 16px;
+  height: 2px;
+  border-radius: 0;
+  background: repeating-linear-gradient(90deg, currentcolor 0 4px, transparent 4px 7px);
+}
+
+.legende-symbol {
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+
+.legende-marke[data-form="punkt"] {
+  border-radius: 50%;
+}
+
+/* Ring um einen hellen Punkt, wie Rand und Hof der Fotopunkte auf der Karte. */
+.legende-marke[data-form="ring"] {
+  border: 3px solid;
+  border-radius: 50%;
+  background: var(--grau-300);
+}
+
+/* Quadrat mit Rand und leichter Füllung, wie Probeflächen auf der Karte. */
+.legende-marke[data-form="rahmen"] {
+  border: 2px solid;
+  background: color-mix(in srgb, var(--fuellung) 25%, transparent);
+}
+
+/* Raute, wie die Punkte der Reihe mit Vorwissen im Diagramm der Vorhersagemengen. */
+.legende-marke[data-form="raute"] {
+  width: 9px;
+  height: 9px;
+  margin: 0 2px;
+  border-radius: 1px;
+  transform: rotate(45deg);
+}
+
+/* Kurzer grauer Strich, wie das Soll im Diagramm der Vorhersagemengen. */
+.legende-marke[data-form="kerbe"] {
+  width: 16px;
+  height: 3px;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+/* Senkrechter Strich mit Querstrichen, wie die Fehlerbalken im Zuverlässigkeitsdiagramm. */
+.legende-marke[data-form="intervall"] {
+  width: 8px;
+  height: 12px;
+  margin: 0 2px;
+  border-block: 1.5px solid currentcolor;
+  border-radius: 0;
+  background: linear-gradient(currentcolor, currentcolor) center / 1.5px 100% no-repeat;
+  box-shadow: none;
+}
+
+.legende-verlauf {
+  width: 160px;
+  height: 8px;
+  border-radius: 2px;
+  background: var(--viridis);
+}
+
+.legende-skala {
+  display: flex;
+  justify-content: space-between;
+  width: 160px;
+  color: var(--text-leise);
+  font-variant-numeric: tabular-nums;
+}
+
+/* --- Wahrscheinlichkeit und Vorhersagemenge ---------------------------------------------- */
+.kandidaten {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Arten der Vorhersagemenge tragen links eine Akzentlinie, zusammen bilden sie eine Klammer. */
+.kandidat {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 56px;
+  align-items: center;
+  gap: var(--r1) var(--r3);
+  padding: var(--r2) var(--r3);
+  border-left: 3px solid transparent;
+}
+
+.kandidat[data-menge] {
+  border-left-color: var(--akzent);
+  background: var(--akzent-schwach);
+}
+
+/* Die erste Art außerhalb der Menge trägt oben eine gestrichelte Grenze. */
+.kandidat[data-menge] + .kandidat:not([data-menge]) {
+  margin-top: var(--r1);
+  border-top: 1px dashed var(--akzent);
+}
+
+.kandidat-name {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.kandidat-name .art {
+  font-weight: 600;
+}
+
+.kandidat-deutsch {
+  margin-left: var(--r2);
+  color: var(--text-zwei);
+}
+
+.kandidat-wert {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+.balken {
+  grid-column: 1 / -1;
+  height: 6px;
+  overflow: hidden;
+  border-radius: 3px;
+  background: var(--grau-100);
+}
+
+.balken span {
+  display: block;
+  height: 100%;
+  border-radius: 3px;
+  background: var(--grau-400);
+  transition: width var(--dauer) var(--kurve);
+}
+
+.kandidat[data-menge] .balken span {
+  background: var(--akzent);
+}
+
+/* Nicht kalibrierte Werte tragen schraffierte Balken, damit sie nicht wie Wahrscheinlichkeiten aussehen. */
+.kandidaten[data-kalibriert="nein"] .balken span,
+.kandidaten-muster {
+  background: repeating-linear-gradient(135deg, var(--grau-400) 0 3px, var(--grau-200) 3px 5px);
+}
+
+.kandidaten[data-kalibriert="nein"] .kandidat[data-menge] .balken span,
+.kandidaten-muster {
+  background: repeating-linear-gradient(135deg, var(--akzent) 0 3px, var(--akzent-mittel) 3px 5px);
+}
+
+/* Wert und Zusatz brechen nicht auseinander. */
+.wert {
+  white-space: nowrap;
+}
+
+.wert[data-leise] {
+  color: var(--text-zwei);
+}
+
+.wert-modell {
+  color: var(--text-zwei);
+  font-size: var(--text-s);
+  font-weight: 400;
+}
+
+.kandidaten-kopf {
+  display: flex;
+  align-items: baseline;
+  gap: var(--r2);
+  margin: 0 0 var(--r2);
+  font-size: var(--text-s);
+  color: var(--text-zwei);
+}
+
+.kandidaten-muster {
+  flex: none;
+  width: 24px;
+  height: 6px;
+  border-radius: 3px;
+}
+
+.kandidaten-titelzeile {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--r2) var(--r4);
+  margin-bottom: var(--r2);
+}
+
+.kandidaten-titel {
+  font-weight: 600;
+}
+
+/* Die Menge steht über der Liste. Das Feld davor hat die Farbe der Zeilen, die zur Menge gehören. */
+.mengen-klammer {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--r2);
+  margin: 0 0 var(--r2);
+  font-size: var(--text-s);
+  color: var(--text-zwei);
+}
+
+.mengen-klammer p {
+  margin: 0;
+}
+
+/* Herleitung der Menge mit Zahlen, eingeklappt unter dem Satz in Alltagssprache. */
+.mengen-herleitung {
+  margin-top: var(--r1);
+}
+
+.mengen-herleitung summary {
+  color: var(--akzent-auf-hell);
+}
+
+.mengen-herleitung p {
+  margin-top: var(--r1);
+}
+
+/* Ein schmaler Strich wie der Rand der Kandidaten in der Menge, damit er nicht wie ein
+   Kontrollkästchen wirkt. */
+.mengen-klammer::before {
+  content: "";
+  flex: none;
+  align-self: stretch;
+  width: 3px;
+  min-height: 16px;
+  border-radius: 2px;
+  background: var(--akzent);
+}
+
+/* --- Intervall --------------------------------------------------------------------------- */
+.intervall {
+  display: grid;
+  gap: var(--r1);
+  margin: 0;
+}
+
+.intervall-titel {
+  font-size: var(--text-s);
+  color: var(--text-zwei);
+}
+
+.intervall-skala {
+  display: flex;
+  justify-content: space-between;
+  max-width: 280px;
+  margin-top: calc(-1 * var(--r1));
+  font-size: var(--text-xs);
+  color: var(--text-zwei);
+  font-variant-numeric: tabular-nums;
+}
+
+.intervall-wert {
+  display: flex;
+  align-items: baseline;
+  gap: var(--r2);
+}
+
+.intervall-zahl {
+  font-size: var(--text-2xl);
+  font-weight: 600;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.intervall-einheit {
+  color: var(--text-zwei);
+}
+
+.intervall-text {
+  font-size: var(--text-s);
+  color: var(--text-zwei);
+  font-variant-numeric: tabular-nums;
+}
+
+.intervall-achse {
+  position: relative;
+  height: 16px;
+  max-width: 280px;
+}
+
+.intervall-achse::before {
+  content: "";
+  position: absolute;
+  top: 7px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--grau-100);
+}
+
+.intervall-spanne {
+  position: absolute;
+  top: 3px;
+  height: 10px;
+  border-radius: 2px;
+  background: var(--akzent-mittel);
+}
+
+/* Ein nicht kalibriertes Intervall ist schraffiert wie die Balken nicht kalibrierter Modellwerte.
+   Dasselbe Muster steht klein vor „nicht kalibriert“ in der Unterschrift. */
+.intervall[data-kalibriert="nein"] .intervall-spanne,
+.intervall-muster {
+  background: repeating-linear-gradient(135deg, var(--akzent) 0 2px, var(--akzent-mittel) 2px 5px);
+}
+
+.intervall-hinweis {
+  display: block;
+}
+
+.intervall-muster {
+  display: inline-block;
+  width: 12px;
+  height: 8px;
+  border-radius: 1px;
+  vertical-align: baseline;
+}
+
+/* Der Schätzwert als deutlicher Punkt mit Rand in der Farbe der Fläche. */
+.intervall-punkt {
+  position: absolute;
+  top: 1px;
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--flaeche);
+  border-radius: 50%;
+  background: var(--akzent);
+  transform: translateX(-50%);
+}
+
+/* --- Rahmen für Karte und Bildbetrachter ------------------------------------------------- */
+.kartenrahmen {
+  position: relative;
+  min-height: 240px;
+  overflow: hidden;
+  border: var(--linie);
+  border-radius: var(--radius-l);
+  background: #eef0ee;
+}
+
+.kartenrahmen-flaeche {
+  position: absolute;
+  inset: 0;
+}
+
+.kartenrahmen-quelle {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  z-index: 2;
+  max-width: 100%;
+  padding: 2px var(--r2);
+  border-top: var(--linie);
+  border-left: var(--linie);
+  border-top-left-radius: var(--radius-s);
+  background: var(--grau-0);
+  font-size: var(--text-xs);
+  color: var(--text-zwei);
+}
+
+/* Lade- und Fehlerzustand der Grundkarte, oben mittig über der Karte. */
+.karte-zustand {
+  position: absolute;
+  top: var(--r3);
+  left: 50%;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: var(--r3);
+  max-width: calc(100% - 2 * var(--r12));
+  padding: var(--r1) var(--r3);
+  transform: translateX(-50%);
+  border: var(--linie);
+  border-radius: var(--radius-m);
+  background: var(--grau-0);
+  box-shadow: var(--schatten-1);
+  font-size: var(--text-xs);
+  color: var(--text-zwei);
+}
+
+.karte-zustand-knopf {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-weight: 600;
+  color: var(--akzent-auf-hell);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.kartenrahmen-werkzeuge {
+  position: absolute;
+  top: var(--r2);
+  right: var(--r2);
+  z-index: 2;
+  display: grid;
+  gap: var(--r2);
+}
+
+.betrachter {
+  position: relative;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  min-height: 320px;
+  overflow: hidden;
+  border-radius: var(--radius-l);
+  background: var(--lichttisch);
+  color: var(--text-auf-dunkel);
+}
+
+.betrachter-buehne {
+  position: relative;
+  min-height: 0;
+}
+
+.betrachter-leiste {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--r2);
+  padding: var(--r2) var(--r3);
+  border-top: 1px solid var(--lichttisch-rand);
+  font-size: var(--text-s);
+  color: var(--text-auf-dunkel-zwei);
+}
+
+.betrachter-leiste .knopf[data-art="leise"] {
+  color: var(--text-auf-dunkel-zwei);
+}
+
+.betrachter-leiste .knopf[data-art="leise"]:disabled {
+  color: var(--text-auf-dunkel-zwei);
+  opacity: 0.5;
+}
+
+.betrachter-leiste .knopf[data-art="leise"]:hover:not(:disabled),
+.betrachter-leiste .knopf[data-art="leise"][aria-pressed="true"] {
+  background: var(--lichttisch-rand);
+  color: var(--text-auf-dunkel);
+}
+
+.betrachter-hinweis {
+  margin-left: auto;
+}
+
+/* --- Bestimmungszettel ------------------------------------------------------------------- */
+.zettel {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 2px var(--r3);
+  padding: var(--r2) var(--r3);
+  border: 1px solid var(--grau-400);
+  border-radius: var(--radius-s);
+  background: var(--flaeche);
+  font-size: var(--text-s);
+}
+
+.zettel[data-automatisch] {
+  border-style: dashed;
+  background: transparent;
+}
+
+.zettel-marke {
+  grid-row: span 2;
+  align-self: start;
+  padding-top: 1px;
+  font-family: var(--schrift-mono);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--text-zwei);
+}
+
+.zettel-name {
+  font-size: var(--text-m);
+}
+
+.zettel-name .art {
+  font-weight: 600;
+}
+
+.zettel-herkunft {
+  color: var(--text-zwei);
+  font-variant-numeric: tabular-nums;
+}
+
+.zettel-stapel {
+  display: grid;
+  gap: var(--r2);
+}
+
+.zettel-stapel > [role="listitem"] + [role="listitem"] {
+  margin-left: var(--r3);
+}
+
+/* --- Abschnitte und Seiten --------------------------------------------------------------- */
+.seite {
+  display: grid;
+  /* Breite Inhalte wie Tabellen rollen in ihrem Rahmen, die Seite selbst bleibt so breit wie das Fenster. */
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--r6);
+  align-content: start;
+  padding: var(--r6) var(--r8) var(--r12);
+  max-width: 1600px;
+}
+
+.seite-kopf {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: var(--r4);
+}
+
+.seite-kopf p {
+  margin-top: var(--r1);
+  color: var(--text-zwei);
+  max-width: 72ch;
+}
+
+.abschnitt {
+  display: grid;
+  gap: var(--r3);
+}
+
+.abschnitt-kopf {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--r3);
+}
+
+.tafel {
+  padding: var(--r4);
+  border: var(--linie);
+  border-radius: var(--radius-l);
+  background: var(--flaeche);
+}
+
+@media (width < 720px) {
+  .seite {
+    padding: var(--r4) var(--r4) var(--r10);
+  }
+}
+
+.meldung-aktion {
+  margin-top: var(--r2);
+}
+
+.skelett-gruppe {
+  display: grid;
+  gap: var(--r2);
+}
+
+.zeilen-skelett {
+  display: grid;
+  border: var(--linie);
+  border-radius: var(--radius-l);
+  background: var(--grau-0);
+}
+
+.zeilen-skelett-zeile {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--r4);
+  padding: var(--r3) var(--r4);
+}
+
+.zeilen-skelett-zeile + .zeilen-skelett-zeile {
+  border-top: var(--linie-leise);
+}
+
+.zeilen-skelett-bild {
+  width: 56px;
+  height: 42px;
+}
+
+.zeilen-skelett-text {
+  display: grid;
+  gap: var(--r2);
+}
+
+.kennzahl-skelett {
+  display: block;
+  width: 72px;
+  height: 24px;
+  margin-top: var(--r1);
+}
+
+.betrachter-leiste kbd {
+  border-color: #46504b;
+  background: var(--lichttisch-rand);
+  color: var(--text-auf-dunkel);
+}
+
+/* Aufklappbare Abschnitte mit eigenem Pfeil statt des Browserdreiecks. */
+details > summary {
+  display: flex;
+  align-items: center;
+  gap: var(--r2);
+  min-height: 32px;
+  list-style: none;
+  cursor: pointer;
+}
+
+details > summary::-webkit-details-marker {
+  display: none;
+}
+
+details > summary::before {
+  content: "";
+  flex: none;
+  width: 6px;
+  height: 6px;
+  margin: 0 2px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: rotate(-45deg);
+  transition: transform var(--dauer) ease-out;
+}
+
+details[open] > summary::before {
+  transform: rotate(45deg);
+}
+
+details > summary:focus-visible {
+  outline: none;
+  border-radius: var(--radius-s);
+  box-shadow: var(--fokus);
+}
+
+/* Arten einer großen Menge mit sehr kleinen Werten, gesammelt in einer Zeile. */
+.kandidat-sammel {
+  display: block;
+}
+
+.kandidat-sammel-knopf {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: var(--text-s);
+  color: var(--akzent-auf-hell);
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+.kandidat-sammel-knopf:focus-visible {
+  border-radius: var(--radius-s);
+  box-shadow: var(--fokus);
+  outline: none;
+}
+
+/* Grenze der Vorhersagemenge zwischen der letzten Art der Menge und den übrigen. */
+.mengen-ende {
+  display: flex;
+  align-items: center;
+  gap: var(--r2);
+  margin: var(--r1) 0;
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--text-zwei);
+  list-style: none;
+}
+
+.mengen-ende::after {
+  content: "";
+  flex: 1 1 auto;
+  border-top: 1px dashed var(--grau-400);
+}

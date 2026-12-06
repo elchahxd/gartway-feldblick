@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Sicherheitslücke melden
+    url: https://github.com/elchahxd/gartway-feldblick/blob/main/SECURITY.md
+    about: Bitte vertraulich nach SECURITY.md melden, nicht als öffentlichen Eintrag.

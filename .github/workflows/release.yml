@@ -1,0 +1,81 @@
+# Bei einem Tag v* baut dieser Ablauf alle Abbilder, auch das für die GPU, versieht sie mit
+# Labels, SBOM und Herkunftsnachweis und legt sie in die GitHub Container Registry. Nur dieser
+# Ablauf darf Pakete schreiben.
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  abbilder:
+    name: ${{ matrix.abbild }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    permissions:
+      contents: read
+      packages: write
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - abbild: feldblick-app
+            datei: deploy/app/Dockerfile
+            kontext: .
+            variante: cpu
+          - abbild: feldblick-analyse
+            datei: deploy/analyse/Dockerfile
+            kontext: .
+            variante: cpu
+            zusatz: "-cpu"
+          - abbild: feldblick-analyse
+            datei: deploy/analyse/Dockerfile
+            kontext: .
+            variante: cu128
+            zusatz: "-gpu"
+          - abbild: feldblick-db
+            datei: deploy/db/Dockerfile
+            kontext: deploy/db
+            variante: cpu
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      # Das Abbild für die GPU bringt PyTorch mit CUDA mit und braucht mehr Platz, als der Runner
+      # frei hat.
+      - name: Platz schaffen
+        if: matrix.variante != 'cpu'
+        run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+      - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - id: meta
+        uses: docker/metadata-action@dc802804100637a589fabce1cb79ff13a1411302 # v6.2.0
+        with:
+          images: ghcr.io/${{ github.repository_owner }}/${{ matrix.abbild }}
+          flavor: |
+            suffix=${{ matrix.zusatz }},onlatest=true
+          tags: |
+            type=semver,pattern={{version}}
+            type=semver,pattern={{major}}.{{minor}}
+          labels: |
+            org.opencontainers.image.title=${{ matrix.abbild }}
+            org.opencontainers.image.licenses=Apache-2.0
+            org.opencontainers.image.vendor=Gartway
+      - uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        with:
+          context: ${{ matrix.kontext }}
+          file: ${{ matrix.datei }}
+          build-args: |
+            VARIANTE=${{ matrix.variante }}
+            VERSION=${{ steps.meta.outputs.version }}
+            COMMIT=${{ github.sha }}
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+          sbom: true
+          provenance: mode=max
+          push: true

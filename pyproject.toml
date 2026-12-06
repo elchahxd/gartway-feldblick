@@ -1,0 +1,143 @@
+[project]
+name = "feldblick-arbeitsbereich"
+version = "0.1.0"
+description = "Arbeitsbereich für Anwendung, Analyse-Worker, Protokoll und Werkzeuge"
+requires-python = ">=3.12,<3.13"
+license = "Apache-2.0"
+authors = [{ name = "Chahid El Aaouadi" }]
+dependencies = [
+    "feldblick",
+    "feldblick-protokoll",
+    "feldblick-analyse",
+    "feldblick-analyse-simulator",
+    "feldblick-dienst-attrappen",
+    "feldblick-llm-simulator",
+]
+
+[tool.uv]
+package = false
+# vividRGB 0.1.0 begrenzt Pillow auf unter 13 und nutzt nur Image und ImageOps.
+# Die Begrenzung wird aufgehoben, damit der Arbeitsbereich bei Pillow 13 bleibt (E-050).
+override-dependencies = ["pillow>=13.0.0"]
+
+[tool.uv.workspace]
+members = [
+    "app",
+    "protokoll",
+    "analyse",
+    "tools/analyse-simulator",
+    "tools/dienst-attrappen",
+    "tools/llm-simulator",
+]
+
+[tool.uv.sources]
+feldblick = { workspace = true }
+feldblick-protokoll = { workspace = true }
+feldblick-analyse = { workspace = true }
+feldblick-analyse-simulator = { workspace = true }
+feldblick-dienst-attrappen = { workspace = true }
+feldblick-llm-simulator = { workspace = true }
+torch = { index = "pytorch-cpu" }
+torchvision = { index = "pytorch-cpu" }
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[dependency-groups]
+dev = [
+    "asyncpg-stubs>=0.32.0",
+    "hypothesis>=6.170.27",
+    "mypy",
+    "pip-audit",
+    "pip-licenses",
+    "pytest",
+    "pytest-asyncio",
+    "pytest-cov",
+    "python-dwca-reader>=0.17.1",
+    "ruff",
+    "schemathesis>=4.34.4",
+    "types-pyyaml",
+    "xmlschema>=4.3.2",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+extend-exclude = ["web", "node_modules"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "S", "SIM", "RUF", "ASYNC", "PT", "N"]
+ignore = ["S101", "RUF001", "RUF002", "RUF003", "S311"]
+
+[tool.ruff.lint.isort]
+known-first-party = [
+    "feldblick",
+    "feldblick_protokoll",
+    "feldblick_analyse",
+    "analyse_simulator",
+    "dienst_attrappen",
+    "llm_simulator",
+]
+
+[tool.ruff.lint.per-file-ignores]
+"**/tests/**" = ["S105", "S106", "S107", "S108", "N802"]
+"app/src/feldblick/migrations/versions/*" = ["E501"]
+
+[tool.mypy]
+strict = true
+python_version = "3.12"
+plugins = ["pydantic.mypy"]
+mypy_path = [
+    "app/src",
+    "protokoll/src",
+    "analyse/src",
+    "tools/analyse-simulator/src",
+    "tools/dienst-attrappen/src",
+    "tools/llm-simulator/src",
+]
+explicit_package_bases = true
+warn_unreachable = true
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "session"
+asyncio_default_test_loop_scope = "session"
+testpaths = [
+    "app/tests",
+    "protokoll/tests",
+    "analyse/tests",
+    "tools/analyse-simulator/tests",
+    "tools/dienst-attrappen/tests",
+]
+addopts = "-q --strict-markers --import-mode=importlib"
+markers = ["db: benötigt PostgreSQL mit PostGIS und pgvector"]
+
+[tool.coverage.run]
+# SQLAlchemy führt Datenbankaufrufe in Greenlets aus. Ohne diese Angabe verliert die Messung die
+# Zeilen nach jedem await auf die Datenbank.
+concurrency = ["greenlet", "thread"]
+
+[[tool.mypy.overrides]]
+module = ["feldblick.migrations.*"]
+ignore_errors = true
+
+[[tool.mypy.overrides]]
+module = ["geoalchemy2.*", "pyproj.*"]
+ignore_missing_imports = true
+
+# Begründete Ausnahme im Analyse-Worker: torchvision und open_clip liefern keine
+# Typinformationen, transformers enthält Funktionen ohne Typangaben.
+[[tool.mypy.overrides]]
+module = ["torchvision.*", "open_clip.*"]
+ignore_missing_imports = true
+
+# vividRGB liefert keine Typinformationen. Der Adapter prüft Ein- und Ausgaben selbst.
+[[tool.mypy.overrides]]
+module = ["vividRGB.*", "vividRGB"]
+ignore_missing_imports = true
+
+[[tool.mypy.overrides]]
+module = ["feldblick_analyse.models.*"]
+disallow_untyped_calls = false

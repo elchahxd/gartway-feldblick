@@ -1,0 +1,37 @@
+# Startwerte der fachlichen Einstellungen. Sie werden beim ersten Start in die
+# Datenbank übernommen und danach in der Verwaltung gepflegt.
+instance_name: Feldblick
+accent_color: "#2a4d80"
+banner_text: null
+# Fassung des Hinweisbands für die englische Oberfläche, sonst erscheint dort banner_text.
+banner_text_en: null
+# Aufbewahrung in Tagen, 0 bedeutet unbegrenzt.
+retention:
+  photos_days: 0
+  logs_days: 90
+  sessions_days: 30
+  external_cache_days: 180
+  exports_days: 30
+# Schwellen der Prüfliste und Niveau der Vorhersagemengen.
+review:
+  max_set_size: 3
+  min_probability: 0.6
+  rank_probability: 0.9
+  random_sample_rate: 0.05
+  conformal_level: 0.9
+  four_eyes: false
+# Ökologische Beschreibung. Nicht belegte Sätze werden entfernt oder markiert.
+summary:
+  unsupported: entfernen
+  min_evidence: 2
+  token_budget: 24000
+# Rasterweite in Grad, auf die Koordinaten vor externen Abfragen verallgemeinert werden.
+query_grid_degrees: 0.05
+# Umkreis und Zeitraum des ortsbezogenen Vorwissens.
+prior_radius_km: 10
+prior_years: 25
+default_photo_license: CC-BY-4.0
+# Raster für die Verallgemeinerung sensibler Taxa in öffentlichen Ansichten.
+sensitive_grid_degrees: 0.1
+# Eigenes Monatsbudget der GPU in Euro. Ohne Wert gilt GPU_BUDGET_EUR_MONTH, Standard 30.
+gpu_budget_eur_month: null

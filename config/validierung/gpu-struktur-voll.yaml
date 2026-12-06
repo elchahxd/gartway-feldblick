@@ -1,0 +1,15 @@
+# yaml-language-server: $schema=../validierungslauf.schema.json
+#
+# Strukturanalyse in voller Qualität auf der GPU für das Messpaket. Sie rechnet alle Bilder des
+# Satzes mit drei Startwerten und Spiegelungen, so wie der Betrieb auf der GPU.
+name: gpu-struktur-voll
+version: 1
+reason: Volle Qualität auf allen Bildern des Satzes auf der GPU, für Laufzeit und Stabilität.
+seed: 20261201
+structure:
+  seeds: [1, 2, 3]
+  flips: true
+  quality: voll
+  clusters: 6
+  limit: 60
+  queue: GPU

@@ -1,0 +1,5027 @@
+{
+ "ablauf": "artbestimmung",
+ "ergebnisse": 2790,
+ "fehlgeschlagen": 0,
+ "modelle": [
+  "bioclip-2@2957b322090f9cb17ae72c71981c7218a28d81e0"
+ ],
+ "kennzahlen": {
+  "anzahl": {
+   "kalibrierteil": 1116,
+   "pruefteil": 1674
+  },
+  "nicht_unter_kandidaten": 7,
+  "temperatur": 0.6164,
+  "top1": 0.9205,
+  "top1_ki": {
+   "unten": 0.9066,
+   "oben": 0.9326
+  },
+  "top5": 0.9886,
+  "top5_ki": {
+   "unten": 0.9823,
+   "oben": 0.9927
+  },
+  "top1_je_art": 0.9125,
+  "top5_je_art": 0.9857,
+  "gattung": 0.9737,
+  "familie": 0.9857,
+  "ece_vorher": 0.0748,
+  "ece_vorher_ki": {
+   "unten": 0.0642,
+   "oben": 0.0872
+  },
+  "ece_nachher": 0.0261,
+  "ece_nachher_ki": {
+   "unten": 0.0212,
+   "oben": 0.0394
+  },
+  "zuverlaessigkeit_vorher": [
+   {
+    "von": 0.13333333333333333,
+    "bis": 0.2,
+    "anzahl": 2,
+    "trefferquote": 0.0,
+    "wahrscheinlichkeit": 0.13603650518098623,
+    "unten": 0.0,
+    "oben": 0.6576197724933468
+   },
+   {
+    "von": 0.2,
+    "bis": 0.26666666666666666,
+    "anzahl": 11,
+    "trefferquote": 0.2727272727272727,
+    "wahrscheinlichkeit": 0.2238741973070061,
+    "unten": 0.09746059290024894,
+    "oben": 0.5656453011761291
+   },
+   {
+    "von": 0.26666666666666666,
+    "bis": 0.3333333333333333,
+    "anzahl": 26,
+    "trefferquote": 0.2692307692307692,
+    "wahrscheinlichkeit": 0.2986665395596313,
+    "unten": 0.1370444832201838,
+    "oben": 0.46083040379176177
+   },
+   {
+    "von": 0.3333333333333333,
+    "bis": 0.4,
+    "anzahl": 26,
+    "trefferquote": 0.6923076923076923,
+    "wahrscheinlichkeit": 0.3697385909421789,
+    "unten": 0.5001174167780164,
+    "oben": 0.8349868440453624
+   },
+   {
+    "von": 0.4,
+    "bis": 0.4666666666666667,
+    "anzahl": 37,
+    "trefferquote": 0.5945945945945946,
+    "wahrscheinlichkeit": 0.4337314853011032,
+    "unten": 0.43485964730229365,
+    "oben": 0.7365348180798572
+   },
+   {
+    "von": 0.4666666666666667,
+    "bis": 0.5333333333333333,
+    "anzahl": 62,
+    "trefferquote": 0.6935483870967742,
+    "wahrscheinlichkeit": 0.5008143877412027,
+    "unten": 0.570327837946133,
+    "oben": 0.7941841341436584
+   },
+   {
+    "von": 0.5333333333333333,
+    "bis": 0.6,
+    "anzahl": 72,
+    "trefferquote": 0.7777777777777778,
+    "wahrscheinlichkeit": 0.5703439625251369,
+    "unten": 0.6690904506199482,
+    "oben": 0.858325564604242
+   },
+   {
+    "von": 0.6,
+    "bis": 0.6666666666666666,
+    "anzahl": 67,
+    "trefferquote": 0.8656716417910447,
+    "wahrscheinlichkeit": 0.6390925345505094,
+    "unten": 0.7639962773866297,
+    "oben": 0.9276890833570451
+   },
+   {
+    "von": 0.6666666666666666,
+    "bis": 0.7333333333333333,
+    "anzahl": 91,
+    "trefferquote": 0.8681318681318682,
+    "wahrscheinlichkeit": 0.7028307947466661,
+    "unten": 0.7835131821428026,
+    "oben": 0.9229289248546154
+   },
+   {
+    "von": 0.7333333333333333,
+    "bis": 0.8,
+    "anzahl": 89,
+    "trefferquote": 0.8651685393258427,
+    "wahrscheinlichkeit": 0.7693228081959128,
+    "unten": 0.7789609654865195,
+    "oben": 0.921157287992622
+   },
+   {
+    "von": 0.8,
+    "bis": 0.8666666666666667,
+    "anzahl": 112,
+    "trefferquote": 0.9553571428571429,
+    "wahrscheinlichkeit": 0.8363312221275174,
+    "unten": 0.8997310311335255,
+    "oben": 0.9807827420733651
+   },
+   {
+    "von": 0.8666666666666667,
+    "bis": 0.9333333333333333,
+    "anzahl": 200,
+    "trefferquote": 0.97,
+    "wahrscheinlichkeit": 0.9028518507095508,
+    "unten": 0.9361057075454807,
+    "oben": 0.9861796856598887
+   },
+   {
+    "von": 0.9333333333333333,
+    "bis": 1.0,
+    "anzahl": 879,
+    "trefferquote": 0.9977246871444824,
+    "wahrscheinlichkeit": 0.9784666693341498,
+    "unten": 0.9917421256981556,
+    "oben": 0.9993758052255137
+   }
+  ],
+  "zuverlaessigkeit_nachher": [
+   {
+    "von": 0.2,
+    "bis": 0.26666666666666666,
+    "anzahl": 3,
+    "trefferquote": 0.0,
+    "wahrscheinlichkeit": 0.22951670043427075,
+    "unten": 0.0,
+    "oben": 0.5614970317550454
+   },
+   {
+    "von": 0.26666666666666666,
+    "bis": 0.3333333333333333,
+    "anzahl": 4,
+    "trefferquote": 0.75,
+    "wahrscheinlichkeit": 0.3012021769503852,
+    "unten": 0.300641842582402,
+    "oben": 0.9544127391902995
+   },
+   {
+    "von": 0.3333333333333333,
+    "bis": 0.4,
+    "anzahl": 15,
+    "trefferquote": 0.06666666666666667,
+    "wahrscheinlichkeit": 0.37443288437582634,
+    "unten": 0.011866895493268581,
+    "oben": 0.2981652987378002
+   },
+   {
+    "von": 0.4,
+    "bis": 0.4666666666666667,
+    "anzahl": 11,
+    "trefferquote": 0.6363636363636364,
+    "wahrscheinlichkeit": 0.4382797863979004,
+    "unten": 0.35380117450784904,
+    "oben": 0.8483352890463243
+   },
+   {
+    "von": 0.4666666666666667,
+    "bis": 0.5333333333333333,
+    "anzahl": 38,
+    "trefferquote": 0.47368421052631576,
+    "wahrscheinlichkeit": 0.5017235116917916,
+    "unten": 0.32479023322526057,
+    "oben": 0.6274102861550331
+   },
+   {
+    "von": 0.5333333333333333,
+    "bis": 0.6,
+    "anzahl": 34,
+    "trefferquote": 0.5588235294117647,
+    "wahrscheinlichkeit": 0.5628144742191442,
+    "unten": 0.3945389925620307,
+    "oben": 0.7111651775375785
+   },
+   {
+    "von": 0.6,
+    "bis": 0.6666666666666666,
+    "anzahl": 49,
+    "trefferquote": 0.8163265306122449,
+    "wahrscheinlichkeit": 0.6302018872281592,
+    "unten": 0.6864239739710014,
+    "oben": 0.900236589379297
+   },
+   {
+    "von": 0.6666666666666666,
+    "bis": 0.7333333333333333,
+    "anzahl": 49,
+    "trefferquote": 0.7142857142857143,
+    "wahrscheinlichkeit": 0.6976406740822638,
+    "unten": 0.5759111649221991,
+    "oben": 0.821504055411874
+   },
+   {
+    "von": 0.7333333333333333,
+    "bis": 0.8,
+    "anzahl": 61,
+    "trefferquote": 0.9180327868852459,
+    "wahrscheinlichkeit": 0.7694313853781757,
+    "unten": 0.8220533819707465,
+    "oben": 0.9644804333931265
+   },
+   {
+    "von": 0.8,
+    "bis": 0.8666666666666667,
+    "anzahl": 73,
+    "trefferquote": 0.7671232876712328,
+    "wahrscheinlichkeit": 0.8327351966931863,
+    "unten": 0.6583273395609573,
+    "oben": 0.8492111767366658
+   },
+   {
+    "von": 0.8666666666666667,
+    "bis": 0.9333333333333333,
+    "anzahl": 118,
+    "trefferquote": 0.8559322033898306,
+    "wahrscheinlichkeit": 0.9023191877747252,
+    "unten": 0.7813559853085655,
+    "oben": 0.9080645191160998
+   },
+   {
+    "von": 0.9333333333333333,
+    "bis": 1.0,
+    "anzahl": 1219,
+    "trefferquote": 0.9885151763740772,
+    "wahrscheinlichkeit": 0.9917700952848211,
+    "unten": 0.9808145581504867,
+    "oben": 0.9931465317430453
+   }
+  ],
+  "brier": 0.1253,
+  "enthaltung": [
+   {
+    "abdeckung": 0.1,
+    "genauigkeit": 0.9940476190476191
+   },
+   {
+    "abdeckung": 0.2,
+    "genauigkeit": 0.9970149253731343
+   },
+   {
+    "abdeckung": 0.3,
+    "genauigkeit": 0.9980119284294234
+   },
+   {
+    "abdeckung": 0.4,
+    "genauigkeit": 0.9985074626865672
+   },
+   {
+    "abdeckung": 0.5,
+    "genauigkeit": 0.997610513739546
+   },
+   {
+    "abdeckung": 0.6,
+    "genauigkeit": 0.9960199004975124
+   },
+   {
+    "abdeckung": 0.7,
+    "genauigkeit": 0.9914675767918089
+   },
+   {
+    "abdeckung": 0.8,
+    "genauigkeit": 0.9768656716417911
+   },
+   {
+    "abdeckung": 0.9,
+    "genauigkeit": 0.9595222295952223
+   },
+   {
+    "abdeckung": 1.0,
+    "genauigkeit": 0.9205495818399044
+   }
+  ],
+  "mengen": {
+   "80": {
+    "niveau": 0.8,
+    "schwelle": 0.157477,
+    "abdeckung": 0.9205,
+    "abdeckung_ki": {
+     "unten": 0.9066,
+     "oben": 0.9326
+    },
+    "band": [
+     0.8,
+     0.8009
+    ],
+    "abdeckung_leer_erlaubt": 0.7933,
+    "abdeckung_leer_erlaubt_ki": {
+     "unten": 0.7733,
+     "oben": 0.812
+    },
+    "leere_mengen": 0.1846,
+    "mittlere_groesse": 1.0,
+    "median_groesse": 1.0,
+    "einzelmengen": 1.0,
+    "haeufige_arten": {
+     "anzahl": 890,
+     "abdeckung": 0.9348,
+     "ki": {
+      "unten": 0.9167,
+      "oben": 0.9493
+     }
+    },
+    "seltene_arten": {
+     "anzahl": 784,
+     "abdeckung": 0.9043,
+     "ki": {
+      "unten": 0.8817,
+      "oben": 0.923
+     }
+    }
+   },
+   "90": {
+    "niveau": 0.9,
+    "schwelle": 0.429094,
+    "abdeckung": 0.9205,
+    "abdeckung_ki": {
+     "unten": 0.9066,
+     "oben": 0.9326
+    },
+    "band": [
+     0.9,
+     0.9009
+    ],
+    "abdeckung_leer_erlaubt": 0.8937,
+    "abdeckung_leer_erlaubt_ki": {
+     "unten": 0.878,
+     "oben": 0.9075
+    },
+    "leere_mengen": 0.0568,
+    "mittlere_groesse": 1.0,
+    "median_groesse": 1.0,
+    "einzelmengen": 1.0,
+    "haeufige_arten": {
+     "anzahl": 890,
+     "abdeckung": 0.9348,
+     "ki": {
+      "unten": 0.9167,
+      "oben": 0.9493
+     }
+    },
+    "seltene_arten": {
+     "anzahl": 784,
+     "abdeckung": 0.9043,
+     "ki": {
+      "unten": 0.8817,
+      "oben": 0.923
+     }
+    }
+   },
+   "95": {
+    "niveau": 0.95,
+    "schwelle": 0.714697,
+    "abdeckung": 0.9367,
+    "abdeckung_ki": {
+     "unten": 0.924,
+     "oben": 0.9474
+    },
+    "band": [
+     0.95,
+     0.9509
+    ],
+    "abdeckung_leer_erlaubt": 0.9367,
+    "abdeckung_leer_erlaubt_ki": {
+     "unten": 0.924,
+     "oben": 0.9474
+    },
+    "leere_mengen": 0.0024,
+    "mittlere_groesse": 1.06,
+    "median_groesse": 1.0,
+    "einzelmengen": 0.9403,
+    "haeufige_arten": {
+     "anzahl": 890,
+     "abdeckung": 0.9528,
+     "ki": {
+      "unten": 0.9368,
+      "oben": 0.9649
+     }
+    },
+    "seltene_arten": {
+     "anzahl": 784,
+     "abdeckung": 0.9184,
+     "ki": {
+      "unten": 0.8971,
+      "oben": 0.9356
+     }
+    }
+   }
+  },
+  "mengen_verfahren": "lac",
+  "mengen_vergleich": {
+   "lac": {
+    "80": {
+     "niveau": 0.8,
+     "schwelle": 0.157477,
+     "abdeckung": 0.9205,
+     "abdeckung_ki": {
+      "unten": 0.9066,
+      "oben": 0.9326
+     },
+     "band": [
+      0.8,
+      0.8009
+     ],
+     "abdeckung_leer_erlaubt": 0.7933,
+     "abdeckung_leer_erlaubt_ki": {
+      "unten": 0.7733,
+      "oben": 0.812
+     },
+     "leere_mengen": 0.1846,
+     "mittlere_groesse": 1.0,
+     "median_groesse": 1.0,
+     "einzelmengen": 1.0,
+     "haeufige_arten": {
+      "anzahl": 890,
+      "abdeckung": 0.9348,
+      "ki": {
+       "unten": 0.9167,
+       "oben": 0.9493
+      }
+     },
+     "seltene_arten": {
+      "anzahl": 784,
+      "abdeckung": 0.9043,
+      "ki": {
+       "unten": 0.8817,
+       "oben": 0.923
+      }
+     }
+    },
+    "90": {
+     "niveau": 0.9,
+     "schwelle": 0.429094,
+     "abdeckung": 0.9205,
+     "abdeckung_ki": {
+      "unten": 0.9066,
+      "oben": 0.9326
+     },
+     "band": [
+      0.9,
+      0.9009
+     ],
+     "abdeckung_leer_erlaubt": 0.8937,
+     "abdeckung_leer_erlaubt_ki": {
+      "unten": 0.878,
+      "oben": 0.9075
+     },
+     "leere_mengen": 0.0568,
+     "mittlere_groesse": 1.0,
+     "median_groesse": 1.0,
+     "einzelmengen": 1.0,
+     "haeufige_arten": {
+      "anzahl": 890,
+      "abdeckung": 0.9348,
+      "ki": {
+       "unten": 0.9167,
+       "oben": 0.9493
+      }
+     },
+     "seltene_arten": {
+      "anzahl": 784,
+      "abdeckung": 0.9043,
+      "ki": {
+       "unten": 0.8817,
+       "oben": 0.923
+      }
+     }
+    },
+    "95": {
+     "niveau": 0.95,
+     "schwelle": 0.714697,
+     "abdeckung": 0.9367,
+     "abdeckung_ki": {
+      "unten": 0.924,
+      "oben": 0.9474
+     },
+     "band": [
+      0.95,
+      0.9509
+     ],
+     "abdeckung_leer_erlaubt": 0.9367,
+     "abdeckung_leer_erlaubt_ki": {
+      "unten": 0.924,
+      "oben": 0.9474
+     },
+     "leere_mengen": 0.0024,
+     "mittlere_groesse": 1.06,
+     "median_groesse": 1.0,
+     "einzelmengen": 0.9403,
+     "haeufige_arten": {
+      "anzahl": 890,
+      "abdeckung": 0.9528,
+      "ki": {
+       "unten": 0.9368,
+       "oben": 0.9649
+      }
+     },
+     "seltene_arten": {
+      "anzahl": 784,
+      "abdeckung": 0.9184,
+      "ki": {
+       "unten": 0.8971,
+       "oben": 0.9356
+      }
+     }
+    }
+   },
+   "aps": {
+    "80": {
+     "niveau": 0.8,
+     "schwelle": 0.999793,
+     "abdeckung": 0.991,
+     "abdeckung_ki": {
+      "unten": 0.9853,
+      "oben": 0.9946
+     },
+     "band": [
+      0.8,
+      0.8009
+     ],
+     "abdeckung_leer_erlaubt": 0.8041,
+     "abdeckung_leer_erlaubt_ki": {
+      "unten": 0.7844,
+      "oben": 0.8224
+     },
+     "leere_mengen": 0.1876,
+     "mittlere_groesse": 4.484,
+     "median_groesse": 2.0,
+     "einzelmengen": 0.3674,
+     "haeufige_arten": {
+      "anzahl": 890,
+      "abdeckung": 0.9933,
+      "ki": {
+       "unten": 0.9854,
+       "oben": 0.9969
+      }
+     },
+     "seltene_arten": {
+      "anzahl": 784,
+      "abdeckung": 0.9885,
+      "ki": {
+       "unten": 0.9783,
+       "oben": 0.9939
+      }
+     }
+    },
+    "90": {
+     "niveau": 0.9,
+     "schwelle": 0.999944,
+     "abdeckung": 0.994,
+     "abdeckung_ki": {
+      "unten": 0.989,
+      "oben": 0.9968
+     },
+     "band": [
+      0.9,
+      0.9009
+     ],
+     "abdeckung_leer_erlaubt": 0.9086,
+     "abdeckung_leer_erlaubt_ki": {
+      "unten": 0.8938,
+      "oben": 0.9215
+     },
+     "leere_mengen": 0.086,
+     "mittlere_groesse": 6.245,
+     "median_groesse": 4.0,
+     "einzelmengen": 0.2216,
+     "haeufige_arten": {
+      "anzahl": 890,
+      "abdeckung": 0.9933,
+      "ki": {
+       "unten": 0.9854,
+       "oben": 0.9969
+      }
+     },
+     "seltene_arten": {
+      "anzahl": 784,
+      "abdeckung": 0.9949,
+      "ki": {
+       "unten": 0.987,
+       "oben": 0.998
+      }
+     }
+    },
+    "95": {
+     "niveau": 0.95,
+     "schwelle": 0.999979,
+     "abdeckung": 0.994,
+     "abdeckung_ki": {
+      "unten": 0.989,
+      "oben": 0.9968
+     },
+     "band": [
+      0.95,
+      0.9509
+     ],
+     "abdeckung_leer_erlaubt": 0.9576,
+     "abdeckung_leer_erlaubt_ki": {
+      "unten": 0.9468,
+      "oben": 0.9662
+     },
+     "leere_mengen": 0.0364,
+     "mittlere_groesse": 7.998,
+     "median_groesse": 6.0,
+     "einzelmengen": 0.101,
+     "haeufige_arten": {
+      "anzahl": 890,
+      "abdeckung": 0.9933,
+      "ki": {
+       "unten": 0.9854,
+       "oben": 0.9969
+      }
+     },
+     "seltene_arten": {
+      "anzahl": 784,
+      "abdeckung": 0.9949,
+      "ki": {
+       "unten": 0.987,
+       "oben": 0.998
+      }
+     }
+    }
+   },
+   "aps_zufall": {
+    "80": {
+     "niveau": 0.8,
+     "schwelle": 0.817342,
+     "abdeckung": 0.9462,
+     "abdeckung_ki": {
+      "unten": 0.9344,
+      "oben": 0.9561
+     },
+     "band": [
+      0.8,
+      0.8009
+     ],
+     "abdeckung_leer_erlaubt": 0.8118,
+     "abdeckung_leer_erlaubt_ki": {
+      "unten": 0.7924,
+      "oben": 0.8298
+     },
+     "leere_mengen": 0.1368,
+     "mittlere_groesse": 1.15,
+     "median_groesse": 1.0,
+     "einzelmengen": 0.8984,
+     "haeufige_arten": {
+      "anzahl": 890,
+      "abdeckung": 0.9562,
+      "ki": {
+       "unten": 0.9407,
+       "oben": 0.9678
+      }
+     },
+     "seltene_arten": {
+      "anzahl": 784,
+      "abdeckung": 0.9349,
+      "ki": {
+       "unten": 0.9155,
+       "oben": 0.9502
+      }
+     }
+    },
+    "90": {
+     "niveau": 0.9,
+     "schwelle": 0.90246,
+     "abdeckung": 0.9588,
+     "abdeckung_ki": {
+      "unten": 0.9482,
+      "oben": 0.9673
+     },
+     "band": [
+      0.9,
+      0.9009
+     ],
+     "abdeckung_leer_erlaubt": 0.8883,
+     "abdeckung_leer_erlaubt_ki": {
+      "unten": 0.8723,
+      "oben": 0.9025
+     },
+     "leere_mengen": 0.0711,
+     "mittlere_groesse": 1.28,
+     "median_groesse": 1.0,
+     "einzelmengen": 0.8321,
+     "haeufige_arten": {
+      "anzahl": 890,
+      "abdeckung": 0.9697,
+      "ki": {
+       "unten": 0.9562,
+       "oben": 0.9791
+      }
+     },
+     "seltene_arten": {
+      "anzahl": 784,
+      "abdeckung": 0.9464,
+      "ki": {
+       "unten": 0.9284,
+       "oben": 0.9601
+      }
+     }
+    },
+    "95": {
+     "niveau": 0.95,
+     "schwelle": 0.967178,
+     "abdeckung": 0.9791,
+     "abdeckung_ki": {
+      "unten": 0.9711,
+      "oben": 0.9849
+     },
+     "band": [
+      0.95,
+      0.9509
+     ],
+     "abdeckung_leer_erlaubt": 0.9606,
+     "abdeckung_leer_erlaubt_ki": {
+      "unten": 0.9501,
+      "oben": 0.9689
+     },
+     "leere_mengen": 0.0185,
+     "mittlere_groesse": 1.582,
+     "median_groesse": 1.0,
+     "einzelmengen": 0.7282,
+     "haeufige_arten": {
+      "anzahl": 890,
+      "abdeckung": 0.982,
+      "ki": {
+       "unten": 0.971,
+       "oben": 0.9889
+      }
+     },
+     "seltene_arten": {
+      "anzahl": 784,
+      "abdeckung": 0.9758,
+      "ki": {
+       "unten": 0.9625,
+       "oben": 0.9844
+      }
+     }
+    }
+   },
+   "raps": {
+    "80": {
+     "niveau": 0.8,
+     "schwelle": 0.832369,
+     "abdeckung": 0.9301,
+     "abdeckung_ki": {
+      "unten": 0.9169,
+      "oben": 0.9414
+     },
+     "band": [
+      0.8,
+      0.80126
+     ],
+     "abdeckung_leer_erlaubt": 0.8118,
+     "abdeckung_leer_erlaubt_ki": {
+      "unten": 0.7924,
+      "oben": 0.8298
+     },
+     "leere_mengen": 0.1207,
+     "mittlere_groesse": 1.039,
+     "median_groesse": 1.0,
+     "einzelmengen": 0.9612,
+     "haeufige_arten": {
+      "anzahl": 890,
+      "abdeckung": 0.9427,
+      "ki": {
+       "unten": 0.9254,
+       "oben": 0.9561
+      }
+     },
+     "seltene_arten": {
+      "anzahl": 784,
+      "abdeckung": 0.9158,
+      "ki": {
+       "unten": 0.8943,
+       "oben": 0.9333
+      }
+     }
+    },
+    "90": {
+     "niveau": 0.9,
+     "schwelle": 0.948375,
+     "abdeckung": 0.9385,
+     "abdeckung_ki": {
+      "unten": 0.9259,
+      "oben": 0.949
+     },
+     "band": [
+      0.9,
+      0.90126
+     ],
+     "abdeckung_leer_erlaubt": 0.902,
+     "abdeckung_leer_erlaubt_ki": {
+      "unten": 0.8869,
+      "oben": 0.9154
+     },
+     "leere_mengen": 0.0364,
+     "mittlere_groesse": 1.07,
+     "median_groesse": 1.0,
+     "einzelmengen": 0.9307,
+     "haeufige_arten": {
+      "anzahl": 890,
+      "abdeckung": 0.9494,
+      "ki": {
+       "unten": 0.933,
+       "oben": 0.962
+      }
+     },
+     "seltene_arten": {
+      "anzahl": 784,
+      "abdeckung": 0.926,
+      "ki": {
+       "unten": 0.9055,
+       "oben": 0.9423
+      }
+     }
+    },
+    "95": {
+     "niveau": 0.95,
+     "schwelle": 0.9962,
+     "abdeckung": 0.9421,
+     "abdeckung_ki": {
+      "unten": 0.9298,
+      "oben": 0.9523
+     },
+     "band": [
+      0.95,
+      0.95126
+     ],
+     "abdeckung_leer_erlaubt": 0.9409,
+     "abdeckung_leer_erlaubt_ki": {
+      "unten": 0.9285,
+      "oben": 0.9512
+     },
+     "leere_mengen": 0.0012,
+     "mittlere_groesse": 1.092,
+     "median_groesse": 1.0,
+     "einzelmengen": 0.9116,
+     "haeufige_arten": {
+      "anzahl": 890,
+      "abdeckung": 0.9539,
+      "ki": {
+       "unten": 0.9381,
+       "oben": 0.9659
+      }
+     },
+     "seltene_arten": {
+      "anzahl": 784,
+      "abdeckung": 0.9286,
+      "ki": {
+       "unten": 0.9084,
+       "oben": 0.9446
+      }
+     }
+    }
+   }
+  },
+  "mengen_raps": {
+   "gewicht": 0.2,
+   "ab_rang": 1,
+   "abstimmteil": 325,
+   "kalibrierteil": 791
+  },
+  "verwechslungen": [
+   {
+    "richtig": "Alnus glutinosa",
+    "vorhergesagt": "Alnus glutinosa x incana",
+    "anzahl": 6
+   },
+   {
+    "richtig": "Symphytum officinale",
+    "vorhergesagt": "Symphytum uplandicum",
+    "anzahl": 4
+   },
+   {
+    "richtig": "Ficaria verna",
+    "vorhergesagt": "Ranunculus ficaria",
+    "anzahl": 3
+   },
+   {
+    "richtig": "Pinus sylvestris",
+    "vorhergesagt": "Pinus nigra",
+    "anzahl": 3
+   },
+   {
+    "richtig": "Symphytum officinale",
+    "vorhergesagt": "Symphytum bohemicum",
+    "anzahl": 3
+   },
+   {
+    "richtig": "Agrimonia eupatoria",
+    "vorhergesagt": "Agrimonia procera",
+    "anzahl": 2
+   },
+   {
+    "richtig": "Angelica sylvestris",
+    "vorhergesagt": "Angelica spec",
+    "anzahl": 2
+   },
+   {
+    "richtig": "Betula pendula",
+    "vorhergesagt": "Betula populifolia",
+    "anzahl": 2
+   },
+   {
+    "richtig": "Erigeron annuus",
+    "vorhergesagt": "Erigeron strigosus",
+    "anzahl": 2
+   },
+   {
+    "richtig": "Fragaria vesca",
+    "vorhergesagt": "Fragaria moschata x vesca",
+    "anzahl": 2
+   }
+  ],
+  "je_art": [
+   {
+    "taxon_key": 3189863,
+    "name": "Acer campestre",
+    "anzahl": 12,
+    "top1": 1.0,
+    "top5": 1.0,
+    "verwechselt_mit": null,
+    "verwechselt_anzahl": 0
+   },
+   {
+    "taxon_key": 3189846,
+    "name": "Acer platanoides",
+    "anzahl": 12,
+    "top1": 0.9167,
+    "top5": 1.0,
+    "verwechselt_mit": "Acer campestre",
+    "verwechselt_anzahl": 1
+   },
+   {
+    "taxon_key": 3189870,
+    "name": "Acer pseudoplatanus",
+    "anzahl": 12,
+    "top1": 0.9167,
+    "top5": 1.0,
+    "verwechselt_mit": "Aesculus flava",
+    "verwechselt_anzahl": 1
+   },
+   {
+    "taxon_key": 3120060,
+    "name": "Achillea millefolium",
+    "anzahl": 12,
+    "top1": 0.75,
+    "top5": 0.9167,
+    "verwechselt_mit": "Lathyrus hirsutus",
+    "verwechselt_anzahl": 1
+   },
+   {
+    "taxon_key": 3034620,
+    "name": "Aegopodium podagraria",
+    "anzahl": 12,
+    "top1": 1.0,
+    "top5": 1.0,
+    "verwechselt_mit": null,
+    "verwechselt_anzahl": 0
+   },
+   {
+    "taxon_key": 3001956,
+    "name": "Agrimonia eupatoria",
+    "anzahl": 12,
+    "top1": 0.8333,
+    "top5": 1.0,
+    "verwechselt_mit": "Agrimonia procera",
+    "verwechselt_anzahl": 2
+   },
+   {
+    "taxon_key": 2706490,
+    "name": "Agrostis capillaris",
+    "anzahl": 2,
+    "top1": 0.5,
+    "top5": 1.0,
+    "verwechselt_mit": "Lolium arundinaceum",
+    "verwechselt_anzahl": 1
+   },
+   {
+    "taxon_key": 2927078,
+    "name": "Ajuga reptans",
+    "anzahl": 12,
+    "top1": 1.0,
+    "top5": 1.0,
+    "verwechselt_mit": null,
+    "verwechselt_anzahl": 0
+   },
+   {
+    "taxon_key": 5376075,
+    "name": "Alliaria petiolata",
+    "anzahl": 12,
+    "top1": 1.0,
+    "top5": 1.0,
+    "verwechselt_mit": null,
+    "verwechselt_anzahl": 0
+   },
+   {
+    "taxon_key": 2857601,
+    "name": "Allium ursinum",
+    "anzahl": 12,
+    "top1": 1.0,
+    "top5": 1.0,
+    "verwechselt_mit": null,
+    "verwechselt_anzahl": 0
+   },
+   {
+    "taxon_key": 2876213,
+    "name": "Alnus glutinosa",
+    "anzahl": 12,
+    "top1": 0.5,
+    "top5": 1.0,
+    "verwechselt_mit": "Alnus glutinosa x incana",
+    "verwechselt_anzahl": 6
+   },
+   {
+    "taxon_key": 3033263,
+    "name": "Anemone nemorosa",
+    "anzahl": 12,
+    "top1": 1.0,
+    "top5": 1.0,
+    "verwechselt_mit": null,
+    "verwechselt_anzahl": 0
+   },
+   {
+    "taxon_key": 5371818,
+    "name": "Angelica sylvestris",
+    "anzahl": 8,
+    "top1": 0.75,
+    "top5": 1.0,
+    "verwechselt_mit": "Angelica spec",
+    "verwechselt_anzahl": 2
+   },
+   {
+    "taxon_key": 5371742,
+    "name": "Anthriscus sylvestris",
+    "anzahl": 12,
+    "top1": 0.9167,
+    "top5": 1.0,
+    "verwechselt_mit": "Chaerophyllum aureum",
+    "verwechselt_anzahl": 1
+   },
+   {
+    "taxon_key": 5367246,
+    "name": "Argentina anserina",
+    "anzahl": 12,
+    "top1": 1.0,
+    "top5": 1.0,
+    "verwechselt_mit": null,
+    "verwechselt_anzahl": 0
+   },
+   {
+    "taxon_key": 2704505,
+    "name": "Arrhenatherum elatius",
+    "anzahl": 5,
+    "top1": 1.0,
+    "top5": 1.0,
+    "verwechselt_mit": null,
+    "verwechselt_anzahl": 0
+   },
+   {
+    "taxon_key": 3120946,
+    "name": "Artemisia vulgaris",
+    "anzahl": 12,
+    "top1": 0.8333,
+    "top5": 1.0,
+    "verwechselt_mit": "Artemisia absinthium",
+    "verwechselt_anzahl": 1
+   },
+   {
+    "taxon_key": 3117424,
+    "name": "Bellis perennis",
+    "anzahl": 12,
+    "top1": 0.8333,
+    "top5": 1.0,
+    "verwechselt_mit": "Bellis sylvestris",
+    "verwechselt_anzahl": 1
+   },
+   {
+    "taxon_key": 5331916,
+    "name": "Betula pendula",
+    "anzahl": 12,
+    "top1": 0.75,
+    "top5": 1.0,
+    "verwechselt_mit": "Betula populifolia",
+    "verwechselt_anzahl": 2
+   },
+   {
+    "taxon_key": 2926110,
+    "name": "Borago officinalis",
+    "anzahl": 5,
+    "top1": 1.0,
+    "top5": 1.0,
+    "verwechselt_mit": null,
+    "verwechselt_anzahl": 0
+   },
+   {
+    "taxon_key": 2882482,
+    "name": "Calluna vulgaris",
+    "anzahl": 12,
+    "top1": 1.0,
+    "top5": 1.0,
+    "verwechselt_mit": null,
+    "verwechselt_anzahl": 0
+   },
+   {
+    "taxon_key": 5371685,
+    "name": "Caltha palustris",
+    "anzahl": 12,
+    "top1": 1.0,
+    "top5": 1.0,
+    "verwechselt_mit": null,
+    "verwechselt_anzahl": 0
+   },
+   {
+    "taxon_key": 5410907,
+    "name": "Campanula rotundifolia",
+    "anzahl": 9,
+    "top1": 0.8889,
+    "top5": 1.0,
+    "verwechselt_mit": "Campanula rapunculus",
+    "verwechselt_anzahl": 1
+   },
+   {
+    "taxon_key": 5375388,
+    "name": "Capsella bursa-pastoris",
+    "anzahl": 12,
+    "top1": 0.9167,
+    "top5": 0.9167,
+    "verwechselt_mit": "Papaver dubium",
+    "verwechselt_anzahl": 1
+   },
+   {
+    "taxon_key": 7972010,
+    "name": "Cardamine pratensis",
+    "anzahl": 12,
+    "top1": 1.0,
+    "top5": 1.0,
+    "verwechselt_mit": null,
+    "verwechselt_anzahl": 0
+   },
+   {
+    "taxon_key": 2875818,
+    "name": "Carpinus betulus",
+    "anzahl": 12,
+    "top1": 1.0,
+    "top5": 1.0,
+    "verwechselt_mit": null,
+    "verwechselt_anzahl": 0
+   },
+   {
+    "taxon_key": 3128547,
+    "name": "Centaurea jacea",
+    "anzahl": 12,
+    "top1": 0.9167,
+    "top5": 0.9167,
+    "verwechselt_mit": "Erysimum hieraciifolium",
+    "verwechselt_anzahl": 1
+   },
+   {
+    "taxon_key": 2795952,
+    "name": "Cephalanthera damasonium",
+    "anzahl": 12,
+    "top1": 1.0,
+    "top5": 1.0,
+    "verwechselt_mit": null,
+    "verwechselt_anzahl": 0
+   },
+   {
+    "taxon_key": 5334186,
+    "name": "Chelidonium majus",
+    "anzahl": 12,
+    "top1": 1.0,
+    "top5": 1.0,
+    "verwechselt_mit": null,
+    "verwechselt_anzahl": 0
+   },
+   {
+    "taxon_key": 5392252,
+    "name": "Cichorium intybus",
+    "anzahl": 12,
+    "top1": 0.9167,
+    "top5": 1.0,
+    "verwechselt_mit": "Picris hieracioides",
+    "verwechselt_anzahl": 1
+   },
+   {
+    "taxon_key": 3113414,
+    "name": "Cirsium arvense",
+    "anzahl": 12,
+    "top1": 0.9167,
+    "top5": 0.9167,
+    "verwechselt_mit": "Carduus acanthoides",
+    "verwechselt_anzahl": 1
+   },
+   {
+    "taxon_key": 3113650,
+    "name": "Cirsium oleraceum",
+    "anzahl": 12,
+    "top1": 1.0,
+    "top5": 1.0,
+    "verwechselt_mit": null,
+    "verwechselt_anzahl": 0
+   },
+   {
+    "taxon_key": 3113239,
+    "name": "Cirsium palustre",
+    "anzahl": 10,
+    "top1": 0.9,
+    "top5": 1.0,
+    "verwechselt_mit": "Cirsium palustre x rivulare",
+    "verwechselt_anzahl": 1
+   },
+   {
+    "taxon_key": 3112801,
+    "name": "Cirsium vulgare",
+    "anzahl": 12,
+    "top1": 1.0,
+    "top5": 1.0,
+    "verwechselt_mit": null,
+    "verwechselt_anzahl": 0
+   },
+   {
+    "taxon_key": 3033558,
+    "name": "Clematis vitalba",
+    "anzahl": 12,
+    "top1": 1.0,
+    "top5": 1.0,
+    "verwechselt_mit": null,
+    "verwechselt_anzahl": 0
+   },
+   {
+    "taxon_key": 7459480,
+    "name": "Convallaria majalis",
+    "anzahl": 12,
+    "top1": 1.0,
+    "top5": 1.0,
+    "verwechselt_mit": null,
+    "verwechselt_anzahl": 0
+   },
+   {
+    "taxon_key": 2928390,
+    "name": "Convolvulus arvensis",
+    "anzahl": 12,
+    "top1": 1.0,
+    "top5": 1.0,
+    "verwechselt_mit": null,
+    "verwechselt_anzahl": 0
+   },
+   {
+    "taxon_key": 3082263,
+    "name": "Cornus mas",
+    "anzahl": 12,
+    "top1": 0.75,
+    "top5": 0.9167,
+    "verwechselt_mit": "Kerria japonica",
+    "verwechselt_anzahl": 1
+   },
+   {
+    "taxon_key": 3082234,
+    "name": "Cornus sanguinea",
+    "anzahl": 12,
+    "top1": 0.9167,
+    "top5": 1.0,
+    "verwechselt_mit": "Cornus suecica",
+    "verwechselt_anzahl": 1
+   },
+   {
+    "taxon_key": 2875979,
+    "name": "Corylus avellana",
+    "anzahl": 12,
+    "top1": 0.9167,
+    "top5": 1.0,
+    "verwechselt_mit": "Corylus maxima",
+    "verwechselt_anzahl": 1
+   },
+   {
+    "taxon_key": 9220780,
+    "name": "Crataegus monogyna",
+    "anzahl": 8,
+    "top1": 0.875,
+    "top5": 1.0,
+    "verwechselt_mit": "Crataegus monogyna x rhipidophylla",
+    "verwechselt_anzahl": 1
+   },
+   {
+    "taxon_key": 2705308,
+    "name": "Dactylis glomerata",
+    "anzahl": 12,
+    "top1": 0.9167,
+    "top5": 1.0,
+    "verwechselt_mit": "Molinia caerulea",
+    "verwechselt_anzahl": 1
+   },
+   {
+    "taxon_key": 3034742,
+    "name": "Daucus carota",
+    "anzahl": 12,
+    "top1": 1.0,
+    "top5": 1.0,
+    "verwechselt_mit": null,
+    "verwechselt_anzahl": 0
+   },
+   {
+    "taxon_key": 8059811,
+    "name": "Deschampsia cespitosa",
+    "anzahl": 2,
+    "top1": 0.5,
+    "top5": 0.5,
+    "verwechselt_mit": "Avenella flexuosa",
+    "verwechselt_anzahl": 1
+   },
+   {
+    "taxon_key": 8435025,
+    "name": "Dipsacus fullonum",
+    "anzahl": 12,
+    "top1": 1.0,
+    "top5": 1.0,
+    "verwechselt_mit": null,
+    "verwechselt_anzahl": 0
+   },
+   {
+    "taxon_key": 2925892,
+    "name": "Echium vulgare",
+    "anzahl": 12,
+    "top1": 0.9167,
+    "top5": 1.0,
+    "verwechselt_mit": "Anchusa officinalis",
+    "verwechselt_anzahl": 1
+   },
+   {
+    "taxon_key": 3189172,
+    "name": "Epilobium hirsutum",
+    "anzahl": 12,
+    "top1": 1.0,
+    "top5": 1.0,
+    "verwechselt_mit": null,
+    "verwechselt_anzahl": 0
+   },
+   {
+    "taxon_key": 8998684,
+    "name": "Epipactis helleborine",
+    "anzahl": 12,
+    "top1": 0.6667,
+    "top5": 1.0,
+    "verwechselt_mit": "Cypripedium calceolus",
+    "verwechselt_anzahl": 1
+   },
+   {
+    "taxon_key": 7924597,
+    "name": "Equisetum arvense",
+    "anzahl": 12,
+    "top1": 0.9167,
+    "top5": 1.0,
+    "verwechselt_mit": "Equisetum telmateia",
+    "verwechselt_anzahl": 1
+   },
+   {
+    "taxon_key": 3033227,
+    "name": "Eranthis hyemalis",
+    "anzahl": 12,
+    "top1": 1.0,
+    "top5": 1.0,
+    "verwechselt_mit": null,
+    "verwechselt_anzahl": 0
+   },
+   {
+    "taxon_key": 3117449,
+    "name": "Erigeron annuus",
+    "anzahl": 12,
+    "top1": 0.75,
+    "top5": 1.0,
+    "verwechselt_mit": "Erigeron strigosus",
+    "verwechselt_anzahl": 2
+   },
+   {
+    "taxon_key": 3169131,
+    "name": "Euonymus europaeus",
+    "anzahl": 12,
+    "top1": 0.8333,
+    "top5": 0.8333,
+    "verwechselt_mit": "Forsythia suspensa",
+    "verwechselt_anzahl": 1
+   },
+   {
+    "taxon_key": 5402943,
+    "name": "Eupatorium cannabinum",
+    "anzahl": 12,
+    "top1": 1.0,
+    "top5": 1.0,
+    "verwechselt_mit": null,
+    "verwechselt_anzahl": 0
+   },
+   {
+    "taxon_key": 3070106,
+    "name": "Euphorbia cyparissias",
+    "anzahl": 12,
+    "top1": 0.9167,
+    "top5": 1.0,
+    "verwechselt_mit": "Euphorbia cyparissias x esula",
+    "verwechselt_anzahl": 1
+   },
+   {
+    "taxon_key": 2882316,
+    "name": "Fagus sylvatica",
+    "anzahl": 12,
+    "top1": 1.0,
+    "top5": 1.0,
+    "verwechselt_mit": null,
+    "verwechselt_anzahl": 0
+   },
+   {
+    "taxon_key": 9094061,
+    "name": "Ficaria verna",
+    "anzahl": 12,
+    "top1": 0.75,
+    "top5": 1.0,
+    "verwechselt_mit": "Ranunculus ficaria",
+    "verwechselt_anzahl": 3
+   },
+   {
+    "taxon_key": 2987999,
+    "name": "Filipendula ulmaria",
+    "anzahl": 12,
+    "top1": 0.9167,
+    "top5": 0.9167,
+    "verwechselt_mit": "Carex cespitosa",
+    "verwechselt_anzahl": 1
+   },
+   {
+    "taxon_key": 3029817,
+    "name": "Fragaria vesca",
+    "anzahl": 11,
+    "top1": 0.8182,
+    "top5": 1.0,
+    "verwechselt_mit": "Fragaria moschata x vesca",
+    "verwechselt_anzahl": 2
+   },
+   {
+    "taxon_key": 3172358,
+    "name": "Fraxinus excelsior",
+    "anzahl": 12,
+    "top1": 0.6667,
+    "top5": 0.9167,
+    "verwechselt_mit": "Fraxinus pennsylvanica",
+    "verwechselt_anzahl": 2
+   },
+   {
+    "taxon_key": 2913931,
+    "name": "Galium album",
+    "anzahl": 7,
+    "top1": 0.8571,
+    "top5": 1.0,
+    "verwechselt_mit": "Galium mollugo",
+    "verwechselt_anzahl": 1
+   },
+   {
+    "taxon_key": 2913548,
+    "name": "Galium aparine",
+    "anzahl": 12,
+    "top1": 0.9167,
+    "top5": 1.0,
+    "verwechselt_mit": "Galium verrucosum",
+    "verwechselt_anzahl": 1
+   },
+   {
+    "taxon_key": 2914642,
+    "name": "Galium odoratum",
+    "anzahl": 12,
+    "top1": 1.0,
+    "top5": 1.0,
+    "verwechselt_mit": null,
+    "verwechselt_anzahl": 0
+   },
+   {
+    "taxon_key": 9063248,
+    "name": "Galium verum",
+    "anzahl": 12,
+    "top1": 1.0,
+    "top5": 1.0,
+    "verwechselt_mit": null,
+    "verwechselt_anzahl": 0
+   },
+   {
+    "taxon_key": 2890668,
+    "name": "Geranium robertianum",
+    "anzahl": 12,
+    "top1": 1.0,
+    "top5": 1.0,
+    "verwechselt_mit": null,
+    "verwechselt_anzahl": 0
+   },
+   {
+    "taxon_key": 5369701,
+    "name": "Geum rivale",
+    "anzahl": 12,
+    "top1": 1.0,
+    "top5": 1.0,
+    "verwechselt_mit": null,
+    "verwechselt_anzahl": 0
+   },
+   {
+    "taxon_key": 5369652,
+    "name": "Geum urbanum",
+    "anzahl": 12,
+    "top1": 0.9167,
+    "top5": 1.0,
+    "verwechselt_mit": "Geum rivale x urbanum",
+    "verwechselt_anzahl": 1
+   },
+   {
+    "taxon_key": 2926557,
+    "name": "Glechoma hederacea",
+    "anzahl": 12,
+    "top1": 1.0,
+    "top5": 1.0,
+    "verwechselt_mit": null,
+    "verwechselt_anzahl": 0
+   },
+   {
+    "taxon_key": 8351737,
+    "name": "Hedera helix",
+    "anzahl": 12,
+    "top1": 1.0,
+    "top5": 1.0,
+    "verwechselt_mit": null,
+    "verwechselt_anzahl": 0
+   },
+   {
+    "taxon_key": 3034830,
+    "name": "Heracleum sphondylium",
+    "anzahl": 12,
+    "top1": 1.0,
+    "top5": 1.0,
+    "verwechselt_mit": null,
+    "verwechselt_anzahl": 0
+   },
+   {
+    "taxon_key": 2706164,
+    "name": "Holcus lanatus",
+    "anzahl": 12,
+    "top1": 0.75,
+    "top5": 0.9167,
+    "verwechselt_mit": "Bromus hordeaceus",
+    "verwechselt_anzahl": 1
+   },
+   {
+    "taxon_key": 2984535,
+    "name": "Humulus lupulus",
+    "anzahl": 12,
+    "top1": 0.75,
+    "top5": 0.8333,
+    "verwechselt_mit": "Viola reichenbachiana x riviniana",
+    "verwechselt_anzahl": 1
+   },
+   {
+    "taxon_key": 3189486,
+    "name": "Hypericum perforatum",
+    "anzahl": 12,
+    "top1": 0.8333,
+    "top5": 1.0,
+    "verwechselt_mit": "Hypericum tetrapterum",
+    "verwechselt_anzahl": 1
+   },
+   {
+    "taxon_key": 5414222,
+    "name": "Ilex aquifolium",
+    "anzahl": 12,
+    "top1": 1.0,
+    "top5": 1.0,
+    "verwechselt_mit": null,
+    "verwechselt_anzahl": 0
+   },
+   {
+    "taxon_key": 2891770,
+    "name": "Impatiens glandulifera",
+    "anzahl": 12,
+    "top1": 1.0,
+    "top5": 1.0,
+    "verwechselt_mit": null,
+    "verwechselt_anzahl": 0
+   },
+   {
+    "taxon_key": 2891782,
+    "name": "Impatiens parviflora",
+    "anzahl": 12,
+    "top1": 1.0,
+    "top5": 1.0,
+    "verwechselt_mit": null,
+    "verwechselt_anzahl": 0
+   },
+   {
+    "taxon_key": 5298231,
+    "name": "Iris pseudacorus",
+    "anzahl": 12,
+    "top1": 1.0,
+    "top5": 1.0,
+    "verwechselt_mit": null,
+    "verwechselt_anzahl": 0
+   },
+   {
+    "taxon_key": 2701311,
+    "name": "Juncus effusus",
+    "anzahl": 5,
+    "top1": 0.8,
+    "top5": 1.0,
+    "verwechselt_mit": "Juncus conglomeratus",
+    "verwechselt_anzahl": 1
+   },
+   {
+    "taxon_key": 2888808,
+    "name": "Knautia arvensis",
+    "anzahl": 12,
+    "top1": 0.8333,
+    "top5": 1.0,
+    "verwechselt_mit": "Knautia drymeia",
+    "verwechselt_anzahl": 2
+   },
+   {
+    "taxon_key": 2926683,
+    "name": "Lamium album",
+    "anzahl": 12,
+    "top1": 0.9167,
+    "top5": 1.0,
+    "verwechselt_mit": "Lamium album x maculatum",
+    "verwechselt_anzahl": 1
+   },
+   {
+    "taxon_key": 2927324,
+    "name": "Lamium galeobdolon",
+    "anzahl": 12,
+    "top1": 1.0,
+    "top5": 1.0,
+    "verwechselt_mit": null,
+    "verwechselt_anzahl": 0
+   },
+   {
+    "taxon_key": 2926682,
+    "name": "Lamium purpureum",
+    "anzahl": 12,
+    "top1": 1.0,
+    "top5": 1.0,
+    "verwechselt_mit": null,
+    "verwechselt_anzahl": 0
+   },
+   {
+    "taxon_key": 3134857,
+    "name": "Lapsana communis",
+    "anzahl": 12,
+    "top1": 1.0,
+    "top5": 1.0,
+    "verwechselt_mit": null,
+    "verwechselt_anzahl": 0
+   },
+   {
+    "taxon_key": 5356701,
+    "name": "Lathyrus pratensis",
+    "anzahl": 12,
+    "top1": 0.9167,
+    "top5": 1.0,
+    "verwechselt_mit": "Lathyrus linifolius",
+    "verwechselt_anzahl": 1
+   },
+   {
+    "taxon_key": 3172300,
+    "name": "Ligustrum vulgare",
+    "anzahl": 10,
+    "top1": 0.9,
+    "top5": 0.9,
+    "verwechselt_mit": "Hedera helix",
+    "verwechselt_anzahl": 1
+   },
+   {
+    "taxon_key": 5415020,
+    "name": "Linaria vulgaris",
+    "anzahl": 12,
+    "top1": 0.9167,
+    "top5": 1.0,
+    "verwechselt_mit": "Hordeum jubatum",
+    "verwechselt_anzahl": 1
+   },
+   {
+    "taxon_key": 5334259,
+    "name": "Lonicera xylosteum",
+    "anzahl": 11,
+    "top1": 1.0,
+    "top5": 1.0,
+    "verwechselt_mit": null,
+    "verwechselt_anzahl": 0
+   },
+   {
+    "taxon_key": 5357013,
+    "name": "Lotus corniculatus",
+    "anzahl": 12,
+    "top1": 0.8333,
+    "top5": 1.0,
+    "verwechselt_mit": "Lotus pedunculatus",
+    "verwechselt_anzahl": 1
+   },
+   {
+    "taxon_key": 5341478,
+    "name": "Lycopus europaeus",
+    "anzahl": 12,
+    "top1": 1.0,
+    "top5": 1.0,
+    "verwechselt_mit": null,
+    "verwechselt_anzahl": 0
+   },
+   {
+    "taxon_key": 3169386,
+    "name": "Lysimachia vulgaris",
+    "anzahl": 12,
+    "top1": 1.0,
+    "top5": 1.0,
+    "verwechselt_mit": null,
+    "verwechselt_anzahl": 0
+   },
+   {
+    "taxon_key": 3188736,
+    "name": "Lythrum salicaria",
+    "anzahl": 12,
+    "top1": 1.0,
+    "top5": 1.0,
+    "verwechselt_mit": null,
+    "verwechselt_anzahl": 0
+   },
+   {
+    "taxon_key": 2965201,
+    "name": "Medicago lupulina",
+    "anzahl": 12,
+    "top1": 0.9167,
+    "top5": 1.0,
+    "verwechselt_mit": "Medicago minima",
+    "verwechselt_anzahl": 1
+   },
+   {
+    "taxon_key": 3063016,
+    "name": "Mercurialis perennis",
+    "anzahl": 12,
+    "top1": 1.0,
+    "top5": 1.0,
+    "verwechselt_mit": null,
+    "verwechselt_anzahl": 0
+   },
+   {
+    "taxon_key": 2816250,
+    "name": "Neottia ovata",
+    "anzahl": 12,
+    "top1": 0.9167,
+    "top5": 1.0,
+    "verwechselt_mit": "Veratrum lobelianum",
+    "verwechselt_anzahl": 1
+   },
+   {
+    "taxon_key": 2926612,
+    "name": "Origanum vulgare",
+    "anzahl": 12,
+    "top1": 1.0,
+    "top5": 1.0,
+    "verwechselt_mit": null,
+    "verwechselt_anzahl": 0
+   },
+   {
+    "taxon_key": 8211958,
+    "name": "Oxalis acetosella",
+    "anzahl": 12,
+    "top1": 1.0,
+    "top5": 1.0,
+    "verwechselt_mit": null,
+    "verwechselt_anzahl": 0
+   },
+   {
+    "taxon_key": 5289756,
+    "name": "Phalaris arundinacea",
+    "anzahl": 1,
+    "top1": 1.0,
+    "top5": 1.0,
+    "verwechselt_mit": null,
+    "verwechselt_anzahl": 0
+   },
+   {
+    "taxon_key": 5290149,
+    "name": "Phragmites australis",
+    "anzahl": 12,
+    "top1": 0.9167,
+    "top5": 1.0,
+    "verwechselt_mit": "Festuca altissima",
+    "verwechselt_anzahl": 1
+   },
+   {
+    "taxon_key": 5284884,
+    "name": "Picea abies",
+    "anzahl": 12,
+    "top1": 0.75,
+    "top5": 1.0,
+    "verwechselt_mit": "Picea glauca",
+    "verwechselt_anzahl": 1
+   },
+   {
+    "taxon_key": 5285637,
+    "name": "Pinus sylvestris",
+    "anzahl": 12,
+    "top1": 0.6667,
+    "top5": 1.0,
+    "verwechselt_mit": "Pinus nigra",
+    "verwechselt_anzahl": 3
+   },
+   {
+    "taxon_key": 8208358,
+    "name": "Plantago lanceolata",
+    "anzahl": 12,
+    "top1": 0.8333,
+    "top5": 1.0,
+    "verwechselt_mit": "Plantago lanceolata x media",
+    "verwechselt_anzahl": 2
+   },
+   {
+    "taxon_key": 3189767,
+    "name": "Plantago major",
+    "anzahl": 12,
+    "top1": 0.9167,
+    "top5": 1.0,
+    "verwechselt_mit": "Plantago uliginosa",
+    "verwechselt_anzahl": 1
+   },
+   {
+    "taxon_key": 3189747,
+    "name": "Plantago media",
+    "anzahl": 12,
+    "top1": 1.0,
+    "top5": 1.0,
+    "verwechselt_mit": null,
+    "verwechselt_anzahl": 0
+   },
+   {
+    "taxon_key": 3040249,
+    "name": "Populus tremula",
+    "anzahl": 8,
+    "top1": 0.875,
+    "top5": 1.0,
+    "verwechselt_mit": "Populus canescens",
+    "verwechselt_anzahl": 1
+   },
+   {
+    "taxon_key": 5365576,
+    "name": "Potentilla erecta",
+    "anzahl": 9,
+    "top1": 1.0,
+    "top5": 1.0,
+    "verwechselt_mit": null,
+    "verwechselt_anzahl": 0
+   },
+   {
+    "taxon_key": 5364245,
+    "name": "Poterium sanguisorba",
+    "anzahl": 12,
+    "top1": 0.9167,
+    "top5": 1.0,
+    "verwechselt_mit": "Poterium rupicolum",
+    "verwechselt_anzahl": 1
+   },
+   {
+    "taxon_key": 5414326,
+    "name": "Primula elatior",
+    "anzahl": 12,
+    "top1": 0.9167,
+    "top5": 1.0,
+    "verwechselt_mit": "Primula elatior x veris",
+    "verwechselt_anzahl": 1
+   },
+   {
+    "taxon_key": 8377689,
+    "name": "Primula veris",
+    "anzahl": 12,
+    "top1": 1.0,
+    "top5": 1.0,
+    "verwechselt_mit": null,
+    "verwechselt_anzahl": 0
+   },
+   {
+    "taxon_key": 5341297,
+    "name": "Prunella vulgaris",
+    "anzahl": 12,
+    "top1": 0.9167,
+    "top5": 1.0,
+    "verwechselt_mit": "Prunella grandiflora",
+    "verwechselt_anzahl": 1
+   },
+   {
+    "taxon_key": 3020791,
+    "name": "Prunus avium",
+    "anzahl": 6,
+    "top1": 0.8333,
+    "top5": 0.8333,
+    "verwechselt_mit": "Davidia involucrata",
+    "verwechselt_anzahl": 1
+   },
+   {
+    "taxon_key": 3021496,
+    "name": "Prunus laurocerasus",
+    "anzahl": 11,
+    "top1": 1.0,
+    "top5": 1.0,
+    "verwechselt_mit": null,
+    "verwechselt_anzahl": 0
+   },
+   {
+    "taxon_key": 3021037,
+    "name": "Prunus padus",
+    "anzahl": 12,
+    "top1": 0.9167,
+    "top5": 1.0,
+    "verwechselt_mit": "Deutzia crenata",
+    "verwechselt_anzahl": 1
+   },
+   {
+    "taxon_key": 3023221,
+    "name": "Prunus spinosa",
+    "anzahl": 12,
+    "top1": 0.9167,
+    "top5": 1.0,
+    "verwechselt_mit": "Prunus fruticosa",
+    "verwechselt_anzahl": 1
+   },
+   {
+    "taxon_key": 2878688,
+    "name": "Quercus robur",
+    "anzahl": 12,
+    "top1": 0.8333,
+    "top5": 1.0,
+    "verwechselt_mit": "Quercus conferta",
+    "verwechselt_anzahl": 1
+   },
+   {
+    "taxon_key": 11071158,
+    "name": "Rabelera holostea",
+    "anzahl": 12,
+    "top1": 1.0,
+    "top5": 1.0,
+    "verwechselt_mit": null,
+    "verwechselt_anzahl": 0
+   },
+   {
+    "taxon_key": 3033363,
+    "name": "Ranunculus acris",
+    "anzahl": 12,
+    "top1": 1.0,
+    "top5": 1.0,
+    "verwechselt_mit": null,
+    "verwechselt_anzahl": 0
+   },
+   {
+    "taxon_key": 3033339,
+    "name": "Ranunculus repens",
+    "anzahl": 11,
+    "top1": 0.7273,
+    "top5": 1.0,
+    "verwechselt_mit": "Anemone ranunculoides",
+    "verwechselt_anzahl": 1
+   },
+   {
+    "taxon_key": 3002461,
+    "name": "Rosa canina",
+    "anzahl": 4,
+    "top1": 0.25,
+    "top5": 1.0,
+    "verwechselt_mit": "Rosa spinosissima",
+    "verwechselt_anzahl": 2
+   },
+   {
+    "taxon_key": 3003979,
+    "name": "Rosa rugosa",
+    "anzahl": 11,
+    "top1": 1.0,
+    "top5": 1.0,
+    "verwechselt_mit": null,
+    "verwechselt_anzahl": 0
+   },
+   {
+    "taxon_key": 2993094,
+    "name": "Rubus idaeus",
+    "anzahl": 7,
+    "top1": 1.0,
+    "top5": 1.0,
+    "verwechselt_mit": null,
+    "verwechselt_anzahl": 0
+   },
+   {
+    "taxon_key": 2888951,
+    "name": "Rumex acetosa",
+    "anzahl": 8,
+    "top1": 0.75,
+    "top5": 0.875,
+    "verwechselt_mit": "Vitis vinifera",
+    "verwechselt_anzahl": 1
+   },
+   {
+    "taxon_key": 2889011,
+    "name": "Rumex obtusifolius",
+    "anzahl": 11,
+    "top1": 0.7273,
+    "top5": 0.9091,
+    "verwechselt_mit": "Rumex sanguineus",
+    "verwechselt_anzahl": 2
+   },
+   {
+    "taxon_key": 5372952,
+    "name": "Salix caprea",
+    "anzahl": 7,
+    "top1": 0.8571,
+    "top5": 1.0,
+    "verwechselt_mit": "Salix cinerea",
+    "verwechselt_anzahl": 1
+   },
+   {
+    "taxon_key": 2927007,
+    "name": "Salvia pratensis",
+    "anzahl": 12,
+    "top1": 1.0,
+    "top5": 1.0,
+    "verwechselt_mit": null,
+    "verwechselt_anzahl": 0
+   },
+   {
+    "taxon_key": 2888728,
+    "name": "Sambucus nigra",
+    "anzahl": 12,
+    "top1": 1.0,
+    "top5": 1.0,
+    "verwechselt_mit": null,
+    "verwechselt_anzahl": 0
+   },
+   {
+    "taxon_key": 3029627,
+    "name": "Sanguisorba officinalis",
+    "anzahl": 12,
+    "top1": 1.0,
+    "top5": 1.0,
+    "verwechselt_mit": null,
+    "verwechselt_anzahl": 0
+   },
+   {
+    "taxon_key": 3085360,
+    "name": "Saponaria officinalis",
+    "anzahl": 12,
+    "top1": 1.0,
+    "top5": 1.0,
+    "verwechselt_mit": null,
+    "verwechselt_anzahl": 0
+   },
+   {
+    "taxon_key": 2720080,
+    "name": "Scirpus sylvaticus",
+    "anzahl": 12,
+    "top1": 1.0,
+    "top5": 1.0,
+    "verwechselt_mit": null,
+    "verwechselt_anzahl": 0
+   },
+   {
+    "taxon_key": 3109086,
+    "name": "Senecio inaequidens",
+    "anzahl": 12,
+    "top1": 0.9167,
+    "top5": 1.0,
+    "verwechselt_mit": "Senecio squalidus",
+    "verwechselt_anzahl": 1
+   },
+   {
+    "taxon_key": 5384795,
+    "name": "Silene dioica",
+    "anzahl": 12,
+    "top1": 1.0,
+    "top5": 1.0,
+    "verwechselt_mit": null,
+    "verwechselt_anzahl": 0
+   },
+   {
+    "taxon_key": 5384738,
+    "name": "Silene flos-cuculi",
+    "anzahl": 12,
+    "top1": 1.0,
+    "top5": 1.0,
+    "verwechselt_mit": null,
+    "verwechselt_anzahl": 0
+   },
+   {
+    "taxon_key": 5384805,
+    "name": "Silene latifolia",
+    "anzahl": 12,
+    "top1": 1.0,
+    "top5": 1.0,
+    "verwechselt_mit": null,
+    "verwechselt_anzahl": 0
+   },
+   {
+    "taxon_key": 9172281,
+    "name": "Silene vulgaris",
+    "anzahl": 12,
+    "top1": 1.0,
+    "top5": 1.0,
+    "verwechselt_mit": null,
+    "verwechselt_anzahl": 0
+   },
+   {
+    "taxon_key": 3012167,
+    "name": "Sorbus aucuparia",
+    "anzahl": 12,
+    "top1": 0.9167,
+    "top5": 0.9167,
+    "verwechselt_mit": "Sorbaria sorbifolia",
+    "verwechselt_anzahl": 1
+   },
+   {
+    "taxon_key": 2927282,
+    "name": "Stachys sylvatica",
+    "anzahl": 12,
+    "top1": 1.0,
+    "top5": 1.0,
+    "verwechselt_mit": null,
+    "verwechselt_anzahl": 0
+   },
+   {
+    "taxon_key": 7558421,
+    "name": "Symphytum officinale",
+    "anzahl": 12,
+    "top1": 0.4167,
+    "top5": 1.0,
+    "verwechselt_mit": "Symphytum uplandicum",
+    "verwechselt_anzahl": 4
+   },
+   {
+    "taxon_key": 3118274,
+    "name": "Tanacetum vulgare",
+    "anzahl": 12,
+    "top1": 0.9167,
+    "top5": 1.0,
+    "verwechselt_mit": "Tanacetum macrophyllum",
+    "verwechselt_anzahl": 1
+   },
+   {
+    "taxon_key": 5394163,
+    "name": "Taraxacum officinale",
+    "anzahl": 12,
+    "top1": 0.8333,
+    "top5": 1.0,
+    "verwechselt_mit": "Taraxacum erythrospermum",
+    "verwechselt_anzahl": 2
+   },
+   {
+    "taxon_key": 8324121,
+    "name": "Trifolium pratense",
+    "anzahl": 12,
+    "top1": 0.9167,
+    "top5": 1.0,
+    "verwechselt_mit": "Trifolium hybridum",
+    "verwechselt_anzahl": 1
+   },
+   {
+    "taxon_key": 5358748,
+    "name": "Trifolium repens",
+    "anzahl": 12,
+    "top1": 1.0,
+    "top5": 1.0,
+    "verwechselt_mit": null,
+    "verwechselt_anzahl": 0
+   },
+   {
+    "taxon_key": 7795888,
+    "name": "Triticum aestivum",
+    "anzahl": 2,
+    "top1": 1.0,
+    "top5": 1.0,
+    "verwechselt_mit": null,
+    "verwechselt_anzahl": 0
+   },
+   {
+    "taxon_key": 3149879,
+    "name": "Tussilago farfara",
+    "anzahl": 12,
+    "top1": 0.9167,
+    "top5": 1.0,
+    "verwechselt_mit": "Anemone ranunculoides",
+    "verwechselt_anzahl": 1
+   },
+   {
+    "taxon_key": 7960979,
+    "name": "Urtica dioica",
+    "anzahl": 12,
+    "top1": 0.8333,
+    "top5": 0.9167,
+    "verwechselt_mit": "Lamium hybridum",
+    "verwechselt_anzahl": 1
+   },
+   {
+    "taxon_key": 2882833,
+    "name": "Vaccinium myrtillus",
+    "anzahl": 12,
+    "top1": 1.0,
+    "top5": 1.0,
+    "verwechselt_mit": null,
+    "verwechselt_anzahl": 0
+   },
+   {
+    "taxon_key": 7874883,
+    "name": "Veronica chamaedrys",
+    "anzahl": 12,
+    "top1": 0.9167,
+    "top5": 1.0,
+    "verwechselt_mit": "Veronica vindobonensis",
+    "verwechselt_anzahl": 1
+   },
+   {
+    "taxon_key": 3172077,
+    "name": "Veronica persica",
+    "anzahl": 12,
+    "top1": 1.0,
+    "top5": 1.0,
+    "verwechselt_mit": null,
+    "verwechselt_anzahl": 0
+   },
+   {
+    "taxon_key": 2888615,
+    "name": "Viburnum lantana",
+    "anzahl": 10,
+    "top1": 1.0,
+    "top5": 1.0,
+    "verwechselt_mit": null,
+    "verwechselt_anzahl": 0
+   },
+   {
+    "taxon_key": 2888605,
+    "name": "Viburnum opulus",
+    "anzahl": 12,
+    "top1": 1.0,
+    "top5": 1.0,
+    "verwechselt_mit": null,
+    "verwechselt_anzahl": 0
+   },
+   {
+    "taxon_key": 2975287,
+    "name": "Vicia cracca",
+    "anzahl": 11,
+    "top1": 0.8182,
+    "top5": 1.0,
+    "verwechselt_mit": "Vicia tenuifolia",
+    "verwechselt_anzahl": 1
+   },
+   {
+    "taxon_key": 2974786,
+    "name": "Vicia sepium",
+    "anzahl": 12,
+    "top1": 1.0,
+    "top5": 1.0,
+    "verwechselt_mit": null,
+    "verwechselt_anzahl": 0
+   },
+   {
+    "taxon_key": 3169707,
+    "name": "Vinca minor",
+    "anzahl": 12,
+    "top1": 1.0,
+    "top5": 1.0,
+    "verwechselt_mit": null,
+    "verwechselt_anzahl": 0
+   }
+  ],
+  "fehler_alle": [
+   {
+    "eintrag": "gbif-6147533867",
+    "erwartet": "Corylus avellana",
+    "vorhergesagt": "Corylus maxima",
+    "erwartet_key": 2875979,
+    "vorhergesagt_key": 2876049,
+    "wahrscheinlichkeit": 0.5235,
+    "in_menge": false,
+    "menge": 1
+   },
+   {
+    "eintrag": "gbif-6163010107",
+    "erwartet": "Picea abies",
+    "vorhergesagt": "Picea glauca",
+    "erwartet_key": 5284884,
+    "vorhergesagt_key": 5284745,
+    "wahrscheinlichkeit": 0.602,
+    "in_menge": false,
+    "menge": 1
+   },
+   {
+    "eintrag": "gbif-6163416944",
+    "erwartet": "Alnus glutinosa",
+    "vorhergesagt": "Alnus glutinosa x incana",
+    "erwartet_key": 2876213,
+    "vorhergesagt_key": 9855076,
+    "wahrscheinlichkeit": 0.8552,
+    "in_menge": false,
+    "menge": 1
+   },
+   {
+    "eintrag": "gbif-6170814852",
+    "erwartet": "Urtica dioica",
+    "vorhergesagt": "Lamium hybridum",
+    "erwartet_key": 7960979,
+    "vorhergesagt_key": 8941778,
+    "wahrscheinlichkeit": 0.9026,
+    "in_menge": false,
+    "menge": 1
+   },
+   {
+    "eintrag": "gbif-6171120368",
+    "erwartet": "Phragmites australis",
+    "vorhergesagt": "Festuca altissima",
+    "erwartet_key": 5290149,
+    "vorhergesagt_key": 4129208,
+    "wahrscheinlichkeit": 0.4103,
+    "in_menge": false,
+    "menge": 1
+   },
+   {
+    "eintrag": "gbif-6171213764",
+    "erwartet": "Ficaria verna",
+    "vorhergesagt": "Ranunculus ficaria",
+    "erwartet_key": 9094061,
+    "vorhergesagt_key": 8397184,
+    "wahrscheinlichkeit": 0.8765,
+    "in_menge": false,
+    "menge": 1
+   },
+   {
+    "eintrag": "gbif-6171253851",
+    "erwartet": "Galium aparine",
+    "vorhergesagt": "Galium verrucosum",
+    "erwartet_key": 2913548,
+    "vorhergesagt_key": 2914754,
+    "wahrscheinlichkeit": 0.8817,
+    "in_menge": false,
+    "menge": 1
+   },
+   {
+    "eintrag": "gbif-6171402585",
+    "erwartet": "Cirsium arvense",
+    "vorhergesagt": "Carduus acanthoides",
+    "erwartet_key": 3113414,
+    "vorhergesagt_key": 3114643,
+    "wahrscheinlichkeit": 0.4829,
+    "in_menge": false,
+    "menge": 1
+   },
+   {
+    "eintrag": "gbif-6178616902",
+    "erwartet": "Ficaria verna",
+    "vorhergesagt": "Ranunculus ficaria",
+    "erwartet_key": 9094061,
+    "vorhergesagt_key": 8397184,
+    "wahrscheinlichkeit": 0.5703,
+    "in_menge": false,
+    "menge": 1
+   },
+   {
+    "eintrag": "gbif-6178852442",
+    "erwartet": "Tussilago farfara",
+    "vorhergesagt": "Anemone ranunculoides",
+    "erwartet_key": 3149879,
+    "vorhergesagt_key": 3033266,
+    "wahrscheinlichkeit": 0.3953,
+    "in_menge": false,
+    "menge": 1
+   },
+   {
+    "eintrag": "gbif-6178887198",
+    "erwartet": "Ficaria verna",
+    "vorhergesagt": "Ranunculus ficaria",
+    "erwartet_key": 9094061,
+    "vorhergesagt_key": 8397184,
+    "wahrscheinlichkeit": 0.6738,
+    "in_menge": false,
+    "menge": 1
+   },
+   {
+    "eintrag": "gbif-6179428957",
+    "erwartet": "Bellis perennis",
+    "vorhergesagt": "Bellis sylvestris",
+    "erwartet_key": 3117424,
+    "vorhergesagt_key": 3117401,
+    "wahrscheinlichkeit": 0.4829,
+    "in_menge": false,
+    "menge": 1
+   },
+   {
+    "eintrag": "gbif-6184857086",
+    "erwartet": "Bellis perennis",
+    "vorhergesagt": "Leucanthemum ircutianum",
+    "erwartet_key": 3117424,
+    "vorhergesagt_key": 5401008,
+    "wahrscheinlichkeit": 0.8172,
+    "in_menge": false,
+    "menge": 1
+   },
+   {
+    "eintrag": "gbif-6185095950",
+    "erwartet": "Holcus lanatus",
+    "vorhergesagt": "Bromus hordeaceus",
+    "erwartet_key": 2706164,
+    "vorhergesagt_key": 2703777,
+    "wahrscheinlichkeit": 0.3445,
+    "in_menge": false,
+    "menge": 1
+   },
+   {
+    "eintrag": "gbif-6185264569",
+    "erwartet": "Cornus mas",
+    "vorhergesagt": "Kerria japonica",
+    "erwartet_key": 3082263,
+    "vorhergesagt_key": 5371450,
+    "wahrscheinlichkeit": 0.3337,
+    "in_menge": false,
+    "menge": 1
+   },
+   {
+    "eintrag": "gbif-6186004029",
+    "erwartet": "Primula elatior",
+    "vorhergesagt": "Primula elatior x veris",
+    "erwartet_key": 5414326,
+    "vorhergesagt_key": 9798316,
+    "wahrscheinlichkeit": 0.5784,
+    "in_menge": false,
+    "menge": 1
+   },
+   {
+    "eintrag": "gbif-6186019395",
+    "erwartet": "Capsella bursa-pastoris",
+    "vorhergesagt": "Papaver dubium",
+    "erwartet_key": 5375388,
+    "vorhergesagt_key": 2888464,
+    "wahrscheinlichkeit": 0.345,
+    "in_menge": false,
+    "menge": 1
+   },
+   {
+    "eintrag": "gbif-6187982193",
+    "erwartet": "Acer pseudoplatanus",
+    "vorhergesagt": "Aesculus flava",
+    "erwartet_key": 3189870,
+    "vorhergesagt_key": 3189824,
+    "wahrscheinlichkeit": 0.8783,
+    "in_menge": false,
+    "menge": 1
+   },
+   {
+    "eintrag": "gbif-6188283593",
+    "erwartet": "Geum urbanum",
+    "vorhergesagt": "Geum rivale x urbanum",
+    "erwartet_key": 5369652,
+    "vorhergesagt_key": 9648905,
+    "wahrscheinlichkeit": 0.6816,
+    "in_menge": false,
+    "menge": 1
+   },
+   {
+    "eintrag": "gbif-6188602941",
+    "erwartet": "Echium vulgare",
+    "vorhergesagt": "Anchusa officinalis",
+    "erwartet_key": 2925892,
+    "vorhergesagt_key": 5341201,
+    "wahrscheinlichkeit": 0.3547,
+    "in_menge": false,
+    "menge": 1
+   },
+   {
+    "eintrag": "gbif-6195868955",
+    "erwartet": "Poterium sanguisorba",
+    "vorhergesagt": "Poterium rupicolum",
+    "erwartet_key": 5364245,
+    "vorhergesagt_key": 5819637,
+    "wahrscheinlichkeit": 0.6825,
+    "in_menge": false,
+    "menge": 1
+   },
+   {
+    "eintrag": "gbif-6196019118",
+    "erwartet": "Cornus mas",
+    "vorhergesagt": "Cormus domestica",
+    "erwartet_key": 3082263,
+    "vorhergesagt_key": 3013215,
+    "wahrscheinlichkeit": 0.3979,
+    "in_menge": false,
+    "menge": 1
+   },
+   {
+    "eintrag": "gbif-6234230867",
+    "erwartet": "Humulus lupulus",
+    "vorhergesagt": "Viola reichenbachiana x riviniana",
+    "erwartet_key": 2984535,
+    "vorhergesagt_key": 9812709,
+    "wahrscheinlichkeit": 0.2175,
+    "in_menge": false,
+    "menge": 1
+   },
+   {
+    "eintrag": "gbif-6234234259",
+    "erwartet": "Achillea millefolium",
+    "vorhergesagt": "Lathyrus hirsutus",
+    "erwartet_key": 3120060,
+    "vorhergesagt_key": 5356382,
+    "wahrscheinlichkeit": 0.4823,
+    "in_menge": false,
+    "menge": 1
+   },
+   {
+    "eintrag": "gbif-6234478511",
+    "erwartet": "Rumex acetosa",
+    "vorhergesagt": "Vitis vinifera",
+    "erwartet_key": 2888951,
+    "vorhergesagt_key": 5372392,
+    "wahrscheinlichkeit": 0.8707,
+    "in_menge": false,
+    "menge": 1
+   },
+   {
+    "eintrag": "gbif-6234548614",
+    "erwartet": "Euphorbia cyparissias",
+    "vorhergesagt": "Euphorbia cyparissias x esula",
+    "erwartet_key": 3070106,
+    "vorhergesagt_key": 9752774,
+    "wahrscheinlichkeit": 0.627,
+    "in_menge": false,
+    "menge": 1
+   },
+   {
+    "eintrag": "gbif-6234766179",
+    "erwartet": "Lamium album",
+    "vorhergesagt": "Lamium album x maculatum",
+    "erwartet_key": 2926683,
+    "vorhergesagt_key": 10566629,
+    "wahrscheinlichkeit": 0.7731,
+    "in_menge": false,
+    "menge": 1
+   },
+   {
+    "eintrag": "gbif-6234852487",
+    "erwartet": "Prunus padus",
+    "vorhergesagt": "Deutzia crenata",
+    "erwartet_key": 3021037,
+    "vorhergesagt_key": 2985963,
+    "wahrscheinlichkeit": 0.8213,
+    "in_menge": false,
+    "menge": 1
+   },
+   {
+    "eintrag": "gbif-6234950885",
+    "erwartet": "Dactylis glomerata",
+    "vorhergesagt": "Molinia caerulea",
+    "erwartet_key": 2705308,
+    "vorhergesagt_key": 5289877,
+    "wahrscheinlichkeit": 0.4839,
+    "in_menge": false,
+    "menge": 1
+   },
+   {
+    "eintrag": "gbif-6235103017",
+    "erwartet": "Symphytum officinale",
+    "vorhergesagt": "Symphytum uplandicum",
+    "erwartet_key": 7558421,
+    "vorhergesagt_key": 2926068,
+    "wahrscheinlichkeit": 0.5024,
+    "in_menge": false,
+    "menge": 1
+   },
+   {
+    "eintrag": "gbif-6235160877",
+    "erwartet": "Taraxacum officinale",
+    "vorhergesagt": "Taraxacum erythrospermum",
+    "erwartet_key": 5394163,
+    "vorhergesagt_key": 5393872,
+    "wahrscheinlichkeit": 0.9178,
+    "in_menge": false,
+    "menge": 1
+   },
+   {
+    "eintrag": "gbif-6235347804",
+    "erwartet": "Plantago lanceolata",
+    "vorhergesagt": "Plantago lanceolata x media",
+    "erwartet_key": 8208358,
+    "vorhergesagt_key": 10552952,
+    "wahrscheinlichkeit": 0.6333,
+    "in_menge": false,
+    "menge": 1
+   },
+   {
+    "eintrag": "gbif-6235360069",
+    "erwartet": "Fragaria vesca",
+    "vorhergesagt": "Fragaria moschata x vesca",
+    "erwartet_key": 3029817,
+    "vorhergesagt_key": 9968879,
+    "wahrscheinlichkeit": 0.3973,
+    "in_menge": false,
+    "menge": 1
+   },
+   {
+    "eintrag": "gbif-6235672844",
+    "erwartet": "Filipendula ulmaria",
+    "vorhergesagt": "Carex cespitosa",
+    "erwartet_key": 2987999,
+    "vorhergesagt_key": 2723925,
+    "wahrscheinlichkeit": 0.4884,
+    "in_menge": false,
+    "menge": 1
+   },
+   {
+    "eintrag": "gbif-6236284698",
+    "erwartet": "Fraxinus excelsior",
+    "vorhergesagt": "Fraxinus pennsylvanica",
+    "erwartet_key": 3172358,
+    "vorhergesagt_key": 3172348,
+    "wahrscheinlichkeit": 0.6859,
+    "in_menge": false,
+    "menge": 1
+   },
+   {
+    "eintrag": "gbif-6236326643",
+    "erwartet": "Holcus lanatus",
+    "vorhergesagt": "Orobanche minor",
+    "erwartet_key": 2706164,
+    "vorhergesagt_key": 3173271,
+    "wahrscheinlichkeit": 0.4907,
+    "in_menge": false,
+    "menge": 1
+   },
+   {
+    "eintrag": "gbif-6236440353",
+    "erwartet": "Prunus spinosa",
+    "vorhergesagt": "Prunus fruticosa",
+    "erwartet_key": 3023221,
+    "vorhergesagt_key": 3023098,
+    "wahrscheinlichkeit": 0.6763,
+    "in_menge": false,
+    "menge": 1
+   },
+   {
+    "eintrag": "gbif-6251899692",
+    "erwartet": "Urtica dioica",
+    "vorhergesagt": "Chenopodium giganteum",
+    "erwartet_key": 7960979,
+    "vorhergesagt_key": 3756077,
+    "wahrscheinlichkeit": 0.8075,
+    "in_menge": false,
+    "menge": 1
+   },
+   {
+    "eintrag": "gbif-6251988394",
+    "erwartet": "Fragaria vesca",
+    "vorhergesagt": "Fragaria moschata x vesca",
+    "erwartet_key": 3029817,
+    "vorhergesagt_key": 9968879,
+    "wahrscheinlichkeit": 0.5472,
+    "in_menge": false,
+    "menge": 1
+   },
+   {
+    "eintrag": "gbif-6252431671",
+    "erwartet": "Plantago lanceolata",
+    "vorhergesagt": "Plantago lanceolata x media",
+    "erwartet_key": 8208358,
+    "vorhergesagt_key": 10552952,
+    "wahrscheinlichkeit": 0.527,
+    "in_menge": false,
+    "menge": 1
+   },
+   {
+    "eintrag": "gbif-6252722398",
+    "erwartet": "Taraxacum officinale",
+    "vorhergesagt": "Taraxacum erythrospermum",
+    "erwartet_key": 5394163,
+    "vorhergesagt_key": 5393872,
+    "wahrscheinlichkeit": 0.9027,
+    "in_menge": false,
+    "menge": 1
+   },
+   {
+    "eintrag": "gbif-6252737389",
+    "erwartet": "Veronica chamaedrys",
+    "vorhergesagt": "Veronica vindobonensis",
+    "erwartet_key": 7874883,
+    "vorhergesagt_key": 7331587,
+    "wahrscheinlichkeit": 0.5,
+    "in_menge": false,
+    "menge": 1
+   },
+   {
+    "eintrag": "gbif-6252781308",
+    "erwartet": "Alnus glutinosa",
+    "vorhergesagt": "Alnus glutinosa x incana",
+    "erwartet_key": 2876213,
+    "vorhergesagt_key": 9855076,
+    "wahrscheinlichkeit": 0.4961,
+    "in_menge": false,
+    "menge": 1
+   },
+   {
+    "eintrag": "gbif-6252866493",
+    "erwartet": "Equisetum arvense",
+    "vorhergesagt": "Equisetum telmateia",
+    "erwartet_key": 7924597,
+    "vorhergesagt_key": 2687943,
+    "wahrscheinlichkeit": 0.8489,
+    "in_menge": false,
+    "menge": 1
+   },
+   {
+    "eintrag": "gbif-6252893827",
+    "erwartet": "Acer platanoides",
+    "vorhergesagt": "Acer campestre",
+    "erwartet_key": 3189846,
+    "vorhergesagt_key": 3189863,
+    "wahrscheinlichkeit": 0.6033,
+    "in_menge": false,
+    "menge": 1
+   },
+   {
+    "eintrag": "gbif-6253357201",
+    "erwartet": "Sorbus aucuparia",
+    "vorhergesagt": "Sorbaria sorbifolia",
+    "erwartet_key": 3012167,
+    "vorhergesagt_key": 3012089,
+    "wahrscheinlichkeit": 0.9999,
+    "in_menge": false,
+    "menge": 1
+   },
+   {
+    "eintrag": "gbif-6273196657",
+    "erwartet": "Hypericum perforatum",
+    "vorhergesagt": "Hypericum tetrapterum",
+    "erwartet_key": 3189486,
+    "vorhergesagt_key": 6436469,
+    "wahrscheinlichkeit": 0.7095,
+    "in_menge": false,
+    "menge": 1
+   },
+   {
+    "eintrag": "gbif-6273778415",
+    "erwartet": "Pinus sylvestris",
+    "vorhergesagt": "Pinus nigra",
+    "erwartet_key": 5285637,
+    "vorhergesagt_key": 5284809,
+    "wahrscheinlichkeit": 0.9093,
+    "in_menge": false,
+    "menge": 1
+   },
+   {
+    "eintrag": "gbif-6273903370",
+    "erwartet": "Knautia arvensis",
+    "vorhergesagt": "Knautia drymeia",
+    "erwartet_key": 2888808,
+    "vorhergesagt_key": 7301052,
+    "wahrscheinlichkeit": 0.8014,
+    "in_menge": false,
+    "menge": 1
+   },
+   {
+    "eintrag": "gbif-6273935923",
+    "erwartet": "Picea abies",
+    "vorhergesagt": "Abies alba",
+    "erwartet_key": 5284884,
+    "vorhergesagt_key": 2685484,
+    "wahrscheinlichkeit": 0.7508,
+    "in_menge": false,
+    "menge": 1
+   },
+   {
+    "eintrag": "gbif-6274110745",
+    "erwartet": "Anthriscus sylvestris",
+    "vorhergesagt": "Chaerophyllum aureum",
+    "erwartet_key": 5371742,
+    "vorhergesagt_key": 3642531,
+    "wahrscheinlichkeit": 0.6883,
+    "in_menge": false,
+    "menge": 1
+   },
+   {
+    "eintrag": "gbif-6274131408",
+    "erwartet": "Pinus sylvestris",
+    "vorhergesagt": "Pinus nigra",
+    "erwartet_key": 5285637,
+    "vorhergesagt_key": 5284809,
+    "wahrscheinlichkeit": 0.504,
+    "in_menge": false,
+    "menge": 1
+   },
+   {
+    "eintrag": "gbif-6274247729",
+    "erwartet": "Symphytum officinale",
+    "vorhergesagt": "Symphytum bohemicum",
+    "erwartet_key": 7558421,
+    "vorhergesagt_key": 4067581,
+    "wahrscheinlichkeit": 0.95,
+    "in_menge": false,
+    "menge": 1
+   },
+   {
+    "eintrag": "gbif-6274307985",
+    "erwartet": "Fraxinus excelsior",
+    "vorhergesagt": "Dictamnus albus",
+    "erwartet_key": 3172358,
+    "vorhergesagt_key": 5421338,
+    "wahrscheinlichkeit": 0.8519,
+    "in_menge": false,
+    "menge": 1
+   },
+   {
+    "eintrag": "gbif-6320100919",
+    "erwartet": "Rosa canina",
+    "vorhergesagt": "Rosa corymbifera",
+    "erwartet_key": 3002461,
+    "vorhergesagt_key": 3007783,
+    "wahrscheinlichkeit": 0.3872,
+    "in_menge": false,
+    "menge": 1
+   },
+   {
+    "eintrag": "gbif-6320284719",
+    "erwartet": "Knautia arvensis",
+    "vorhergesagt": "Knautia drymeia",
+    "erwartet_key": 2888808,
+    "vorhergesagt_key": 7301052,
+    "wahrscheinlichkeit": 0.5351,
+    "in_menge": false,
+    "menge": 1
+   },
+   {
+    "eintrag": "gbif-6320536709",
+    "erwartet": "Ligustrum vulgare",
+    "vorhergesagt": "Hedera helix",
+    "erwartet_key": 3172300,
+    "vorhergesagt_key": 8351737,
+    "wahrscheinlichkeit": 0.8041,
+    "in_menge": false,
+    "menge": 1
+   },
+   {
+    "eintrag": "gbif-6320636393",
+    "erwartet": "Symphytum officinale",
+    "vorhergesagt": "Symphytum uplandicum",
+    "erwartet_key": 7558421,
+    "vorhergesagt_key": 2926068,
+    "wahrscheinlichkeit": 0.9438,
+    "in_menge": false,
+    "menge": 1
+   },
+   {
+    "eintrag": "gbif-6321141827",
+    "erwartet": "Pinus sylvestris",
+    "vorhergesagt": "Pinus nigra",
+    "erwartet_key": 5285637,
+    "vorhergesagt_key": 5284809,
+    "wahrscheinlichkeit": 0.9671,
+    "in_menge": false,
+    "menge": 1
+   },
+   {
+    "eintrag": "gbif-6321241940",
+    "erwartet": "Neottia ovata",
+    "vorhergesagt": "Veratrum lobelianum",
+    "erwartet_key": 2816250,
+    "vorhergesagt_key": 2742050,
+    "wahrscheinlichkeit": 0.996,
+    "in_menge": false,
+    "menge": 1
+   },
+   {
+    "eintrag": "gbif-6333894549",
+    "erwartet": "Trifolium pratense",
+    "vorhergesagt": "Trifolium hybridum",
+    "erwartet_key": 8324121,
+    "vorhergesagt_key": 6109535,
+    "wahrscheinlichkeit": 0.7936,
+    "in_menge": false,
+    "menge": 1
+   },
+   {
+    "eintrag": "gbif-6334100913",
+    "erwartet": "Epipactis helleborine",
+    "vorhergesagt": "Cypripedium calceolus",
+    "erwartet_key": 8998684,
+    "vorhergesagt_key": 2820517,
+    "wahrscheinlichkeit": 0.352,
+    "in_menge": false,
+    "menge": 1
+   },
+   {
+    "eintrag": "gbif-6334128614",
+    "erwartet": "Picea abies",
+    "vorhergesagt": "Picea orientalis",
+    "erwartet_key": 5284884,
+    "vorhergesagt_key": 5284794,
+    "wahrscheinlichkeit": 0.7305,
+    "in_menge": false,
+    "menge": 1
+   },
+   {
+    "eintrag": "gbif-6334516465",
+    "erwartet": "Vicia cracca",
+    "vorhergesagt": "Vicia tenuifolia",
+    "erwartet_key": 2975287,
+    "vorhergesagt_key": 2975188,
+    "wahrscheinlichkeit": 0.9781,
+    "in_menge": false,
+    "menge": 1
+   },
+   {
+    "eintrag": "gbif-6334524016",
+    "erwartet": "Symphytum officinale",
+    "vorhergesagt": "Symphytum bohemicum",
+    "erwartet_key": 7558421,
+    "vorhergesagt_key": 4067581,
+    "wahrscheinlichkeit": 0.9741,
+    "in_menge": false,
+    "menge": 1
+   },
+   {
+    "eintrag": "gbif-6334631934",
+    "erwartet": "Rosa canina",
+    "vorhergesagt": "Rosa spinosissima",
+    "erwartet_key": 3002461,
+    "vorhergesagt_key": 3002333,
+    "wahrscheinlichkeit": 0.8751,
+    "in_menge": false,
+    "menge": 1
+   },
+   {
+    "eintrag": "gbif-6334680794",
+    "erwartet": "Quercus robur",
+    "vorhergesagt": "Quercus conferta",
+    "erwartet_key": 2878688,
+    "vorhergesagt_key": 2879520,
+    "wahrscheinlichkeit": 0.5987,
+    "in_menge": false,
+    "menge": 1
+   },
+   {
+    "eintrag": "gbif-6334703667",
+    "erwartet": "Achillea millefolium",
+    "vorhergesagt": "Achillea distans",
+    "erwartet_key": 3120060,
+    "vorhergesagt_key": 3120264,
+    "wahrscheinlichkeit": 0.9301,
+    "in_menge": false,
+    "menge": 1
+   },
+   {
+    "eintrag": "gbif-6352331333",
+    "erwartet": "Achillea millefolium",
+    "vorhergesagt": "Achillea setacea",
+    "erwartet_key": 3120060,
+    "vorhergesagt_key": 3120066,
+    "wahrscheinlichkeit": 0.6203,
+    "in_menge": false,
+    "menge": 1
+   },
+   {
+    "eintrag": "gbif-6352397526",
+    "erwartet": "Lotus corniculatus",
+    "vorhergesagt": "Lotus pedunculatus",
+    "erwartet_key": 5357013,
+    "vorhergesagt_key": 5356854,
+    "wahrscheinlichkeit": 0.7147,
+    "in_menge": false,
+    "menge": 1
+   },
+   {
+    "eintrag": "gbif-6352577821",
+    "erwartet": "Rumex obtusifolius",
+    "vorhergesagt": "Rumex sanguineus",
+    "erwartet_key": 2889011,
+    "vorhergesagt_key": 2888960,
+    "wahrscheinlichkeit": 0.451,
+    "in_menge": false,
+    "menge": 1
+   },
+   {
+    "eintrag": "gbif-6352934113",
+    "erwartet": "Medicago lupulina",
+    "vorhergesagt": "Medicago minima",
+    "erwartet_key": 2965201,
+    "vorhergesagt_key": 8073758,
+    "wahrscheinlichkeit": 0.7836,
+    "in_menge": false,
+    "menge": 1
+   },
+   {
+    "eintrag": "gbif-6398902914",
+    "erwartet": "Artemisia vulgaris",
+    "vorhergesagt": "Artemisia absinthium",
+    "erwartet_key": 3120946,
+    "vorhergesagt_key": 3121319,
+    "wahrscheinlichkeit": 0.9249,
+    "in_menge": false,
+    "menge": 1
+   },
+   {
+    "eintrag": "gbif-6399157478",
+    "erwartet": "Humulus lupulus",
+    "vorhergesagt": "Calystegia sepium",
+    "erwartet_key": 2984535,
+    "vorhergesagt_key": 2928441,
+    "wahrscheinlichkeit": 0.2763,
+    "in_menge": false,
+    "menge": 1
+   },
+   {
+    "eintrag": "gbif-6399505777",
+    "erwartet": "Humulus lupulus",
+    "vorhergesagt": "Geum urbanum",
+    "erwartet_key": 2984535,
+    "vorhergesagt_key": 5369652,
+    "wahrscheinlichkeit": 0.5234,
+    "in_menge": false,
+    "menge": 1
+   },
+   {
+    "eintrag": "gbif-6399558825",
+    "erwartet": "Hypericum perforatum",
+    "vorhergesagt": "Hypericum desetangsii",
+    "erwartet_key": 3189486,
+    "vorhergesagt_key": 3712249,
+    "wahrscheinlichkeit": 0.5748,
+    "in_menge": false,
+    "menge": 1
+   },
+   {
+    "eintrag": "gbif-6400188480",
+    "erwartet": "Tanacetum vulgare",
+    "vorhergesagt": "Tanacetum macrophyllum",
+    "erwartet_key": 3118274,
+    "vorhergesagt_key": 3118526,
+    "wahrscheinlichkeit": 0.8611,
+    "in_menge": false,
+    "menge": 1
+   },
+   {
+    "eintrag": "gbif-6400242765",
+    "erwartet": "Alnus glutinosa",
+    "vorhergesagt": "Alnus glutinosa x incana",
+    "erwartet_key": 2876213,
+    "vorhergesagt_key": 9855076,
+    "wahrscheinlichkeit": 0.6376,
+    "in_menge": false,
+    "menge": 1
+   },
+   {
+    "eintrag": "gbif-6400247816",
+    "erwartet": "Symphytum officinale",
+    "vorhergesagt": "Symphytum bohemicum",
+    "erwartet_key": 7558421,
+    "vorhergesagt_key": 4067581,
+    "wahrscheinlichkeit": 0.9715,
+    "in_menge": false,
+    "menge": 1
+   },
+   {
+    "eintrag": "gbif-6400250621",
+    "erwartet": "Symphytum officinale",
+    "vorhergesagt": "Symphytum uplandicum",
+    "erwartet_key": 7558421,
+    "vorhergesagt_key": 2926068,
+    "wahrscheinlichkeit": 0.9941,
+    "in_menge": false,
+    "menge": 1
+   },
+   {
+    "eintrag": "gbif-6400259831",
+    "erwartet": "Symphytum officinale",
+    "vorhergesagt": "Symphytum uplandicum",
+    "erwartet_key": 7558421,
+    "vorhergesagt_key": 2926068,
+    "wahrscheinlichkeit": 0.716,
+    "in_menge": false,
+    "menge": 1
+   },
+   {
+    "eintrag": "gbif-6400381617",
+    "erwartet": "Ranunculus repens",
+    "vorhergesagt": "Anemone ranunculoides",
+    "erwartet_key": 3033339,
+    "vorhergesagt_key": 3033266,
+    "wahrscheinlichkeit": 0.8124,
+    "in_menge": false,
+    "menge": 1
+   },
+   {
+    "eintrag": "gbif-6400495310",
+    "erwartet": "Holcus lanatus",
+    "vorhergesagt": "Milium effusum",
+    "erwartet_key": 2706164,
+    "vorhergesagt_key": 2706196,
+    "wahrscheinlichkeit": 0.3936,
+    "in_menge": false,
+    "menge": 1
+   },
+   {
+    "eintrag": "gbif-6400570699",
+    "erwartet": "Agrostis capillaris",
+    "vorhergesagt": "Lolium arundinaceum",
+    "erwartet_key": 2706490,
+    "vorhergesagt_key": 2706231,
+    "wahrscheinlichkeit": 0.5729,
+    "in_menge": false,
+    "menge": 1
+   },
+   {
+    "eintrag": "gbif-6400644753",
+    "erwartet": "Alnus glutinosa",
+    "vorhergesagt": "Alnus glutinosa x incana",
+    "erwartet_key": 2876213,
+    "vorhergesagt_key": 9855076,
+    "wahrscheinlichkeit": 0.6787,
+    "in_menge": false,
+    "menge": 1
+   },
+   {
+    "eintrag": "gbif-6400662580",
+    "erwartet": "Cichorium intybus",
+    "vorhergesagt": "Picris hieracioides",
+    "erwartet_key": 5392252,
+    "vorhergesagt_key": 3093337,
+    "wahrscheinlichkeit": 0.5218,
+    "in_menge": false,
+    "menge": 1
+   },
+   {
+    "eintrag": "gbif-6414113335",
+    "erwartet": "Rosa canina",
+    "vorhergesagt": "Rosa spinosissima",
+    "erwartet_key": 3002461,
+    "vorhergesagt_key": 3002333,
+    "wahrscheinlichkeit": 0.3816,
+    "in_menge": false,
+    "menge": 1
+   },
+   {
+    "eintrag": "gbif-6422024728",
+    "erwartet": "Prunella vulgaris",
+    "vorhergesagt": "Prunella grandiflora",
+    "erwartet_key": 5341297,
+    "vorhergesagt_key": 7420038,
+    "wahrscheinlichkeit": 0.7596,
+    "in_menge": false,
+    "menge": 1
+   },
+   {
+    "eintrag": "gbif-6422055036",
+    "erwartet": "Centaurea jacea",
+    "vorhergesagt": "Erysimum hieraciifolium",
+    "erwartet_key": 3128547,
+    "vorhergesagt_key": 3048678,
+    "wahrscheinlichkeit": 0.3867,
+    "in_menge": false,
+    "menge": 1
+   },
+   {
+    "eintrag": "gbif-6423009831",
+    "erwartet": "Deschampsia cespitosa",
+    "vorhergesagt": "Avenella flexuosa",
+    "erwartet_key": 8059811,
+    "vorhergesagt_key": 4149465,
+    "wahrscheinlichkeit": 0.5289,
+    "in_menge": false,
+    "menge": 1
+   },
+   {
+    "eintrag": "gbif-6423023389",
+    "erwartet": "Senecio inaequidens",
+    "vorhergesagt": "Senecio squalidus",
+    "erwartet_key": 3109086,
+    "vorhergesagt_key": 3109117,
+    "wahrscheinlichkeit": 0.5743,
+    "in_menge": false,
+    "menge": 1
+   },
+   {
+    "eintrag": "gbif-6430814677",
+    "erwartet": "Ranunculus repens",
+    "vorhergesagt": "Ranunculus sardous",
+    "erwartet_key": 3033339,
+    "vorhergesagt_key": 3033483,
+    "wahrscheinlichkeit": 0.4133,
+    "in_menge": false,
+    "menge": 1
+   },
+   {
+    "eintrag": "gbif-6430879325",
+    "erwartet": "Erigeron annuus",
+    "vorhergesagt": "Erigeron strigosus",
+    "erwartet_key": 3117449,
+    "vorhergesagt_key": 3146632,
+    "wahrscheinlichkeit": 0.7014,
+    "in_menge": false,
+    "menge": 1
+   },
+   {
+    "eintrag": "gbif-6431288724",
+    "erwartet": "Rumex acetosa",
+    "vorhergesagt": "Rumex thyrsiflorus",
+    "erwartet_key": 2888951,
+    "vorhergesagt_key": 6391417,
+    "wahrscheinlichkeit": 0.6549,
+    "in_menge": false,
+    "menge": 1
+   },
+   {
+    "eintrag": "gbif-6431599412",
+    "erwartet": "Angelica sylvestris",
+    "vorhergesagt": "Angelica spec",
+    "erwartet_key": 5371818,
+    "vorhergesagt_key": 11508602,
+    "wahrscheinlichkeit": 0.8002,
+    "in_menge": false,
+    "menge": 1
+   },
+   {
+    "eintrag": "gbif-6431620041",
+    "erwartet": "Epipactis helleborine",
+    "vorhergesagt": "Epipactis bugacensis",
+    "erwartet_key": 8998684,
+    "vorhergesagt_key": 5318875,
+    "wahrscheinlichkeit": 0.967,
+    "in_menge": false,
+    "menge": 1
+   },
+   {
+    "eintrag": "gbif-6431671743",
+    "erwartet": "Crataegus monogyna",
+    "vorhergesagt": "Crataegus monogyna x rhipidophylla",
+    "erwartet_key": 9220780,
+    "vorhergesagt_key": 9974004,
+    "wahrscheinlichkeit": 0.5431,
+    "in_menge": false,
+    "menge": 1
+   },
+   {
+    "eintrag": "gbif-6431707370",
+    "erwartet": "Agrimonia eupatoria",
+    "vorhergesagt": "Agrimonia procera",
+    "erwartet_key": 3001956,
+    "vorhergesagt_key": 3002121,
+    "wahrscheinlichkeit": 0.8609,
+    "in_menge": false,
+    "menge": 1
+   },
+   {
+    "eintrag": "gbif-6431795792",
+    "erwartet": "Pinus sylvestris",
+    "vorhergesagt": "Pinus banksiana",
+    "erwartet_key": 5285637,
+    "vorhergesagt_key": 5285533,
+    "wahrscheinlichkeit": 0.7025,
+    "in_menge": false,
+    "menge": 1
+   },
+   {
+    "eintrag": "gbif-6441024587",
+    "erwartet": "Campanula rotundifolia",
+    "vorhergesagt": "Campanula rapunculus",
+    "erwartet_key": 5410907,
+    "vorhergesagt_key": 5411920,
+    "wahrscheinlichkeit": 0.5097,
+    "in_menge": false,
+    "menge": 1
+   },
+   {
+    "eintrag": "gbif-6441140447",
+    "erwartet": "Plantago major",
+    "vorhergesagt": "Plantago uliginosa",
+    "erwartet_key": 3189767,
+    "vorhergesagt_key": 7303081,
+    "wahrscheinlichkeit": 0.8213,
+    "in_menge": false,
+    "menge": 1
+   },
+   {
+    "eintrag": "gbif-6441464481",
+    "erwartet": "Linaria vulgaris",
+    "vorhergesagt": "Hordeum jubatum",
+    "erwartet_key": 5415020,
+    "vorhergesagt_key": 2706052,
+    "wahrscheinlichkeit": 0.6079,
+    "in_menge": false,
+    "menge": 1
+   },
+   {
+    "eintrag": "gbif-6441973125",
+    "erwartet": "Artemisia vulgaris",
+    "vorhergesagt": "Potentilla argentea",
+    "erwartet_key": 3120946,
+    "vorhergesagt_key": 8011540,
+    "wahrscheinlichkeit": 0.9784,
+    "in_menge": false,
+    "menge": 1
+   },
+   {
+    "eintrag": "gbif-6442011631",
+    "erwartet": "Quercus robur",
+    "vorhergesagt": "Quercus rubra",
+    "erwartet_key": 2878688,
+    "vorhergesagt_key": 2880539,
+    "wahrscheinlichkeit": 0.2644,
+    "in_menge": false,
+    "menge": 1
+   },
+   {
+    "eintrag": "gbif-6451862549",
+    "erwartet": "Lotus corniculatus",
+    "vorhergesagt": "Lotus tenuis",
+    "erwartet_key": 5357013,
+    "vorhergesagt_key": 7515045,
+    "wahrscheinlichkeit": 0.5687,
+    "in_menge": false,
+    "menge": 1
+   },
+   {
+    "eintrag": "gbif-6452252502",
+    "erwartet": "Vicia cracca",
+    "vorhergesagt": "Vicia villosa",
+    "erwartet_key": 2975287,
+    "vorhergesagt_key": 9182154,
+    "wahrscheinlichkeit": 0.9488,
+    "in_menge": false,
+    "menge": 1
+   },
+   {
+    "eintrag": "gbif-6452415585",
+    "erwartet": "Cornus sanguinea",
+    "vorhergesagt": "Cornus suecica",
+    "erwartet_key": 3082234,
+    "vorhergesagt_key": 3082246,
+    "wahrscheinlichkeit": 0.9877,
+    "in_menge": false,
+    "menge": 1
+   },
+   {
+    "eintrag": "gbif-6452514076",
+    "erwartet": "Agrimonia eupatoria",
+    "vorhergesagt": "Agrimonia procera",
+    "erwartet_key": 3001956,
+    "vorhergesagt_key": 3002121,
+    "wahrscheinlichkeit": 0.8605,
+    "in_menge": false,
+    "menge": 1
+   },
+   {
+    "eintrag": "gbif-6452521412",
+    "erwartet": "Alnus glutinosa",
+    "vorhergesagt": "Alnus glutinosa x incana",
+    "erwartet_key": 2876213,
+    "vorhergesagt_key": 9855076,
+    "wahrscheinlichkeit": 0.5012,
+    "in_menge": false,
+    "menge": 1
+   },
+   {
+    "eintrag": "gbif-6469698794",
+    "erwartet": "Populus tremula",
+    "vorhergesagt": "Populus canescens",
+    "erwartet_key": 3040249,
+    "vorhergesagt_key": 3040185,
+    "wahrscheinlichkeit": 0.5569,
+    "in_menge": false,
+    "menge": 1
+   },
+   {
+    "eintrag": "gbif-6470350802",
+    "erwartet": "Epipactis helleborine",
+    "vorhergesagt": "Epipactis muelleri",
+    "erwartet_key": 8998684,
+    "vorhergesagt_key": 5319022,
+    "wahrscheinlichkeit": 0.6559,
+    "in_menge": false,
+    "menge": 1
+   },
+   {
+    "eintrag": "gbif-6470601869",
+    "erwartet": "Epipactis helleborine",
+    "vorhergesagt": "Epipactis atrorubens x helleborine",
+    "erwartet_key": 8998684,
+    "vorhergesagt_key": 10408197,
+    "wahrscheinlichkeit": 0.5532,
+    "in_menge": false,
+    "menge": 1
+   },
+   {
+    "eintrag": "gbif-6470695771",
+    "erwartet": "Erigeron annuus",
+    "vorhergesagt": "Callistephus chinensis",
+    "erwartet_key": 3117449,
+    "vorhergesagt_key": 3092946,
+    "wahrscheinlichkeit": 0.9293,
+    "in_menge": false,
+    "menge": 1
+   },
+   {
+    "eintrag": "gbif-6470763999",
+    "erwartet": "Betula pendula",
+    "vorhergesagt": "Betula populifolia",
+    "erwartet_key": 5331916,
+    "vorhergesagt_key": 8184083,
+    "wahrscheinlichkeit": 0.889,
+    "in_menge": false,
+    "menge": 1
+   },
+   {
+    "eintrag": "gbif-6479137414",
+    "erwartet": "Alnus glutinosa",
+    "vorhergesagt": "Alnus glutinosa x incana",
+    "erwartet_key": 2876213,
+    "vorhergesagt_key": 9855076,
+    "wahrscheinlichkeit": 0.5157,
+    "in_menge": false,
+    "menge": 1
+   },
+   {
+    "eintrag": "gbif-6480869068",
+    "erwartet": "Betula pendula",
+    "vorhergesagt": "Betula pubescens",
+    "erwartet_key": 5331916,
+    "vorhergesagt_key": 9118014,
+    "wahrscheinlichkeit": 0.9231,
+    "in_menge": false,
+    "menge": 1
+   },
+   {
+    "eintrag": "gbif-6498159147",
+    "erwartet": "Erigeron annuus",
+    "vorhergesagt": "Erigeron strigosus",
+    "erwartet_key": 3117449,
+    "vorhergesagt_key": 3146632,
+    "wahrscheinlichkeit": 0.8762,
+    "in_menge": false,
+    "menge": 1
+   },
+   {
+    "eintrag": "gbif-6498747849",
+    "erwartet": "Euonymus europaeus",
+    "vorhergesagt": "Forsythia suspensa",
+    "erwartet_key": 3169131,
+    "vorhergesagt_key": 5415056,
+    "wahrscheinlichkeit": 0.2067,
+    "in_menge": false,
+    "menge": 1
+   },
+   {
+    "eintrag": "gbif-6498798720",
+    "erwartet": "Euonymus europaeus",
+    "vorhergesagt": "Prunus persica",
+    "erwartet_key": 3169131,
+    "vorhergesagt_key": 8149923,
+    "wahrscheinlichkeit": 0.6724,
+    "in_menge": false,
+    "menge": 1
+   },
+   {
+    "eintrag": "gbif-6499527905",
+    "erwartet": "Cornus mas",
+    "vorhergesagt": "Cornus sanguinea",
+    "erwartet_key": 3082263,
+    "vorhergesagt_key": 3082234,
+    "wahrscheinlichkeit": 0.396,
+    "in_menge": false,
+    "menge": 1
+   },
+   {
+    "eintrag": "gbif-6499922142",
+    "erwartet": "Rumex obtusifolius",
+    "vorhergesagt": "Rumex stenophyllus",
+    "erwartet_key": 2889011,
+    "vorhergesagt_key": 2889023,
+    "wahrscheinlichkeit": 0.5201,
+    "in_menge": false,
+    "menge": 1
+   },
+   {
+    "eintrag": "gbif-6519374644",
+    "erwartet": "Fraxinus excelsior",
+    "vorhergesagt": "Fraxinus pennsylvanica",
+    "erwartet_key": 3172358,
+    "vorhergesagt_key": 3172348,
+    "wahrscheinlichkeit": 0.892,
+    "in_menge": false,
+    "menge": 1
+   },
+   {
+    "eintrag": "gbif-6519836259",
+    "erwartet": "Galium album",
+    "vorhergesagt": "Galium mollugo",
+    "erwartet_key": 2913931,
+    "vorhergesagt_key": 9039392,
+    "wahrscheinlichkeit": 0.9149,
+    "in_menge": false,
+    "menge": 1
+   },
+   {
+    "eintrag": "gbif-6520200304",
+    "erwartet": "Fraxinus excelsior",
+    "vorhergesagt": "Tetradium daniellii",
+    "erwartet_key": 3172358,
+    "vorhergesagt_key": 5594382,
+    "wahrscheinlichkeit": 0.4198,
+    "in_menge": false,
+    "menge": 1
+   },
+   {
+    "eintrag": "gbif-6550844195",
+    "erwartet": "Salix caprea",
+    "vorhergesagt": "Salix cinerea",
+    "erwartet_key": 5372952,
+    "vorhergesagt_key": 5372605,
+    "wahrscheinlichkeit": 0.469,
+    "in_menge": false,
+    "menge": 1
+   },
+   {
+    "eintrag": "gbif-6551074779",
+    "erwartet": "Ranunculus repens",
+    "vorhergesagt": "Ranunculus acris",
+    "erwartet_key": 3033339,
+    "vorhergesagt_key": 3033363,
+    "wahrscheinlichkeit": 0.597,
+    "in_menge": false,
+    "menge": 1
+   },
+   {
+    "eintrag": "gbif-6552144935",
+    "erwartet": "Angelica sylvestris",
+    "vorhergesagt": "Angelica spec",
+    "erwartet_key": 5371818,
+    "vorhergesagt_key": 11508602,
+    "wahrscheinlichkeit": 0.839,
+    "in_menge": false,
+    "menge": 1
+   },
+   {
+    "eintrag": "gbif-6567243511",
+    "erwartet": "Prunus avium",
+    "vorhergesagt": "Davidia involucrata",
+    "erwartet_key": 3020791,
+    "vorhergesagt_key": 7322122,
+    "wahrscheinlichkeit": 0.8192,
+    "in_menge": false,
+    "menge": 1
+   },
+   {
+    "eintrag": "gbif-6869026391",
+    "erwartet": "Juncus effusus",
+    "vorhergesagt": "Juncus conglomeratus",
+    "erwartet_key": 2701311,
+    "vorhergesagt_key": 2701418,
+    "wahrscheinlichkeit": 0.5974,
+    "in_menge": false,
+    "menge": 1
+   },
+   {
+    "eintrag": "gbif-6870081658",
+    "erwartet": "Cirsium palustre",
+    "vorhergesagt": "Cirsium palustre x rivulare",
+    "erwartet_key": 3113239,
+    "vorhergesagt_key": 10244193,
+    "wahrscheinlichkeit": 0.8228,
+    "in_menge": false,
+    "menge": 1
+   },
+   {
+    "eintrag": "gbif-6871663534",
+    "erwartet": "Rumex obtusifolius",
+    "vorhergesagt": "Rumex sanguineus",
+    "erwartet_key": 2889011,
+    "vorhergesagt_key": 2888960,
+    "wahrscheinlichkeit": 0.3615,
+    "in_menge": false,
+    "menge": 1
+   },
+   {
+    "eintrag": "gbif-6918524346",
+    "erwartet": "Lathyrus pratensis",
+    "vorhergesagt": "Lathyrus linifolius",
+    "erwartet_key": 5356701,
+    "vorhergesagt_key": 5356393,
+    "wahrscheinlichkeit": 0.5472,
+    "in_menge": false,
+    "menge": 1
+   },
+   {
+    "eintrag": "gbif-6919240717",
+    "erwartet": "Betula pendula",
+    "vorhergesagt": "Betula populifolia",
+    "erwartet_key": 5331916,
+    "vorhergesagt_key": 8184083,
+    "wahrscheinlichkeit": 0.9469,
+    "in_menge": false,
+    "menge": 1
+   }
+  ],
+  "fehler": [
+   {
+    "eintrag": "gbif-6253357201",
+    "erwartet": "Sorbus aucuparia",
+    "vorhergesagt": "Sorbaria sorbifolia",
+    "wahrscheinlichkeit": 0.9999,
+    "in_menge": false
+   },
+   {
+    "eintrag": "gbif-6321241940",
+    "erwartet": "Neottia ovata",
+    "vorhergesagt": "Veratrum lobelianum",
+    "wahrscheinlichkeit": 0.996,
+    "in_menge": false
+   },
+   {
+    "eintrag": "gbif-6400250621",
+    "erwartet": "Symphytum officinale",
+    "vorhergesagt": "Symphytum uplandicum",
+    "wahrscheinlichkeit": 0.9941,
+    "in_menge": false
+   },
+   {
+    "eintrag": "gbif-6452415585",
+    "erwartet": "Cornus sanguinea",
+    "vorhergesagt": "Cornus suecica",
+    "wahrscheinlichkeit": 0.9877,
+    "in_menge": false
+   },
+   {
+    "eintrag": "gbif-6441973125",
+    "erwartet": "Artemisia vulgaris",
+    "vorhergesagt": "Potentilla argentea",
+    "wahrscheinlichkeit": 0.9784,
+    "in_menge": false
+   },
+   {
+    "eintrag": "gbif-6334516465",
+    "erwartet": "Vicia cracca",
+    "vorhergesagt": "Vicia tenuifolia",
+    "wahrscheinlichkeit": 0.9781,
+    "in_menge": false
+   },
+   {
+    "eintrag": "gbif-6334524016",
+    "erwartet": "Symphytum officinale",
+    "vorhergesagt": "Symphytum bohemicum",
+    "wahrscheinlichkeit": 0.9741,
+    "in_menge": false
+   },
+   {
+    "eintrag": "gbif-6400247816",
+    "erwartet": "Symphytum officinale",
+    "vorhergesagt": "Symphytum bohemicum",
+    "wahrscheinlichkeit": 0.9715,
+    "in_menge": false
+   },
+   {
+    "eintrag": "gbif-6321141827",
+    "erwartet": "Pinus sylvestris",
+    "vorhergesagt": "Pinus nigra",
+    "wahrscheinlichkeit": 0.9671,
+    "in_menge": false
+   },
+   {
+    "eintrag": "gbif-6431620041",
+    "erwartet": "Epipactis helleborine",
+    "vorhergesagt": "Epipactis bugacensis",
+    "wahrscheinlichkeit": 0.967,
+    "in_menge": false
+   },
+   {
+    "eintrag": "gbif-6274247729",
+    "erwartet": "Symphytum officinale",
+    "vorhergesagt": "Symphytum bohemicum",
+    "wahrscheinlichkeit": 0.95,
+    "in_menge": false
+   },
+   {
+    "eintrag": "gbif-6452252502",
+    "erwartet": "Vicia cracca",
+    "vorhergesagt": "Vicia villosa",
+    "wahrscheinlichkeit": 0.9488,
+    "in_menge": false
+   },
+   {
+    "eintrag": "gbif-6919240717",
+    "erwartet": "Betula pendula",
+    "vorhergesagt": "Betula populifolia",
+    "wahrscheinlichkeit": 0.9469,
+    "in_menge": false
+   },
+   {
+    "eintrag": "gbif-6320636393",
+    "erwartet": "Symphytum officinale",
+    "vorhergesagt": "Symphytum uplandicum",
+    "wahrscheinlichkeit": 0.9438,
+    "in_menge": false
+   },
+   {
+    "eintrag": "gbif-6334703667",
+    "erwartet": "Achillea millefolium",
+    "vorhergesagt": "Achillea distans",
+    "wahrscheinlichkeit": 0.9301,
+    "in_menge": false
+   },
+   {
+    "eintrag": "gbif-6470695771",
+    "erwartet": "Erigeron annuus",
+    "vorhergesagt": "Callistephus chinensis",
+    "wahrscheinlichkeit": 0.9293,
+    "in_menge": false
+   },
+   {
+    "eintrag": "gbif-6398902914",
+    "erwartet": "Artemisia vulgaris",
+    "vorhergesagt": "Artemisia absinthium",
+    "wahrscheinlichkeit": 0.9249,
+    "in_menge": false
+   },
+   {
+    "eintrag": "gbif-6480869068",
+    "erwartet": "Betula pendula",
+    "vorhergesagt": "Betula pubescens",
+    "wahrscheinlichkeit": 0.9231,
+    "in_menge": false
+   },
+   {
+    "eintrag": "gbif-6235160877",
+    "erwartet": "Taraxacum officinale",
+    "vorhergesagt": "Taraxacum erythrospermum",
+    "wahrscheinlichkeit": 0.9178,
+    "in_menge": false
+   },
+   {
+    "eintrag": "gbif-6519836259",
+    "erwartet": "Galium album",
+    "vorhergesagt": "Galium mollugo",
+    "wahrscheinlichkeit": 0.9149,
+    "in_menge": false
+   },
+   {
+    "eintrag": "gbif-6273778415",
+    "erwartet": "Pinus sylvestris",
+    "vorhergesagt": "Pinus nigra",
+    "wahrscheinlichkeit": 0.9093,
+    "in_menge": false
+   },
+   {
+    "eintrag": "gbif-6252722398",
+    "erwartet": "Taraxacum officinale",
+    "vorhergesagt": "Taraxacum erythrospermum",
+    "wahrscheinlichkeit": 0.9027,
+    "in_menge": false
+   },
+   {
+    "eintrag": "gbif-6170814852",
+    "erwartet": "Urtica dioica",
+    "vorhergesagt": "Lamium hybridum",
+    "wahrscheinlichkeit": 0.9026,
+    "in_menge": false
+   },
+   {
+    "eintrag": "gbif-6519374644",
+    "erwartet": "Fraxinus excelsior",
+    "vorhergesagt": "Fraxinus pennsylvanica",
+    "wahrscheinlichkeit": 0.892,
+    "in_menge": false
+   }
+  ],
+  "vorwissen": {
+   "status": "gemessen",
+   "zeitraum": "vorjahre",
+   "gewicht": 1.0,
+   "nll_je_gewicht": {
+    "0.0": 0.21863,
+    "0.25": 0.08668,
+    "0.5": 0.07317,
+    "0.75": 0.06853,
+    "1.0": 0.0672
+   },
+   "eintraege_kalibrierteil": 1116,
+   "eintraege_pruefteil": 1674,
+   "ohne": {
+    "top1": 0.9205,
+    "top1_ki": {
+     "unten": 0.9066,
+     "oben": 0.9326
+    },
+    "top5": 0.9886,
+    "mengen": {
+     "80": {
+      "niveau": 0.8,
+      "schwelle": 0.157477,
+      "abdeckung": 0.9205,
+      "abdeckung_ki": {
+       "unten": 0.9066,
+       "oben": 0.9326
+      },
+      "band": [
+       0.8,
+       0.8009
+      ],
+      "abdeckung_leer_erlaubt": 0.7933,
+      "abdeckung_leer_erlaubt_ki": {
+       "unten": 0.7733,
+       "oben": 0.812
+      },
+      "leere_mengen": 0.1846,
+      "mittlere_groesse": 1.0,
+      "median_groesse": 1.0,
+      "einzelmengen": 1.0,
+      "haeufige_arten": {
+       "anzahl": 890,
+       "abdeckung": 0.9348,
+       "ki": {
+        "unten": 0.9167,
+        "oben": 0.9493
+       }
+      },
+      "seltene_arten": {
+       "anzahl": 784,
+       "abdeckung": 0.9043,
+       "ki": {
+        "unten": 0.8817,
+        "oben": 0.923
+       }
+      }
+     },
+     "90": {
+      "niveau": 0.9,
+      "schwelle": 0.429094,
+      "abdeckung": 0.9205,
+      "abdeckung_ki": {
+       "unten": 0.9066,
+       "oben": 0.9326
+      },
+      "band": [
+       0.9,
+       0.9009
+      ],
+      "abdeckung_leer_erlaubt": 0.8937,
+      "abdeckung_leer_erlaubt_ki": {
+       "unten": 0.878,
+       "oben": 0.9075
+      },
+      "leere_mengen": 0.0568,
+      "mittlere_groesse": 1.0,
+      "median_groesse": 1.0,
+      "einzelmengen": 1.0,
+      "haeufige_arten": {
+       "anzahl": 890,
+       "abdeckung": 0.9348,
+       "ki": {
+        "unten": 0.9167,
+        "oben": 0.9493
+       }
+      },
+      "seltene_arten": {
+       "anzahl": 784,
+       "abdeckung": 0.9043,
+       "ki": {
+        "unten": 0.8817,
+        "oben": 0.923
+       }
+      }
+     },
+     "95": {
+      "niveau": 0.95,
+      "schwelle": 0.714697,
+      "abdeckung": 0.9367,
+      "abdeckung_ki": {
+       "unten": 0.924,
+       "oben": 0.9474
+      },
+      "band": [
+       0.95,
+       0.9509
+      ],
+      "abdeckung_leer_erlaubt": 0.9367,
+      "abdeckung_leer_erlaubt_ki": {
+       "unten": 0.924,
+       "oben": 0.9474
+      },
+      "leere_mengen": 0.0024,
+      "mittlere_groesse": 1.06,
+      "median_groesse": 1.0,
+      "einzelmengen": 0.9403,
+      "haeufige_arten": {
+       "anzahl": 890,
+       "abdeckung": 0.9528,
+       "ki": {
+        "unten": 0.9368,
+        "oben": 0.9649
+       }
+      },
+      "seltene_arten": {
+       "anzahl": 784,
+       "abdeckung": 0.9184,
+       "ki": {
+        "unten": 0.8971,
+        "oben": 0.9356
+       }
+      }
+     }
+    },
+    "mengen_verfahren": "lac",
+    "mengen_vergleich": {
+     "lac": {
+      "80": {
+       "niveau": 0.8,
+       "schwelle": 0.157477,
+       "abdeckung": 0.9205,
+       "abdeckung_ki": {
+        "unten": 0.9066,
+        "oben": 0.9326
+       },
+       "band": [
+        0.8,
+        0.8009
+       ],
+       "abdeckung_leer_erlaubt": 0.7933,
+       "abdeckung_leer_erlaubt_ki": {
+        "unten": 0.7733,
+        "oben": 0.812
+       },
+       "leere_mengen": 0.1846,
+       "mittlere_groesse": 1.0,
+       "median_groesse": 1.0,
+       "einzelmengen": 1.0,
+       "haeufige_arten": {
+        "anzahl": 890,
+        "abdeckung": 0.9348,
+        "ki": {
+         "unten": 0.9167,
+         "oben": 0.9493
+        }
+       },
+       "seltene_arten": {
+        "anzahl": 784,
+        "abdeckung": 0.9043,
+        "ki": {
+         "unten": 0.8817,
+         "oben": 0.923
+        }
+       }
+      },
+      "90": {
+       "niveau": 0.9,
+       "schwelle": 0.429094,
+       "abdeckung": 0.9205,
+       "abdeckung_ki": {
+        "unten": 0.9066,
+        "oben": 0.9326
+       },
+       "band": [
+        0.9,
+        0.9009
+       ],
+       "abdeckung_leer_erlaubt": 0.8937,
+       "abdeckung_leer_erlaubt_ki": {
+        "unten": 0.878,
+        "oben": 0.9075
+       },
+       "leere_mengen": 0.0568,
+       "mittlere_groesse": 1.0,
+       "median_groesse": 1.0,
+       "einzelmengen": 1.0,
+       "haeufige_arten": {
+        "anzahl": 890,
+        "abdeckung": 0.9348,
+        "ki": {
+         "unten": 0.9167,
+         "oben": 0.9493
+        }
+       },
+       "seltene_arten": {
+        "anzahl": 784,
+        "abdeckung": 0.9043,
+        "ki": {
+         "unten": 0.8817,
+         "oben": 0.923
+        }
+       }
+      },
+      "95": {
+       "niveau": 0.95,
+       "schwelle": 0.714697,
+       "abdeckung": 0.9367,
+       "abdeckung_ki": {
+        "unten": 0.924,
+        "oben": 0.9474
+       },
+       "band": [
+        0.95,
+        0.9509
+       ],
+       "abdeckung_leer_erlaubt": 0.9367,
+       "abdeckung_leer_erlaubt_ki": {
+        "unten": 0.924,
+        "oben": 0.9474
+       },
+       "leere_mengen": 0.0024,
+       "mittlere_groesse": 1.06,
+       "median_groesse": 1.0,
+       "einzelmengen": 0.9403,
+       "haeufige_arten": {
+        "anzahl": 890,
+        "abdeckung": 0.9528,
+        "ki": {
+         "unten": 0.9368,
+         "oben": 0.9649
+        }
+       },
+       "seltene_arten": {
+        "anzahl": 784,
+        "abdeckung": 0.9184,
+        "ki": {
+         "unten": 0.8971,
+         "oben": 0.9356
+        }
+       }
+      }
+     },
+     "aps": {
+      "80": {
+       "niveau": 0.8,
+       "schwelle": 0.999793,
+       "abdeckung": 0.991,
+       "abdeckung_ki": {
+        "unten": 0.9853,
+        "oben": 0.9946
+       },
+       "band": [
+        0.8,
+        0.8009
+       ],
+       "abdeckung_leer_erlaubt": 0.8041,
+       "abdeckung_leer_erlaubt_ki": {
+        "unten": 0.7844,
+        "oben": 0.8224
+       },
+       "leere_mengen": 0.1876,
+       "mittlere_groesse": 4.484,
+       "median_groesse": 2.0,
+       "einzelmengen": 0.3674,
+       "haeufige_arten": {
+        "anzahl": 890,
+        "abdeckung": 0.9933,
+        "ki": {
+         "unten": 0.9854,
+         "oben": 0.9969
+        }
+       },
+       "seltene_arten": {
+        "anzahl": 784,
+        "abdeckung": 0.9885,
+        "ki": {
+         "unten": 0.9783,
+         "oben": 0.9939
+        }
+       }
+      },
+      "90": {
+       "niveau": 0.9,
+       "schwelle": 0.999944,
+       "abdeckung": 0.994,
+       "abdeckung_ki": {
+        "unten": 0.989,
+        "oben": 0.9968
+       },
+       "band": [
+        0.9,
+        0.9009
+       ],
+       "abdeckung_leer_erlaubt": 0.9086,
+       "abdeckung_leer_erlaubt_ki": {
+        "unten": 0.8938,
+        "oben": 0.9215
+       },
+       "leere_mengen": 0.086,
+       "mittlere_groesse": 6.245,
+       "median_groesse": 4.0,
+       "einzelmengen": 0.2216,
+       "haeufige_arten": {
+        "anzahl": 890,
+        "abdeckung": 0.9933,
+        "ki": {
+         "unten": 0.9854,
+         "oben": 0.9969
+        }
+       },
+       "seltene_arten": {
+        "anzahl": 784,
+        "abdeckung": 0.9949,
+        "ki": {
+         "unten": 0.987,
+         "oben": 0.998
+        }
+       }
+      },
+      "95": {
+       "niveau": 0.95,
+       "schwelle": 0.999979,
+       "abdeckung": 0.994,
+       "abdeckung_ki": {
+        "unten": 0.989,
+        "oben": 0.9968
+       },
+       "band": [
+        0.95,
+        0.9509
+       ],
+       "abdeckung_leer_erlaubt": 0.9576,
+       "abdeckung_leer_erlaubt_ki": {
+        "unten": 0.9468,
+        "oben": 0.9662
+       },
+       "leere_mengen": 0.0364,
+       "mittlere_groesse": 7.998,
+       "median_groesse": 6.0,
+       "einzelmengen": 0.101,
+       "haeufige_arten": {
+        "anzahl": 890,
+        "abdeckung": 0.9933,
+        "ki": {
+         "unten": 0.9854,
+         "oben": 0.9969
+        }
+       },
+       "seltene_arten": {
+        "anzahl": 784,
+        "abdeckung": 0.9949,
+        "ki": {
+         "unten": 0.987,
+         "oben": 0.998
+        }
+       }
+      }
+     },
+     "aps_zufall": {
+      "80": {
+       "niveau": 0.8,
+       "schwelle": 0.817342,
+       "abdeckung": 0.9462,
+       "abdeckung_ki": {
+        "unten": 0.9344,
+        "oben": 0.9561
+       },
+       "band": [
+        0.8,
+        0.8009
+       ],
+       "abdeckung_leer_erlaubt": 0.8118,
+       "abdeckung_leer_erlaubt_ki": {
+        "unten": 0.7924,
+        "oben": 0.8298
+       },
+       "leere_mengen": 0.1368,
+       "mittlere_groesse": 1.15,
+       "median_groesse": 1.0,
+       "einzelmengen": 0.8984,
+       "haeufige_arten": {
+        "anzahl": 890,
+        "abdeckung": 0.9562,
+        "ki": {
+         "unten": 0.9407,
+         "oben": 0.9678
+        }
+       },
+       "seltene_arten": {
+        "anzahl": 784,
+        "abdeckung": 0.9349,
+        "ki": {
+         "unten": 0.9155,
+         "oben": 0.9502
+        }
+       }
+      },
+      "90": {
+       "niveau": 0.9,
+       "schwelle": 0.90246,
+       "abdeckung": 0.9588,
+       "abdeckung_ki": {
+        "unten": 0.9482,
+        "oben": 0.9673
+       },
+       "band": [
+        0.9,
+        0.9009
+       ],
+       "abdeckung_leer_erlaubt": 0.8883,
+       "abdeckung_leer_erlaubt_ki": {
+        "unten": 0.8723,
+        "oben": 0.9025
+       },
+       "leere_mengen": 0.0711,
+       "mittlere_groesse": 1.28,
+       "median_groesse": 1.0,
+       "einzelmengen": 0.8321,
+       "haeufige_arten": {
+        "anzahl": 890,
+        "abdeckung": 0.9697,
+        "ki": {
+         "unten": 0.9562,
+         "oben": 0.9791
+        }
+       },
+       "seltene_arten": {
+        "anzahl": 784,
+        "abdeckung": 0.9464,
+        "ki": {
+         "unten": 0.9284,
+         "oben": 0.9601
+        }
+       }
+      },
+      "95": {
+       "niveau": 0.95,
+       "schwelle": 0.967178,
+       "abdeckung": 0.9791,
+       "abdeckung_ki": {
+        "unten": 0.9711,
+        "oben": 0.9849
+       },
+       "band": [
+        0.95,
+        0.9509
+       ],
+       "abdeckung_leer_erlaubt": 0.9606,
+       "abdeckung_leer_erlaubt_ki": {
+        "unten": 0.9501,
+        "oben": 0.9689
+       },
+       "leere_mengen": 0.0185,
+       "mittlere_groesse": 1.582,
+       "median_groesse": 1.0,
+       "einzelmengen": 0.7282,
+       "haeufige_arten": {
+        "anzahl": 890,
+        "abdeckung": 0.982,
+        "ki": {
+         "unten": 0.971,
+         "oben": 0.9889
+        }
+       },
+       "seltene_arten": {
+        "anzahl": 784,
+        "abdeckung": 0.9758,
+        "ki": {
+         "unten": 0.9625,
+         "oben": 0.9844
+        }
+       }
+      }
+     },
+     "raps": {
+      "80": {
+       "niveau": 0.8,
+       "schwelle": 0.832369,
+       "abdeckung": 0.9301,
+       "abdeckung_ki": {
+        "unten": 0.9169,
+        "oben": 0.9414
+       },
+       "band": [
+        0.8,
+        0.80126
+       ],
+       "abdeckung_leer_erlaubt": 0.8118,
+       "abdeckung_leer_erlaubt_ki": {
+        "unten": 0.7924,
+        "oben": 0.8298
+       },
+       "leere_mengen": 0.1207,
+       "mittlere_groesse": 1.039,
+       "median_groesse": 1.0,
+       "einzelmengen": 0.9612,
+       "haeufige_arten": {
+        "anzahl": 890,
+        "abdeckung": 0.9427,
+        "ki": {
+         "unten": 0.9254,
+         "oben": 0.9561
+        }
+       },
+       "seltene_arten": {
+        "anzahl": 784,
+        "abdeckung": 0.9158,
+        "ki": {
+         "unten": 0.8943,
+         "oben": 0.9333
+        }
+       }
+      },
+      "90": {
+       "niveau": 0.9,
+       "schwelle": 0.948375,
+       "abdeckung": 0.9385,
+       "abdeckung_ki": {
+        "unten": 0.9259,
+        "oben": 0.949
+       },
+       "band": [
+        0.9,
+        0.90126
+       ],
+       "abdeckung_leer_erlaubt": 0.902,
+       "abdeckung_leer_erlaubt_ki": {
+        "unten": 0.8869,
+        "oben": 0.9154
+       },
+       "leere_mengen": 0.0364,
+       "mittlere_groesse": 1.07,
+       "median_groesse": 1.0,
+       "einzelmengen": 0.9307,
+       "haeufige_arten": {
+        "anzahl": 890,
+        "abdeckung": 0.9494,
+        "ki": {
+         "unten": 0.933,
+         "oben": 0.962
+        }
+       },
+       "seltene_arten": {
+        "anzahl": 784,
+        "abdeckung": 0.926,
+        "ki": {
+         "unten": 0.9055,
+         "oben": 0.9423
+        }
+       }
+      },
+      "95": {
+       "niveau": 0.95,
+       "schwelle": 0.9962,
+       "abdeckung": 0.9421,
+       "abdeckung_ki": {
+        "unten": 0.9298,
+        "oben": 0.9523
+       },
+       "band": [
+        0.95,
+        0.95126
+       ],
+       "abdeckung_leer_erlaubt": 0.9409,
+       "abdeckung_leer_erlaubt_ki": {
+        "unten": 0.9285,
+        "oben": 0.9512
+       },
+       "leere_mengen": 0.0012,
+       "mittlere_groesse": 1.092,
+       "median_groesse": 1.0,
+       "einzelmengen": 0.9116,
+       "haeufige_arten": {
+        "anzahl": 890,
+        "abdeckung": 0.9539,
+        "ki": {
+         "unten": 0.9381,
+         "oben": 0.9659
+        }
+       },
+       "seltene_arten": {
+        "anzahl": 784,
+        "abdeckung": 0.9286,
+        "ki": {
+         "unten": 0.9084,
+         "oben": 0.9446
+        }
+       }
+      }
+     }
+    },
+    "mengen_raps": {
+     "gewicht": 0.2,
+     "ab_rang": 1,
+     "abstimmteil": 325,
+     "kalibrierteil": 791
+    }
+   },
+   "mit": {
+    "top1": 0.9683,
+    "top1_ki": {
+     "unten": 0.9588,
+     "oben": 0.9757
+    },
+    "top5": 0.9946,
+    "mengen": {
+     "80": {
+      "niveau": 0.8,
+      "schwelle": 0.001725,
+      "abdeckung": 0.9683,
+      "abdeckung_ki": {
+       "unten": 0.9588,
+       "oben": 0.9757
+      },
+      "band": [
+       0.8,
+       0.8009
+      ],
+      "abdeckung_leer_erlaubt": 0.7963,
+      "abdeckung_leer_erlaubt_ki": {
+       "unten": 0.7763,
+       "oben": 0.8149
+      },
+      "leere_mengen": 0.2019,
+      "mittlere_groesse": 1.0,
+      "median_groesse": 1.0,
+      "einzelmengen": 1.0,
+      "haeufige_arten": {
+       "anzahl": 890,
+       "abdeckung": 0.9775,
+       "ki": {
+        "unten": 0.9655,
+        "oben": 0.9854
+       }
+      },
+      "seltene_arten": {
+       "anzahl": 784,
+       "abdeckung": 0.9579,
+       "ki": {
+        "unten": 0.9415,
+        "oben": 0.9699
+       }
+      }
+     },
+     "90": {
+      "niveau": 0.9,
+      "schwelle": 0.012954,
+      "abdeckung": 0.9683,
+      "abdeckung_ki": {
+       "unten": 0.9588,
+       "oben": 0.9757
+      },
+      "band": [
+       0.9,
+       0.9009
+      ],
+      "abdeckung_leer_erlaubt": 0.8835,
+      "abdeckung_leer_erlaubt_ki": {
+       "unten": 0.8673,
+       "oben": 0.898
+      },
+      "leere_mengen": 0.1141,
+      "mittlere_groesse": 1.0,
+      "median_groesse": 1.0,
+      "einzelmengen": 1.0,
+      "haeufige_arten": {
+       "anzahl": 890,
+       "abdeckung": 0.9775,
+       "ki": {
+        "unten": 0.9655,
+        "oben": 0.9854
+       }
+      },
+      "seltene_arten": {
+       "anzahl": 784,
+       "abdeckung": 0.9579,
+       "ki": {
+        "unten": 0.9415,
+        "oben": 0.9699
+       }
+      }
+     },
+     "95": {
+      "niveau": 0.95,
+      "schwelle": 0.082272,
+      "abdeckung": 0.9683,
+      "abdeckung_ki": {
+       "unten": 0.9588,
+       "oben": 0.9757
+      },
+      "band": [
+       0.95,
+       0.9509
+      ],
+      "abdeckung_leer_erlaubt": 0.9361,
+      "abdeckung_leer_erlaubt_ki": {
+       "unten": 0.9233,
+       "oben": 0.9468
+      },
+      "leere_mengen": 0.055,
+      "mittlere_groesse": 1.0,
+      "median_groesse": 1.0,
+      "einzelmengen": 1.0,
+      "haeufige_arten": {
+       "anzahl": 890,
+       "abdeckung": 0.9775,
+       "ki": {
+        "unten": 0.9655,
+        "oben": 0.9854
+       }
+      },
+      "seltene_arten": {
+       "anzahl": 784,
+       "abdeckung": 0.9579,
+       "ki": {
+        "unten": 0.9415,
+        "oben": 0.9699
+       }
+      }
+     }
+    },
+    "mengen_verfahren": "lac",
+    "mengen_vergleich": {
+     "lac": {
+      "80": {
+       "niveau": 0.8,
+       "schwelle": 0.001725,
+       "abdeckung": 0.9683,
+       "abdeckung_ki": {
+        "unten": 0.9588,
+        "oben": 0.9757
+       },
+       "band": [
+        0.8,
+        0.8009
+       ],
+       "abdeckung_leer_erlaubt": 0.7963,
+       "abdeckung_leer_erlaubt_ki": {
+        "unten": 0.7763,
+        "oben": 0.8149
+       },
+       "leere_mengen": 0.2019,
+       "mittlere_groesse": 1.0,
+       "median_groesse": 1.0,
+       "einzelmengen": 1.0,
+       "haeufige_arten": {
+        "anzahl": 890,
+        "abdeckung": 0.9775,
+        "ki": {
+         "unten": 0.9655,
+         "oben": 0.9854
+        }
+       },
+       "seltene_arten": {
+        "anzahl": 784,
+        "abdeckung": 0.9579,
+        "ki": {
+         "unten": 0.9415,
+         "oben": 0.9699
+        }
+       }
+      },
+      "90": {
+       "niveau": 0.9,
+       "schwelle": 0.012954,
+       "abdeckung": 0.9683,
+       "abdeckung_ki": {
+        "unten": 0.9588,
+        "oben": 0.9757
+       },
+       "band": [
+        0.9,
+        0.9009
+       ],
+       "abdeckung_leer_erlaubt": 0.8835,
+       "abdeckung_leer_erlaubt_ki": {
+        "unten": 0.8673,
+        "oben": 0.898
+       },
+       "leere_mengen": 0.1141,
+       "mittlere_groesse": 1.0,
+       "median_groesse": 1.0,
+       "einzelmengen": 1.0,
+       "haeufige_arten": {
+        "anzahl": 890,
+        "abdeckung": 0.9775,
+        "ki": {
+         "unten": 0.9655,
+         "oben": 0.9854
+        }
+       },
+       "seltene_arten": {
+        "anzahl": 784,
+        "abdeckung": 0.9579,
+        "ki": {
+         "unten": 0.9415,
+         "oben": 0.9699
+        }
+       }
+      },
+      "95": {
+       "niveau": 0.95,
+       "schwelle": 0.082272,
+       "abdeckung": 0.9683,
+       "abdeckung_ki": {
+        "unten": 0.9588,
+        "oben": 0.9757
+       },
+       "band": [
+        0.95,
+        0.9509
+       ],
+       "abdeckung_leer_erlaubt": 0.9361,
+       "abdeckung_leer_erlaubt_ki": {
+        "unten": 0.9233,
+        "oben": 0.9468
+       },
+       "leere_mengen": 0.055,
+       "mittlere_groesse": 1.0,
+       "median_groesse": 1.0,
+       "einzelmengen": 1.0,
+       "haeufige_arten": {
+        "anzahl": 890,
+        "abdeckung": 0.9775,
+        "ki": {
+         "unten": 0.9655,
+         "oben": 0.9854
+        }
+       },
+       "seltene_arten": {
+        "anzahl": 784,
+        "abdeckung": 0.9579,
+        "ki": {
+         "unten": 0.9415,
+         "oben": 0.9699
+        }
+       }
+      }
+     },
+     "aps": {
+      "80": {
+       "niveau": 0.8,
+       "schwelle": 0.999996,
+       "abdeckung": 0.9952,
+       "abdeckung_ki": {
+        "unten": 0.9906,
+        "oben": 0.9976
+       },
+       "band": [
+        0.8,
+        0.8009
+       ],
+       "abdeckung_leer_erlaubt": 0.8238,
+       "abdeckung_leer_erlaubt_ki": {
+        "unten": 0.8048,
+        "oben": 0.8413
+       },
+       "leere_mengen": 0.1714,
+       "mittlere_groesse": 3.031,
+       "median_groesse": 2.0,
+       "einzelmengen": 0.3853,
+       "haeufige_arten": {
+        "anzahl": 890,
+        "abdeckung": 0.9955,
+        "ki": {
+         "unten": 0.9885,
+         "oben": 0.9983
+        }
+       },
+       "seltene_arten": {
+        "anzahl": 784,
+        "abdeckung": 0.9949,
+        "ki": {
+         "unten": 0.987,
+         "oben": 0.998
+        }
+       }
+      },
+      "90": {
+       "niveau": 0.9,
+       "schwelle": 0.999999,
+       "abdeckung": 0.9952,
+       "abdeckung_ki": {
+        "unten": 0.9906,
+        "oben": 0.9976
+       },
+       "band": [
+        0.9,
+        0.9009
+       ],
+       "abdeckung_leer_erlaubt": 0.9104,
+       "abdeckung_leer_erlaubt_ki": {
+        "unten": 0.8958,
+        "oben": 0.9232
+       },
+       "leere_mengen": 0.0848,
+       "mittlere_groesse": 3.852,
+       "median_groesse": 3.0,
+       "einzelmengen": 0.2389,
+       "haeufige_arten": {
+        "anzahl": 890,
+        "abdeckung": 0.9955,
+        "ki": {
+         "unten": 0.9885,
+         "oben": 0.9983
+        }
+       },
+       "seltene_arten": {
+        "anzahl": 784,
+        "abdeckung": 0.9949,
+        "ki": {
+         "unten": 0.987,
+         "oben": 0.998
+        }
+       }
+      },
+      "95": {
+       "niveau": 0.95,
+       "schwelle": 0.999999,
+       "abdeckung": 0.9952,
+       "abdeckung_ki": {
+        "unten": 0.9906,
+        "oben": 0.9976
+       },
+       "band": [
+        0.95,
+        0.9509
+       ],
+       "abdeckung_leer_erlaubt": 0.948,
+       "abdeckung_leer_erlaubt_ki": {
+        "unten": 0.9363,
+        "oben": 0.9577
+       },
+       "leere_mengen": 0.0472,
+       "mittlere_groesse": 4.614,
+       "median_groesse": 4.0,
+       "einzelmengen": 0.1517,
+       "haeufige_arten": {
+        "anzahl": 890,
+        "abdeckung": 0.9955,
+        "ki": {
+         "unten": 0.9885,
+         "oben": 0.9983
+        }
+       },
+       "seltene_arten": {
+        "anzahl": 784,
+        "abdeckung": 0.9949,
+        "ki": {
+         "unten": 0.987,
+         "oben": 0.998
+        }
+       }
+      }
+     },
+     "aps_zufall": {
+      "80": {
+       "niveau": 0.8,
+       "schwelle": 0.827214,
+       "abdeckung": 0.9755,
+       "abdeckung_ki": {
+        "unten": 0.9669,
+        "oben": 0.9819
+       },
+       "band": [
+        0.8,
+        0.8009
+       ],
+       "abdeckung_leer_erlaubt": 0.8196,
+       "abdeckung_leer_erlaubt_ki": {
+        "unten": 0.8004,
+        "oben": 0.8373
+       },
+       "leere_mengen": 0.1577,
+       "mittlere_groesse": 1.027,
+       "median_groesse": 1.0,
+       "einzelmengen": 0.9791,
+       "haeufige_arten": {
+        "anzahl": 890,
+        "abdeckung": 0.9831,
+        "ki": {
+         "unten": 0.9724,
+         "oben": 0.9898
+        }
+       },
+       "seltene_arten": {
+        "anzahl": 784,
+        "abdeckung": 0.9668,
+        "ki": {
+         "unten": 0.9519,
+         "oben": 0.9773
+        }
+       }
+      },
+      "90": {
+       "niveau": 0.9,
+       "schwelle": 0.921542,
+       "abdeckung": 0.9809,
+       "abdeckung_ki": {
+        "unten": 0.9731,
+        "oben": 0.9864
+       },
+       "band": [
+        0.9,
+        0.9009
+       ],
+       "abdeckung_leer_erlaubt": 0.9056,
+       "abdeckung_leer_erlaubt_ki": {
+        "unten": 0.8907,
+        "oben": 0.9187
+       },
+       "leere_mengen": 0.0753,
+       "mittlere_groesse": 1.051,
+       "median_groesse": 1.0,
+       "einzelmengen": 0.9624,
+       "haeufige_arten": {
+        "anzahl": 890,
+        "abdeckung": 0.9854,
+        "ki": {
+         "unten": 0.9752,
+         "oben": 0.9914
+        }
+       },
+       "seltene_arten": {
+        "anzahl": 784,
+        "abdeckung": 0.9758,
+        "ki": {
+         "unten": 0.9625,
+         "oben": 0.9844
+        }
+       }
+      },
+      "95": {
+       "niveau": 0.95,
+       "schwelle": 0.971401,
+       "abdeckung": 0.9851,
+       "abdeckung_ki": {
+        "unten": 0.978,
+        "oben": 0.9899
+       },
+       "band": [
+        0.95,
+        0.9509
+       ],
+       "abdeckung_leer_erlaubt": 0.9606,
+       "abdeckung_leer_erlaubt_ki": {
+        "unten": 0.9501,
+        "oben": 0.9689
+       },
+       "leere_mengen": 0.0245,
+       "mittlere_groesse": 1.103,
+       "median_groesse": 1.0,
+       "einzelmengen": 0.9277,
+       "haeufige_arten": {
+        "anzahl": 890,
+        "abdeckung": 0.9899,
+        "ki": {
+         "unten": 0.9809,
+         "oben": 0.9947
+        }
+       },
+       "seltene_arten": {
+        "anzahl": 784,
+        "abdeckung": 0.9796,
+        "ki": {
+         "unten": 0.9671,
+         "oben": 0.9874
+        }
+       }
+      }
+     },
+     "raps": {
+      "80": {
+       "niveau": 0.8,
+       "schwelle": 0.826528,
+       "abdeckung": 0.9731,
+       "abdeckung_ki": {
+        "unten": 0.9642,
+        "oben": 0.9798
+       },
+       "band": [
+        0.8,
+        0.80126
+       ],
+       "abdeckung_leer_erlaubt": 0.8166,
+       "abdeckung_leer_erlaubt_ki": {
+        "unten": 0.7974,
+        "oben": 0.8344
+       },
+       "leere_mengen": 0.1583,
+       "mittlere_groesse": 1.013,
+       "median_groesse": 1.0,
+       "einzelmengen": 0.9881,
+       "haeufige_arten": {
+        "anzahl": 890,
+        "abdeckung": 0.9831,
+        "ki": {
+         "unten": 0.9724,
+         "oben": 0.9898
+        }
+       },
+       "seltene_arten": {
+        "anzahl": 784,
+        "abdeckung": 0.9617,
+        "ki": {
+         "unten": 0.9459,
+         "oben": 0.9731
+        }
+       }
+      },
+      "90": {
+       "niveau": 0.9,
+       "schwelle": 0.93226,
+       "abdeckung": 0.9755,
+       "abdeckung_ki": {
+        "unten": 0.9669,
+        "oben": 0.9819
+       },
+       "band": [
+        0.9,
+        0.90126
+       ],
+       "abdeckung_leer_erlaubt": 0.9098,
+       "abdeckung_leer_erlaubt_ki": {
+        "unten": 0.8951,
+        "oben": 0.9226
+       },
+       "leere_mengen": 0.0657,
+       "mittlere_groesse": 1.023,
+       "median_groesse": 1.0,
+       "einzelmengen": 0.9785,
+       "haeufige_arten": {
+        "anzahl": 890,
+        "abdeckung": 0.9831,
+        "ki": {
+         "unten": 0.9724,
+         "oben": 0.9898
+        }
+       },
+       "seltene_arten": {
+        "anzahl": 784,
+        "abdeckung": 0.9668,
+        "ki": {
+         "unten": 0.9519,
+         "oben": 0.9773
+        }
+       }
+      },
+      "95": {
+       "niveau": 0.95,
+       "schwelle": 0.981926,
+       "abdeckung": 0.9761,
+       "abdeckung_ki": {
+        "unten": 0.9676,
+        "oben": 0.9824
+       },
+       "band": [
+        0.95,
+        0.95126
+       ],
+       "abdeckung_leer_erlaubt": 0.96,
+       "abdeckung_leer_erlaubt_ki": {
+        "unten": 0.9495,
+        "oben": 0.9684
+       },
+       "leere_mengen": 0.0161,
+       "mittlere_groesse": 1.03,
+       "median_groesse": 1.0,
+       "einzelmengen": 0.9731,
+       "haeufige_arten": {
+        "anzahl": 890,
+        "abdeckung": 0.9831,
+        "ki": {
+         "unten": 0.9724,
+         "oben": 0.9898
+        }
+       },
+       "seltene_arten": {
+        "anzahl": 784,
+        "abdeckung": 0.9681,
+        "ki": {
+         "unten": 0.9534,
+         "oben": 0.9783
+        }
+       }
+      }
+     }
+    },
+    "mengen_raps": {
+     "gewicht": 0.1,
+     "ab_rang": 1,
+     "abstimmteil": 325,
+     "kalibrierteil": 791
+    }
+   }
+  }
+ },
+ "laufzeit": {
+  "je_geraet": {
+   "cpu Intel(R) Xeon(R) Processor @ 2.10GHz (4 Threads, 16 GB)": {
+    "auftraege": 2790,
+    "median_ms": 908.8,
+    "p90_ms": 1051.7,
+    "durchsatz_je_stunde": 2770.3
+   }
+  },
+  "kosten_je_100_eur": null,
+  "kosten_hinweis": "Kosten nur für Läufe auf der GPU mit eingestelltem Preis"
+ }
+}

@@ -1,0 +1,13 @@
+{
+  "task": {
+    "id": "7c1e2d3f-4a5b-4c6d-8e7f-9a0b1c2d3e4f",
+    "description": "server_poweron",
+    "status": "pending",
+    "href_from": "/servers/0b7d1f4e-5a6c-4e1d-9c2b-3f8a7e6d5c4b/action",
+    "href_result": "/servers/0b7d1f4e-5a6c-4e1d-9c2b-3f8a7e6d5c4b",
+    "progress": 0,
+    "started_at": "2026-12-01T09:00:00.000000+00:00",
+    "terminated_at": null,
+    "zone": "fr-par-2"
+  }
+}

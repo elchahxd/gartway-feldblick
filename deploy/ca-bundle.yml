@@ -1,0 +1,46 @@
+# Netz über einen Proxy mit eigener Zertifizierungsstelle, als Ergänzung zu compose.yml.
+#
+# In .env steht der Pfad zu einer PEM-Datei, die alle nötigen Wurzelzertifikate enthält, also
+# auch die Zertifizierungsstelle des Proxys. Am einfachsten ist die Sammlung des Systems, nachdem
+# das Zertifikat des Proxys dort aufgenommen wurde:
+#
+#   CA_BUNDLE=/etc/ssl/certs/ca-certificates.crt
+#
+# Die Ergänzung wirkt an zwei Stellen.
+#
+# 1. Beim Bau. Die Dockerfiles der Anwendung und des Analyse-Workers lesen ein optionales
+#    Build-Geheimnis `ca_bundle`. Die beiden Dienste, die die Abbilder bauen, bekommen es hier.
+#    In die Schichten der Abbilder gelangt es nicht.
+# 2. Im Betrieb. `modelle` lädt fehlende Gewichte nach, `app` und `app-worker` rufen die
+#    Informationsdienste ab. Diese Dienste sehen die Datei schreibgeschützt unter
+#    /etc/feldblick/ca-bundle.pem, und SSL_CERT_FILE zeigt darauf. Die Datei muss für alle
+#    Nutzer lesbar sein, weil die Dienste als Nutzer 10001 laufen. Für den Dienst demo ergänzt
+#    deploy/ca-bundle-demo.yml dasselbe, make demo nimmt beide Dateien mit CA_BUNDLE auf.
+
+x-ca-laufzeit: &ca-laufzeit
+  volumes:
+    - ${CA_BUNDLE:?CA_BUNDLE in .env auf die PEM-Datei der Zertifizierungsstelle setzen}:/etc/feldblick/ca-bundle.pem:ro
+  environment:
+    SSL_CERT_FILE: /etc/feldblick/ca-bundle.pem
+
+services:
+  geheimnisse:
+    build:
+      secrets:
+        - ca_bundle
+
+  modelle:
+    <<: *ca-laufzeit
+    build:
+      secrets:
+        - ca_bundle
+
+  app:
+    <<: *ca-laufzeit
+
+  app-worker:
+    <<: *ca-laufzeit
+
+secrets:
+  ca_bundle:
+    file: ${CA_BUNDLE:?CA_BUNDLE in .env auf die PEM-Datei der Zertifizierungsstelle setzen}

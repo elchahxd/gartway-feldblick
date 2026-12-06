@@ -1,0 +1,151 @@
+/* Seitenbezogene Anordnungen. */
+.gestaltung {
+  gap: var(--r10);
+}
+
+.muster {
+  display: grid;
+  gap: var(--r4);
+  padding-top: var(--r6);
+  border-top: var(--linie);
+}
+
+.muster-flaeche {
+  display: grid;
+  gap: var(--r4);
+}
+
+.reihe {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--r2);
+}
+
+.stapel {
+  display: grid;
+  gap: var(--r3);
+  align-content: start;
+}
+
+.farbfelder {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--r3);
+}
+
+.farbfeld {
+  display: grid;
+  gap: var(--r1);
+  font-size: var(--text-xs);
+  color: var(--text-zwei);
+}
+
+.farbfeld-flaeche {
+  width: 72px;
+  height: 40px;
+  border: var(--linie);
+  border-radius: var(--radius-s);
+}
+
+.farbe-grau-25 { background: var(--grau-25); }
+.farbe-grau-100 { background: var(--grau-100); }
+.farbe-grau-300 { background: var(--grau-300); }
+.farbe-grau-500 { background: var(--grau-500); }
+.farbe-grau-700 { background: var(--grau-700); }
+.farbe-grau-900 { background: var(--grau-900); }
+.farbe-akzent { background: var(--akzent); }
+.farbe-lichttisch { background: var(--lichttisch); }
+
+.schriftproben {
+  display: grid;
+  gap: var(--r2);
+}
+
+.probe-2xl {
+  font-size: var(--text-2xl);
+  font-weight: 600;
+  line-height: var(--zeile-eng);
+}
+
+.probe-xl {
+  font-size: var(--text-xl);
+  font-weight: 600;
+  line-height: var(--zeile-eng);
+}
+
+.probe-l {
+  font-size: var(--text-l);
+  font-weight: 600;
+}
+
+.probe-s {
+  font-size: var(--text-s);
+  color: var(--text-zwei);
+}
+
+.raster-felder {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: var(--r4);
+  align-items: start;
+}
+
+.raster-zustaende,
+.raster-daten {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: var(--r4);
+  align-items: start;
+}
+
+.raster-rahmen {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(260px, 1fr);
+  gap: var(--r4);
+  align-items: start;
+}
+
+.raster-rahmen .kartenrahmen {
+  grid-column: 1 / -1;
+}
+
+.reiter-text {
+  padding: var(--r3) 0;
+  color: var(--text-zwei);
+}
+
+.beispiel-svg {
+  width: 100%;
+  height: 100%;
+}
+
+.cluster-1 { fill: var(--daten-1); fill-opacity: 0.85; }
+.cluster-2 { fill: var(--daten-2); fill-opacity: 0.85; }
+.cluster-3 { fill: var(--daten-3); fill-opacity: 0.85; }
+.cluster-4 { fill: var(--daten-4); fill-opacity: 0.85; }
+
+.karte-gebiet {
+  fill: color-mix(in oklab, var(--akzent) 8%, transparent);
+  stroke: var(--akzent);
+  stroke-width: 1.5;
+  stroke-dasharray: 6 4;
+}
+
+.karte-flaeche {
+  fill: var(--flaeche);
+  stroke: var(--grau-600);
+  stroke-width: 1.2;
+}
+
+.karte-flaeche-foto {
+  fill: var(--daten-1);
+  stroke: var(--grau-900);
+  stroke-width: 1.2;
+}
+
+@media (width < 1024px) {
+  .raster-rahmen {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

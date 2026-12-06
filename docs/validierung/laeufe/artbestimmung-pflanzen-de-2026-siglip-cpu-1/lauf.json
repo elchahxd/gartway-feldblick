@@ -1,0 +1,20 @@
+{
+ "lauf": "99d819f4-5ca8-47f1-bc85-1395a23adad4",
+ "ablauf": "artbestimmung",
+ "art_der_pruefung": "mit echtem Modell auf CPU gemessen",
+ "simulator": false,
+ "pruefsatz": "pflanzen-de-2026",
+ "pruefsatz_version": "20261201",
+ "pruefsatz_art": "SPECIES",
+ "konfiguration": "cpu-siglip@1",
+ "startwert": 20261201,
+ "modelle": [
+  "siglip2-base-patch16-224@75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2"
+ ],
+ "geraete": [
+  "cpu Intel(R) Xeon(R) Processor @ 2.30GHz (4 Threads, 16 GB)"
+ ],
+ "codeversion": "0.1.0",
+ "begonnen": "2026-12-02T12:50:34.808067+00:00",
+ "abgeschlossen": "2026-12-02T17:12:15.825495+00:00"
+}

@@ -1,0 +1,89 @@
+Gartway Feldblick
+Copyright 2026 Chahid El Aaouadi (Gartway)
+
+Dieses Produkt steht unter der Apache License, Version 2.0 (Datei LICENSE).
+
+Bestandteile Dritter
+--------------------
+
+vividRGB 0.1.0
+  Copyright (c) 2026 Masahiro Ryo and vividRGB contributors
+  MIT License, https://github.com/masahiroryo-1988/vividRGB
+  Die Strukturanalyse nutzt die Bibliothek als Abhängigkeit des
+  Analyse-Workers. Eigene Anpassungen stehen in docs/strukturanalyse.md.
+
+Weitere Pakete der Anwendung und der Oberfläche mit Version und Lizenz
+nennt THIRD_PARTY_LICENSES.md, die Stücklisten der Abbilder liegen im
+Format CycloneDX unter deploy/sbom/.
+
+Container-Abbilder
+------------------
+
+Die Abbilder enthalten neben Feldblick die Programme ihrer Grundabbilder
+und Pakete. Diese stehen unter ihren eigenen Lizenzen.
+
+feldblick-db baut auf postgis/postgis 16-3.6 auf (Digest in
+  deploy/db/Dockerfile) und enthält PostgreSQL 16 (PostgreSQL License),
+  PostGIS 3.6 (GPL-2.0-or-later, Quelltext unter
+  https://github.com/postgis/postgis) und pgvector 0.8 (PostgreSQL
+  License) aus dem Paketarchiv von PostgreSQL. Feldblick nutzt PostGIS
+  und pgvector nur als Server über SQL und verändert sie nicht.
+feldblick-app und feldblick-analyse bauen auf python:3.12-slim-trixie
+  auf, feldblick-app zusätzlich auf node:22-trixie-slim für den Bau der
+  Oberfläche. Debian-Pakete stehen unter den Lizenzen in
+  /usr/share/doc/*/copyright im Abbild.
+feldblick-analyse in der Variante für die GPU enthält PyTorch und
+  torchvision in der CUDA-Fassung mit Bibliotheken von NVIDIA (CUDA,
+  cuDNN, NCCL) unter den NVIDIA Software License Agreements, die mit den
+  Paketen ausgeliefert werden.
+Der Dienst sprachmodell nutzt das Abbild ghcr.io/ggml-org/llama.cpp
+  (MIT License) unverändert, Feldblick verteilt es nicht.
+
+Die Stücklisten unter deploy/sbom/ nennen jedes Paket mit Version und
+Lizenz.
+
+Modellgewichte
+--------------
+
+Modellgewichte sind nicht Teil dieses Repositorys und keines Abbilds. Der
+Dienst modelle lädt sie beim Betreiber nach deploy/modelle.lock.
+
+DINOv3 (facebook/dinov3-vitb16-pretrain-lvd1689m) steht unter der DINOv3
+License von Meta. Der Zugang setzt eine Annahme der Lizenz auf Hugging Face
+voraus. Feldblick lädt die Gewichte nur mit dem Schlüssel des Betreibers
+(HF_TOKEN) und gibt sie nicht weiter. Ohne Zugang nutzt die
+Strukturanalyse DINOv2 Base unter Apache-2.0.
+
+Die übrigen Modelle stehen unter Apache-2.0 oder MIT. Urheber, Lizenz und
+Revision je Modell nennen docs/modellwahl.md und docs/ki-einsatz.md.
+
+Daten
+-----
+
+Kandidatenlisten: GBIF Secretariat, GBIF Backbone Taxonomy,
+  doi:10.15468/39omei, CC BY 4.0.
+Prüfsatz pflanzen-de-2026, Fotos der Demo: iNaturalist Research-grade
+  Observations über GBIF, doi:10.15468/ab3s5x, je Foto CC0 1.0 oder
+  CC BY 4.0 mit Urheber in der Datei des Prüfsatzes.
+Prüfsatz baumkronen-neon: NeonTreeEvaluation Benchmark, Weinstein et al.
+  (2021), CC BY 4.0.
+Prüfsatz blueten-ewd, Draufsichten der Demo: Eindhoven Wildflower Dataset,
+  Schouten et al. (2024), CC BY 4.0.
+Prüfsatz aufnahmearten: Fotos aus Wikimedia Commons und den Sätzen oben,
+  je Datei unter einer offenen Lizenz ohne NC und ND.
+Landbedeckung: ESA WorldCover 10 m 2021 v200, © ESA WorldCover project
+  2021, contains modified Copernicus Sentinel data (2021) processed by
+  ESA WorldCover consortium, doi:10.5281/zenodo.7254221, CC BY 4.0.
+Grundkarte: basemap.de, © GeoBasis-DE / BKG, CC BY 4.0.
+Schutzgebiete: Bundesamt für Naturschutz (BfN), Datenlizenz Deutschland
+  Namensnennung 2.0.
+
+Quellenangaben zur Laufzeit, auch für GloBI, die IUCN Red List über GBIF
+und die Encyclopedia of Life, beschreibt docs/datenlizenzen.md.
+
+Schriften
+---------
+
+Source Sans 3 und Source Code Pro von Adobe, als Pakete von Fontsource,
+SIL Open Font License 1.1. Die Schriften werden mit der Oberfläche
+ausgeliefert und von keinem fremden Server geladen.

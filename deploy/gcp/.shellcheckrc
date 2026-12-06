@@ -1,0 +1,2 @@
+# Eingebundene Dateien liegen neben dem Skript, auch wenn shellcheck aus der Wurzel läuft.
+source-path=SCRIPTDIR

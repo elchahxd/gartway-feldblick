@@ -1,0 +1,68 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "id": "Naturschutzgebiete.101",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [12.03, 51.58],
+            [12.034, 51.58],
+            [12.034, 51.5825],
+            [12.03, 51.5825],
+            [12.03, 51.58]
+          ]
+        ]
+      },
+      "geometry_name": "geom",
+      "properties": {
+        "NAME": "Testgebiet Auenwiese",
+        "CDDA_CODE": "TEST-NSG-101",
+        "FLAECHE_HA": 6.9,
+        "BUNDESLAND": "Testland"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "Naturschutzgebiete.102",
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [51.59, 12.05],
+              [51.59, 12.054],
+              [51.5925, 12.054],
+              [51.5925, 12.05],
+              [51.59, 12.05]
+            ]
+          ]
+        ]
+      },
+      "geometry_name": "geom",
+      "properties": {
+        "NAME": "Testgebiet Trockenhang",
+        "CDDA_CODE": "TEST-NSG-102",
+        "FLAECHE_HA": 6.9,
+        "BUNDESLAND": "Testland"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "Naturschutzgebiete.103",
+      "geometry": null,
+      "geometry_name": "geom",
+      "properties": {
+        "NAME": "Testgebiet ohne Umriss",
+        "CDDA_CODE": "TEST-NSG-103"
+      }
+    }
+  ],
+  "totalFeatures": 3,
+  "numberMatched": 3,
+  "numberReturned": 3,
+  "timeStamp": "2026-12-01T12:00:00Z",
+  "crs": {"type": "name", "properties": {"name": "urn:ogc:def:crs:EPSG::4326"}}
+}

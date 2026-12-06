@@ -1,0 +1,184 @@
+{
+ "ablauf": "kronen",
+ "ergebnisse": 194,
+ "fehlgeschlagen": 0,
+ "modelle": [
+  "deepforest-tree@cc21436bc5d572dde8ff5f93c1e71a32f563cace"
+ ],
+ "kennzahlen": {
+  "anzahl": {
+   "kalibrierteil": 78,
+   "pruefteil": 116
+  },
+  "schwelle": 0.3,
+  "schwelle_quelle": "kalibrierteil, beste F1 bei IoU 0.5",
+  "iou": {
+   "0.4": {
+    "iou": 0.4,
+    "richtig": 2252,
+    "falsch": 663,
+    "verpasst": 1351,
+    "praezision": 0.7726,
+    "trefferquote": 0.625,
+    "f1": 0.691,
+    "f1_ki": {
+     "unten": 0.6621,
+     "oben": 0.719
+    }
+   },
+   "0.5": {
+    "iou": 0.5,
+    "richtig": 2013,
+    "falsch": 902,
+    "verpasst": 1590,
+    "praezision": 0.6906,
+    "trefferquote": 0.5587,
+    "f1": 0.6177,
+    "f1_ki": {
+     "unten": 0.5805,
+     "oben": 0.6526
+    }
+   }
+  },
+  "mae_anzahl": 7.828,
+  "mae_anzahl_ki": {
+   "unten": 5.7414,
+   "oben": 10.1647
+  },
+  "mittlere_anzahl": 31.06,
+  "fehler": [
+   {
+    "eintrag": "neon-NIWO_014_2018",
+    "erwartet": 179,
+    "gefunden": 105
+   },
+   {
+    "eintrag": "neon-NIWO_010_2018",
+    "erwartet": 148,
+    "gefunden": 83
+   },
+   {
+    "eintrag": "neon-NIWO_011_2018",
+    "erwartet": 153,
+    "gefunden": 95
+   },
+   {
+    "eintrag": "neon-NIWO_016_2018",
+    "erwartet": 134,
+    "gefunden": 86
+   },
+   {
+    "eintrag": "neon-NIWO_012_2018",
+    "erwartet": 136,
+    "gefunden": 90
+   },
+   {
+    "eintrag": "neon-NIWO_004_2018",
+    "erwartet": 107,
+    "gefunden": 74
+   },
+   {
+    "eintrag": "neon-OSBS_003_2019",
+    "erwartet": 69,
+    "gefunden": 45
+   },
+   {
+    "eintrag": "neon-2018_TEAK_3_315000_4103000_image_87",
+    "erwartet": 48,
+    "gefunden": 27
+   },
+   {
+    "eintrag": "neon-MLBS_061_2018",
+    "erwartet": 77,
+    "gefunden": 56
+   },
+   {
+    "eintrag": "neon-CLBJ_040_2018",
+    "erwartet": 52,
+    "gefunden": 32
+   },
+   {
+    "eintrag": "neon-HARV_037_2018",
+    "erwartet": 64,
+    "gefunden": 45
+   },
+   {
+    "eintrag": "neon-MLBS_069_2018",
+    "erwartet": 60,
+    "gefunden": 41
+   },
+   {
+    "eintrag": "neon-MLBS_063_2018",
+    "erwartet": 55,
+    "gefunden": 37
+   },
+   {
+    "eintrag": "neon-BLAN_005_2019",
+    "erwartet": 33,
+    "gefunden": 50
+   },
+   {
+    "eintrag": "neon-UNDE_001_2017",
+    "erwartet": 66,
+    "gefunden": 49
+   },
+   {
+    "eintrag": "neon-HARV_041_2018",
+    "erwartet": 59,
+    "gefunden": 43
+   },
+   {
+    "eintrag": "neon-OSBS_032_2019",
+    "erwartet": 37,
+    "gefunden": 21
+   },
+   {
+    "eintrag": "neon-TEAK_052_2018",
+    "erwartet": 73,
+    "gefunden": 57
+   },
+   {
+    "eintrag": "neon-TEAK_046_2018",
+    "erwartet": 39,
+    "gefunden": 26
+   },
+   {
+    "eintrag": "neon-WREF_084_2019",
+    "erwartet": 29,
+    "gefunden": 42
+   },
+   {
+    "eintrag": "neon-BONA_012_2019",
+    "erwartet": 82,
+    "gefunden": 70
+   },
+   {
+    "eintrag": "neon-BONA_018_2019",
+    "erwartet": 51,
+    "gefunden": 39
+   },
+   {
+    "eintrag": "neon-JERC_059_2018",
+    "erwartet": 37,
+    "gefunden": 25
+   },
+   {
+    "eintrag": "neon-MLBS_074_2018",
+    "erwartet": 53,
+    "gefunden": 41
+   }
+  ]
+ },
+ "laufzeit": {
+  "je_geraet": {
+   "cpu Intel(R) Xeon(R) Processor @ 2.30GHz (4 Threads, 16 GB)": {
+    "auftraege": 194,
+    "median_ms": 2846.9,
+    "p90_ms": 3322.7,
+    "durchsatz_je_stunde": 1243.5
+   }
+  },
+  "kosten_je_100_eur": null,
+  "kosten_hinweis": "Kosten nur für Läufe auf der GPU mit eingestelltem Preis"
+ }
+}

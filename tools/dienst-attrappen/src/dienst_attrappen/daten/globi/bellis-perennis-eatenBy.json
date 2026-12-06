@@ -1,0 +1,553 @@
+{
+ "columns": [
+  "source_taxon_name",
+  "interaction_type",
+  "target_taxon_name",
+  "target_taxon_path",
+  "study_citation",
+  "study_source_citation",
+  "study_doi"
+ ],
+ "data": [
+  [
+   "Bellis perennis",
+   "eatenBy",
+   "Leptophyes laticauda",
+   "Eukaryota | Animalia | Arthropoda | Hexapoda | Insecta | Orthoptera | Ensifera | Tettigoniidea | Tettigonioidea | Tettigoniidae | Phaneropterinae | Barbitistini | Leptophyes | Leptophyes laticauda",
+   "Wagner, W. (n.d.). Europäische Heuschrecken und ihre Ökologie: Leptophyes punctatissima. Retrieved 1 May 2023, from http://www.pyrgus.de/Leptophyes_punctatissima.html",
+   "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Casanelles Abella, J., Boussange, V., Campell, F., Ellis, W. N., Fopp, F., Gossner, M. M., Ho., H., Joss, A., Kipf, P., Neff, F., Petrović, A., Prié, V., Tomanović, Ž., Zimmerli, N., Pellissier, L. (2024). trophiCH v1 - a food web for Switzerland. EnviDat. https://www.doi.org/10.16904/envidat.467.",
+   null
+  ],
+  [
+   "Bellis perennis",
+   "eatenBy",
+   "Leptophyes laticauda",
+   "Eukaryota | Animalia | Arthropoda | Hexapoda | Insecta | Orthoptera | Ensifera | Tettigoniidea | Tettigonioidea | Tettigoniidae | Phaneropterinae | Barbitistini | Leptophyes | Leptophyes laticauda",
+   "Ingrisch, S., & Köhler, G. (1998). Die Heuschrecken Mitteleuropas. Westarp Wissenschaften.",
+   "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Casanelles Abella, J., Boussange, V., Campell, F., Ellis, W. N., Fopp, F., Gossner, M. M., Ho., H., Joss, A., Kipf, P., Neff, F., Petrović, A., Prié, V., Tomanović, Ž., Zimmerli, N., Pellissier, L. (2024). trophiCH v1 - a food web for Switzerland. EnviDat. https://www.doi.org/10.16904/envidat.467.",
+   null
+  ],
+  [
+   "Bellis perennis",
+   "eatenBy",
+   "Leptophyes laticauda",
+   "Eukaryota | Animalia | Arthropoda | Hexapoda | Insecta | Orthoptera | Ensifera | Tettigoniidea | Tettigonioidea | Tettigoniidae | Phaneropterinae | Barbitistini | Leptophyes | Leptophyes laticauda",
+   "Neff, F., Brändle, M., Ambarli, D., Ammer, C., Bauhus, J., Boch, S., Hölzel, N., Klaus, V. H., Kleinebecker, T., Prati, D., Schall, P., Schäfer, D., Schulze, E. D., Seibold, S., Simons, N. K., Weisser, W. W., Pellissier, L., & Gossner, M. M. (2021). Changes in plant-herbivore network structure and robustness along land-use intensity gradients in grasslands and forests. Science Advances, 7(20), 18. https://doi.org/10.1126/SCIADV.ABF3985/SUPPL_FILE/ABF3985_SM.PDF",
+   "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Casanelles Abella, J., Boussange, V., Campell, F., Ellis, W. N., Fopp, F., Gossner, M. M., Ho., H., Joss, A., Kipf, P., Neff, F., Petrović, A., Prié, V., Tomanović, Ž., Zimmerli, N., Pellissier, L. (2024). trophiCH v1 - a food web for Switzerland. EnviDat. https://www.doi.org/10.16904/envidat.467.",
+   "10.1126/SCIADV.ABF3985/SUPPL_FILE/ABF3985_SM.PDF"
+  ],
+  [
+   "Bellis perennis",
+   "eatenBy",
+   "Leptophyes laticauda",
+   "Eukaryota | Animalia | Arthropoda | Hexapoda | Insecta | Orthoptera | Ensifera | Tettigoniidea | Tettigonioidea | Tettigoniidae | Phaneropterinae | Barbitistini | Leptophyes | Leptophyes laticauda",
+   "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Casanelles Abella, J., Boussange, V., Campell, F., Ellis, W. N., Fopp, F., Gossner, M. M., Ho., H., Joss, A., Kipf, P., Neff, F., Petrović, A., Prié, V., Tomanović, Ž., Zimmerli, N., Pellissier, L. (2024). trophiCH v1 - a food web for Switzerland. EnviDat. https://www.doi.org/10.16904/envidat.467. Accessed at <https://github.com/globalbioticinteractions/trophiCH/archive/9dcb8b2670c4675817c605f5add33cd183d3fb0e.zip> on 23 Nov 2026.",
+   "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Casanelles Abella, J., Boussange, V., Campell, F., Ellis, W. N., Fopp, F., Gossner, M. M., Ho., H., Joss, A., Kipf, P., Neff, F., Petrović, A., Prié, V., Tomanović, Ž., Zimmerli, N., Pellissier, L. (2024). trophiCH v1 - a food web for Switzerland. EnviDat. https://www.doi.org/10.16904/envidat.467.",
+   null
+  ],
+  [
+   "Bellis perennis",
+   "eatenBy",
+   "Decticus albifrons",
+   "Life | Cellular Organisms | Eukaryota | Opisthokonta | Metazoa | Bilateria | Protostomia | Ecdysozoa | Arthropoda | Pancrustacea | Hexapoda | Insecta | Pterygota | Neoptera | Polyneoptera | Orthopterida | Orthoptera | Ensifera | Tettigonioidea | Tettigoniidae | Decticus | Decticus albifrons",
+   "Pitteloud, C., Descombes, P., Walser, J.-C., Santana, C. N. de, Rasmann, S., & Pellissier, L. (2020). Plant-Orthoptera trophic networks (Lif3web projet). EnviDat. http://dx.doi.org/10.16904/envidat.178",
+   "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Casanelles Abella, J., Boussange, V., Campell, F., Ellis, W. N., Fopp, F., Gossner, M. M., Ho., H., Joss, A., Kipf, P., Neff, F., Petrović, A., Prié, V., Tomanović, Ž., Zimmerli, N., Pellissier, L. (2024). trophiCH v1 - a food web for Switzerland. EnviDat. https://www.doi.org/10.16904/envidat.467.",
+   null
+  ],
+  [
+   "Bellis perennis",
+   "eatenBy",
+   "Decticus albifrons",
+   "Life | Cellular Organisms | Eukaryota | Opisthokonta | Metazoa | Bilateria | Protostomia | Ecdysozoa | Arthropoda | Pancrustacea | Hexapoda | Insecta | Pterygota | Neoptera | Polyneoptera | Orthopterida | Orthoptera | Ensifera | Tettigonioidea | Tettigoniidae | Decticus | Decticus albifrons",
+   "Südlicher Warzenbeißer. (2023). In Wikipedia. https://de.wikipedia.org/w/index.php?title=S%C3%BCdlicher_Warzenbei%C3%9Fer&oldid=251233233",
+   "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Casanelles Abella, J., Boussange, V., Campell, F., Ellis, W. N., Fopp, F., Gossner, M. M., Ho., H., Joss, A., Kipf, P., Neff, F., Petrović, A., Prié, V., Tomanović, Ž., Zimmerli, N., Pellissier, L. (2024). trophiCH v1 - a food web for Switzerland. EnviDat. https://www.doi.org/10.16904/envidat.467.",
+   null
+  ],
+  [
+   "Bellis perennis",
+   "eatenBy",
+   "Decticus albifrons",
+   "Life | Cellular Organisms | Eukaryota | Opisthokonta | Metazoa | Bilateria | Protostomia | Ecdysozoa | Arthropoda | Pancrustacea | Hexapoda | Insecta | Pterygota | Neoptera | Polyneoptera | Orthopterida | Orthoptera | Ensifera | Tettigonioidea | Tettigoniidae | Decticus | Decticus albifrons",
+   "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Casanelles Abella, J., Boussange, V., Campell, F., Ellis, W. N., Fopp, F., Gossner, M. M., Ho., H., Joss, A., Kipf, P., Neff, F., Petrović, A., Prié, V., Tomanović, Ž., Zimmerli, N., Pellissier, L. (2024). trophiCH v1 - a food web for Switzerland. EnviDat. https://www.doi.org/10.16904/envidat.467. Accessed at <https://github.com/globalbioticinteractions/trophiCH/archive/9dcb8b2670c4675817c605f5add33cd183d3fb0e.zip> on 23 Nov 2026.",
+   "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Casanelles Abella, J., Boussange, V., Campell, F., Ellis, W. N., Fopp, F., Gossner, M. M., Ho., H., Joss, A., Kipf, P., Neff, F., Petrović, A., Prié, V., Tomanović, Ž., Zimmerli, N., Pellissier, L. (2024). trophiCH v1 - a food web for Switzerland. EnviDat. https://www.doi.org/10.16904/envidat.467.",
+   null
+  ],
+  [
+   "Bellis perennis",
+   "eatenBy",
+   "Liriomyza trifolii",
+   "Life | Cellular Organisms | Eukaryota | Opisthokonta | Metazoa | Bilateria | Protostomia | Ecdysozoa | Arthropoda | Pancrustacea | Hexapoda | Insecta | Pterygota | Neoptera | Endopterygota | Diptera | Brachycera | Cyclorrhapha | Schizophora | Opomyzoidea | Agromyzidae | Liriomyza | Liriomyza trifolii",
+   "Ellis, W. N. (2022). Plant Parasites of Europe – leafminers, galls and fungi [Database]. https://bladmineerders.nl/",
+   "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Casanelles Abella, J., Boussange, V., Campell, F., Ellis, W. N., Fopp, F., Gossner, M. M., Ho., H., Joss, A., Kipf, P., Neff, F., Petrović, A., Prié, V., Tomanović, Ž., Zimmerli, N., Pellissier, L. (2024). trophiCH v1 - a food web for Switzerland. EnviDat. https://www.doi.org/10.16904/envidat.467.",
+   null
+  ],
+  [
+   "Bellis perennis",
+   "eatenBy",
+   "Orthochaetes setiger",
+   "Life | Cellular Organisms | Eukaryota | Opisthokonta | Metazoa | Bilateria | Protostomia | Ecdysozoa | Arthropoda | Pancrustacea | Hexapoda | Insecta | Pterygota | Neoptera | Endopterygota | Coleoptera | Polyphaga | Cucujiformia | Curculionoidea | Curculionidae | Orthochaetes | Orthochaetes setiger",
+   "Ellis, W. N. (2022). Plant Parasites of Europe – leafminers, galls and fungi [Database]. https://bladmineerders.nl/",
+   "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Casanelles Abella, J., Boussange, V., Campell, F., Ellis, W. N., Fopp, F., Gossner, M. M., Ho., H., Joss, A., Kipf, P., Neff, F., Petrović, A., Prié, V., Tomanović, Ž., Zimmerli, N., Pellissier, L. (2024). trophiCH v1 - a food web for Switzerland. EnviDat. https://www.doi.org/10.16904/envidat.467.",
+   null
+  ],
+  [
+   "Bellis perennis",
+   "eatenBy",
+   "Tettigonia viridissima",
+   "Eukaryota | Animalia | Arthropoda | Hexapoda | Insecta | Orthoptera | Ensifera | Tettigoniidea | Tettigonioidea | Tettigoniidae | Tettigoniinae | Tettigoniini | Tettigonia | Tettigonia viridissima",
+   "Neff, F., Brändle, M., Ambarli, D., Ammer, C., Bauhus, J., Boch, S., Hölzel, N., Klaus, V. H., Kleinebecker, T., Prati, D., Schall, P., Schäfer, D., Schulze, E. D., Seibold, S., Simons, N. K., Weisser, W. W., Pellissier, L., & Gossner, M. M. (2021). Changes in plant-herbivore network structure and robustness along land-use intensity gradients in grasslands and forests. Science Advances, 7(20), 18. https://doi.org/10.1126/SCIADV.ABF3985/SUPPL_FILE/ABF3985_SM.PDF",
+   "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Casanelles Abella, J., Boussange, V., Campell, F., Ellis, W. N., Fopp, F., Gossner, M. M., Ho., H., Joss, A., Kipf, P., Neff, F., Petrović, A., Prié, V., Tomanović, Ž., Zimmerli, N., Pellissier, L. (2024). trophiCH v1 - a food web for Switzerland. EnviDat. https://www.doi.org/10.16904/envidat.467.",
+   "10.1126/SCIADV.ABF3985/SUPPL_FILE/ABF3985_SM.PDF"
+  ],
+  [
+   "Bellis perennis",
+   "eatenBy",
+   "Cnephasia asseclana",
+   "Eukaryota | Animalia | Arthropoda | Hexapoda | Insecta | Lepidoptera | Tortricoidea | Tortricidae | Tortricinae | Cnephasiini | Cnephasia | Cnephasia asseclana",
+   "Ellis, W. N. (2022). Plant Parasites of Europe – leafminers, galls and fungi [Database]. https://bladmineerders.nl/",
+   "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Casanelles Abella, J., Boussange, V., Campell, F., Ellis, W. N., Fopp, F., Gossner, M. M., Ho., H., Joss, A., Kipf, P., Neff, F., Petrović, A., Prié, V., Tomanović, Ž., Zimmerli, N., Pellissier, L. (2024). trophiCH v1 - a food web for Switzerland. EnviDat. https://www.doi.org/10.16904/envidat.467.",
+   null
+  ],
+  [
+   "Bellis perennis",
+   "eatenBy",
+   "Brachycaudus helichrysi",
+   "Life | Cellular Organisms | Eukaryota | Opisthokonta | Metazoa | Bilateria | Protostomia | Ecdysozoa | Arthropoda | Pancrustacea | Hexapoda | Insecta | Pterygota | Neoptera | Paraneoptera | Hemiptera | Sternorrhyncha | Aphidomorpha | Aphidoidea | Aphididae | Brachycaudus | Brachycaudus helichrysi",
+   "Ellis, W. N. (2022). Plant Parasites of Europe – leafminers, galls and fungi [Database]. https://bladmineerders.nl/",
+   "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Casanelles Abella, J., Boussange, V., Campell, F., Ellis, W. N., Fopp, F., Gossner, M. M., Ho., H., Joss, A., Kipf, P., Neff, F., Petrović, A., Prié, V., Tomanović, Ž., Zimmerli, N., Pellissier, L. (2024). trophiCH v1 - a food web for Switzerland. EnviDat. https://www.doi.org/10.16904/envidat.467.",
+   null
+  ],
+  [
+   "Bellis perennis",
+   "eatenBy",
+   "Cnephasia stephensiana",
+   "Eukaryota | Animalia | Arthropoda | Hexapoda | Insecta | Lepidoptera | Tortricoidea | Tortricidae | Tortricinae | Cnephasiini | Cnephasia | Cnephasia stephensiana",
+   "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Casanelles Abella, J., Boussange, V., Campell, F., Ellis, W. N., Fopp, F., Gossner, M. M., Ho., H., Joss, A., Kipf, P., Neff, F., Petrović, A., Prié, V., Tomanović, Ž., Zimmerli, N., Pellissier, L. (2024). trophiCH v1 - a food web for Switzerland. EnviDat. https://www.doi.org/10.16904/envidat.467. Accessed at <https://github.com/globalbioticinteractions/trophiCH/archive/9dcb8b2670c4675817c605f5add33cd183d3fb0e.zip> on 23 Nov 2026.",
+   "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Casanelles Abella, J., Boussange, V., Campell, F., Ellis, W. N., Fopp, F., Gossner, M. M., Ho., H., Joss, A., Kipf, P., Neff, F., Petrović, A., Prié, V., Tomanović, Ž., Zimmerli, N., Pellissier, L. (2024). trophiCH v1 - a food web for Switzerland. EnviDat. https://www.doi.org/10.16904/envidat.467.",
+   null
+  ],
+  [
+   "Bellis perennis",
+   "eatenBy",
+   "Agapanthia cardui",
+   "Eukaryota | Animalia | Arthropoda | Hexapoda | Insecta | Coleoptera | Polyphaga | Cucujiformia | Chrysomeloidea | Cerambycidae | Agapanthiinae | Agapanthiini | Agapanthia | Agapanthia cardui",
+   "Ellis, W. N. (2022). Plant Parasites of Europe – leafminers, galls and fungi [Database]. https://bladmineerders.nl/",
+   "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Casanelles Abella, J., Boussange, V., Campell, F., Ellis, W. N., Fopp, F., Gossner, M. M., Ho., H., Joss, A., Kipf, P., Neff, F., Petrović, A., Prié, V., Tomanović, Ž., Zimmerli, N., Pellissier, L. (2024). trophiCH v1 - a food web for Switzerland. EnviDat. https://www.doi.org/10.16904/envidat.467.",
+   null
+  ],
+  [
+   "Bellis perennis",
+   "eatenBy",
+   "Cnephasia stephensiana",
+   "Eukaryota | Animalia | Arthropoda | Hexapoda | Insecta | Lepidoptera | Tortricoidea | Tortricidae | Tortricinae | Cnephasiini | Cnephasia | Cnephasia stephensiana",
+   "Ellis, W. N. (2022). Plant Parasites of Europe – leafminers, galls and fungi [Database]. https://bladmineerders.nl/",
+   "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Casanelles Abella, J., Boussange, V., Campell, F., Ellis, W. N., Fopp, F., Gossner, M. M., Ho., H., Joss, A., Kipf, P., Neff, F., Petrović, A., Prié, V., Tomanović, Ž., Zimmerli, N., Pellissier, L. (2024). trophiCH v1 - a food web for Switzerland. EnviDat. https://www.doi.org/10.16904/envidat.467.",
+   null
+  ],
+  [
+   "Bellis perennis",
+   "eatenBy",
+   "Phaneroptera falcata",
+   "Eukaryota | Animalia | Arthropoda | Hexapoda | Insecta | Orthoptera | Ensifera | Tettigoniidea | Tettigonioidea | Tettigoniidae | Phaneropterinae | Phaneropterini | Phaneroptera | Phaneroptera falcata",
+   "Ingrisch, S., & Köhler, G. (1998). Die Heuschrecken Mitteleuropas. Westarp Wissenschaften.",
+   "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Casanelles Abella, J., Boussange, V., Campell, F., Ellis, W. N., Fopp, F., Gossner, M. M., Ho., H., Joss, A., Kipf, P., Neff, F., Petrović, A., Prié, V., Tomanović, Ž., Zimmerli, N., Pellissier, L. (2024). trophiCH v1 - a food web for Switzerland. EnviDat. https://www.doi.org/10.16904/envidat.467.",
+   null
+  ],
+  [
+   "Bellis perennis",
+   "eatenBy",
+   "Leptophyes albovittata",
+   "root | cellular organisms | Eukaryota | Opisthokonta | Metazoa | Eumetazoa | Bilateria | Protostomia | Ecdysozoa | Panarthropoda | Arthropoda | Mandibulata | Pancrustacea | Hexapoda | Insecta | Dicondylia | Pterygota | Neoptera | Polyneoptera | Orthoptera | Ensifera | Tettigoniidea | Tettigonioidea | Tettigoniidae | Phaneropterinae | Barbitistini | Leptophyes | Leptophyes albovittata",
+   "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Casanelles Abella, J., Boussange, V., Campell, F., Ellis, W. N., Fopp, F., Gossner, M. M., Ho., H., Joss, A., Kipf, P., Neff, F., Petrović, A., Prié, V., Tomanović, Ž., Zimmerli, N., Pellissier, L. (2024). trophiCH v1 - a food web for Switzerland. EnviDat. https://www.doi.org/10.16904/envidat.467. Accessed at <https://github.com/globalbioticinteractions/trophiCH/archive/9dcb8b2670c4675817c605f5add33cd183d3fb0e.zip> on 23 Nov 2026.",
+   "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Casanelles Abella, J., Boussange, V., Campell, F., Ellis, W. N., Fopp, F., Gossner, M. M., Ho., H., Joss, A., Kipf, P., Neff, F., Petrović, A., Prié, V., Tomanović, Ž., Zimmerli, N., Pellissier, L. (2024). trophiCH v1 - a food web for Switzerland. EnviDat. https://www.doi.org/10.16904/envidat.467.",
+   null
+  ],
+  [
+   "Bellis perennis",
+   "eatenBy",
+   "Tettigonia viridissima",
+   "Eukaryota | Animalia | Arthropoda | Hexapoda | Insecta | Orthoptera | Ensifera | Tettigoniidea | Tettigonioidea | Tettigoniidae | Tettigoniinae | Tettigoniini | Tettigonia | Tettigonia viridissima",
+   "Ingrisch, S., & Köhler, G. (1998). Die Heuschrecken Mitteleuropas. Westarp Wissenschaften.",
+   "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Casanelles Abella, J., Boussange, V., Campell, F., Ellis, W. N., Fopp, F., Gossner, M. M., Ho., H., Joss, A., Kipf, P., Neff, F., Petrović, A., Prié, V., Tomanović, Ž., Zimmerli, N., Pellissier, L. (2024). trophiCH v1 - a food web for Switzerland. EnviDat. https://www.doi.org/10.16904/envidat.467.",
+   null
+  ],
+  [
+   "Bellis perennis",
+   "eatenBy",
+   "Brachycaudus helichrysi",
+   "Life | Cellular Organisms | Eukaryota | Opisthokonta | Metazoa | Bilateria | Protostomia | Ecdysozoa | Arthropoda | Pancrustacea | Hexapoda | Insecta | Pterygota | Neoptera | Paraneoptera | Hemiptera | Sternorrhyncha | Aphidomorpha | Aphidoidea | Aphididae | Brachycaudus | Brachycaudus helichrysi",
+   "Neff, F., Brändle, M., Ambarli, D., Ammer, C., Bauhus, J., Boch, S., Hölzel, N., Klaus, V. H., Kleinebecker, T., Prati, D., Schall, P., Schäfer, D., Schulze, E. D., Seibold, S., Simons, N. K., Weisser, W. W., Pellissier, L., & Gossner, M. M. (2021). Changes in plant-herbivore network structure and robustness along land-use intensity gradients in grasslands and forests. Science Advances, 7(20), 18. https://doi.org/10.1126/SCIADV.ABF3985/SUPPL_FILE/ABF3985_SM.PDF",
+   "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Casanelles Abella, J., Boussange, V., Campell, F., Ellis, W. N., Fopp, F., Gossner, M. M., Ho., H., Joss, A., Kipf, P., Neff, F., Petrović, A., Prié, V., Tomanović, Ž., Zimmerli, N., Pellissier, L. (2024). trophiCH v1 - a food web for Switzerland. EnviDat. https://www.doi.org/10.16904/envidat.467.",
+   "10.1126/SCIADV.ABF3985/SUPPL_FILE/ABF3985_SM.PDF"
+  ],
+  [
+   "Bellis perennis",
+   "eatenBy",
+   "Otiorhynchus porcatus",
+   "Life | Cellular Organisms | Eukaryota | Opisthokonta | Metazoa | Bilateria | Protostomia | Ecdysozoa | Arthropoda | Pancrustacea | Hexapoda | Insecta | Pterygota | Neoptera | Endopterygota | Coleoptera | Polyphaga | Cucujiformia | Curculionoidea | Curculionidae | Otiorhynchus | Otiorhynchus porcatus",
+   "Ellis, W. N. (2022). Plant Parasites of Europe – leafminers, galls and fungi [Database]. https://bladmineerders.nl/",
+   "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Casanelles Abella, J., Boussange, V., Campell, F., Ellis, W. N., Fopp, F., Gossner, M. M., Ho., H., Joss, A., Kipf, P., Neff, F., Petrović, A., Prié, V., Tomanović, Ž., Zimmerli, N., Pellissier, L. (2024). trophiCH v1 - a food web for Switzerland. EnviDat. https://www.doi.org/10.16904/envidat.467.",
+   null
+  ],
+  [
+   "Bellis perennis",
+   "eatenBy",
+   "Phaneroptera falcata",
+   "Eukaryota | Animalia | Arthropoda | Hexapoda | Insecta | Orthoptera | Ensifera | Tettigoniidea | Tettigonioidea | Tettigoniidae | Phaneropterinae | Phaneropterini | Phaneroptera | Phaneroptera falcata",
+   "Neff, F., Brändle, M., Ambarli, D., Ammer, C., Bauhus, J., Boch, S., Hölzel, N., Klaus, V. H., Kleinebecker, T., Prati, D., Schall, P., Schäfer, D., Schulze, E. D., Seibold, S., Simons, N. K., Weisser, W. W., Pellissier, L., & Gossner, M. M. (2021). Changes in plant-herbivore network structure and robustness along land-use intensity gradients in grasslands and forests. Science Advances, 7(20), 18. https://doi.org/10.1126/SCIADV.ABF3985/SUPPL_FILE/ABF3985_SM.PDF",
+   "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Casanelles Abella, J., Boussange, V., Campell, F., Ellis, W. N., Fopp, F., Gossner, M. M., Ho., H., Joss, A., Kipf, P., Neff, F., Petrović, A., Prié, V., Tomanović, Ž., Zimmerli, N., Pellissier, L. (2024). trophiCH v1 - a food web for Switzerland. EnviDat. https://www.doi.org/10.16904/envidat.467.",
+   "10.1126/SCIADV.ABF3985/SUPPL_FILE/ABF3985_SM.PDF"
+  ],
+  [
+   "Bellis perennis",
+   "eatenBy",
+   "Orthochaetes setiger",
+   "Life | Cellular Organisms | Eukaryota | Opisthokonta | Metazoa | Bilateria | Protostomia | Ecdysozoa | Arthropoda | Pancrustacea | Hexapoda | Insecta | Pterygota | Neoptera | Endopterygota | Coleoptera | Polyphaga | Cucujiformia | Curculionoidea | Curculionidae | Orthochaetes | Orthochaetes setiger",
+   "Neff, F., Brändle, M., Ambarli, D., Ammer, C., Bauhus, J., Boch, S., Hölzel, N., Klaus, V. H., Kleinebecker, T., Prati, D., Schall, P., Schäfer, D., Schulze, E. D., Seibold, S., Simons, N. K., Weisser, W. W., Pellissier, L., & Gossner, M. M. (2021). Changes in plant-herbivore network structure and robustness along land-use intensity gradients in grasslands and forests. Science Advances, 7(20), 18. https://doi.org/10.1126/SCIADV.ABF3985/SUPPL_FILE/ABF3985_SM.PDF",
+   "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Casanelles Abella, J., Boussange, V., Campell, F., Ellis, W. N., Fopp, F., Gossner, M. M., Ho., H., Joss, A., Kipf, P., Neff, F., Petrović, A., Prié, V., Tomanović, Ž., Zimmerli, N., Pellissier, L. (2024). trophiCH v1 - a food web for Switzerland. EnviDat. https://www.doi.org/10.16904/envidat.467.",
+   "10.1126/SCIADV.ABF3985/SUPPL_FILE/ABF3985_SM.PDF"
+  ],
+  [
+   "Bellis perennis",
+   "eatenBy",
+   "Thrips tabaci",
+   "Life | Cellular Organisms | Eukaryota | Opisthokonta | Metazoa | Bilateria | Protostomia | Ecdysozoa | Arthropoda | Pancrustacea | Hexapoda | Insecta | Pterygota | Neoptera | Paraneoptera | Thysanoptera | Thripidae | Thrips | Thrips tabaci",
+   "Ellis, W. N. (2022). Plant Parasites of Europe – leafminers, galls and fungi [Database]. https://bladmineerders.nl/",
+   "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Casanelles Abella, J., Boussange, V., Campell, F., Ellis, W. N., Fopp, F., Gossner, M. M., Ho., H., Joss, A., Kipf, P., Neff, F., Petrović, A., Prié, V., Tomanović, Ž., Zimmerli, N., Pellissier, L. (2024). trophiCH v1 - a food web for Switzerland. EnviDat. https://www.doi.org/10.16904/envidat.467.",
+   null
+  ],
+  [
+   "Bellis perennis",
+   "eatenBy",
+   "Napomyza lateralis",
+   "Eukaryota | Animalia | Arthropoda | Hexapoda | Insecta | Diptera | Agromyzidae | Phytomyzinae | Napomyza | Napomyza lateralis",
+   "Ellis, W. N. (2022). Plant Parasites of Europe – leafminers, galls and fungi [Database]. https://bladmineerders.nl/",
+   "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Casanelles Abella, J., Boussange, V., Campell, F., Ellis, W. N., Fopp, F., Gossner, M. M., Ho., H., Joss, A., Kipf, P., Neff, F., Petrović, A., Prié, V., Tomanović, Ž., Zimmerli, N., Pellissier, L. (2024). trophiCH v1 - a food web for Switzerland. EnviDat. https://www.doi.org/10.16904/envidat.467.",
+   null
+  ],
+  [
+   "Bellis perennis",
+   "eatenBy",
+   "Cnephasia asseclana",
+   "Eukaryota | Animalia | Arthropoda | Hexapoda | Insecta | Lepidoptera | Tortricoidea | Tortricidae | Tortricinae | Cnephasiini | Cnephasia | Cnephasia asseclana",
+   "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Casanelles Abella, J., Boussange, V., Campell, F., Ellis, W. N., Fopp, F., Gossner, M. M., Ho., H., Joss, A., Kipf, P., Neff, F., Petrović, A., Prié, V., Tomanović, Ž., Zimmerli, N., Pellissier, L. (2024). trophiCH v1 - a food web for Switzerland. EnviDat. https://www.doi.org/10.16904/envidat.467. Accessed at <https://github.com/globalbioticinteractions/trophiCH/archive/9dcb8b2670c4675817c605f5add33cd183d3fb0e.zip> on 23 Nov 2026.",
+   "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Casanelles Abella, J., Boussange, V., Campell, F., Ellis, W. N., Fopp, F., Gossner, M. M., Ho., H., Joss, A., Kipf, P., Neff, F., Petrović, A., Prié, V., Tomanović, Ž., Zimmerli, N., Pellissier, L. (2024). trophiCH v1 - a food web for Switzerland. EnviDat. https://www.doi.org/10.16904/envidat.467.",
+   null
+  ],
+  [
+   "Bellis perennis",
+   "eatenBy",
+   "Leptophyes punctatissima",
+   "Eukaryota | Animalia | Arthropoda | Hexapoda | Insecta | Orthoptera | Ensifera | Tettigoniidea | Tettigonioidea | Tettigoniidae | Phaneropterinae | Barbitistini | Leptophyes | Leptophyes punctatissima",
+   "Ingrisch, S., & Köhler, G. (1998). Die Heuschrecken Mitteleuropas. Westarp Wissenschaften.",
+   "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Casanelles Abella, J., Boussange, V., Campell, F., Ellis, W. N., Fopp, F., Gossner, M. M., Ho., H., Joss, A., Kipf, P., Neff, F., Petrović, A., Prié, V., Tomanović, Ž., Zimmerli, N., Pellissier, L. (2024). trophiCH v1 - a food web for Switzerland. EnviDat. https://www.doi.org/10.16904/envidat.467.",
+   null
+  ],
+  [
+   "Bellis perennis",
+   "eatenBy",
+   "Leptophyes punctatissima",
+   "Eukaryota | Animalia | Arthropoda | Hexapoda | Insecta | Orthoptera | Ensifera | Tettigoniidea | Tettigonioidea | Tettigoniidae | Phaneropterinae | Barbitistini | Leptophyes | Leptophyes punctatissima",
+   "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Casanelles Abella, J., Boussange, V., Campell, F., Ellis, W. N., Fopp, F., Gossner, M. M., Ho., H., Joss, A., Kipf, P., Neff, F., Petrović, A., Prié, V., Tomanović, Ž., Zimmerli, N., Pellissier, L. (2024). trophiCH v1 - a food web for Switzerland. EnviDat. https://www.doi.org/10.16904/envidat.467. Accessed at <https://github.com/globalbioticinteractions/trophiCH/archive/9dcb8b2670c4675817c605f5add33cd183d3fb0e.zip> on 23 Nov 2026.",
+   "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Casanelles Abella, J., Boussange, V., Campell, F., Ellis, W. N., Fopp, F., Gossner, M. M., Ho., H., Joss, A., Kipf, P., Neff, F., Petrović, A., Prié, V., Tomanović, Ž., Zimmerli, N., Pellissier, L. (2024). trophiCH v1 - a food web for Switzerland. EnviDat. https://www.doi.org/10.16904/envidat.467.",
+   null
+  ],
+  [
+   "Bellis perennis",
+   "eatenBy",
+   "Phaneroptera falcata",
+   "Eukaryota | Animalia | Arthropoda | Hexapoda | Insecta | Orthoptera | Ensifera | Tettigoniidea | Tettigonioidea | Tettigoniidae | Phaneropterinae | Phaneropterini | Phaneroptera | Phaneroptera falcata",
+   "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Casanelles Abella, J., Boussange, V., Campell, F., Ellis, W. N., Fopp, F., Gossner, M. M., Ho., H., Joss, A., Kipf, P., Neff, F., Petrović, A., Prié, V., Tomanović, Ž., Zimmerli, N., Pellissier, L. (2024). trophiCH v1 - a food web for Switzerland. EnviDat. https://www.doi.org/10.16904/envidat.467. Accessed at <https://github.com/globalbioticinteractions/trophiCH/archive/9dcb8b2670c4675817c605f5add33cd183d3fb0e.zip> on 23 Nov 2026.",
+   "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Casanelles Abella, J., Boussange, V., Campell, F., Ellis, W. N., Fopp, F., Gossner, M. M., Ho., H., Joss, A., Kipf, P., Neff, F., Petrović, A., Prié, V., Tomanović, Ž., Zimmerli, N., Pellissier, L. (2024). trophiCH v1 - a food web for Switzerland. EnviDat. https://www.doi.org/10.16904/envidat.467.",
+   null
+  ],
+  [
+   "Bellis perennis",
+   "eatenBy",
+   "Cnephasia longana",
+   "Life | Cellular Organisms | Eukaryota | Opisthokonta | Metazoa | Bilateria | Protostomia | Ecdysozoa | Arthropoda | Pancrustacea | Hexapoda | Insecta | Pterygota | Neoptera | Endopterygota | Amphiesmenoptera | Lepidoptera | Glossata | Coelolepida | Myoglossata | Neolepidoptera | Heteroneura | Eulepidoptera | Ditrysia | Apoditrysia | Tortricoidea | Tortricidae | Cnephasia | Cnephasia longana",
+   "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Casanelles Abella, J., Boussange, V., Campell, F., Ellis, W. N., Fopp, F., Gossner, M. M., Ho., H., Joss, A., Kipf, P., Neff, F., Petrović, A., Prié, V., Tomanović, Ž., Zimmerli, N., Pellissier, L. (2024). trophiCH v1 - a food web for Switzerland. EnviDat. https://www.doi.org/10.16904/envidat.467. Accessed at <https://github.com/globalbioticinteractions/trophiCH/archive/9dcb8b2670c4675817c605f5add33cd183d3fb0e.zip> on 23 Nov 2026.",
+   "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Casanelles Abella, J., Boussange, V., Campell, F., Ellis, W. N., Fopp, F., Gossner, M. M., Ho., H., Joss, A., Kipf, P., Neff, F., Petrović, A., Prié, V., Tomanović, Ž., Zimmerli, N., Pellissier, L. (2024). trophiCH v1 - a food web for Switzerland. EnviDat. https://www.doi.org/10.16904/envidat.467.",
+   null
+  ],
+  [
+   "Bellis perennis",
+   "eatenBy",
+   "Melanthrips pallidior",
+   "Eukaryota | Animalia | Arthropoda | Hexapoda | Insecta | Thysanoptera | Melanthripidae | Melanthrips | Melanthrips pallidior",
+   "Ellis, W. N. (2022). Plant Parasites of Europe – leafminers, galls and fungi [Database]. https://bladmineerders.nl/",
+   "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Casanelles Abella, J., Boussange, V., Campell, F., Ellis, W. N., Fopp, F., Gossner, M. M., Ho., H., Joss, A., Kipf, P., Neff, F., Petrović, A., Prié, V., Tomanović, Ž., Zimmerli, N., Pellissier, L. (2024). trophiCH v1 - a food web for Switzerland. EnviDat. https://www.doi.org/10.16904/envidat.467.",
+   null
+  ],
+  [
+   "Bellis perennis",
+   "eatenBy",
+   "Tettigonia viridissima",
+   "Eukaryota | Animalia | Arthropoda | Hexapoda | Insecta | Orthoptera | Ensifera | Tettigoniidea | Tettigonioidea | Tettigoniidae | Tettigoniinae | Tettigoniini | Tettigonia | Tettigonia viridissima",
+   "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Casanelles Abella, J., Boussange, V., Campell, F., Ellis, W. N., Fopp, F., Gossner, M. M., Ho., H., Joss, A., Kipf, P., Neff, F., Petrović, A., Prié, V., Tomanović, Ž., Zimmerli, N., Pellissier, L. (2024). trophiCH v1 - a food web for Switzerland. EnviDat. https://www.doi.org/10.16904/envidat.467. Accessed at <https://github.com/globalbioticinteractions/trophiCH/archive/9dcb8b2670c4675817c605f5add33cd183d3fb0e.zip> on 23 Nov 2026.",
+   "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Casanelles Abella, J., Boussange, V., Campell, F., Ellis, W. N., Fopp, F., Gossner, M. M., Ho., H., Joss, A., Kipf, P., Neff, F., Petrović, A., Prié, V., Tomanović, Ž., Zimmerli, N., Pellissier, L. (2024). trophiCH v1 - a food web for Switzerland. EnviDat. https://www.doi.org/10.16904/envidat.467.",
+   null
+  ],
+  [
+   "Bellis perennis",
+   "eatenBy",
+   "Cnephasia longana",
+   "Life | Cellular Organisms | Eukaryota | Opisthokonta | Metazoa | Bilateria | Protostomia | Ecdysozoa | Arthropoda | Pancrustacea | Hexapoda | Insecta | Pterygota | Neoptera | Endopterygota | Amphiesmenoptera | Lepidoptera | Glossata | Coelolepida | Myoglossata | Neolepidoptera | Heteroneura | Eulepidoptera | Ditrysia | Apoditrysia | Tortricoidea | Tortricidae | Cnephasia | Cnephasia longana",
+   "Ellis, W. N. (2022). Plant Parasites of Europe – leafminers, galls and fungi [Database]. https://bladmineerders.nl/",
+   "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Casanelles Abella, J., Boussange, V., Campell, F., Ellis, W. N., Fopp, F., Gossner, M. M., Ho., H., Joss, A., Kipf, P., Neff, F., Petrović, A., Prié, V., Tomanović, Ž., Zimmerli, N., Pellissier, L. (2024). trophiCH v1 - a food web for Switzerland. EnviDat. https://www.doi.org/10.16904/envidat.467.",
+   null
+  ],
+  [
+   "Bellis perennis",
+   "eatenBy",
+   "Leptophyes albovittata",
+   "root | cellular organisms | Eukaryota | Opisthokonta | Metazoa | Eumetazoa | Bilateria | Protostomia | Ecdysozoa | Panarthropoda | Arthropoda | Mandibulata | Pancrustacea | Hexapoda | Insecta | Dicondylia | Pterygota | Neoptera | Polyneoptera | Orthoptera | Ensifera | Tettigoniidea | Tettigonioidea | Tettigoniidae | Phaneropterinae | Barbitistini | Leptophyes | Leptophyes albovittata",
+   "Neff, F., Brändle, M., Ambarli, D., Ammer, C., Bauhus, J., Boch, S., Hölzel, N., Klaus, V. H., Kleinebecker, T., Prati, D., Schall, P., Schäfer, D., Schulze, E. D., Seibold, S., Simons, N. K., Weisser, W. W., Pellissier, L., & Gossner, M. M. (2021). Changes in plant-herbivore network structure and robustness along land-use intensity gradients in grasslands and forests. Science Advances, 7(20), 18. https://doi.org/10.1126/SCIADV.ABF3985/SUPPL_FILE/ABF3985_SM.PDF",
+   "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Casanelles Abella, J., Boussange, V., Campell, F., Ellis, W. N., Fopp, F., Gossner, M. M., Ho., H., Joss, A., Kipf, P., Neff, F., Petrović, A., Prié, V., Tomanović, Ž., Zimmerli, N., Pellissier, L. (2024). trophiCH v1 - a food web for Switzerland. EnviDat. https://www.doi.org/10.16904/envidat.467.",
+   "10.1126/SCIADV.ABF3985/SUPPL_FILE/ABF3985_SM.PDF"
+  ],
+  [
+   "Bellis perennis",
+   "eatenBy",
+   "Otiorhynchus porcatus",
+   "Life | Cellular Organisms | Eukaryota | Opisthokonta | Metazoa | Bilateria | Protostomia | Ecdysozoa | Arthropoda | Pancrustacea | Hexapoda | Insecta | Pterygota | Neoptera | Endopterygota | Coleoptera | Polyphaga | Cucujiformia | Curculionoidea | Curculionidae | Otiorhynchus | Otiorhynchus porcatus",
+   "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Casanelles Abella, J., Boussange, V., Campell, F., Ellis, W. N., Fopp, F., Gossner, M. M., Ho., H., Joss, A., Kipf, P., Neff, F., Petrović, A., Prié, V., Tomanović, Ž., Zimmerli, N., Pellissier, L. (2024). trophiCH v1 - a food web for Switzerland. EnviDat. https://www.doi.org/10.16904/envidat.467. Accessed at <https://github.com/globalbioticinteractions/trophiCH/archive/9dcb8b2670c4675817c605f5add33cd183d3fb0e.zip> on 23 Nov 2026.",
+   "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Casanelles Abella, J., Boussange, V., Campell, F., Ellis, W. N., Fopp, F., Gossner, M. M., Ho., H., Joss, A., Kipf, P., Neff, F., Petrović, A., Prié, V., Tomanović, Ž., Zimmerli, N., Pellissier, L. (2024). trophiCH v1 - a food web for Switzerland. EnviDat. https://www.doi.org/10.16904/envidat.467.",
+   null
+  ],
+  [
+   "Bellis perennis",
+   "eatenBy",
+   "Leptophyes albovittata",
+   "root | cellular organisms | Eukaryota | Opisthokonta | Metazoa | Eumetazoa | Bilateria | Protostomia | Ecdysozoa | Panarthropoda | Arthropoda | Mandibulata | Pancrustacea | Hexapoda | Insecta | Dicondylia | Pterygota | Neoptera | Polyneoptera | Orthoptera | Ensifera | Tettigoniidea | Tettigonioidea | Tettigoniidae | Phaneropterinae | Barbitistini | Leptophyes | Leptophyes albovittata",
+   "Ingrisch, S., & Köhler, G. (1998). Die Heuschrecken Mitteleuropas. Westarp Wissenschaften.",
+   "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Casanelles Abella, J., Boussange, V., Campell, F., Ellis, W. N., Fopp, F., Gossner, M. M., Ho., H., Joss, A., Kipf, P., Neff, F., Petrović, A., Prié, V., Tomanović, Ž., Zimmerli, N., Pellissier, L. (2024). trophiCH v1 - a food web for Switzerland. EnviDat. https://www.doi.org/10.16904/envidat.467.",
+   null
+  ],
+  [
+   "Bellis perennis",
+   "eatenBy",
+   "Leptophyes punctatissima",
+   "Eukaryota | Animalia | Arthropoda | Hexapoda | Insecta | Orthoptera | Ensifera | Tettigoniidea | Tettigonioidea | Tettigoniidae | Phaneropterinae | Barbitistini | Leptophyes | Leptophyes punctatissima",
+   "Neff, F., Brändle, M., Ambarli, D., Ammer, C., Bauhus, J., Boch, S., Hölzel, N., Klaus, V. H., Kleinebecker, T., Prati, D., Schall, P., Schäfer, D., Schulze, E. D., Seibold, S., Simons, N. K., Weisser, W. W., Pellissier, L., & Gossner, M. M. (2021). Changes in plant-herbivore network structure and robustness along land-use intensity gradients in grasslands and forests. Science Advances, 7(20), 18. https://doi.org/10.1126/SCIADV.ABF3985/SUPPL_FILE/ABF3985_SM.PDF",
+   "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Casanelles Abella, J., Boussange, V., Campell, F., Ellis, W. N., Fopp, F., Gossner, M. M., Ho., H., Joss, A., Kipf, P., Neff, F., Petrović, A., Prié, V., Tomanović, Ž., Zimmerli, N., Pellissier, L. (2024). trophiCH v1 - a food web for Switzerland. EnviDat. https://www.doi.org/10.16904/envidat.467.",
+   "10.1126/SCIADV.ABF3985/SUPPL_FILE/ABF3985_SM.PDF"
+  ],
+  [
+   "Bellis perennis",
+   "eatenBy",
+   "Trechus quadristriatus",
+   "Eukaryota | Animalia | Arthropoda | Hexapoda | Insecta | Coleoptera | Adephaga | Carabidae | Trechinae | Trechini | Trechina | Trechus | Trechus (Trechus) | Trechus quadristriatus",
+   "Poelen, J. H. Global Biotic Interactions: Interpreted Data Products. Zenodo https://doi.org/10.5281/zenodo.5708970 (2021).",
+   "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Casanelles Abella, J., Boussange, V., Campell, F., Ellis, W. N., Fopp, F., Gossner, M. M., Ho., H., Joss, A., Kipf, P., Neff, F., Petrović, A., Prié, V., Tomanović, Ž., Zimmerli, N., Pellissier, L. (2024). trophiCH v1 - a food web for Switzerland. EnviDat. https://www.doi.org/10.16904/envidat.467.",
+   "10.5281/zenodo.5708970"
+  ],
+  [
+   "Bellis perennis",
+   "eatenBy",
+   "Plagiognathus arbustorum",
+   "Life | Cellular Organisms | Eukaryota | Opisthokonta | Metazoa | Bilateria | Protostomia | Ecdysozoa | Arthropoda | Pancrustacea | Hexapoda | Insecta | Pterygota | Neoptera | Paraneoptera | Hemiptera | Heteroptera | Cimicomorpha | Miroidea | Miridae | Plagiognathus | Plagiognathus arbustorum",
+   "Poelen, J. H. Global Biotic Interactions: Interpreted Data Products. Zenodo https://doi.org/10.5281/zenodo.5708970 (2021).",
+   "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Casanelles Abella, J., Boussange, V., Campell, F., Ellis, W. N., Fopp, F., Gossner, M. M., Ho., H., Joss, A., Kipf, P., Neff, F., Petrović, A., Prié, V., Tomanović, Ž., Zimmerli, N., Pellissier, L. (2024). trophiCH v1 - a food web for Switzerland. EnviDat. https://www.doi.org/10.16904/envidat.467.",
+   "10.5281/zenodo.5708970"
+  ],
+  [
+   "Bellis perennis",
+   "eatenBy",
+   "Plagiognathus chrysanthemi",
+   "Life | Cellular Organisms | Eukaryota | Opisthokonta | Metazoa | Bilateria | Protostomia | Ecdysozoa | Arthropoda | Pancrustacea | Hexapoda | Insecta | Pterygota | Neoptera | Paraneoptera | Hemiptera | Heteroptera | Cimicomorpha | Miroidea | Miridae | Plagiognathus | Plagiognathus chrysanthemi",
+   "Poelen, J. H. Global Biotic Interactions: Interpreted Data Products. Zenodo https://doi.org/10.5281/zenodo.5708970 (2021).",
+   "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Casanelles Abella, J., Boussange, V., Campell, F., Ellis, W. N., Fopp, F., Gossner, M. M., Ho., H., Joss, A., Kipf, P., Neff, F., Petrović, A., Prié, V., Tomanović, Ž., Zimmerli, N., Pellissier, L. (2024). trophiCH v1 - a food web for Switzerland. EnviDat. https://www.doi.org/10.16904/envidat.467.",
+   "10.5281/zenodo.5708970"
+  ],
+  [
+   "Bellis perennis",
+   "eatenBy",
+   "Nysius senecionis",
+   "Hemiptera | Heteroptera | Pentatomomorpha | Lygaeoidea | Lygaeidae | Orsillinae | Nysiini | Nysius | Nysius senecionis",
+   "Poelen, J. H. Global Biotic Interactions: Interpreted Data Products. Zenodo https://doi.org/10.5281/zenodo.5708970 (2021).",
+   "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Casanelles Abella, J., Boussange, V., Campell, F., Ellis, W. N., Fopp, F., Gossner, M. M., Ho., H., Joss, A., Kipf, P., Neff, F., Petrović, A., Prié, V., Tomanović, Ž., Zimmerli, N., Pellissier, L. (2024). trophiCH v1 - a food web for Switzerland. EnviDat. https://www.doi.org/10.16904/envidat.467.",
+   "10.5281/zenodo.5708970"
+  ],
+  [
+   "Bellis perennis",
+   "eatenBy",
+   "Ophonus ardosiacus",
+   "Eukaryota | Animalia | Arthropoda | Hexapoda | Insecta | Coleoptera | Adephaga | Carabidae | Harpalinae | Harpalini | Harpalina | Ophonus | Ophonus (Ophonus) | Ophonus ardosiacus",
+   "Poelen, J. H. Global Biotic Interactions: Interpreted Data Products. Zenodo https://doi.org/10.5281/zenodo.5708970 (2021).",
+   "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Casanelles Abella, J., Boussange, V., Campell, F., Ellis, W. N., Fopp, F., Gossner, M. M., Ho., H., Joss, A., Kipf, P., Neff, F., Petrović, A., Prié, V., Tomanović, Ž., Zimmerli, N., Pellissier, L. (2024). trophiCH v1 - a food web for Switzerland. EnviDat. https://www.doi.org/10.16904/envidat.467.",
+   "10.5281/zenodo.5708970"
+  ],
+  [
+   "Bellis perennis",
+   "eatenBy",
+   "Ophonus azureus",
+   "Eukaryota | Animalia | Arthropoda | Hexapoda | Insecta | Coleoptera | Adephaga | Carabidae | Harpalinae | Harpalini | Harpalina | Ophonus | Ophonus (Hesperophonus) | Ophonus azureus",
+   "Poelen, J. H. Global Biotic Interactions: Interpreted Data Products. Zenodo https://doi.org/10.5281/zenodo.5708970 (2021).",
+   "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Casanelles Abella, J., Boussange, V., Campell, F., Ellis, W. N., Fopp, F., Gossner, M. M., Ho., H., Joss, A., Kipf, P., Neff, F., Petrović, A., Prié, V., Tomanović, Ž., Zimmerli, N., Pellissier, L. (2024). trophiCH v1 - a food web for Switzerland. EnviDat. https://www.doi.org/10.16904/envidat.467.",
+   "10.5281/zenodo.5708970"
+  ],
+  [
+   "Bellis perennis",
+   "eatenBy",
+   "Macrosteles laevis",
+   "Eukaryota | Animalia | Arthropoda | Hexapoda | Insecta | Hemiptera | Auchenorrhyncha | Cicadomorpha | Clypeata | Membracoidea | Cicadellidae | Deltocephalinae | Macrostelini | Macrosteles | Macrosteles laevis",
+   "Poelen, J. H. Global Biotic Interactions: Interpreted Data Products. Zenodo https://doi.org/10.5281/zenodo.5708970 (2021).",
+   "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Casanelles Abella, J., Boussange, V., Campell, F., Ellis, W. N., Fopp, F., Gossner, M. M., Ho., H., Joss, A., Kipf, P., Neff, F., Petrović, A., Prié, V., Tomanović, Ž., Zimmerli, N., Pellissier, L. (2024). trophiCH v1 - a food web for Switzerland. EnviDat. https://www.doi.org/10.16904/envidat.467.",
+   "10.5281/zenodo.5708970"
+  ],
+  [
+   "Bellis perennis",
+   "eatenBy",
+   "Lygus rugulipennis",
+   "Life | Cellular Organisms | Eukaryota | Opisthokonta | Metazoa | Bilateria | Protostomia | Ecdysozoa | Arthropoda | Pancrustacea | Hexapoda | Insecta | Pterygota | Neoptera | Paraneoptera | Hemiptera | Heteroptera | Cimicomorpha | Miroidea | Miridae | Lygus | Lygus rugulipennis",
+   "Poelen, J. H. Global Biotic Interactions: Interpreted Data Products. Zenodo https://doi.org/10.5281/zenodo.5708970 (2021).",
+   "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Casanelles Abella, J., Boussange, V., Campell, F., Ellis, W. N., Fopp, F., Gossner, M. M., Ho., H., Joss, A., Kipf, P., Neff, F., Petrović, A., Prié, V., Tomanović, Ž., Zimmerli, N., Pellissier, L. (2024). trophiCH v1 - a food web for Switzerland. EnviDat. https://www.doi.org/10.16904/envidat.467.",
+   "10.5281/zenodo.5708970"
+  ],
+  [
+   "Bellis perennis",
+   "eatenBy",
+   "Lygus pratensis",
+   "Life | Cellular Organisms | Eukaryota | Opisthokonta | Metazoa | Bilateria | Protostomia | Ecdysozoa | Arthropoda | Pancrustacea | Hexapoda | Insecta | Pterygota | Neoptera | Paraneoptera | Hemiptera | Heteroptera | Cimicomorpha | Miroidea | Miridae | Lygus | Lygus pratensis",
+   "Poelen, J. H. Global Biotic Interactions: Interpreted Data Products. Zenodo https://doi.org/10.5281/zenodo.5708970 (2021).",
+   "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Casanelles Abella, J., Boussange, V., Campell, F., Ellis, W. N., Fopp, F., Gossner, M. M., Ho., H., Joss, A., Kipf, P., Neff, F., Petrović, A., Prié, V., Tomanović, Ž., Zimmerli, N., Pellissier, L. (2024). trophiCH v1 - a food web for Switzerland. EnviDat. https://www.doi.org/10.16904/envidat.467.",
+   "10.5281/zenodo.5708970"
+  ],
+  [
+   "Bellis perennis",
+   "eatenBy",
+   "Harpalus rubripes",
+   "root | cellular organisms | Eukaryota | Opisthokonta | Metazoa | Eumetazoa | Bilateria | Protostomia | Ecdysozoa | Panarthropoda | Arthropoda | Mandibulata | Pancrustacea | Hexapoda | Insecta | Dicondylia | Pterygota | Neoptera | Endopterygota | Coleoptera | Adephaga | Caraboidea | Carabidae | Harpalinae | Harpalini | Harpalus | Harpalus rubripes",
+   "Poelen, J. H. Global Biotic Interactions: Interpreted Data Products. Zenodo https://doi.org/10.5281/zenodo.5708970 (2021).",
+   "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Casanelles Abella, J., Boussange, V., Campell, F., Ellis, W. N., Fopp, F., Gossner, M. M., Ho., H., Joss, A., Kipf, P., Neff, F., Petrović, A., Prié, V., Tomanović, Ž., Zimmerli, N., Pellissier, L. (2024). trophiCH v1 - a food web for Switzerland. EnviDat. https://www.doi.org/10.16904/envidat.467.",
+   "10.5281/zenodo.5708970"
+  ],
+  [
+   "Bellis perennis",
+   "eatenBy",
+   "Harpalus rufipes",
+   "Eukaryota | Animalia | Arthropoda | Hexapoda | Insecta | Coleoptera | Adephaga | Carabidae | Harpalinae | Harpalini | Harpalina | Harpalus | Harpalus (Pseudoophonus) | Harpalus rufipes",
+   "Poelen, J. H. Global Biotic Interactions: Interpreted Data Products. Zenodo https://doi.org/10.5281/zenodo.5708970 (2021).",
+   "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Casanelles Abella, J., Boussange, V., Campell, F., Ellis, W. N., Fopp, F., Gossner, M. M., Ho., H., Joss, A., Kipf, P., Neff, F., Petrović, A., Prié, V., Tomanović, Ž., Zimmerli, N., Pellissier, L. (2024). trophiCH v1 - a food web for Switzerland. EnviDat. https://www.doi.org/10.16904/envidat.467.",
+   "10.5281/zenodo.5708970"
+  ],
+  [
+   "Bellis perennis",
+   "eatenBy",
+   "Harpalus tardus",
+   "Life | Cellular Organisms | Eukaryota | Opisthokonta | Metazoa | Bilateria | Protostomia | Ecdysozoa | Arthropoda | Pancrustacea | Hexapoda | Insecta | Pterygota | Neoptera | Endopterygota | Coleoptera | Adephaga | Carabidae | Harpalus | Harpalus tardus",
+   "Poelen, J. H. Global Biotic Interactions: Interpreted Data Products. Zenodo https://doi.org/10.5281/zenodo.5708970 (2021).",
+   "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Casanelles Abella, J., Boussange, V., Campell, F., Ellis, W. N., Fopp, F., Gossner, M. M., Ho., H., Joss, A., Kipf, P., Neff, F., Petrović, A., Prié, V., Tomanović, Ž., Zimmerli, N., Pellissier, L. (2024). trophiCH v1 - a food web for Switzerland. EnviDat. https://www.doi.org/10.16904/envidat.467.",
+   "10.5281/zenodo.5708970"
+  ],
+  [
+   "Bellis perennis",
+   "eatenBy",
+   "Harpalus griseus",
+   "root | cellular organisms | Eukaryota | Opisthokonta | Metazoa | Eumetazoa | Bilateria | Protostomia | Ecdysozoa | Panarthropoda | Arthropoda | Mandibulata | Pancrustacea | Hexapoda | Insecta | Dicondylia | Pterygota | Neoptera | Endopterygota | Coleoptera | Adephaga | Caraboidea | Carabidae | Harpalinae | Harpalini | Harpalus | Harpalus griseus",
+   "Poelen, J. H. Global Biotic Interactions: Interpreted Data Products. Zenodo https://doi.org/10.5281/zenodo.5708970 (2021).",
+   "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Casanelles Abella, J., Boussange, V., Campell, F., Ellis, W. N., Fopp, F., Gossner, M. M., Ho., H., Joss, A., Kipf, P., Neff, F., Petrović, A., Prié, V., Tomanović, Ž., Zimmerli, N., Pellissier, L. (2024). trophiCH v1 - a food web for Switzerland. EnviDat. https://www.doi.org/10.16904/envidat.467.",
+   "10.5281/zenodo.5708970"
+  ],
+  [
+   "Bellis perennis",
+   "eatenBy",
+   "Harpalus affinis",
+   "Eukaryota | Animalia | Arthropoda | Hexapoda | Insecta | Coleoptera | Adephaga | Carabidae | Harpalinae | Harpalini | Harpalina | Harpalus | Harpalus (Harpalus) | Harpalus affinis",
+   "Poelen, J. H. Global Biotic Interactions: Interpreted Data Products. Zenodo https://doi.org/10.5281/zenodo.5708970 (2021).",
+   "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Casanelles Abella, J., Boussange, V., Campell, F., Ellis, W. N., Fopp, F., Gossner, M. M., Ho., H., Joss, A., Kipf, P., Neff, F., Petrović, A., Prié, V., Tomanović, Ž., Zimmerli, N., Pellissier, L. (2024). trophiCH v1 - a food web for Switzerland. EnviDat. https://www.doi.org/10.16904/envidat.467.",
+   "10.5281/zenodo.5708970"
+  ],
+  [
+   "Bellis perennis",
+   "eatenBy",
+   "Cathormiocerus aristatus",
+   "Animalia | Arthropoda | Insecta | Coleoptera | Curculionidae | Cathormiocerus | Cathormiocerus aristatus",
+   "Poelen, J. H. Global Biotic Interactions: Interpreted Data Products. Zenodo https://doi.org/10.5281/zenodo.5708970 (2021).",
+   "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Casanelles Abella, J., Boussange, V., Campell, F., Ellis, W. N., Fopp, F., Gossner, M. M., Ho., H., Joss, A., Kipf, P., Neff, F., Petrović, A., Prié, V., Tomanović, Ž., Zimmerli, N., Pellissier, L. (2024). trophiCH v1 - a food web for Switzerland. EnviDat. https://www.doi.org/10.16904/envidat.467.",
+   "10.5281/zenodo.5708970"
+  ],
+  [
+   "Bellis perennis",
+   "eatenBy",
+   "Carpocoris purpureipennis",
+   "Eukaryota | Animalia | Arthropoda | Hexapoda | Insecta | Hemiptera | Heteroptera | Pentatomomorpha | Pentatomoidea | Pentatomidae | Carpocoris | Carpocoris purpureipennis",
+   "Poelen, J. H. Global Biotic Interactions: Interpreted Data Products. Zenodo https://doi.org/10.5281/zenodo.5708970 (2021).",
+   "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Casanelles Abella, J., Boussange, V., Campell, F., Ellis, W. N., Fopp, F., Gossner, M. M., Ho., H., Joss, A., Kipf, P., Neff, F., Petrović, A., Prié, V., Tomanović, Ž., Zimmerli, N., Pellissier, L. (2024). trophiCH v1 - a food web for Switzerland. EnviDat. https://www.doi.org/10.16904/envidat.467.",
+   "10.5281/zenodo.5708970"
+  ],
+  [
+   "Bellis perennis",
+   "eatenBy",
+   "Carpocoris purpureipennis",
+   "Eukaryota | Animalia | Arthropoda | Hexapoda | Insecta | Hemiptera | Heteroptera | Pentatomomorpha | Pentatomoidea | Pentatomidae | Carpocoris | Carpocoris purpureipennis",
+   "Poelen, J. H. Global Biotic Interactions: Interpreted Data Products. Zenodo https://doi.org/10.5281/zenodo.5708970 (2021).",
+   "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Casanelles Abella, J., Boussange, V., Campell, F., Ellis, W. N., Fopp, F., Gossner, M. M., Ho., H., Joss, A., Kipf, P., Neff, F., Petrović, A., Prié, V., Tomanović, Ž., Zimmerli, N., Pellissier, L. (2024). trophiCH v1 - a food web for Switzerland. EnviDat. https://www.doi.org/10.16904/envidat.467.",
+   "10.5281/zenodo.5708970"
+  ],
+  [
+   "Bellis perennis",
+   "eatenBy",
+   "Athous bicolor",
+   "Eukaryota | Animalia | Arthropoda | Hexapoda | Insecta | Coleoptera | Polyphaga | Elateriformia | Elateroidea | Elateridae | Dendrometrinae | Dendrometrini | Dendrometrina | Athous | Athous bicolor",
+   "Poelen, J. H. Global Biotic Interactions: Interpreted Data Products. Zenodo https://doi.org/10.5281/zenodo.5708970 (2021).",
+   "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Casanelles Abella, J., Boussange, V., Campell, F., Ellis, W. N., Fopp, F., Gossner, M. M., Ho., H., Joss, A., Kipf, P., Neff, F., Petrović, A., Prié, V., Tomanović, Ž., Zimmerli, N., Pellissier, L. (2024). trophiCH v1 - a food web for Switzerland. EnviDat. https://www.doi.org/10.16904/envidat.467.",
+   "10.5281/zenodo.5708970"
+  ],
+  [
+   "Bellis perennis",
+   "eatenBy",
+   "Aphrodes makarovi",
+   "Eukaryota | Animalia | Arthropoda | Hexapoda | Insecta | Hemiptera | Auchenorrhyncha | Cicadomorpha | Clypeata | Membracoidea | Cicadellidae | Aphrodinae | Aphrodini | Aphrodes | Aphrodes makarovi",
+   "Poelen, J. H. Global Biotic Interactions: Interpreted Data Products. Zenodo https://doi.org/10.5281/zenodo.5708970 (2021).",
+   "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Casanelles Abella, J., Boussange, V., Campell, F., Ellis, W. N., Fopp, F., Gossner, M. M., Ho., H., Joss, A., Kipf, P., Neff, F., Petrović, A., Prié, V., Tomanović, Ž., Zimmerli, N., Pellissier, L. (2024). trophiCH v1 - a food web for Switzerland. EnviDat. https://www.doi.org/10.16904/envidat.467.",
+   "10.5281/zenodo.5708970"
+  ],
+  [
+   "Bellis perennis",
+   "eatenBy",
+   "Anisodactylus binotatus",
+   "root | cellular organisms | Eukaryota | Opisthokonta | Metazoa | Eumetazoa | Bilateria | Protostomia | Ecdysozoa | Panarthropoda | Arthropoda | Mandibulata | Pancrustacea | Hexapoda | Insecta | Dicondylia | Pterygota | Neoptera | Endopterygota | Coleoptera | Adephaga | Caraboidea | Carabidae | Harpalinae | Harpalini | Anisodactylus | Anisodactylus binotatus",
+   "Poelen, J. H. Global Biotic Interactions: Interpreted Data Products. Zenodo https://doi.org/10.5281/zenodo.5708970 (2021).",
+   "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Casanelles Abella, J., Boussange, V., Campell, F., Ellis, W. N., Fopp, F., Gossner, M. M., Ho., H., Joss, A., Kipf, P., Neff, F., Petrović, A., Prié, V., Tomanović, Ž., Zimmerli, N., Pellissier, L. (2024). trophiCH v1 - a food web for Switzerland. EnviDat. https://www.doi.org/10.16904/envidat.467.",
+   "10.5281/zenodo.5708970"
+  ],
+  [
+   "Bellis perennis",
+   "eatenBy",
+   "Amara familiaris",
+   "Life | Cellular Organisms | Eukaryota | Opisthokonta | Metazoa | Bilateria | Protostomia | Ecdysozoa | Arthropoda | Pancrustacea | Hexapoda | Insecta | Pterygota | Neoptera | Endopterygota | Coleoptera | Adephaga | Carabidae | Amara | Amara familiaris",
+   "Poelen, J. H. Global Biotic Interactions: Interpreted Data Products. Zenodo https://doi.org/10.5281/zenodo.5708970 (2021).",
+   "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Casanelles Abella, J., Boussange, V., Campell, F., Ellis, W. N., Fopp, F., Gossner, M. M., Ho., H., Joss, A., Kipf, P., Neff, F., Petrović, A., Prié, V., Tomanović, Ž., Zimmerli, N., Pellissier, L. (2024). trophiCH v1 - a food web for Switzerland. EnviDat. https://www.doi.org/10.16904/envidat.467.",
+   "10.5281/zenodo.5708970"
+  ],
+  [
+   "Bellis perennis",
+   "eatenBy",
+   "Adelphocoris lineolatus",
+   "root | cellular organisms | Eukaryota | Opisthokonta | Metazoa | Eumetazoa | Bilateria | Protostomia | Ecdysozoa | Panarthropoda | Arthropoda | Mandibulata | Pancrustacea | Hexapoda | Insecta | Dicondylia | Pterygota | Neoptera | Paraneoptera | Hemiptera | Prosorrhyncha | Heteroptera | Euheteroptera | Neoheteroptera | Panheteroptera | Cimicomorpha | Cimicoidea | Miridae | Mirinae | Mirini | Adelphocoris | Adelphocoris lineolatus",
+   "Poelen, J. H. Global Biotic Interactions: Interpreted Data Products. Zenodo https://doi.org/10.5281/zenodo.5708970 (2021).",
+   "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Casanelles Abella, J., Boussange, V., Campell, F., Ellis, W. N., Fopp, F., Gossner, M. M., Ho., H., Joss, A., Kipf, P., Neff, F., Petrović, A., Prié, V., Tomanović, Ž., Zimmerli, N., Pellissier, L. (2024). trophiCH v1 - a food web for Switzerland. EnviDat. https://www.doi.org/10.16904/envidat.467.",
+   "10.5281/zenodo.5708970"
+  ],
+  [
+   "Bellis perennis",
+   "eatenBy",
+   "Agrypnus murinus",
+   "Eukaryota | Animalia | Arthropoda | Hexapoda | Insecta | Coleoptera | Polyphaga | Elateriformia | Elateroidea | Elateridae | Agrypninae | Agrypnini | Agrypnus | Agrypnus murinus",
+   "Poelen, J. H. Global Biotic Interactions: Interpreted Data Products. Zenodo https://doi.org/10.5281/zenodo.5708970 (2021).",
+   "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Casanelles Abella, J., Boussange, V., Campell, F., Ellis, W. N., Fopp, F., Gossner, M. M., Ho., H., Joss, A., Kipf, P., Neff, F., Petrović, A., Prié, V., Tomanović, Ž., Zimmerli, N., Pellissier, L. (2024). trophiCH v1 - a food web for Switzerland. EnviDat. https://www.doi.org/10.16904/envidat.467.",
+   "10.5281/zenodo.5708970"
+  ],
+  [
+   "Bellis perennis",
+   "eatenBy",
+   "Adrastus rachifer",
+   "Eukaryota | Animalia | Arthropoda | Hexapoda | Insecta | Coleoptera | Polyphaga | Elateriformia | Elateroidea | Elateridae | Elaterinae | Synaptini | Adrastus | Adrastus rachifer",
+   "Poelen, J. H. Global Biotic Interactions: Interpreted Data Products. Zenodo https://doi.org/10.5281/zenodo.5708970 (2021).",
+   "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Casanelles Abella, J., Boussange, V., Campell, F., Ellis, W. N., Fopp, F., Gossner, M. M., Ho., H., Joss, A., Kipf, P., Neff, F., Petrović, A., Prié, V., Tomanović, Ž., Zimmerli, N., Pellissier, L. (2024). trophiCH v1 - a food web for Switzerland. EnviDat. https://www.doi.org/10.16904/envidat.467.",
+   "10.5281/zenodo.5708970"
+  ]
+ ]
+}

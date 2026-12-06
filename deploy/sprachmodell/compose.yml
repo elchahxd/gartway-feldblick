@@ -1,0 +1,35 @@
+# Sprachmodell auf der CPU: llama.cpp-Server (MIT) mit Qwen3-4B-Instruct-2507 (Apache-2.0)
+# als GGUF in Q4_K_M. Die Datei lädt `make modelle` nach deploy/modelle.lock mit Prüfsumme
+# nach FELDBLICK_MODELLE. Die Anwendung erreicht den Server unter
+# LLM_BASE_URL=http://sprachmodell:8080/v1, von außen nur über localhost.
+#
+# Start allein: docker compose -f deploy/sprachmodell/compose.yml up -d
+services:
+  sprachmodell:
+    image: ghcr.io/ggml-org/llama.cpp:server@sha256:11db9939fa0e13f9710791550f6f1b9601ebb9a4c70d63b6aae828d69bb82e6f
+    command:
+      - --model
+      - /modelle/unsloth--Qwen3-4B-Instruct-2507-GGUF/Qwen3-4B-Instruct-2507-Q4_K_M.gguf
+      - --alias
+      - qwen3-4b-instruct-2507
+      - --ctx-size
+      - "8192"
+      - --parallel
+      - "1"
+      - --threads
+      - "${LLM_THREADS:-4}"
+      - --jinja
+      - --host
+      - 0.0.0.0
+      - --port
+      - "8080"
+    # Ohne Root-Rechte und mit schreibgeschütztem Dateisystem, nur /tmp ist beschreibbar.
+    user: "65534:65534"
+    read_only: true
+    tmpfs:
+      - /tmp
+    volumes:
+      - ${FELDBLICK_MODELLE:-${HOME}/feldblick-daten/modelle}:/modelle:ro
+    ports:
+      - 127.0.0.1:8088:8080
+    restart: unless-stopped

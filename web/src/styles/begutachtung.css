@@ -1,0 +1,430 @@
+/* Prüfliste und Arbeitsansicht der Begutachtung. */
+
+.begutachtung-seite .leise,
+.fall-seite .leise {
+  color: var(--text-zwei);
+}
+
+.gruende {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: var(--r1);
+}
+
+/* Ein Grund bricht nicht in sich um. So nimmt die Spalte die freie Breite der Tabelle. */
+.gruende .abzeichen {
+  white-space: nowrap;
+}
+
+.fall-verweis {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--r3);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.fall-verweis img {
+  flex: none;
+  width: 56px;
+  height: 42px;
+  object-fit: cover;
+  border-radius: var(--radius-s);
+  background: var(--lichttisch);
+}
+
+/* Zweitprüfungen über der Prüfliste */
+.zweitpruefung {
+  display: grid;
+  gap: var(--r3);
+  border-color: var(--hinweis);
+  background: var(--hinweis-flaeche);
+}
+
+.zweitpruefung h2 {
+  display: flex;
+  align-items: center;
+  gap: var(--r2);
+  font-size: var(--text-m);
+}
+
+.zweitpruefung h2 svg {
+  width: 18px;
+  height: 18px;
+}
+
+.zweit-liste {
+  display: grid;
+  gap: var(--r2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.zweit-liste li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--r2) var(--r4);
+  padding: var(--r2) var(--r3);
+  border-radius: var(--radius-m);
+  background: var(--flaeche);
+}
+
+/* Auswahl als Liste großer Optionen mit Taste, Name, Wert und Balken */
+.wahl-liste {
+  display: grid;
+  gap: var(--r1);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.wahl-liste legend {
+  margin-bottom: var(--r2);
+  padding: 0;
+  font-weight: 600;
+}
+
+.wahl {
+  display: grid;
+  grid-template-columns: 20px 24px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--r1) var(--r2);
+  min-height: 44px;
+  padding: var(--r2) var(--r3);
+  border: 1px solid transparent;
+  border-radius: var(--radius-m);
+  cursor: pointer;
+  transition:
+    background-color var(--dauer) var(--kurve),
+    border-color var(--dauer) var(--kurve);
+}
+
+.wahl:hover {
+  background: var(--flaeche-zwei);
+}
+
+.wahl[data-menge] {
+  box-shadow: inset 3px 0 0 var(--akzent);
+  background: var(--akzent-schwach);
+}
+
+.wahl:has(input:checked) {
+  border-color: var(--akzent);
+  background: var(--akzent-schwach);
+}
+
+.wahl:has(input:focus-visible) {
+  box-shadow: var(--fokus);
+}
+
+.wahl[data-menge]:has(input:focus-visible) {
+  box-shadow: inset 3px 0 0 var(--akzent), var(--fokus);
+}
+
+.wahl input {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--akzent);
+}
+
+.wahl input:focus-visible {
+  outline: none;
+}
+
+.wahl kbd {
+  justify-self: start;
+}
+
+.wahl-name {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--r1) var(--r2);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.wahl-name .art {
+  font-weight: 600;
+}
+
+.wahl-wert {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+.wahl .balken {
+  grid-column: 3 / -1;
+}
+
+.wahl[data-menge] .balken span,
+.wahl:has(input:checked) .balken span {
+  background: var(--akzent);
+}
+
+/* Ohne Kalibrierung sind die Balken schraffiert wie in der Artenliste der Fotoansicht. */
+.wahl-liste[data-kalibriert="nein"] .balken span {
+  background: repeating-linear-gradient(135deg, var(--grau-400) 0 3px, var(--grau-200) 3px 5px);
+}
+
+.wahl-liste[data-kalibriert="nein"] .wahl[data-menge] .balken span,
+.wahl-liste[data-kalibriert="nein"] .wahl:has(input:checked) .balken span {
+  background: repeating-linear-gradient(135deg, var(--akzent) 0 3px, var(--akzent-mittel) 3px 5px);
+}
+
+.wahl[data-schlicht] {
+  grid-template-columns: 20px minmax(0, 1fr) auto;
+}
+
+.entscheidung {
+  display: grid;
+  gap: var(--r4);
+}
+
+/* Die Knöpfe bleiben am unteren Rand der Spalte, auch bei langer Kandidatenliste. Die Leiste ist
+   als eigene Fläche mit Linie und Schatten abgesetzt, damit ein Feld darunter nicht wie
+   abgeschnitten wirkt. */
+.entscheidung-leiste {
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
+  padding: var(--r3);
+  border-top: var(--linie);
+  border-radius: var(--radius-m) var(--radius-m) 0 0;
+  background: var(--flaeche);
+  box-shadow: 0 -6px 16px rgb(14 17 16 / 8%);
+}
+
+/* Ein Feld, das den Fokus bekommt, rollt über die Leiste und nicht unter sie. */
+:root:has(.entscheidung-leiste) {
+  scroll-padding-bottom: 160px;
+}
+
+.entscheidung-fehlt {
+  flex-basis: 100%;
+  margin: 0;
+  font-size: var(--text-s);
+  color: var(--text-zwei);
+}
+
+.knopf kbd {
+  margin-left: var(--r1);
+  border-color: currentcolor;
+  background: transparent;
+  color: inherit;
+  opacity: 0.8;
+}
+
+/* Suche nach einem anderen Taxon */
+.taxonsuche {
+  display: grid;
+  gap: var(--r2);
+}
+
+.taxon-treffer {
+  display: grid;
+  gap: var(--r2);
+}
+
+.taxon-treffer ul {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.taxon-knopf {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--r1) var(--r2);
+  width: 100%;
+  min-height: 40px;
+  padding: var(--r2) var(--r3);
+  border: var(--linie);
+  border-radius: var(--radius-m);
+  background: var(--flaeche);
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.taxon-knopf:hover {
+  border-color: var(--rand-stark);
+}
+
+.taxon-knopf:focus-visible {
+  outline: none;
+  box-shadow: var(--fokus);
+}
+
+.taxon-knopf .art {
+  font-weight: 600;
+}
+
+/* Erste Entscheidung bei der Zweitprüfung */
+.erste-entscheidung {
+  display: grid;
+  gap: var(--r1);
+}
+
+.erste-entscheidung h2 {
+  font-size: var(--text-s);
+  color: var(--text-zwei);
+}
+
+.erste-entscheidung blockquote {
+  margin: var(--r2) 0 0;
+  padding-left: var(--r3);
+  border-left: 3px solid var(--rand);
+  color: var(--text-zwei);
+}
+
+/* Verlauf der Begutachtung */
+.fall-verlauf {
+  display: grid;
+  gap: var(--r2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.fall-verlauf li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--r1) var(--r3);
+  padding-bottom: var(--r2);
+  border-bottom: var(--linie-leise);
+  font-size: var(--text-s);
+}
+
+.fall-kommentar {
+  flex-basis: 100%;
+  color: var(--text-zwei);
+}
+
+/* Benennung von Clustern */
+.cluster-benennung {
+  display: grid;
+  gap: var(--r3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cluster-benennung li {
+  display: grid;
+  grid-template-columns: 14px minmax(0, 1fr);
+  align-items: center;
+  gap: var(--r2) var(--r3);
+  padding-bottom: var(--r3);
+  border-bottom: var(--linie-leise);
+}
+
+.cluster-benennung li > .feld {
+  grid-column: 2;
+}
+
+.cluster-benennung li > .knopf {
+  grid-column: 2;
+  justify-self: start;
+}
+
+/* Tastenkürzel der Arbeitsansicht */
+.fall-kuerzel {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: var(--r4);
+}
+
+.fall-kuerzel dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--r2) var(--r6);
+  margin: 0;
+}
+
+.fall-kuerzel dl > div {
+  display: grid;
+  grid-template-columns: 88px 1fr;
+  gap: var(--r3);
+}
+
+.fall-kuerzel dd {
+  margin: 0;
+}
+
+/* Auf dem Telefon steht die Liste vor dem Stand der Begutachtung. Die Gründe brechen um, damit
+   kein Chip angeschnitten am Rand steht. */
+@media (width < 640px) {
+  .begutachtung-seite > .kennzahlen {
+    order: 1;
+  }
+
+  .begutachtung-seite .filterleiste .reihe {
+    flex-wrap: wrap;
+  }
+
+  .begutachtung-seite .filterleiste .chip {
+    flex: none;
+  }
+}
+
+/* Gleicher Abstand unter der Reiterleiste wie in der Fotoansicht. */
+.fall-seite .foto-rechts .entscheidung {
+  padding-top: var(--r5);
+}
+
+/* Telefone zeigen die Filter in einer Klappe. Foto und Vorschlag brauchen keine eigene
+   Beschriftung, so passt mehr als ein Fall auf den Bildschirm. */
+.filter-klappe > summary {
+  display: none;
+}
+
+.kopf-erklaerung {
+  max-width: 72ch;
+  margin-top: var(--r1);
+  font-size: var(--text-s);
+  color: var(--text-zwei);
+}
+
+.kopf-erklaerung summary {
+  color: var(--akzent-auf-hell);
+  cursor: pointer;
+}
+
+.kopf-erklaerung p {
+  margin-top: var(--r1);
+}
+
+@media (width < 640px) {
+
+  .filter-klappe > summary {
+    display: flex;
+    padding: var(--r2) 0;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .begutachtung-seite .tabelle[data-stapeln] td:is([data-spalte="foto"], [data-spalte="vorschlag"]) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .begutachtung-seite .tabelle[data-stapeln] td:is([data-spalte="foto"], [data-spalte="vorschlag"])::before {
+    display: none;
+  }
+}
+
+.wahl-sammel {
+  justify-self: start;
+  padding: var(--r1) var(--r3);
+}

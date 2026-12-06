@@ -1,0 +1,1588 @@
+{
+ "offset": 0,
+ "limit": 500,
+ "endOfRecords": true,
+ "results": [
+  {
+   "taxonKey": 3117424,
+   "vernacularName": "(nurmi)kaunokainen",
+   "language": "swe",
+   "country": "FI",
+   "source": "Nordic Crop Wild Relative (CWR) Checklist",
+   "sourceTaxonKey": 127645827
+  },
+  {
+   "taxonKey": 3117424,
+   "vernacularName": "(nurmi)kaunokainen",
+   "language": "fin",
+   "country": "FI",
+   "source": "Nordic Crop Wild Relative (CWR) Checklist",
+   "sourceTaxonKey": 127645827
+  },
+  {
+   "taxonKey": 3117424,
+   "vernacularName": "Almindelig Tusindfryd",
+   "language": "dan",
+   "source": "Catalogue of Life",
+   "sourceTaxonKey": 295118362
+  },
+  {
+   "taxonKey": 3117424,
+   "vernacularName": "Aspygan",
+   "language": "cym",
+   "source": "Catalogue of Life",
+   "sourceTaxonKey": 295118362
+  },
+  {
+   "taxonKey": 3117424,
+   "vernacularName": "Ausdauerndes Gänseblümchen",
+   "language": "deu",
+   "country": "DE",
+   "source": "Taxon list of vascular plants from Bavaria, Germany compiled in the context of the BFL project",
+   "sourceTaxonKey": 116781452
+  },
+  {
+   "taxonKey": 3117424,
+   "vernacularName": "Ausdauerndes Gänseblümchen",
+   "language": "deu",
+   "source": "Catalogue of Life",
+   "sourceTaxonKey": 295118362
+  },
+  {
+   "taxonKey": 3117424,
+   "vernacularName": "Ausdauerndes Gänseblümchen",
+   "language": "deu",
+   "country": "DE",
+   "source": "Red List Vascular Plants (2018, Germany) - Rote Liste Gefässpflanzen (2018, Deutschland)",
+   "sourceTaxonKey": 320335183
+  },
+  {
+   "taxonKey": 3117424,
+   "vernacularName": "Bellis",
+   "language": "dan",
+   "source": "Catalogue of Life",
+   "sourceTaxonKey": 295118362
+  },
+  {
+   "taxonKey": 3117424,
+   "vernacularName": "Bellis",
+   "language": "dan",
+   "country": "DK",
+   "source": "National Checklist of all species occurring in Denmark",
+   "sourceTaxonKey": 334909192
+  },
+  {
+   "taxonKey": 3117424,
+   "vernacularName": "Bonina",
+   "language": "por",
+   "source": "Catalogue of Life",
+   "sourceTaxonKey": 295118362
+  },
+  {
+   "taxonKey": 3117424,
+   "vernacularName": "Briallu'r Dydd",
+   "language": "cym",
+   "source": "Catalogue of Life",
+   "sourceTaxonKey": 295118362
+  },
+  {
+   "taxonKey": 3117424,
+   "vernacularName": "Bănuței",
+   "language": "ron",
+   "source": "Catalogue of Life",
+   "sourceTaxonKey": 295118362
+  },
+  {
+   "taxonKey": 3117424,
+   "vernacularName": "Catasol",
+   "language": "",
+   "source": "Catalogue of Life",
+   "sourceTaxonKey": 295118362
+  },
+  {
+   "taxonKey": 3117424,
+   "vernacularName": "Daisy",
+   "language": "eng",
+   "country": "GB",
+   "area": "eng",
+   "source": "TAXREF",
+   "sourceTaxonKey": 221966560
+  },
+  {
+   "taxonKey": 3117424,
+   "vernacularName": "Daisy",
+   "language": "eng",
+   "source": "Catalogue of Life",
+   "sourceTaxonKey": 295118362
+  },
+  {
+   "taxonKey": 3117424,
+   "vernacularName": "Daisy",
+   "language": "eng",
+   "source": "Checklist of Vascular Plants in Korea",
+   "sourceTaxonKey": 223667339
+  },
+  {
+   "taxonKey": 3117424,
+   "vernacularName": "Dastorgul",
+   "language": "uzb",
+   "source": "Catalogue of Life",
+   "sourceTaxonKey": 295118362
+  },
+  {
+   "taxonKey": 3117424,
+   "vernacularName": "Daugiametė saulutė",
+   "language": "lit",
+   "source": "Catalogue of Life",
+   "sourceTaxonKey": 295118362
+  },
+  {
+   "taxonKey": 3117424,
+   "vernacularName": "English daisy",
+   "language": "",
+   "source": "Global Invasive Species Database",
+   "sourceTaxonKey": 100222027
+  },
+  {
+   "taxonKey": 3117424,
+   "vernacularName": "English daisy",
+   "language": "",
+   "source": "Integrated Taxonomic Information System (ITIS)",
+   "sourceTaxonKey": 102230348
+  },
+  {
+   "taxonKey": 3117424,
+   "vernacularName": "English daisy",
+   "language": "eng",
+   "source": "GRIN Taxonomy",
+   "sourceTaxonKey": 101325235
+  },
+  {
+   "taxonKey": 3117424,
+   "vernacularName": "English daisy",
+   "language": "",
+   "source": "NCBI Taxonomy",
+   "sourceTaxonKey": 103317808
+  },
+  {
+   "taxonKey": 3117424,
+   "vernacularName": "English daisy",
+   "language": "eng",
+   "source": "Catalogue of Life",
+   "sourceTaxonKey": 295118362
+  },
+  {
+   "taxonKey": 3117424,
+   "vernacularName": "European daisy",
+   "language": "",
+   "source": "Global Invasive Species Database",
+   "sourceTaxonKey": 100222027
+  },
+  {
+   "taxonKey": 3117424,
+   "vernacularName": "European daisy",
+   "language": "",
+   "source": "Integrated Taxonomic Information System (ITIS)",
+   "sourceTaxonKey": 102230348
+  },
+  {
+   "taxonKey": 3117424,
+   "vernacularName": "Fagurfífill",
+   "language": "isl",
+   "source": "Catalogue of Life",
+   "sourceTaxonKey": 295118362
+  },
+  {
+   "taxonKey": 3117424,
+   "vernacularName": "Gaensebluemchen",
+   "language": "deu",
+   "source": "Catalogue of Life",
+   "sourceTaxonKey": 295118362
+  },
+  {
+   "taxonKey": 3117424,
+   "vernacularName": "Gaensebluemchen",
+   "language": "deu",
+   "source": "Info Flora Schweiz - Asteraceae",
+   "sourceTaxonKey": 224774488
+  },
+  {
+   "taxonKey": 3117424,
+   "vernacularName": "Gaensebluemchen",
+   "language": "deu",
+   "source": "Flora Helvetica - Asteraceae",
+   "sourceTaxonKey": 224052838
+  },
+  {
+   "taxonKey": 3117424,
+   "vernacularName": "Gensblumm",
+   "language": "",
+   "source": "Catalogue of Life",
+   "sourceTaxonKey": 295118362
+  },
+  {
+   "taxonKey": 3117424,
+   "vernacularName": "Gewöhnliches Gänseblümchen",
+   "language": "deu",
+   "country": "DE",
+   "source": "Taxon list of vascular plants from Bavaria, Germany compiled in the context of the BFL project",
+   "sourceTaxonKey": 116781452
+  },
+  {
+   "taxonKey": 3117424,
+   "vernacularName": "Gewöhnliches Gänseblümchen",
+   "language": "deu",
+   "source": "Catalogue of Life",
+   "sourceTaxonKey": 295118362
+  },
+  {
+   "taxonKey": 3117424,
+   "vernacularName": "Gowan",
+   "language": "",
+   "source": "Catalogue of Life",
+   "sourceTaxonKey": 295118362
+  },
+  {
+   "taxonKey": 3117424,
+   "vernacularName": "Gänseblümchen",
+   "language": "",
+   "source": "Global Invasive Species Database",
+   "sourceTaxonKey": 100222027
+  },
+  {
+   "taxonKey": 3117424,
+   "vernacularName": "Gänseblümchen",
+   "language": "deu",
+   "source": "DAISIE - Inventory of alien invasive species in Europe",
+   "sourceTaxonKey": 159510271
+  },
+  {
+   "taxonKey": 3117424,
+   "vernacularName": "Gänseblümchen",
+   "language": "deu",
+   "source": "Catalogue of Life",
+   "sourceTaxonKey": 295118362
+  },
+  {
+   "taxonKey": 3117424,
+   "vernacularName": "Gänseblümchen",
+   "language": "deu",
+   "country": "BE",
+   "source": "Belgian Species List",
+   "sourceTaxonKey": 100544977
+  },
+  {
+   "taxonKey": 3117424,
+   "vernacularName": "Gänseblümchen",
+   "language": "deu",
+   "source": "GRIN Taxonomy",
+   "sourceTaxonKey": 101325235
+  },
+  {
+   "taxonKey": 3117424,
+   "vernacularName": "Gänseblümchen",
+   "language": "deu",
+   "source": "EUNIS Biodiversity Database",
+   "sourceTaxonKey": 101261884
+  },
+  {
+   "taxonKey": 3117424,
+   "vernacularName": "Gänseblümchen (DE); Daisy (EN); pâquerette (FR)",
+   "language": "",
+   "source": "Catalogue of Life",
+   "sourceTaxonKey": 295118362
+  },
+  {
+   "taxonKey": 3117424,
+   "vernacularName": "Harilik kirikakar",
+   "language": "est",
+   "source": "Catalogue of Life",
+   "sourceTaxonKey": 295118362
+  },
+  {
+   "taxonKey": 3117424,
+   "vernacularName": "Husaca kwětka",
+   "language": "",
+   "source": "Catalogue of Life",
+   "sourceTaxonKey": 295118362
+  },
+  {
+   "taxonKey": 3117424,
+   "vernacularName": "Ilggadīgā mārpuķīte",
+   "language": "lav",
+   "source": "Catalogue of Life",
+   "sourceTaxonKey": 295118362
+  },
+  {
+   "taxonKey": 3117424,
+   "vernacularName": "Ketunsara",
+   "language": "fin",
+   "source": "DAISIE - Inventory of alien invasive species in Europe",
+   "sourceTaxonKey": 159510271
+  },
+  {
+   "taxonKey": 3117424,
+   "vernacularName": "Kibibimlima",
+   "language": "swa",
+   "source": "Catalogue of Life",
+   "sourceTaxonKey": 295118362
+  },
+  {
+   "taxonKey": 3117424,
+   "vernacularName": "Koweblomke",
+   "language": "fry",
+   "source": "Catalogue of Life",
+   "sourceTaxonKey": 295118362
+  },
+  {
+   "taxonKey": 3117424,
+   "vernacularName": "Krasuljak",
+   "language": "srp",
+   "source": "Catalogue of Life",
+   "sourceTaxonKey": 295118362
+  },
+  {
+   "taxonKey": 3117424,
+   "vernacularName": "Lawndaisy",
+   "language": "eng",
+   "country": "US",
+   "area": "Hawaii",
+   "source": "Global Register of Introduced and Invasive Species - Hawaii, United States (ver.2.0, 2022)",
+   "sourceTaxonKey": 205105279
+  },
+  {
+   "taxonKey": 3117424,
+   "vernacularName": "Lawndaisy",
+   "language": "eng",
+   "country": "US",
+   "area": "conterminous 48 United States",
+   "source": "Global Register of Introduced and Invasive Species - United States (Contiguous) (ver.2.0, 2022)",
+   "sourceTaxonKey": 205113984
+  },
+  {
+   "taxonKey": 3117424,
+   "vernacularName": "Lawndaisy",
+   "language": "eng",
+   "country": "US",
+   "area": "Alaska",
+   "source": "Global Register of Introduced and Invasive Species - Alaska, United States (ver.2.0, 2022)",
+   "sourceTaxonKey": 205103910
+  },
+  {
+   "taxonKey": 3117424,
+   "vernacularName": "Lekanteto",
+   "language": "epo",
+   "source": "Catalogue of Life",
+   "sourceTaxonKey": 295118362
+  },
+  {
+   "taxonKey": 3117424,
+   "vernacularName": "Llygad y Dydd",
+   "language": "cym",
+   "source": "Catalogue of Life",
+   "sourceTaxonKey": 295118362
+  },
+  {
+   "taxonKey": 3117424,
+   "vernacularName": "Llygad y Dydd Cyffredin",
+   "language": "cym",
+   "source": "Catalogue of Life",
+   "sourceTaxonKey": 295118362
+  },
+  {
+   "taxonKey": 3117424,
+   "vernacularName": "Luleshqerra",
+   "language": "sqi",
+   "source": "Catalogue of Life",
+   "sourceTaxonKey": 295118362
+  },
+  {
+   "taxonKey": 3117424,
+   "vernacularName": "Madeliefje",
+   "language": "nld",
+   "source": "Catalogue of Life",
+   "sourceTaxonKey": 295118362
+  },
+  {
+   "taxonKey": 3117424,
+   "vernacularName": "Magriyete",
+   "language": "wln",
+   "source": "Catalogue of Life",
+   "sourceTaxonKey": 295118362
+  },
+  {
+   "taxonKey": 3117424,
+   "vernacularName": "Margarida",
+   "language": "por",
+   "source": "Catalogue of Life",
+   "sourceTaxonKey": 295118362
+  },
+  {
+   "taxonKey": 3117424,
+   "vernacularName": "Margarida común",
+   "language": "glg",
+   "source": "Catalogue of Life",
+   "sourceTaxonKey": 295118362
+  },
+  {
+   "taxonKey": 3117424,
+   "vernacularName": "Margarida-vulgar",
+   "language": "por",
+   "source": "Catalogue of Life",
+   "sourceTaxonKey": 295118362
+  },
+  {
+   "taxonKey": 3117424,
+   "vernacularName": "Margaridoia perenne",
+   "language": "cat",
+   "source": "Catalogue of Life",
+   "sourceTaxonKey": 295118362
+  },
+  {
+   "taxonKey": 3117424,
+   "vernacularName": "Margarita",
+   "language": "spa",
+   "source": "Catalogue of Life",
+   "sourceTaxonKey": 295118362
+  },
+  {
+   "taxonKey": 3117424,
+   "vernacularName": "Margarita común europea",
+   "language": "spa",
+   "source": "Catalogue of Life",
+   "sourceTaxonKey": 295118362
+  },
+  {
+   "taxonKey": 3117424,
+   "vernacularName": "Margarittina",
+   "language": "roh",
+   "source": "Catalogue of Life",
+   "sourceTaxonKey": 295118362
+  },
+  {
+   "taxonKey": 3117424,
+   "vernacularName": "Margheritina",
+   "language": "ita",
+   "source": "Info Flora Schweiz - Asteraceae",
+   "sourceTaxonKey": 224774488
+  },
+  {
+   "taxonKey": 3117424,
+   "vernacularName": "Margheritina",
+   "language": "ita",
+   "source": "Flora Helvetica - Asteraceae",
+   "sourceTaxonKey": 224052838
+  },
+  {
+   "taxonKey": 3117424,
+   "vernacularName": "Margheritina",
+   "language": "ita",
+   "source": "Catalogue of Life",
+   "sourceTaxonKey": 295118362
+  },
+  {
+   "taxonKey": 3117424,
+   "vernacularName": "Margritli",
+   "language": "deu",
+   "source": "Catalogue of Life",
+   "sourceTaxonKey": 295118362
+  },
+  {
+   "taxonKey": 3117424,
+   "vernacularName": "Margritli",
+   "language": "deu",
+   "source": "Info Flora Schweiz - Asteraceae",
+   "sourceTaxonKey": 224774488
+  },
+  {
+   "taxonKey": 3117424,
+   "vernacularName": "Margritli",
+   "language": "deu",
+   "source": "Flora Helvetica - Asteraceae",
+   "sourceTaxonKey": 224052838
+  },
+  {
+   "taxonKey": 3117424,
+   "vernacularName": "Margréitchen",
+   "language": "ltz",
+   "source": "Catalogue of Life",
+   "sourceTaxonKey": 295118362
+  },
+  {
+   "taxonKey": 3117424,
+   "vernacularName": "Marjenblome",
+   "language": "",
+   "source": "Catalogue of Life",
+   "sourceTaxonKey": 295118362
+  },
+  {
+   "taxonKey": 3117424,
+   "vernacularName": "Marzëbiónka",
+   "language": "",
+   "source": "Catalogue of Life",
+   "sourceTaxonKey": 295118362
+  },
+  {
+   "taxonKey": 3117424,
+   "vernacularName": "Massliebchen",
+   "language": "deu",
+   "source": "Info Flora Schweiz - Asteraceae",
+   "sourceTaxonKey": 224774488
+  },
+  {
+   "taxonKey": 3117424,
+   "vernacularName": "Massliebchen",
+   "language": "deu",
+   "source": "Flora Helvetica - Asteraceae",
+   "sourceTaxonKey": 224052838
+  },
+  {
+   "taxonKey": 3117424,
+   "vernacularName": "Massliebchen",
+   "language": "deu",
+   "source": "Red List Vascular Plants (2016, Switzerland) - Rote Liste Gefässpflanzen (2016, Schweiz)",
+   "sourceTaxonKey": 320347689
+  },
+  {
+   "taxonKey": 3117424,
+   "vernacularName": "Maßliebchen",
+   "language": "deu",
+   "source": "GRIN Taxonomy",
+   "sourceTaxonKey": 101325235
+  },
+  {
+   "taxonKey": 3117424,
+   "vernacularName": "Maßliebchen",
+   "language": "deu",
+   "source": "Catalogue of Life",
+   "sourceTaxonKey": 295118362
+  },
+  {
+   "taxonKey": 3117424,
+   "vernacularName": "Meiruus",
+   "language": "",
+   "source": "Catalogue of Life",
+   "sourceTaxonKey": 295118362
+  },
+  {
+   "taxonKey": 3117424,
+   "vernacularName": "Neaynin",
+   "language": "glv",
+   "source": "Catalogue of Life",
+   "sourceTaxonKey": 295118362
+  },
+  {
+   "taxonKey": 3117424,
+   "vernacularName": "Nóinín",
+   "language": "gle",
+   "source": "Catalogue of Life",
+   "sourceTaxonKey": 295118362
+  },
+  {
+   "taxonKey": 3117424,
+   "vernacularName": "Paquerette vivace",
+   "language": "fra",
+   "source": "Catalogue of Life",
+   "sourceTaxonKey": 295118362
+  },
+  {
+   "taxonKey": 3117424,
+   "vernacularName": "Paquerette vivace",
+   "language": "fra",
+   "source": "Flora Helvetica - Asteraceae",
+   "sourceTaxonKey": 224052838
+  },
+  {
+   "taxonKey": 3117424,
+   "vernacularName": "Paquerette vivace",
+   "language": "fra",
+   "source": "Info Flora Schweiz - Asteraceae",
+   "sourceTaxonKey": 224774488
+  },
+  {
+   "taxonKey": 3117424,
+   "vernacularName": "Pratolina",
+   "language": "ita",
+   "source": "Catalogue of Life",
+   "sourceTaxonKey": 295118362
+  },
+  {
+   "taxonKey": 3117424,
+   "vernacularName": "Pratolina comune",
+   "language": "ita",
+   "source": "Catalogue of Life",
+   "sourceTaxonKey": 295118362
+  },
+  {
+   "taxonKey": 3117424,
+   "vernacularName": "Pratolina comune",
+   "language": "ita",
+   "source": "Red List Vascular Plants (2016, Switzerland) - Rote Liste Gefässpflanzen (2016, Schweiz)",
+   "sourceTaxonKey": 320347689
+  },
+  {
+   "taxonKey": 3117424,
+   "vernacularName": "Pratolina comune",
+   "language": "ita",
+   "source": "Info Flora Schweiz - Asteraceae",
+   "sourceTaxonKey": 224774488
+  },
+  {
+   "taxonKey": 3117424,
+   "vernacularName": "Pratolina comune",
+   "language": "ita",
+   "source": "Flora Helvetica - Asteraceae",
+   "sourceTaxonKey": 224052838
+  },
+  {
+   "taxonKey": 3117424,
+   "vernacularName": "Pâquerette",
+   "language": "fra",
+   "country": "FR",
+   "source": "IUCN Red List Vascular Plants (2018, metropolitan France) - IUCN Liste Rouge de la Flore Vasculaire (2018, métropolitaine France)",
+   "sourceTaxonKey": 320340788
+  },
+  {
+   "taxonKey": 3117424,
+   "vernacularName": "Pâquerette vivace",
+   "language": "fra",
+   "source": "Red List Vascular Plants (2016, Switzerland) - Rote Liste Gefässpflanzen (2016, Schweiz)",
+   "sourceTaxonKey": 320347689
+  },
+  {
+   "taxonKey": 3117424,
+   "vernacularName": "Pâquerette vivace, Pâquerette",
+   "language": "fra",
+   "country": "FR",
+   "area": "fra",
+   "source": "TAXREF",
+   "sourceTaxonKey": 221966560
+  },
+  {
+   "taxonKey": 3117424,
+   "vernacularName": "Revestorr",
+   "language": "nor",
+   "source": "DAISIE - Inventory of alien invasive species in Europe",
+   "sourceTaxonKey": 159510271
+  },
+  {
+   "taxonKey": 3117424,
+   "vernacularName": "Rävstarr",
+   "language": "swe",
+   "source": "DAISIE - Inventory of alien invasive species in Europe",
+   "sourceTaxonKey": 159510271
+  },
+  {
+   "taxonKey": 3117424,
+   "vernacularName": "Ræve-Star",
+   "language": "dan",
+   "source": "DAISIE - Inventory of alien invasive species in Europe",
+   "sourceTaxonKey": 159510271
+  },
+  {
+   "taxonKey": 3117424,
+   "vernacularName": "Sedmikráska chudobka",
+   "language": "ces",
+   "source": "Catalogue of Life",
+   "sourceTaxonKey": 295118362
+  },
+  {
+   "taxonKey": 3117424,
+   "vernacularName": "Slaktoppsstarr",
+   "language": "swe",
+   "source": "DAISIE - Inventory of alien invasive species in Europe",
+   "sourceTaxonKey": 159510271
+  },
+  {
+   "taxonKey": 3117424,
+   "vernacularName": "Stokrotka pospolita",
+   "language": "pol",
+   "source": "Catalogue of Life",
+   "sourceTaxonKey": 295118362
+  },
+  {
+   "taxonKey": 3117424,
+   "vernacularName": "Stokrotka trwała",
+   "language": "pol",
+   "source": "Catalogue of Life",
+   "sourceTaxonKey": 295118362
+  },
+  {
+   "taxonKey": 3117424,
+   "vernacularName": "Stokrotka łąkowa",
+   "language": "pol",
+   "source": "Catalogue of Life",
+   "sourceTaxonKey": 295118362
+  },
+  {
+   "taxonKey": 3117424,
+   "vernacularName": "Swynfri",
+   "language": "cym",
+   "source": "Catalogue of Life",
+   "sourceTaxonKey": 295118362
+  },
+  {
+   "taxonKey": 3117424,
+   "vernacularName": "Tausendschön",
+   "language": "",
+   "source": "Global Invasive Species Database",
+   "sourceTaxonKey": 100222027
+  },
+  {
+   "taxonKey": 3117424,
+   "vernacularName": "Tratinčica",
+   "language": "hrv",
+   "source": "Catalogue of Life",
+   "sourceTaxonKey": 295118362
+  },
+  {
+   "taxonKey": 3117424,
+   "vernacularName": "Tusindfryd",
+   "language": "dan",
+   "country": "DK",
+   "source": "National Checklist of all species occurring in Denmark",
+   "sourceTaxonKey": 334909192
+  },
+  {
+   "taxonKey": 3117424,
+   "vernacularName": "Tusindfryd",
+   "language": "dan",
+   "country": "DK",
+   "source": "Red List Vascular Plants (Denmark) - Rødliste Karplanter (Danmark)",
+   "sourceTaxonKey": 320355703
+  },
+  {
+   "taxonKey": 3117424,
+   "vernacularName": "Tusindfryd",
+   "language": "dan",
+   "source": "Catalogue of Life",
+   "sourceTaxonKey": 295118362
+  },
+  {
+   "taxonKey": 3117424,
+   "vernacularName": "Tusindfryd",
+   "language": "dan",
+   "country": "DK",
+   "source": "Nordic Crop Wild Relative (CWR) Checklist",
+   "sourceTaxonKey": 127645827
+  },
+  {
+   "taxonKey": 3117424,
+   "vernacularName": "Vägstarr",
+   "language": "swe",
+   "source": "DAISIE - Inventory of alien invasive species in Europe",
+   "sourceTaxonKey": 159510271
+  },
+  {
+   "taxonKey": 3117424,
+   "vernacularName": "Yswinfri",
+   "language": "cym",
+   "source": "Catalogue of Life",
+   "sourceTaxonKey": 295118362
+  },
+  {
+   "taxonKey": 3117424,
+   "vernacularName": "bela-margarida",
+   "language": "por",
+   "source": "Flora e Funga do Brasil - Lista Oficial",
+   "sourceTaxonKey": 170808511
+  },
+  {
+   "taxonKey": 3117424,
+   "vernacularName": "bonina",
+   "language": "por",
+   "source": "Flora e Funga do Brasil - Lista Oficial",
+   "sourceTaxonKey": 170808511
+  },
+  {
+   "taxonKey": 3117424,
+   "vernacularName": "chu ju",
+   "language": "",
+   "source": "GRIN Taxonomy",
+   "sourceTaxonKey": 101325235
+  },
+  {
+   "taxonKey": 3117424,
+   "vernacularName": "chu ju",
+   "language": "zho",
+   "source": "Catalogue of Life",
+   "sourceTaxonKey": 295118362
+  },
+  {
+   "taxonKey": 3117424,
+   "vernacularName": "common daisy",
+   "language": "eng",
+   "source": "Catalogue of Life",
+   "sourceTaxonKey": 295118362
+  },
+  {
+   "taxonKey": 3117424,
+   "vernacularName": "common daisy",
+   "language": "eng",
+   "source": "GRIN Taxonomy",
+   "sourceTaxonKey": 101325235
+  },
+  {
+   "taxonKey": 3117424,
+   "vernacularName": "daisy",
+   "language": "eng",
+   "country": "BE",
+   "source": "Belgian Species List",
+   "sourceTaxonKey": 100544977
+  },
+  {
+   "taxonKey": 3117424,
+   "vernacularName": "daisy",
+   "language": "eng",
+   "source": "GRIN Taxonomy",
+   "sourceTaxonKey": 101325235
+  },
+  {
+   "taxonKey": 3117424,
+   "vernacularName": "ilggadīg",
+   "language": "lav",
+   "source": "DAISIE - Inventory of alien invasive species in Europe",
+   "sourceTaxonKey": 159510271
+  },
+  {
+   "taxonKey": 3117424,
+   "vernacularName": "kaja",
+   "language": "cor",
+   "source": "Catalogue of Life",
+   "sourceTaxonKey": 295118362
+  },
+  {
+   "taxonKey": 3117424,
+   "vernacularName": "kaunokainen",
+   "language": "fin",
+   "country": "FI",
+   "source": "The FinBIF checklist of Finnish species",
+   "sourceTaxonKey": 258021385
+  },
+  {
+   "taxonKey": 3117424,
+   "vernacularName": "kaunokainen",
+   "language": "fin",
+   "source": "Catalogue of Life",
+   "sourceTaxonKey": 295118362
+  },
+  {
+   "taxonKey": 3117424,
+   "vernacularName": "koyungözü",
+   "language": "tur",
+   "source": "Catalogue of Life",
+   "sourceTaxonKey": 295118362
+  },
+  {
+   "taxonKey": 3117424,
+   "vernacularName": "lawn daisy",
+   "language": "",
+   "source": "Global Invasive Species Database",
+   "sourceTaxonKey": 100222027
+  },
+  {
+   "taxonKey": 3117424,
+   "vernacularName": "lawn daisy",
+   "language": "eng",
+   "source": "Catalogue of Life",
+   "sourceTaxonKey": 295118362
+  },
+  {
+   "taxonKey": 3117424,
+   "vernacularName": "lawn daisy",
+   "language": "",
+   "source": "Integrated Taxonomic Information System (ITIS)",
+   "sourceTaxonKey": 102230348
+  },
+  {
+   "taxonKey": 3117424,
+   "vernacularName": "lawndaisy",
+   "language": "eng",
+   "source": "Integrated Taxonomic Information System (ITIS)",
+   "sourceTaxonKey": 102230348
+  },
+  {
+   "taxonKey": 3117424,
+   "vernacularName": "luleshqerrë",
+   "language": "sqi",
+   "source": "Catalogue of Life",
+   "sourceTaxonKey": 295118362
+  },
+  {
+   "taxonKey": 3117424,
+   "vernacularName": "madeliefje",
+   "language": "nld",
+   "country": "BE",
+   "source": "Belgian Species List",
+   "sourceTaxonKey": 100544977
+  },
+  {
+   "taxonKey": 3117424,
+   "vernacularName": "margarida-inglesa",
+   "language": "por",
+   "source": "Flora e Funga do Brasil - Lista Oficial",
+   "sourceTaxonKey": 170808511
+  },
+  {
+   "taxonKey": 3117424,
+   "vernacularName": "margarida-rasteira",
+   "language": "por",
+   "source": "Flora e Funga do Brasil - Lista Oficial",
+   "sourceTaxonKey": 170808511
+  },
+  {
+   "taxonKey": 3117424,
+   "vernacularName": "margarida-vulgar",
+   "language": "por",
+   "source": "Flora e Funga do Brasil - Lista Oficial",
+   "sourceTaxonKey": 170808511
+  },
+  {
+   "taxonKey": 3117424,
+   "vernacularName": "margaridinha",
+   "language": "por",
+   "source": "Flora e Funga do Brasil - Lista Oficial",
+   "sourceTaxonKey": 170808511
+  },
+  {
+   "taxonKey": 3117424,
+   "vernacularName": "margaritka",
+   "language": "",
+   "source": "GRIN Taxonomy",
+   "sourceTaxonKey": 101325235
+  },
+  {
+   "taxonKey": 3117424,
+   "vernacularName": "margaritka",
+   "language": "rus",
+   "source": "Catalogue of Life",
+   "sourceTaxonKey": 295118362
+  },
+  {
+   "taxonKey": 3117424,
+   "vernacularName": "mãe-de-família",
+   "language": "por",
+   "source": "Flora e Funga do Brasil - Lista Oficial",
+   "sourceTaxonKey": 170808511
+  },
+  {
+   "taxonKey": 3117424,
+   "vernacularName": "navadna marjetica",
+   "language": "slv",
+   "source": "Catalogue of Life",
+   "sourceTaxonKey": 295118362
+  },
+  {
+   "taxonKey": 3117424,
+   "vernacularName": "neòinean",
+   "language": "gla",
+   "source": "Catalogue of Life",
+   "sourceTaxonKey": 295118362
+  },
+  {
+   "taxonKey": 3117424,
+   "vernacularName": "neòineanan",
+   "language": "gla",
+   "source": "Catalogue of Life",
+   "sourceTaxonKey": 295118362
+  },
+  {
+   "taxonKey": 3117424,
+   "vernacularName": "nurmikaunokainen",
+   "language": "fin",
+   "source": "Catalogue of Life",
+   "sourceTaxonKey": 295118362
+  },
+  {
+   "taxonKey": 3117424,
+   "vernacularName": "perennial daisy",
+   "language": "eng",
+   "source": "Catalogue of Life",
+   "sourceTaxonKey": 295118362
+  },
+  {
+   "taxonKey": 3117424,
+   "vernacularName": "perennial daisy",
+   "language": "eng",
+   "source": "GRIN Taxonomy",
+   "sourceTaxonKey": 101325235
+  },
+  {
+   "taxonKey": 3117424,
+   "vernacularName": "pâquerette",
+   "language": "fra",
+   "source": "GRIN Taxonomy",
+   "sourceTaxonKey": 101325235
+  },
+  {
+   "taxonKey": 3117424,
+   "vernacularName": "pâquerette",
+   "language": "fra",
+   "country": "BE",
+   "source": "Belgian Species List",
+   "sourceTaxonKey": 100544977
+  },
+  {
+   "taxonKey": 3117424,
+   "vernacularName": "pâquerette",
+   "language": "fra",
+   "source": "Catalogue of Life",
+   "sourceTaxonKey": 295118362
+  },
+  {
+   "taxonKey": 3117424,
+   "vernacularName": "pâquerette",
+   "language": "",
+   "source": "Global Invasive Species Database",
+   "sourceTaxonKey": 100222027
+  },
+  {
+   "taxonKey": 3117424,
+   "vernacularName": "pâquerette commune",
+   "language": "fra",
+   "source": "Catalogue of Life",
+   "sourceTaxonKey": 295118362
+  },
+  {
+   "taxonKey": 3117424,
+   "vernacularName": "pâquerette pérennante",
+   "language": "fra",
+   "source": "Catalogue of Life",
+   "sourceTaxonKey": 295118362
+  },
+  {
+   "taxonKey": 3117424,
+   "vernacularName": "pâquerette vivace",
+   "language": "fra",
+   "source": "Catalogue of Life",
+   "sourceTaxonKey": 295118362
+  },
+  {
+   "taxonKey": 3117424,
+   "vernacularName": "rapazinho",
+   "language": "por",
+   "source": "Flora e Funga do Brasil - Lista Oficial",
+   "sourceTaxonKey": 170808511
+  },
+  {
+   "taxonKey": 3117424,
+   "vernacularName": "rapazinhos",
+   "language": "por",
+   "source": "Flora e Funga do Brasil - Lista Oficial",
+   "sourceTaxonKey": 170808511
+  },
+  {
+   "taxonKey": 3117424,
+   "vernacularName": "sedmikráska obecná",
+   "language": "ces",
+   "source": "Catalogue of Life",
+   "sourceTaxonKey": 295118362
+  },
+  {
+   "taxonKey": 3117424,
+   "vernacularName": "sedmokráska obyčajná",
+   "language": "slk",
+   "source": "Catalogue of Life",
+   "sourceTaxonKey": 295118362
+  },
+  {
+   "taxonKey": 3117424,
+   "vernacularName": "støðugblómandi summardái",
+   "language": "fao",
+   "source": "Catalogue of Life",
+   "sourceTaxonKey": 295118362
+  },
+  {
+   "taxonKey": 3117424,
+   "vernacularName": "százszorszép",
+   "language": "hun",
+   "source": "Catalogue of Life",
+   "sourceTaxonKey": 295118362
+  },
+  {
+   "taxonKey": 3117424,
+   "vernacularName": "tusenfryd",
+   "language": "nno",
+   "country": "NO",
+   "source": "Nordic Crop Wild Relative (CWR) Checklist",
+   "sourceTaxonKey": 127645827
+  },
+  {
+   "taxonKey": 3117424,
+   "vernacularName": "tusenfryd",
+   "language": "nob",
+   "source": "Catalogue of Life",
+   "sourceTaxonKey": 295118362
+  },
+  {
+   "taxonKey": 3117424,
+   "vernacularName": "tusenfryd",
+   "language": "nob",
+   "country": "NO",
+   "source": "Nordic Crop Wild Relative (CWR) Checklist",
+   "sourceTaxonKey": 127645827
+  },
+  {
+   "taxonKey": 3117424,
+   "vernacularName": "tusenfryd",
+   "language": "nor",
+   "country": "NO",
+   "source": "Red List Vascular Plants (2021, Norway) - Rødlista Karplanter (2021, Norge)",
+   "sourceTaxonKey": 320351426
+  },
+  {
+   "taxonKey": 3117424,
+   "vernacularName": "tusensköna",
+   "language": "swe",
+   "source": "Catalogue of Life",
+   "sourceTaxonKey": 295118362
+  },
+  {
+   "taxonKey": 3117424,
+   "vernacularName": "tusensköna",
+   "language": "swe",
+   "source": "GRIN Taxonomy",
+   "sourceTaxonKey": 101325235
+  },
+  {
+   "taxonKey": 3117424,
+   "vernacularName": "tusensköna",
+   "language": "swe",
+   "country": "SE",
+   "source": "Nordic Crop Wild Relative (CWR) Checklist",
+   "sourceTaxonKey": 127645827
+  },
+  {
+   "taxonKey": 3117424,
+   "vernacularName": "tusindfryd",
+   "language": "nor",
+   "source": "Nordic plant uses from Gunnerus and Høeg",
+   "sourceTaxonKey": 164940536
+  },
+  {
+   "taxonKey": 3117424,
+   "vernacularName": "vad százszorszép",
+   "language": "hun",
+   "source": "Catalogue of Life",
+   "sourceTaxonKey": 295118362
+  },
+  {
+   "taxonKey": 3117424,
+   "vernacularName": "vellorita",
+   "language": "spa",
+   "source": "Catalogue of Life",
+   "sourceTaxonKey": 295118362
+  },
+  {
+   "taxonKey": 3117424,
+   "vernacularName": "vellorita",
+   "language": "",
+   "source": "Global Invasive Species Database",
+   "sourceTaxonKey": 100222027
+  },
+  {
+   "taxonKey": 3117424,
+   "vernacularName": "vellorita",
+   "language": "spa",
+   "source": "GRIN Taxonomy",
+   "sourceTaxonKey": 101325235
+  },
+  {
+   "taxonKey": 3117424,
+   "vernacularName": "Çoxillik qızçiçəyi",
+   "language": "aze",
+   "source": "Catalogue of Life",
+   "sourceTaxonKey": 295118362
+  },
+  {
+   "taxonKey": 3117424,
+   "vernacularName": "Šimtažėidis",
+   "language": "",
+   "source": "Catalogue of Life",
+   "sourceTaxonKey": 295118362
+  },
+  {
+   "taxonKey": 3117424,
+   "vernacularName": "Μαργαρίτα",
+   "language": "ell",
+   "source": "Catalogue of Life",
+   "sourceTaxonKey": 295118362
+  },
+  {
+   "taxonKey": 3117424,
+   "vernacularName": "Адәыкакаҷ",
+   "language": "abk",
+   "source": "Catalogue of Life",
+   "sourceTaxonKey": 295118362
+  },
+  {
+   "taxonKey": 3117424,
+   "vernacularName": "Красуљак",
+   "language": "srp",
+   "source": "Catalogue of Life",
+   "sourceTaxonKey": 295118362
+  },
+  {
+   "taxonKey": 3117424,
+   "vernacularName": "Маргаритка многолетняя",
+   "language": "rus",
+   "source": "Catalogue of Life",
+   "sourceTaxonKey": 295118362
+  },
+  {
+   "taxonKey": 3117424,
+   "vernacularName": "Обикновена паричка",
+   "language": "bul",
+   "source": "Catalogue of Life",
+   "sourceTaxonKey": 295118362
+  },
+  {
+   "taxonKey": 3117424,
+   "vernacularName": "Стакротка многагадовая",
+   "language": "bel",
+   "source": "Catalogue of Life",
+   "sourceTaxonKey": 295118362
+  },
+  {
+   "taxonKey": 3117424,
+   "vernacularName": "Стокротки багаторічні",
+   "language": "ukr",
+   "source": "Catalogue of Life",
+   "sourceTaxonKey": 295118362
+  },
+  {
+   "taxonKey": 3117424,
+   "vernacularName": "חיננית רב-שנתית",
+   "language": "heb",
+   "source": "Catalogue of Life",
+   "sourceTaxonKey": 295118362
+  },
+  {
+   "taxonKey": 3117424,
+   "vernacularName": "أقحوان",
+   "language": "ara",
+   "source": "Catalogue of Life",
+   "sourceTaxonKey": 295118362
+  },
+  {
+   "taxonKey": 3117424,
+   "vernacularName": "بكرت معمر",
+   "language": "ara",
+   "source": "Catalogue of Life",
+   "sourceTaxonKey": 295118362
+  },
+  {
+   "taxonKey": 3117424,
+   "vernacularName": "بليس معمر",
+   "language": "ara",
+   "source": "Catalogue of Life",
+   "sourceTaxonKey": 295118362
+  },
+  {
+   "taxonKey": 3117424,
+   "vernacularName": "لؤلوية إنجليزية",
+   "language": "ara",
+   "source": "Catalogue of Life",
+   "sourceTaxonKey": 295118362
+  },
+  {
+   "taxonKey": 3117424,
+   "vernacularName": "لؤلوية شائعة",
+   "language": "ara",
+   "source": "Catalogue of Life",
+   "sourceTaxonKey": 295118362
+  },
+  {
+   "taxonKey": 3117424,
+   "vernacularName": "لؤلوية صغيرة",
+   "language": "ara",
+   "source": "Catalogue of Life",
+   "sourceTaxonKey": 295118362
+  },
+  {
+   "taxonKey": 3117424,
+   "vernacularName": "ഡെയ്സി",
+   "language": "mal",
+   "source": "Catalogue of Life",
+   "sourceTaxonKey": 295118362
+  },
+  {
+   "taxonKey": 3117424,
+   "vernacularName": "デージー",
+   "language": "jpn",
+   "source": "Catalogue of Life",
+   "sourceTaxonKey": 295118362
+  },
+  {
+   "taxonKey": 3117424,
+   "vernacularName": "ヒナギク",
+   "language": "jpn",
+   "source": "Catalogue of Life",
+   "sourceTaxonKey": 295118362
+  },
+  {
+   "taxonKey": 3117424,
+   "vernacularName": "雛菊",
+   "language": "zho",
+   "source": "Catalogue of Life",
+   "sourceTaxonKey": 295118362
+  },
+  {
+   "taxonKey": 3117424,
+   "vernacularName": "데이지",
+   "language": "",
+   "source": "Korean Peninsula Flora",
+   "sourceTaxonKey": 124491623
+  },
+  {
+   "taxonKey": 3117424,
+   "vernacularName": "데이지",
+   "language": "kor",
+   "source": "Catalogue of Life",
+   "sourceTaxonKey": 295118362
+  },
+  {
+   "taxonKey": 3117424,
+   "vernacularName": "Daisy",
+   "language": "eng",
+   "source": "United Kingdom Species Inventory (UKSI)",
+   "sourceTaxonKey": 180084921,
+   "preferred": true
+  },
+  {
+   "taxonKey": 3117424,
+   "vernacularName": "English Daisy",
+   "language": "eng",
+   "country": "US",
+   "source": "Checklist of the Vascular Plants (Tracheophyta) of Vermont, USA",
+   "sourceTaxonKey": 342855813,
+   "preferred": true
+  },
+  {
+   "taxonKey": 3117424,
+   "vernacularName": "English daisy",
+   "language": "eng",
+   "source": "Database of Vascular Plants of Canada (VASCAN)",
+   "sourceTaxonKey": 100001114,
+   "preferred": true
+  },
+  {
+   "taxonKey": 3117424,
+   "vernacularName": "Madeliefje",
+   "language": "nld",
+   "source": "Checklist Dutch Species Register - Nederlands Soortenregister",
+   "sourceTaxonKey": 124615290,
+   "preferred": true
+  },
+  {
+   "taxonKey": 3117424,
+   "vernacularName": "pâquerette vivace",
+   "language": "fra",
+   "source": "Database of Vascular Plants of Canada (VASCAN)",
+   "sourceTaxonKey": 100001114,
+   "preferred": true
+  },
+  {
+   "taxonKey": 3117424,
+   "vernacularName": "tusenfryd",
+   "language": "nob",
+   "country": "NO",
+   "sourceTaxonKey": 168090802,
+   "preferred": true
+  },
+  {
+   "taxonKey": 3117424,
+   "vernacularName": "tusenfryd",
+   "language": "nno",
+   "country": "NO",
+   "sourceTaxonKey": 168090802,
+   "preferred": true
+  },
+  {
+   "taxonKey": 3117424,
+   "vernacularName": "tusensköna",
+   "language": "swe",
+   "country": "SE",
+   "source": "Dyntaxa. Svensk taxonomisk databas",
+   "sourceTaxonKey": 160007394,
+   "preferred": true
+  },
+  {
+   "taxonKey": 3117424,
+   "vernacularName": "Aspygan",
+   "language": "cym",
+   "source": "United Kingdom Species Inventory (UKSI)",
+   "sourceTaxonKey": 180084921,
+   "preferred": false
+  },
+  {
+   "taxonKey": 3117424,
+   "vernacularName": "Bellis",
+   "language": "swe",
+   "country": "SE",
+   "source": "Dyntaxa. Svensk taxonomisk databas",
+   "sourceTaxonKey": 160007394,
+   "preferred": false
+  },
+  {
+   "taxonKey": 3117424,
+   "vernacularName": "Briallu'r Dydd",
+   "language": "cym",
+   "source": "United Kingdom Species Inventory (UKSI)",
+   "sourceTaxonKey": 180084921,
+   "preferred": false
+  },
+  {
+   "taxonKey": 3117424,
+   "vernacularName": "Common Daisy",
+   "language": "eng",
+   "source": "Checklist of Vermont Species",
+   "sourceTaxonKey": 334937540,
+   "preferred": false
+  },
+  {
+   "taxonKey": 3117424,
+   "vernacularName": "Daisy",
+   "language": "eng",
+   "source": "Checklist of Vermont Species",
+   "sourceTaxonKey": 334937540,
+   "preferred": false
+  },
+  {
+   "taxonKey": 3117424,
+   "vernacularName": "Daisy",
+   "language": "eng",
+   "source": "World Register of Marine Species",
+   "sourceTaxonKey": 154862967,
+   "preferred": false
+  },
+  {
+   "taxonKey": 3117424,
+   "vernacularName": "Double daisy",
+   "language": "eng",
+   "source": "World Register of Marine Species",
+   "sourceTaxonKey": 154862967,
+   "preferred": false
+  },
+  {
+   "taxonKey": 3117424,
+   "vernacularName": "English daisy",
+   "language": "eng",
+   "source": "Checklist of Vermont Species",
+   "sourceTaxonKey": 334937540,
+   "preferred": false
+  },
+  {
+   "taxonKey": 3117424,
+   "vernacularName": "English daisy",
+   "language": "eng",
+   "source": "World Register of Marine Species",
+   "sourceTaxonKey": 154862967,
+   "preferred": false
+  },
+  {
+   "taxonKey": 3117424,
+   "vernacularName": "Lawndaisy",
+   "language": "eng",
+   "source": "Checklist of Vermont Species",
+   "sourceTaxonKey": 334937540,
+   "preferred": false
+  },
+  {
+   "taxonKey": 3117424,
+   "vernacularName": "Llygad y Dydd",
+   "language": "cym",
+   "source": "United Kingdom Species Inventory (UKSI)",
+   "sourceTaxonKey": 180084921,
+   "preferred": false
+  },
+  {
+   "taxonKey": 3117424,
+   "vernacularName": "Llygad y Dydd",
+   "language": "cym",
+   "source": "United Kingdom Species Inventory (UKSI)",
+   "sourceTaxonKey": 180084921,
+   "preferred": false
+  },
+  {
+   "taxonKey": 3117424,
+   "vernacularName": "Llygad y Dydd Cyffredin",
+   "language": "cym",
+   "source": "United Kingdom Species Inventory (UKSI)",
+   "sourceTaxonKey": 180084921,
+   "preferred": false
+  },
+  {
+   "taxonKey": 3117424,
+   "vernacularName": "Perennial Daisy",
+   "language": "eng",
+   "source": "Checklist of Vermont Species",
+   "sourceTaxonKey": 334937540,
+   "preferred": false
+  },
+  {
+   "taxonKey": 3117424,
+   "vernacularName": "Swynfri",
+   "language": "cym",
+   "source": "United Kingdom Species Inventory (UKSI)",
+   "sourceTaxonKey": 180084921,
+   "preferred": false
+  },
+  {
+   "taxonKey": 3117424,
+   "vernacularName": "Yswinfri",
+   "language": "cym",
+   "source": "United Kingdom Species Inventory (UKSI)",
+   "sourceTaxonKey": 180084921,
+   "preferred": false
+  },
+  {
+   "taxonKey": 3117424,
+   "vernacularName": "lawn daisy",
+   "language": "eng",
+   "source": "Checklist of Vermont Species",
+   "sourceTaxonKey": 334937540,
+   "preferred": false
+  },
+  {
+   "taxonKey": 3117424,
+   "vernacularName": "lawn daisy",
+   "language": "eng",
+   "source": "Database of Vascular Plants of Canada (VASCAN)",
+   "sourceTaxonKey": 100001114,
+   "preferred": false
+  },
+  {
+   "taxonKey": 3117424,
+   "vernacularName": "neòinean",
+   "language": "gla",
+   "source": "United Kingdom Species Inventory (UKSI)",
+   "sourceTaxonKey": 180084921,
+   "preferred": false
+  },
+  {
+   "taxonKey": 3117424,
+   "vernacularName": "neòineanan",
+   "language": "gla",
+   "source": "United Kingdom Species Inventory (UKSI)",
+   "sourceTaxonKey": 180084921,
+   "preferred": false
+  },
+  {
+   "taxonKey": 3117424,
+   "vernacularName": "pâquerette",
+   "language": "fra",
+   "source": "Database of Vascular Plants of Canada (VASCAN)",
+   "sourceTaxonKey": 100001114,
+   "preferred": false
+  },
+  {
+   "taxonKey": 3117424,
+   "vernacularName": "pâquerette pérennante",
+   "language": "fra",
+   "source": "Database of Vascular Plants of Canada (VASCAN)",
+   "sourceTaxonKey": 100001114,
+   "preferred": false
+  }
+ ]
+}

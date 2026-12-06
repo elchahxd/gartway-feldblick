@@ -1,0 +1,61 @@
+# Ergänzung zu compose.yml für einen eigenen Server mit dauerhaft verfügbarer GPU.
+#
+#   docker compose -f compose.yml -f deploy/eigener-server/compose.gpu.yml \
+#     --profile analyse --profile sprachmodell up -d --build
+#
+# Der Analyse-Worker mit CUDA läuft dauernd neben dem Worker auf der CPU und bedient die
+# GPU-Warteschlange. GPU_PROVIDER bleibt none, die Anwendung startet und stoppt nichts.
+# Voraussetzung sind NVIDIA-Treiber und das NVIDIA Container Toolkit auf dem Server.
+
+services:
+  analyse:
+    environment:
+      ANALYSE_QUEUES: CPU
+
+  # Lädt zur Grundausstattung das bevorzugte Modell des Workers mit GPU.
+  modelle:
+    environment:
+      MODELLE_AUSWAHL: ${ANALYSE_BEVORZUGT_GPU:-bioclip-2.5-vith14}
+
+  analyse-gpu:
+    image: feldblick-analyse:${FELDBLICK_VERSION:-0.1.0}-gpu
+    build:
+      context: .
+      dockerfile: deploy/analyse/Dockerfile
+      args:
+        VARIANTE: cu128
+        VERSION: ${FELDBLICK_VERSION:-0.1.0}
+        COMMIT: ${FELDBLICK_COMMIT:-unbekannt}
+    profiles: [analyse]
+    read_only: true
+    tmpfs:
+      - /tmp
+    restart: unless-stopped
+    command: [worker]
+    environment:
+      FELDBLICK_URL: http://app:8000
+      WORKER_TOKEN_FILE: /geheim/worker_token
+      WORKER_ID: analyse-gpu
+      ANALYSE_QUEUES: GPU
+      # Mit GPU bestimmt BioCLIP 2.5 die Arten, der Dienst modelle lädt die Gewichte mit.
+      ANALYSE_BEVORZUGT: ${ANALYSE_BEVORZUGT_GPU:-bioclip-2.5-vith14}
+      MODELLE_VERZEICHNIS: /modelle
+    volumes:
+      - modelle:/modelle
+      - geheim:/geheim:ro
+      - zwischenspeicher-gpu:/zwischenspeicher
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    depends_on:
+      app:
+        condition: service_healthy
+      modelle:
+        condition: service_completed_successfully
+
+volumes:
+  zwischenspeicher-gpu:

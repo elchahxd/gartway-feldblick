@@ -1,0 +1,1336 @@
+{
+ "beschreibung": "Sichtprüfung der Kandidaten auf den Übersichtsbildern vom 01.12.2026. Jeder Kandidat wurde angesehen. Behalten heißt, das Label aus Quelle oder Kategorie passt. Die Einstufung ist vorläufig und wird von einer Fachperson bestätigt.",
+ "regeln": {
+  "CLOSEUP": "Eine einzelne Pflanze, Blüte oder ein Blatt aus kurzer Entfernung",
+  "TOPDOWN": "Pflanzendecke einer kleinen Fläche senkrecht von oben",
+  "OBLIQUE": "Vegetation schräg aus Stehhöhe, die Vegetation füllt den größten Teil des Bildes",
+  "LANDSCAPE": "Weiter Blick mit Horizont, Himmel, Gehölzen oder Gebäuden",
+  "AERIAL": "Luftbild oder Orthofoto aus großer Höhe",
+  "verworfen": "Schwarzweiß, Gemälde, Collage, Personen oder Tiere im Mittelpunkt, nicht eindeutig"
+ },
+ "entscheidungen": {
+  "aerial-neon-2018_SJER_3_252000_4106000_image_234": {
+   "nummer": "AE01",
+   "entscheidung": "behalten"
+  },
+  "aerial-neon-2018_SJER_3_253000_4107000_image_637": {
+   "nummer": "AE02",
+   "entscheidung": "behalten"
+  },
+  "aerial-neon-2018_SJER_3_254000_4104000_image_163": {
+   "nummer": "AE03",
+   "entscheidung": "behalten"
+  },
+  "aerial-neon-2018_SJER_3_254000_4107000_image_670": {
+   "nummer": "AE04",
+   "entscheidung": "behalten"
+  },
+  "aerial-neon-2018_SJER_3_254000_4108000_image_188": {
+   "nummer": "AE05",
+   "entscheidung": "behalten"
+  },
+  "aerial-neon-2018_SJER_3_255000_4108000_image_267": {
+   "nummer": "AE06",
+   "entscheidung": "behalten"
+  },
+  "aerial-neon-2018_TEAK_3_315000_4107000_image_237": {
+   "nummer": "AE07",
+   "entscheidung": "behalten"
+  },
+  "aerial-neon-2018_TEAK_3_316000_4091000_image_446": {
+   "nummer": "AE08",
+   "entscheidung": "behalten"
+  },
+  "aerial-neon-2018_TEAK_3_316000_4093000_image_59": {
+   "nummer": "AE09",
+   "entscheidung": "behalten"
+  },
+  "aerial-neon-2018_TEAK_3_316000_4097000_image_493": {
+   "nummer": "AE10",
+   "entscheidung": "behalten"
+  },
+  "aerial-neon-2018_TEAK_3_318000_4106000_image_165": {
+   "nummer": "AE11",
+   "entscheidung": "behalten"
+  },
+  "aerial-neon-2018_TEAK_3_322000_4097000_image_216": {
+   "nummer": "AE12",
+   "entscheidung": "behalten"
+  },
+  "aerial-neon-2018_TEAK_3_322000_4107000_image_518": {
+   "nummer": "AE13",
+   "entscheidung": "behalten"
+  },
+  "aerial-neon-2018_TEAK_3_323000_4093000_image_159": {
+   "nummer": "AE14",
+   "entscheidung": "behalten"
+  },
+  "aerial-neon-ABBY_063_2019": {
+   "nummer": "AE15",
+   "entscheidung": "behalten"
+  },
+  "aerial-neon-BART_036_2019": {
+   "nummer": "AE16",
+   "entscheidung": "behalten"
+  },
+  "aerial-neon-BLAN_005_2019": {
+   "nummer": "AE17",
+   "entscheidung": "behalten"
+  },
+  "aerial-neon-BLAN_009_2019": {
+   "nummer": "AE18",
+   "entscheidung": "behalten"
+  },
+  "aerial-neon-BONA_005_2019": {
+   "nummer": "AE19",
+   "entscheidung": "behalten"
+  },
+  "aerial-neon-CLBJ_042_2018": {
+   "nummer": "AE20",
+   "entscheidung": "behalten"
+  },
+  "aerial-neon-DSNY_012_2018": {
+   "nummer": "AE21",
+   "entscheidung": "behalten"
+  },
+  "aerial-neon-HARV_041_2018": {
+   "nummer": "AE22",
+   "entscheidung": "behalten"
+  },
+  "aerial-neon-JERC_047_2018": {
+   "nummer": "AE23",
+   "entscheidung": "behalten"
+  },
+  "aerial-neon-JERC_048_2018": {
+   "nummer": "AE24",
+   "entscheidung": "behalten"
+  },
+  "aerial-neon-JERC_055_2018": {
+   "nummer": "AE25",
+   "entscheidung": "behalten"
+  },
+  "aerial-neon-NIWO_001_2018": {
+   "nummer": "AE26",
+   "entscheidung": "behalten"
+  },
+  "aerial-neon-NIWO_012_2018": {
+   "nummer": "AE27",
+   "entscheidung": "behalten"
+  },
+  "aerial-neon-NIWO_016_2018": {
+   "nummer": "AE28",
+   "entscheidung": "behalten"
+  },
+  "aerial-neon-NIWO_042_2018": {
+   "nummer": "AE29",
+   "entscheidung": "behalten"
+  },
+  "aerial-neon-OSBS_008_2019": {
+   "nummer": "AE30",
+   "entscheidung": "behalten"
+  },
+  "aerial-neon-OSBS_011_2019": {
+   "nummer": "AE31",
+   "entscheidung": "behalten"
+  },
+  "aerial-neon-OSBS_015_2019": {
+   "nummer": "AE32",
+   "entscheidung": "behalten"
+  },
+  "aerial-neon-SERC_062_2019": {
+   "nummer": "AE33",
+   "entscheidung": "behalten"
+  },
+  "aerial-neon-SJER_002_2018": {
+   "nummer": "AE34",
+   "entscheidung": "behalten"
+  },
+  "aerial-neon-SJER_003_2018": {
+   "nummer": "AE35",
+   "entscheidung": "behalten"
+  },
+  "aerial-neon-SJER_004_2018": {
+   "nummer": "AE36",
+   "entscheidung": "behalten"
+  },
+  "aerial-neon-SJER_025_2018": {
+   "nummer": "AE37",
+   "entscheidung": "behalten"
+  },
+  "aerial-neon-SJER_049_2018": {
+   "nummer": "AE38",
+   "entscheidung": "behalten"
+  },
+  "aerial-neon-SJER_050_2018": {
+   "nummer": "AE39",
+   "entscheidung": "behalten"
+  },
+  "aerial-neon-SJER_055_2018": {
+   "nummer": "AE40",
+   "entscheidung": "behalten"
+  },
+  "aerial-neon-SJER_064_2018": {
+   "nummer": "AE41",
+   "entscheidung": "behalten"
+  },
+  "aerial-neon-SOAP_031_2019": {
+   "nummer": "AE42",
+   "entscheidung": "behalten"
+  },
+  "aerial-neon-SOAP_056_2019": {
+   "nummer": "AE43",
+   "entscheidung": "behalten"
+  },
+  "aerial-neon-TEAK_047_2018": {
+   "nummer": "AE44",
+   "entscheidung": "behalten"
+  },
+  "aerial-neon-TEAK_058_2018": {
+   "nummer": "AE45",
+   "entscheidung": "behalten"
+  },
+  "aerial-neon-TEAK_061_2018": {
+   "nummer": "AE46",
+   "entscheidung": "behalten"
+  },
+  "aerial-neon-TEAK_062_2018": {
+   "nummer": "AE47",
+   "entscheidung": "behalten"
+  },
+  "aerial-neon-WREF_070_2019": {
+   "nummer": "AE48",
+   "entscheidung": "behalten"
+  },
+  "aerial-neon-WREF_072_2019": {
+   "nummer": "AE49",
+   "entscheidung": "behalten"
+  },
+  "aerial-neon-WREF_084_2019": {
+   "nummer": "AE50",
+   "entscheidung": "behalten"
+  },
+  "closeup-gbif-6133567592": {
+   "nummer": "CL01",
+   "entscheidung": "behalten"
+  },
+  "closeup-gbif-6159305375": {
+   "nummer": "CL02",
+   "entscheidung": "behalten"
+  },
+  "closeup-gbif-6163382017": {
+   "nummer": "CL03",
+   "entscheidung": "verworfen",
+   "grund": "Waldbestand ohne erkennbare einzelne Pflanze"
+  },
+  "closeup-gbif-6170856974": {
+   "nummer": "CL04",
+   "entscheidung": "geaendert",
+   "grund": "Vegetation aus Stehhöhe schräg gesehen statt einer einzelnen Pflanze",
+   "klasse": "OBLIQUE"
+  },
+  "closeup-gbif-6171213764": {
+   "nummer": "CL05",
+   "entscheidung": "behalten"
+  },
+  "closeup-gbif-6179163064": {
+   "nummer": "CL06",
+   "entscheidung": "behalten"
+  },
+  "closeup-gbif-6179320243": {
+   "nummer": "CL07",
+   "entscheidung": "geaendert",
+   "grund": "Junge Bäume aus Stehhöhe mit Himmel statt einer Nahaufnahme",
+   "klasse": "OBLIQUE"
+  },
+  "closeup-gbif-6179437013": {
+   "nummer": "CL08",
+   "entscheidung": "behalten"
+  },
+  "closeup-gbif-6184721094": {
+   "nummer": "CL09",
+   "entscheidung": "behalten"
+  },
+  "closeup-gbif-6185124037": {
+   "nummer": "CL10",
+   "entscheidung": "behalten"
+  },
+  "closeup-gbif-6185459794": {
+   "nummer": "CL11",
+   "entscheidung": "behalten"
+  },
+  "closeup-gbif-6185780958": {
+   "nummer": "CL12",
+   "entscheidung": "behalten"
+  },
+  "closeup-gbif-6195452692": {
+   "nummer": "CL13",
+   "entscheidung": "behalten"
+  },
+  "closeup-gbif-6234488530": {
+   "nummer": "CL14",
+   "entscheidung": "behalten"
+  },
+  "closeup-gbif-6234624489": {
+   "nummer": "CL15",
+   "entscheidung": "behalten"
+  },
+  "closeup-gbif-6234646339": {
+   "nummer": "CL16",
+   "entscheidung": "behalten"
+  },
+  "closeup-gbif-6235041360": {
+   "nummer": "CL17",
+   "entscheidung": "behalten"
+  },
+  "closeup-gbif-6235093399": {
+   "nummer": "CL18",
+   "entscheidung": "behalten"
+  },
+  "closeup-gbif-6235540961": {
+   "nummer": "CL19",
+   "entscheidung": "geaendert",
+   "grund": "Vegetation aus Stehhöhe schräg gesehen statt einer einzelnen Pflanze",
+   "klasse": "OBLIQUE"
+  },
+  "closeup-gbif-6235650770": {
+   "nummer": "CL20",
+   "entscheidung": "behalten"
+  },
+  "closeup-gbif-6236121876": {
+   "nummer": "CL21",
+   "entscheidung": "behalten"
+  },
+  "closeup-gbif-6236440353": {
+   "nummer": "CL22",
+   "entscheidung": "behalten"
+  },
+  "closeup-gbif-6251519491": {
+   "nummer": "CL23",
+   "entscheidung": "behalten"
+  },
+  "closeup-gbif-6251578482": {
+   "nummer": "CL24",
+   "entscheidung": "behalten"
+  },
+  "closeup-gbif-6251812799": {
+   "nummer": "CL25",
+   "entscheidung": "behalten"
+  },
+  "closeup-gbif-6251870683": {
+   "nummer": "CL26",
+   "entscheidung": "behalten"
+  },
+  "closeup-gbif-6251897358": {
+   "nummer": "CL27",
+   "entscheidung": "behalten"
+  },
+  "closeup-gbif-6252126306": {
+   "nummer": "CL28",
+   "entscheidung": "behalten"
+  },
+  "closeup-gbif-6252290613": {
+   "nummer": "CL29",
+   "entscheidung": "behalten"
+  },
+  "closeup-gbif-6253009670": {
+   "nummer": "CL30",
+   "entscheidung": "behalten"
+  },
+  "closeup-gbif-6253225656": {
+   "nummer": "CL31",
+   "entscheidung": "behalten"
+  },
+  "closeup-gbif-6273420887": {
+   "nummer": "CL32",
+   "entscheidung": "behalten"
+  },
+  "closeup-gbif-6274142446": {
+   "nummer": "CL33",
+   "entscheidung": "behalten"
+  },
+  "closeup-gbif-6320203798": {
+   "nummer": "CL34",
+   "entscheidung": "behalten"
+  },
+  "closeup-gbif-6320610874": {
+   "nummer": "CL35",
+   "entscheidung": "behalten"
+  },
+  "closeup-gbif-6320961452": {
+   "nummer": "CL36",
+   "entscheidung": "behalten"
+  },
+  "closeup-gbif-6334138348": {
+   "nummer": "CL37",
+   "entscheidung": "behalten"
+  },
+  "closeup-gbif-6334516465": {
+   "nummer": "CL38",
+   "entscheidung": "behalten"
+  },
+  "closeup-gbif-6334692786": {
+   "nummer": "CL39",
+   "entscheidung": "behalten"
+  },
+  "closeup-gbif-6352345809": {
+   "nummer": "CL40",
+   "entscheidung": "behalten"
+  },
+  "closeup-gbif-6353018668": {
+   "nummer": "CL41",
+   "entscheidung": "behalten"
+  },
+  "closeup-gbif-6353235380": {
+   "nummer": "CL42",
+   "entscheidung": "behalten"
+  },
+  "closeup-gbif-6398743464": {
+   "nummer": "CL43",
+   "entscheidung": "behalten"
+  },
+  "closeup-gbif-6398834528": {
+   "nummer": "CL44",
+   "entscheidung": "behalten"
+  },
+  "closeup-gbif-6399696529": {
+   "nummer": "CL45",
+   "entscheidung": "behalten"
+  },
+  "closeup-gbif-6413465929": {
+   "nummer": "CL46",
+   "entscheidung": "behalten"
+  },
+  "closeup-gbif-6413874874": {
+   "nummer": "CL47",
+   "entscheidung": "geaendert",
+   "grund": "Weiter Blick mit Horizont, Himmel oder Gehölzen, die Vegetation tritt zurück",
+   "klasse": "LANDSCAPE"
+  },
+  "closeup-gbif-6414113335": {
+   "nummer": "CL48",
+   "entscheidung": "behalten"
+  },
+  "closeup-gbif-6414115498": {
+   "nummer": "CL49",
+   "entscheidung": "behalten"
+  },
+  "closeup-gbif-6431547334": {
+   "nummer": "CL50",
+   "entscheidung": "behalten"
+  },
+  "closeup-gbif-6431599956": {
+   "nummer": "CL51",
+   "entscheidung": "behalten"
+  },
+  "closeup-gbif-6441374008": {
+   "nummer": "CL52",
+   "entscheidung": "behalten"
+  },
+  "closeup-gbif-6441391024": {
+   "nummer": "CL53",
+   "entscheidung": "behalten"
+  },
+  "closeup-gbif-6452088599": {
+   "nummer": "CL54",
+   "entscheidung": "behalten"
+  },
+  "closeup-gbif-6452219481": {
+   "nummer": "CL55",
+   "entscheidung": "behalten"
+  },
+  "closeup-gbif-6452370658": {
+   "nummer": "CL56",
+   "entscheidung": "geaendert",
+   "grund": "Vegetation aus Stehhöhe schräg gesehen statt einer einzelnen Pflanze",
+   "klasse": "OBLIQUE"
+  },
+  "closeup-gbif-6470507519": {
+   "nummer": "CL57",
+   "entscheidung": "geaendert",
+   "grund": "Strauch aus einigen Metern Entfernung statt einer Nahaufnahme",
+   "klasse": "OBLIQUE"
+  },
+  "closeup-gbif-6479886902": {
+   "nummer": "CL58",
+   "entscheidung": "geaendert",
+   "grund": "Vegetation aus Stehhöhe schräg gesehen statt einer einzelnen Pflanze",
+   "klasse": "OBLIQUE"
+  },
+  "closeup-gbif-6498902589": {
+   "nummer": "CL59",
+   "entscheidung": "behalten"
+  },
+  "closeup-gbif-6579051682": {
+   "nummer": "CL60",
+   "entscheidung": "behalten"
+  },
+  "landscape-commons-da18b243": {
+   "nummer": "LA01",
+   "entscheidung": "behalten"
+  },
+  "landscape-commons-6fbe5de2": {
+   "nummer": "LA02",
+   "entscheidung": "behalten"
+  },
+  "landscape-commons-aaa0883e": {
+   "nummer": "LA03",
+   "entscheidung": "behalten"
+  },
+  "landscape-commons-8ca00db6": {
+   "nummer": "LA04",
+   "entscheidung": "behalten"
+  },
+  "landscape-commons-ffe6a633": {
+   "nummer": "LA05",
+   "entscheidung": "verworfen",
+   "grund": "Stadtansicht ohne Vegetation"
+  },
+  "landscape-commons-53a2c030": {
+   "nummer": "LA06",
+   "entscheidung": "behalten"
+  },
+  "landscape-commons-a59c9553": {
+   "nummer": "LA07",
+   "entscheidung": "geaendert",
+   "klasse": "CLOSEUP",
+   "grund": "Einzelne Pflanze auf dem Boden aus kurzer Entfernung"
+  },
+  "landscape-commons-0273fe74": {
+   "nummer": "LA08",
+   "entscheidung": "behalten"
+  },
+  "landscape-commons-cb2e5501": {
+   "nummer": "LA09",
+   "entscheidung": "verworfen",
+   "grund": "Fischaugenaufnahme von einer Drohne, Aufnahmeart nicht eindeutig"
+  },
+  "landscape-commons-038311a1": {
+   "nummer": "LA10",
+   "entscheidung": "verworfen",
+   "grund": "Collage aus mehreren Fotos mit Text"
+  },
+  "landscape-commons-db1c3dd7": {
+   "nummer": "LA11",
+   "entscheidung": "verworfen",
+   "grund": "Gemälde statt Foto"
+  },
+  "landscape-commons-45e5c24a": {
+   "nummer": "LA12",
+   "entscheidung": "behalten"
+  },
+  "landscape-commons-ddd1151c": {
+   "nummer": "LA13",
+   "entscheidung": "behalten"
+  },
+  "landscape-commons-ef7b2abd": {
+   "nummer": "LA14",
+   "entscheidung": "behalten"
+  },
+  "landscape-commons-661281bb": {
+   "nummer": "LA15",
+   "entscheidung": "behalten"
+  },
+  "landscape-commons-d45c2907": {
+   "nummer": "LA16",
+   "entscheidung": "behalten"
+  },
+  "landscape-commons-86b6ccec": {
+   "nummer": "LA17",
+   "entscheidung": "behalten"
+  },
+  "landscape-commons-a2a7f06b": {
+   "nummer": "LA18",
+   "entscheidung": "verworfen",
+   "grund": "Personen im Vordergrund"
+  },
+  "landscape-commons-9f9e1072": {
+   "nummer": "LA19",
+   "entscheidung": "behalten"
+  },
+  "landscape-commons-501b7096": {
+   "nummer": "LA20",
+   "entscheidung": "verworfen",
+   "grund": "Historisches Schwarzweißbild"
+  },
+  "landscape-commons-4fc961dc": {
+   "nummer": "LA21",
+   "entscheidung": "verworfen",
+   "grund": "Historisches Schwarzweißbild"
+  },
+  "landscape-commons-ce505f2d": {
+   "nummer": "LA22",
+   "entscheidung": "verworfen",
+   "grund": "Historisches Schwarzweißbild"
+  },
+  "landscape-commons-627504d8": {
+   "nummer": "LA23",
+   "entscheidung": "verworfen",
+   "grund": "Historisches Schwarzweißbild"
+  },
+  "landscape-commons-9b15bcda": {
+   "nummer": "LA24",
+   "entscheidung": "verworfen",
+   "grund": "Historisches Schwarzweißbild"
+  },
+  "landscape-commons-2b28ee8a": {
+   "nummer": "LA25",
+   "entscheidung": "verworfen",
+   "grund": "Historisches Schwarzweißbild"
+  },
+  "landscape-commons-5798b28b": {
+   "nummer": "LA26",
+   "entscheidung": "verworfen",
+   "grund": "Historisches Schwarzweißbild"
+  },
+  "landscape-commons-130bef6f": {
+   "nummer": "LA27",
+   "entscheidung": "verworfen",
+   "grund": "Historisches Schwarzweißbild"
+  },
+  "landscape-commons-0e09f5d3": {
+   "nummer": "LA28",
+   "entscheidung": "verworfen",
+   "grund": "Historisches Schwarzweißbild"
+  },
+  "landscape-commons-d2abc830": {
+   "nummer": "LA29",
+   "entscheidung": "verworfen",
+   "grund": "Historisches Schwarzweißbild"
+  },
+  "landscape-commons-ae08d91c": {
+   "nummer": "LA30",
+   "entscheidung": "verworfen",
+   "grund": "Historisches Schwarzweißbild"
+  },
+  "landscape-commons-376e6844": {
+   "nummer": "LA31",
+   "entscheidung": "verworfen",
+   "grund": "Historisches Schwarzweißbild"
+  },
+  "landscape-commons-a8f45b0a": {
+   "nummer": "LA32",
+   "entscheidung": "verworfen",
+   "grund": "Historisches Schwarzweißbild"
+  },
+  "landscape-commons-4e19255c": {
+   "nummer": "LA33",
+   "entscheidung": "behalten"
+  },
+  "landscape-commons-38a7512a": {
+   "nummer": "LA34",
+   "entscheidung": "behalten"
+  },
+  "landscape-commons-916c2eef": {
+   "nummer": "LA35",
+   "entscheidung": "behalten"
+  },
+  "landscape-commons-7970cd26": {
+   "nummer": "LA36",
+   "entscheidung": "behalten"
+  },
+  "landscape-commons-bbb73925": {
+   "nummer": "LA37",
+   "entscheidung": "behalten"
+  },
+  "landscape-commons-2c446937": {
+   "nummer": "LA38",
+   "entscheidung": "verworfen",
+   "grund": "Ein Bauwerk bestimmt das Bild"
+  },
+  "landscape-commons-4e4d6840": {
+   "nummer": "LA39",
+   "entscheidung": "behalten"
+  },
+  "landscape-commons-b2e5a218": {
+   "nummer": "LA40",
+   "entscheidung": "behalten"
+  },
+  "landscape-commons-8bc44cb1": {
+   "nummer": "LA41",
+   "entscheidung": "behalten"
+  },
+  "landscape-commons-ee82a64c": {
+   "nummer": "LA42",
+   "entscheidung": "behalten"
+  },
+  "landscape-commons-117fa255": {
+   "nummer": "LA43",
+   "entscheidung": "behalten"
+  },
+  "landscape-commons-55504128": {
+   "nummer": "LA44",
+   "entscheidung": "geaendert",
+   "klasse": "AERIAL",
+   "grund": "Luftbild aus einem Flugzeug oder von einer Drohne"
+  },
+  "landscape-commons-d2479c86": {
+   "nummer": "LA45",
+   "entscheidung": "behalten"
+  },
+  "landscape-commons-1f60c95f": {
+   "nummer": "LA46",
+   "entscheidung": "behalten"
+  },
+  "landscape-commons-8f5f1b1f": {
+   "nummer": "LA47",
+   "entscheidung": "behalten"
+  },
+  "landscape-commons-d214e2e3": {
+   "nummer": "LA48",
+   "entscheidung": "behalten"
+  },
+  "landscape-commons-4709ce08": {
+   "nummer": "LA49",
+   "entscheidung": "behalten"
+  },
+  "landscape-commons-1582ec27": {
+   "nummer": "LA50",
+   "entscheidung": "geaendert",
+   "klasse": "AERIAL",
+   "grund": "Luftbild aus einem Flugzeug oder von einer Drohne"
+  },
+  "landscape-commons-56d918a2": {
+   "nummer": "LA51",
+   "entscheidung": "geaendert",
+   "klasse": "AERIAL",
+   "grund": "Luftbild aus einem Flugzeug oder von einer Drohne"
+  },
+  "landscape-commons-8e4d7b3c": {
+   "nummer": "LA52",
+   "entscheidung": "behalten"
+  },
+  "landscape-commons-fbab1f31": {
+   "nummer": "LA53",
+   "entscheidung": "behalten"
+  },
+  "landscape-commons-d91a23b9": {
+   "nummer": "LA54",
+   "entscheidung": "behalten"
+  },
+  "landscape-commons-f171262c": {
+   "nummer": "LA55",
+   "entscheidung": "verworfen",
+   "grund": "Panoramastreifen mit extremem Seitenverhältnis"
+  },
+  "landscape-commons-fa702f44": {
+   "nummer": "LA56",
+   "entscheidung": "behalten"
+  },
+  "landscape-commons-6ae6780e": {
+   "nummer": "LA57",
+   "entscheidung": "behalten"
+  },
+  "landscape-commons-5956870f": {
+   "nummer": "LA58",
+   "entscheidung": "behalten"
+  },
+  "landscape-commons-7a45a0bb": {
+   "nummer": "LA59",
+   "entscheidung": "behalten"
+  },
+  "landscape-commons-a3da772b": {
+   "nummer": "LA60",
+   "entscheidung": "geaendert",
+   "klasse": "OBLIQUE",
+   "grund": "Ackerfläche schräg von oben ohne Horizont"
+  },
+  "landscape-commons-13dd1ce5": {
+   "nummer": "LA61",
+   "entscheidung": "behalten"
+  },
+  "landscape-commons-a9eaa95c": {
+   "nummer": "LA62",
+   "entscheidung": "behalten"
+  },
+  "landscape-commons-f4a54d9e": {
+   "nummer": "LA63",
+   "entscheidung": "behalten"
+  },
+  "landscape-commons-910913b4": {
+   "nummer": "LA64",
+   "entscheidung": "verworfen",
+   "grund": "Höhe und Blickwinkel nicht erkennbar, Schrägaufnahme oder Luftbild"
+  },
+  "landscape-commons-c509d003": {
+   "nummer": "LA65",
+   "entscheidung": "behalten"
+  },
+  "landscape-commons-efc17f8e": {
+   "nummer": "LA66",
+   "entscheidung": "behalten"
+  },
+  "landscape-commons-2f1abbcd": {
+   "nummer": "LA67",
+   "entscheidung": "geaendert",
+   "klasse": "AERIAL",
+   "grund": "Luftbild aus einem Flugzeug oder von einer Drohne"
+  },
+  "landscape-commons-362f58d3": {
+   "nummer": "LA68",
+   "entscheidung": "behalten"
+  },
+  "landscape-commons-b202896c": {
+   "nummer": "LA69",
+   "entscheidung": "geaendert",
+   "klasse": "AERIAL",
+   "grund": "Luftbild aus einem Flugzeug oder von einer Drohne"
+  },
+  "landscape-commons-33ee4268": {
+   "nummer": "LA70",
+   "entscheidung": "geaendert",
+   "klasse": "AERIAL",
+   "grund": "Luftbild aus einem Flugzeug oder von einer Drohne"
+  },
+  "oblique-commons-aa70b9b7": {
+   "nummer": "OB01",
+   "entscheidung": "behalten"
+  },
+  "oblique-commons-b7eb8ace": {
+   "nummer": "OB02",
+   "entscheidung": "behalten"
+  },
+  "oblique-commons-ad1a8401": {
+   "nummer": "OB03",
+   "entscheidung": "behalten"
+  },
+  "oblique-commons-3aaec9ae": {
+   "nummer": "OB04",
+   "entscheidung": "geaendert",
+   "klasse": "LANDSCAPE",
+   "grund": "Weiter Blick mit Horizont, Himmel oder Gehölzen, die Vegetation tritt zurück"
+  },
+  "oblique-commons-11bfb1a5": {
+   "nummer": "OB05",
+   "entscheidung": "behalten"
+  },
+  "oblique-commons-50209910": {
+   "nummer": "OB06",
+   "entscheidung": "behalten"
+  },
+  "oblique-commons-b854f94d": {
+   "nummer": "OB07",
+   "entscheidung": "verworfen",
+   "grund": "Schwarzweißbild"
+  },
+  "oblique-commons-bca8e3be": {
+   "nummer": "OB08",
+   "entscheidung": "geaendert",
+   "klasse": "LANDSCAPE",
+   "grund": "Weiter Blick mit Horizont, Himmel oder Gehölzen, die Vegetation tritt zurück"
+  },
+  "oblique-commons-f7dd9a59": {
+   "nummer": "OB09",
+   "entscheidung": "behalten"
+  },
+  "oblique-commons-28a9add9": {
+   "nummer": "OB10",
+   "entscheidung": "behalten"
+  },
+  "oblique-commons-46438e50": {
+   "nummer": "OB11",
+   "entscheidung": "geaendert",
+   "klasse": "LANDSCAPE",
+   "grund": "Weiter Blick mit Horizont, Himmel oder Gehölzen, die Vegetation tritt zurück"
+  },
+  "oblique-commons-e680ef87": {
+   "nummer": "OB12",
+   "entscheidung": "geaendert",
+   "klasse": "LANDSCAPE",
+   "grund": "Weiter Blick mit Horizont, Himmel oder Gehölzen, die Vegetation tritt zurück"
+  },
+  "oblique-commons-55d37a84": {
+   "nummer": "OB13",
+   "entscheidung": "geaendert",
+   "klasse": "LANDSCAPE",
+   "grund": "Weiter Blick mit Horizont, Himmel oder Gehölzen, die Vegetation tritt zurück"
+  },
+  "oblique-commons-41ab335f": {
+   "nummer": "OB14",
+   "entscheidung": "geaendert",
+   "klasse": "LANDSCAPE",
+   "grund": "Weiter Blick mit Horizont, Himmel oder Gehölzen, die Vegetation tritt zurück"
+  },
+  "oblique-commons-37c07fe4": {
+   "nummer": "OB15",
+   "entscheidung": "behalten"
+  },
+  "oblique-commons-e668e6da": {
+   "nummer": "OB16",
+   "entscheidung": "geaendert",
+   "klasse": "LANDSCAPE",
+   "grund": "Weiter Blick mit Horizont, Himmel oder Gehölzen, die Vegetation tritt zurück"
+  },
+  "oblique-commons-5927f480": {
+   "nummer": "OB17",
+   "entscheidung": "behalten"
+  },
+  "oblique-commons-4465e9d2": {
+   "nummer": "OB18",
+   "entscheidung": "behalten"
+  },
+  "oblique-commons-99d17dfe": {
+   "nummer": "OB19",
+   "entscheidung": "behalten"
+  },
+  "oblique-commons-cc36e103": {
+   "nummer": "OB20",
+   "entscheidung": "behalten"
+  },
+  "oblique-commons-f203c1c9": {
+   "nummer": "OB21",
+   "entscheidung": "behalten"
+  },
+  "oblique-commons-b8b994c8": {
+   "nummer": "OB22",
+   "entscheidung": "verworfen",
+   "grund": "Künstlerische Unschärfe, Aufnahmeart nicht eindeutig"
+  },
+  "oblique-commons-a76ac6b5": {
+   "nummer": "OB23",
+   "entscheidung": "geaendert",
+   "klasse": "LANDSCAPE",
+   "grund": "Weiter Blick mit Horizont, Himmel oder Gehölzen, die Vegetation tritt zurück"
+  },
+  "oblique-commons-502613a2": {
+   "nummer": "OB24",
+   "entscheidung": "behalten"
+  },
+  "oblique-commons-53f566ed": {
+   "nummer": "OB25",
+   "entscheidung": "geaendert",
+   "klasse": "LANDSCAPE",
+   "grund": "Weiter Blick mit Horizont, Himmel oder Gehölzen, die Vegetation tritt zurück"
+  },
+  "oblique-commons-bf8b9240": {
+   "nummer": "OB26",
+   "entscheidung": "geaendert",
+   "klasse": "LANDSCAPE",
+   "grund": "Weiter Blick mit Horizont, Himmel oder Gehölzen, die Vegetation tritt zurück"
+  },
+  "oblique-commons-5ce2ec4c": {
+   "nummer": "OB27",
+   "entscheidung": "behalten"
+  },
+  "oblique-commons-fdfebfbe": {
+   "nummer": "OB28",
+   "entscheidung": "behalten"
+  },
+  "oblique-commons-cb52479d": {
+   "nummer": "OB29",
+   "entscheidung": "geaendert",
+   "klasse": "LANDSCAPE",
+   "grund": "Weiter Blick mit Horizont, Himmel oder Gehölzen, die Vegetation tritt zurück"
+  },
+  "oblique-commons-4e81938b": {
+   "nummer": "OB30",
+   "entscheidung": "behalten"
+  },
+  "oblique-commons-d4d9731f": {
+   "nummer": "OB31",
+   "entscheidung": "behalten"
+  },
+  "oblique-commons-247c5b5c": {
+   "nummer": "OB32",
+   "entscheidung": "geaendert",
+   "klasse": "LANDSCAPE",
+   "grund": "Weiter Blick mit Horizont, Himmel oder Gehölzen, die Vegetation tritt zurück"
+  },
+  "oblique-commons-0b38b7e2": {
+   "nummer": "OB33",
+   "entscheidung": "verworfen",
+   "grund": "Ein Vogel steht im Mittelpunkt"
+  },
+  "oblique-commons-e43905f1": {
+   "nummer": "OB34",
+   "entscheidung": "behalten"
+  },
+  "oblique-commons-e7accb92": {
+   "nummer": "OB35",
+   "entscheidung": "behalten"
+  },
+  "oblique-commons-fe6803d5": {
+   "nummer": "OB36",
+   "entscheidung": "verworfen",
+   "grund": "Ein Gebäude bestimmt das Bild"
+  },
+  "oblique-commons-a0f1900f": {
+   "nummer": "OB37",
+   "entscheidung": "behalten"
+  },
+  "oblique-commons-937c30cb": {
+   "nummer": "OB38",
+   "entscheidung": "behalten"
+  },
+  "oblique-commons-25d8a29d": {
+   "nummer": "OB39",
+   "entscheidung": "behalten"
+  },
+  "oblique-commons-48847ffb": {
+   "nummer": "OB40",
+   "entscheidung": "behalten"
+  },
+  "oblique-commons-e063cfad": {
+   "nummer": "OB41",
+   "entscheidung": "behalten"
+  },
+  "oblique-commons-af65eafc": {
+   "nummer": "OB42",
+   "entscheidung": "behalten"
+  },
+  "oblique-commons-d9668660": {
+   "nummer": "OB43",
+   "entscheidung": "behalten"
+  },
+  "oblique-commons-48845b31": {
+   "nummer": "OB44",
+   "entscheidung": "behalten"
+  },
+  "oblique-commons-694c2d96": {
+   "nummer": "OB45",
+   "entscheidung": "geaendert",
+   "klasse": "LANDSCAPE",
+   "grund": "Weiter Blick mit Horizont, Himmel oder Gehölzen, die Vegetation tritt zurück"
+  },
+  "oblique-commons-a3b04613": {
+   "nummer": "OB46",
+   "entscheidung": "behalten"
+  },
+  "oblique-commons-bcac2f67": {
+   "nummer": "OB47",
+   "entscheidung": "geaendert",
+   "klasse": "LANDSCAPE",
+   "grund": "Weiter Blick mit Horizont, Himmel oder Gehölzen, die Vegetation tritt zurück"
+  },
+  "oblique-commons-df4a3d6b": {
+   "nummer": "OB48",
+   "entscheidung": "behalten"
+  },
+  "oblique-commons-95210fa5": {
+   "nummer": "OB49",
+   "entscheidung": "geaendert",
+   "klasse": "LANDSCAPE",
+   "grund": "Weiter Blick mit Horizont, Himmel oder Gehölzen, die Vegetation tritt zurück"
+  },
+  "oblique-commons-c1dd6e47": {
+   "nummer": "OB50",
+   "entscheidung": "behalten"
+  },
+  "oblique-commons-e3dd23e4": {
+   "nummer": "OB51",
+   "entscheidung": "behalten"
+  },
+  "oblique-commons-6e494c88": {
+   "nummer": "OB52",
+   "entscheidung": "geaendert",
+   "klasse": "LANDSCAPE",
+   "grund": "Weiter Blick mit Horizont, Himmel oder Gehölzen, die Vegetation tritt zurück"
+  },
+  "oblique-commons-3accb183": {
+   "nummer": "OB53",
+   "entscheidung": "behalten"
+  },
+  "oblique-commons-c05d6f74": {
+   "nummer": "OB54",
+   "entscheidung": "behalten"
+  },
+  "oblique-commons-fcccf98e": {
+   "nummer": "OB55",
+   "entscheidung": "behalten"
+  },
+  "oblique-commons-d3917e83": {
+   "nummer": "OB56",
+   "entscheidung": "geaendert",
+   "klasse": "LANDSCAPE",
+   "grund": "Weiter Blick mit Horizont, Himmel oder Gehölzen, die Vegetation tritt zurück"
+  },
+  "oblique-commons-7e9b688e": {
+   "nummer": "OB57",
+   "entscheidung": "behalten"
+  },
+  "oblique-commons-d67b8261": {
+   "nummer": "OB58",
+   "entscheidung": "behalten"
+  },
+  "oblique-commons-07b4ad21": {
+   "nummer": "OB59",
+   "entscheidung": "geaendert",
+   "klasse": "LANDSCAPE",
+   "grund": "Weiter Blick mit Horizont, Himmel oder Gehölzen, die Vegetation tritt zurück"
+  },
+  "oblique-commons-fe63a4f5": {
+   "nummer": "OB60",
+   "entscheidung": "behalten"
+  },
+  "oblique-commons-051c494e": {
+   "nummer": "OB61",
+   "entscheidung": "behalten"
+  },
+  "oblique-commons-52a61e85": {
+   "nummer": "OB62",
+   "entscheidung": "geaendert",
+   "klasse": "LANDSCAPE",
+   "grund": "Weiter Blick mit Horizont, Himmel oder Gehölzen, die Vegetation tritt zurück"
+  },
+  "oblique-commons-978c0d09": {
+   "nummer": "OB63",
+   "entscheidung": "behalten"
+  },
+  "oblique-commons-40b379a0": {
+   "nummer": "OB64",
+   "entscheidung": "verworfen",
+   "grund": "Eine Person steht im Bild"
+  },
+  "oblique-commons-97898300": {
+   "nummer": "OB65",
+   "entscheidung": "geaendert",
+   "klasse": "LANDSCAPE",
+   "grund": "Weiter Blick mit Horizont, Himmel oder Gehölzen, die Vegetation tritt zurück"
+  },
+  "oblique-commons-020b86ed": {
+   "nummer": "OB66",
+   "entscheidung": "geaendert",
+   "klasse": "CLOSEUP",
+   "grund": "Wenige Blüten formatfüllend aus kurzer Entfernung"
+  },
+  "oblique-commons-7fb4d92b": {
+   "nummer": "OB67",
+   "entscheidung": "behalten"
+  },
+  "oblique-commons-2fa72c96": {
+   "nummer": "OB68",
+   "entscheidung": "behalten"
+  },
+  "oblique-commons-396caaa4": {
+   "nummer": "OB69",
+   "entscheidung": "geaendert",
+   "klasse": "LANDSCAPE",
+   "grund": "Weiter Blick mit Horizont, Himmel oder Gehölzen, die Vegetation tritt zurück"
+  },
+  "oblique-commons-e73f59d6": {
+   "nummer": "OB70",
+   "entscheidung": "geaendert",
+   "klasse": "LANDSCAPE",
+   "grund": "Weiter Blick mit Horizont, Himmel oder Gehölzen, die Vegetation tritt zurück"
+  },
+  "topdown-ewd-20210402110519-Urban": {
+   "nummer": "TO01",
+   "entscheidung": "behalten"
+  },
+  "topdown-ewd-20210408134132-Urban": {
+   "nummer": "TO02",
+   "entscheidung": "behalten"
+  },
+  "topdown-ewd-20210511165910-Urban": {
+   "nummer": "TO03",
+   "entscheidung": "behalten"
+  },
+  "topdown-ewd-20210511170032-Urban": {
+   "nummer": "TO04",
+   "entscheidung": "behalten"
+  },
+  "topdown-ewd-20210528064439-Marsh": {
+   "nummer": "TO05",
+   "entscheidung": "behalten"
+  },
+  "topdown-ewd-20210607060917-Marsh": {
+   "nummer": "TO06",
+   "entscheidung": "behalten"
+  },
+  "topdown-ewd-20210607061357-Marsh": {
+   "nummer": "TO07",
+   "entscheidung": "behalten"
+  },
+  "topdown-ewd-20210613054207-Marsh": {
+   "nummer": "TO08",
+   "entscheidung": "behalten"
+  },
+  "topdown-ewd-20210615194441-Urban": {
+   "nummer": "TO09",
+   "entscheidung": "behalten"
+  },
+  "topdown-ewd-20210624193644-Urban": {
+   "nummer": "TO10",
+   "entscheidung": "behalten"
+  },
+  "topdown-ewd-20210703160745-Urban": {
+   "nummer": "TO11",
+   "entscheidung": "behalten"
+  },
+  "topdown-ewd-20210710094140-Urban": {
+   "nummer": "TO12",
+   "entscheidung": "behalten"
+  },
+  "topdown-ewd-20210711081743-Urban": {
+   "nummer": "TO13",
+   "entscheidung": "behalten"
+  },
+  "topdown-ewd-20210712061815-Marsh": {
+   "nummer": "TO14",
+   "entscheidung": "behalten"
+  },
+  "topdown-ewd-20210712063254-Marsh": {
+   "nummer": "TO15",
+   "entscheidung": "behalten"
+  },
+  "topdown-ewd-20210718054546-Marsh": {
+   "nummer": "TO16",
+   "entscheidung": "behalten"
+  },
+  "topdown-ewd-20210718063510-Marsh": {
+   "nummer": "TO17",
+   "entscheidung": "behalten"
+  },
+  "topdown-ewd-20210718201849-Marsh": {
+   "nummer": "TO18",
+   "entscheidung": "behalten"
+  },
+  "topdown-ewd-20210728154037-Urban": {
+   "nummer": "TO19",
+   "entscheidung": "behalten"
+  },
+  "topdown-ewd-20210728154959-Urban": {
+   "nummer": "TO20",
+   "entscheidung": "behalten"
+  },
+  "topdown-ewd-20210728193302-Marsh": {
+   "nummer": "TO21",
+   "entscheidung": "behalten"
+  },
+  "topdown-ewd-20210801102101-Urban": {
+   "nummer": "TO22",
+   "entscheidung": "behalten"
+  },
+  "topdown-ewd-20210815183214-Urban": {
+   "nummer": "TO23",
+   "entscheidung": "behalten"
+  },
+  "topdown-ewd-20210815183414-Urban": {
+   "nummer": "TO24",
+   "entscheidung": "behalten"
+  },
+  "topdown-ewd-20210815184024-Urban": {
+   "nummer": "TO25",
+   "entscheidung": "behalten"
+  },
+  "topdown-ewd-20220316144806-Marsh": {
+   "nummer": "TO26",
+   "entscheidung": "behalten"
+  },
+  "topdown-ewd-20220323072713-Marsh": {
+   "nummer": "TO27",
+   "entscheidung": "behalten"
+  },
+  "topdown-ewd-20220323074147-Marsh": {
+   "nummer": "TO28",
+   "entscheidung": "behalten"
+  },
+  "topdown-ewd-20220323180816-Marsh": {
+   "nummer": "TO29",
+   "entscheidung": "behalten"
+  },
+  "topdown-ewd-20220323181143-Marsh": {
+   "nummer": "TO30",
+   "entscheidung": "behalten"
+  },
+  "topdown-ewd-20220323181740-Marsh": {
+   "nummer": "TO31",
+   "entscheidung": "behalten"
+  },
+  "topdown-ewd-20220323183145-Marsh": {
+   "nummer": "TO32",
+   "entscheidung": "behalten"
+  },
+  "topdown-ewd-20220328171542-Urban": {
+   "nummer": "TO33",
+   "entscheidung": "behalten"
+  },
+  "topdown-ewd-20220424075447-Urban": {
+   "nummer": "TO34",
+   "entscheidung": "behalten"
+  },
+  "topdown-ewd-20220518200150-Marsh": {
+   "nummer": "TO35",
+   "entscheidung": "behalten"
+  },
+  "topdown-ewd-20220518200419-Marsh": {
+   "nummer": "TO36",
+   "entscheidung": "behalten"
+  },
+  "topdown-ewd-20220518200648-Marsh": {
+   "nummer": "TO37",
+   "entscheidung": "behalten"
+  },
+  "topdown-ewd-20220604191224-Urban": {
+   "nummer": "TO38",
+   "entscheidung": "behalten"
+  },
+  "topdown-ewd-20220618195932-Urban": {
+   "nummer": "TO39",
+   "entscheidung": "behalten"
+  },
+  "topdown-ewd-20220618201719-Urban": {
+   "nummer": "TO40",
+   "entscheidung": "behalten"
+  },
+  "topdown-ewd-20220618201855-Urban": {
+   "nummer": "TO41",
+   "entscheidung": "behalten"
+  },
+  "topdown-ewd-20220626132300-Marsh": {
+   "nummer": "TO42",
+   "entscheidung": "behalten"
+  },
+  "topdown-ewd-20220626132323-Marsh": {
+   "nummer": "TO43",
+   "entscheidung": "behalten"
+  },
+  "topdown-ewd-20220626133436-Marsh": {
+   "nummer": "TO44",
+   "entscheidung": "behalten"
+  },
+  "topdown-ewd-20220626134337-Marsh": {
+   "nummer": "TO45",
+   "entscheidung": "behalten"
+  },
+  "topdown-ewd-20220626194704-Marsh": {
+   "nummer": "TO46",
+   "entscheidung": "behalten"
+  },
+  "topdown-ewd-20220628053144-Marsh": {
+   "nummer": "TO47",
+   "entscheidung": "behalten"
+  },
+  "topdown-ewd-20220703151409-Marsh": {
+   "nummer": "TO48",
+   "entscheidung": "behalten"
+  },
+  "topdown-ewd-20220703151546-Marsh": {
+   "nummer": "TO49",
+   "entscheidung": "behalten"
+  },
+  "topdown-ewd-20220703151942-Marsh": {
+   "nummer": "TO50",
+   "entscheidung": "behalten"
+  },
+  "topdown-ewd-20220710200949-Marsh": {
+   "nummer": "TO51",
+   "entscheidung": "behalten"
+  },
+  "topdown-ewd-20220715191538-Marsh": {
+   "nummer": "TO52",
+   "entscheidung": "behalten"
+  },
+  "topdown-ewd-20220715194718-Marsh": {
+   "nummer": "TO53",
+   "entscheidung": "behalten"
+  },
+  "topdown-ewd-20220716063423-Marsh": {
+   "nummer": "TO54",
+   "entscheidung": "behalten"
+  },
+  "topdown-ewd-20220716063848-Marsh": {
+   "nummer": "TO55",
+   "entscheidung": "behalten"
+  }
+ }
+}

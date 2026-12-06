@@ -1,0 +1,735 @@
+{
+ "version": 1,
+ "projekt": {
+  "name": "Demonstration",
+  "beschreibung": "Demonstration mit Fotos aus offenen Quellen. Jede Erhebung liegt am Ort ihrer Quelle. Wo die Quelle nur ein Gebiet nennt, steht der Ort verallgemeinert auf eine Rasterzelle."
+ },
+ "erhebungen": [
+  {
+   "schluessel": "saum",
+   "name": "Säume bei Leipzig",
+   "beschreibung": "Nahaufnahmen blühender Pflanzen aus iNaturalist. Die Orte stehen auf der Mitte einer Rasterzelle von 0,1 Grad, wie die Quelle sie für die Prüfsätze liefert.",
+   "methode": "FREE",
+   "gebiet": [
+    [
+     12.299999999999999,
+     51.2
+    ],
+    [
+     12.5,
+     51.2
+    ],
+    [
+     12.5,
+     51.4
+    ],
+    [
+     12.299999999999999,
+     51.4
+    ],
+    [
+     12.299999999999999,
+     51.2
+    ]
+   ],
+   "probeflaechen": []
+  },
+  {
+   "schluessel": "bluehflaeche",
+   "name": "Blühflächen im Raum Eindhoven",
+   "beschreibung": "Draufsichten aus dem Eindhoven Wildflower Dataset. Jedes Foto deckt etwa einen Quadratmeter ab. Die Quelle nennt keine Orte je Foto, der Ort steht verallgemeinert auf den Raum Eindhoven.",
+   "methode": "QUADRAT",
+   "flaeche_je_probe_m2": 1.0,
+   "gebiet": null,
+   "probeflaechen": []
+  },
+  {
+   "schluessel": "kronen",
+   "name": "Baumkronen am Standort San Joaquin",
+   "beschreibung": "Luftbilder mit 10 cm Bodenauflösung aus dem NeonTreeEvaluation Benchmark, Standort San Joaquin Experimental Range in Kalifornien. Jede Kachel ist eine Probefläche.",
+   "methode": "QUADRAT",
+   "gebiet": [
+    [
+     -119.77083089999999,
+     37.0763787
+    ],
+    [
+     -119.7256527,
+     37.0763787
+    ],
+    [
+     -119.7256527,
+     37.1294519
+    ],
+    [
+     -119.77083089999999,
+     37.1294519
+    ],
+    [
+     -119.77083089999999,
+     37.0763787
+    ]
+   ],
+   "probeflaechen": [
+    {
+     "code": "K1",
+     "ring": [
+      [
+       -119.7688309,
+       37.0805189
+      ],
+      [
+       -119.7683803,
+       37.0805294
+      ],
+      [
+       -119.7683672,
+       37.0801702
+      ],
+      [
+       -119.7688178,
+       37.0801597
+      ],
+      [
+       -119.7688309,
+       37.0805189
+      ]
+     ]
+    },
+    {
+     "code": "K2",
+     "ring": [
+      [
+       -119.7570917,
+       37.078738
+      ],
+      [
+       -119.7566411,
+       37.0787485
+      ],
+      [
+       -119.7566281,
+       37.0783892
+      ],
+      [
+       -119.7570787,
+       37.0783787
+      ],
+      [
+       -119.7570917,
+       37.078738
+      ]
+     ]
+    },
+    {
+     "code": "K3",
+     "ring": [
+      [
+       -119.7552718,
+       37.0912161
+      ],
+      [
+       -119.7548211,
+       37.0912266
+      ],
+      [
+       -119.7548081,
+       37.0908673
+      ],
+      [
+       -119.7552588,
+       37.0908568
+      ],
+      [
+       -119.7552718,
+       37.0912161
+      ]
+     ]
+    },
+    {
+     "code": "K4",
+     "ring": [
+      [
+       -119.7600737,
+       37.1274414
+      ],
+      [
+       -119.7596239,
+       37.1274519
+      ],
+      [
+       -119.7596108,
+       37.1270918
+      ],
+      [
+       -119.7600606,
+       37.1270813
+      ],
+      [
+       -119.7600737,
+       37.1274414
+      ]
+     ]
+    },
+    {
+     "code": "K5",
+     "ring": [
+      [
+       -119.7318464,
+       37.1130025
+      ],
+      [
+       -119.7313967,
+       37.1130129
+      ],
+      [
+       -119.7313838,
+       37.1126527
+      ],
+      [
+       -119.7318335,
+       37.1126424
+      ],
+      [
+       -119.7318464,
+       37.1130025
+      ]
+     ]
+    },
+    {
+     "code": "K6",
+     "ring": [
+      [
+       -119.7395832,
+       37.1125292
+      ],
+      [
+       -119.7391335,
+       37.1125396
+      ],
+      [
+       -119.7391205,
+       37.1121794
+      ],
+      [
+       -119.7395702,
+       37.112169
+      ],
+      [
+       -119.7395832,
+       37.1125292
+      ]
+     ]
+    },
+    {
+     "code": "K7",
+     "ring": [
+      [
+       -119.7282176,
+       37.1160428
+      ],
+      [
+       -119.7277679,
+       37.1160531
+      ],
+      [
+       -119.727755,
+       37.115693
+      ],
+      [
+       -119.7282047,
+       37.1156826
+      ],
+      [
+       -119.7282176,
+       37.1160428
+      ]
+     ]
+    },
+    {
+     "code": "K8",
+     "ring": [
+      [
+       -119.7281154,
+       37.1127875
+      ],
+      [
+       -119.7276657,
+       37.1127979
+      ],
+      [
+       -119.7276527,
+       37.1124377
+      ],
+      [
+       -119.7281024,
+       37.1124273
+      ],
+      [
+       -119.7281154,
+       37.1127875
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "fotos": [
+  {
+   "datei": "nah/6321224761.jpg",
+   "erhebung": "saum",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/659480146/large.jpg",
+   "sha256": "33f5ef093b156174b7949cf544630cf8ed24fb0a239aa1bc6c2a224595dface7",
+   "bytes": 781961,
+   "lizenz": "CC0-1.0",
+   "urheber": "Llydia",
+   "quelle": "https://www.inaturalist.org/photos/659480146",
+   "datensatz": "iNaturalist Research-grade Observations, doi:10.15468/ab3s5x",
+   "ort": {
+    "lat": 51.25,
+    "lon": 12.35,
+    "genauigkeit_m": 6000
+   }
+  },
+  {
+   "datei": "nah/6441374008.jpg",
+   "erhebung": "saum",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/693479429/large.jpg",
+   "sha256": "d6effae14018e29f493eea421011d675d9fa82e4342ec618265c29039dab6be5",
+   "bytes": 945580,
+   "lizenz": "CC0-1.0",
+   "urheber": "Llydia",
+   "quelle": "https://www.inaturalist.org/photos/693479429",
+   "datensatz": "iNaturalist Research-grade Observations, doi:10.15468/ab3s5x",
+   "ort": {
+    "lat": 51.25,
+    "lon": 12.35,
+    "genauigkeit_m": 6000
+   }
+  },
+  {
+   "datei": "nah/6400594539.jpg",
+   "erhebung": "saum",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/679660877/large.jpg",
+   "sha256": "816af56bc10e83b1056c0cbec35bfaa545d0e136f0cfb97cb1dc9a6db6df150d",
+   "bytes": 897081,
+   "lizenz": "CC0-1.0",
+   "urheber": "Llydia",
+   "quelle": "https://www.inaturalist.org/photos/679660877",
+   "datensatz": "iNaturalist Research-grade Observations, doi:10.15468/ab3s5x",
+   "ort": {
+    "lat": 51.35,
+    "lon": 12.35,
+    "genauigkeit_m": 6000
+   }
+  },
+  {
+   "datei": "nah/6400179798.jpg",
+   "erhebung": "saum",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/674788844/large.jpg",
+   "sha256": "4215a0cee646fc0da81bac9ca1777468ddcc06acd4c1f2243506d341471aee07",
+   "bytes": 944894,
+   "lizenz": "CC0-1.0",
+   "urheber": "Llydia",
+   "quelle": "https://www.inaturalist.org/photos/674788844",
+   "datensatz": "iNaturalist Research-grade Observations, doi:10.15468/ab3s5x",
+   "ort": {
+    "lat": 51.25,
+    "lon": 12.35,
+    "genauigkeit_m": 6000
+   }
+  },
+  {
+   "datei": "nah/6320192416.jpg",
+   "erhebung": "saum",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/660728370/large.jpg",
+   "sha256": "039d9fbc5656dd07e0e371172c286329b85c76e691b6c84f2f919b411cd24527",
+   "bytes": 771060,
+   "lizenz": "CC0-1.0",
+   "urheber": "Llydia",
+   "quelle": "https://www.inaturalist.org/photos/660728370",
+   "datensatz": "iNaturalist Research-grade Observations, doi:10.15468/ab3s5x",
+   "ort": {
+    "lat": 51.35,
+    "lon": 12.35,
+    "genauigkeit_m": 6000
+   }
+  },
+  {
+   "datei": "nah/6413597700.jpg",
+   "erhebung": "saum",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/682035466/large.jpg",
+   "sha256": "382c97feced1621d09bd0e840caa18fed3d5e3805c11eaabea323b1140e12810",
+   "bytes": 1193992,
+   "lizenz": "CC0-1.0",
+   "urheber": "Llydia",
+   "quelle": "https://www.inaturalist.org/photos/682035466",
+   "datensatz": "iNaturalist Research-grade Observations, doi:10.15468/ab3s5x",
+   "ort": {
+    "lat": 51.35,
+    "lon": 12.35,
+    "genauigkeit_m": 6000
+   }
+  },
+  {
+   "datei": "nah/6234739502.jpg",
+   "erhebung": "saum",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/643011446/large.jpg",
+   "sha256": "d69c201fa839ae4cdba66bea78ef92f5fdddb932fed10dbcf2acac915725aad4",
+   "bytes": 1138930,
+   "lizenz": "CC0-1.0",
+   "urheber": "Llydia",
+   "quelle": "https://www.inaturalist.org/photos/643011446",
+   "datensatz": "iNaturalist Research-grade Observations, doi:10.15468/ab3s5x",
+   "ort": {
+    "lat": 51.25,
+    "lon": 12.35,
+    "genauigkeit_m": 6000
+   }
+  },
+  {
+   "datei": "nah/6321022767.jpg",
+   "erhebung": "saum",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/660729177/large.jpg",
+   "sha256": "391bae8185db7e4eef3cf9c5f552bbc392fb1429135c275e31267a2eb28a7545",
+   "bytes": 728715,
+   "lizenz": "CC0-1.0",
+   "urheber": "Llydia",
+   "quelle": "https://www.inaturalist.org/photos/660729177",
+   "datensatz": "iNaturalist Research-grade Observations, doi:10.15468/ab3s5x",
+   "ort": {
+    "lat": 51.35,
+    "lon": 12.35,
+    "genauigkeit_m": 6000
+   }
+  },
+  {
+   "datei": "nah/6413165986.jpg",
+   "erhebung": "saum",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/682035511/large.jpg",
+   "sha256": "d44635d72455f5cb826cbc1a83025702867418bc5d1db4aadbe8f21ff1edbb31",
+   "bytes": 1058756,
+   "lizenz": "CC0-1.0",
+   "urheber": "Llydia",
+   "quelle": "https://www.inaturalist.org/photos/682035511",
+   "datensatz": "iNaturalist Research-grade Observations, doi:10.15468/ab3s5x",
+   "ort": {
+    "lat": 51.35,
+    "lon": 12.35,
+    "genauigkeit_m": 6000
+   }
+  },
+  {
+   "datei": "nah/6413647078.jpg",
+   "erhebung": "saum",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/681425979/large.jpg",
+   "sha256": "dd7966bea3cd5a9acc06cbf2f5f76d85b3da4000cb804bb1948e7a5ea2105280",
+   "bytes": 780481,
+   "lizenz": "CC0-1.0",
+   "urheber": "Llydia",
+   "quelle": "https://www.inaturalist.org/photos/681425979",
+   "datensatz": "iNaturalist Research-grade Observations, doi:10.15468/ab3s5x",
+   "ort": {
+    "lat": 51.25,
+    "lon": 12.45,
+    "genauigkeit_m": 6000
+   }
+  },
+  {
+   "datei": "nah/6320161979.jpg",
+   "erhebung": "saum",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/660728014/large.jpg",
+   "sha256": "5621baaea494f2ec9a538ad6ba56532db49ca28618f2e68ab1e51b08cad4a100",
+   "bytes": 793327,
+   "lizenz": "CC0-1.0",
+   "urheber": "Llydia",
+   "quelle": "https://www.inaturalist.org/photos/660728014",
+   "datensatz": "iNaturalist Research-grade Observations, doi:10.15468/ab3s5x",
+   "ort": {
+    "lat": 51.35,
+    "lon": 12.35,
+    "genauigkeit_m": 6000
+   }
+  },
+  {
+   "datei": "nah/6398671618.jpg",
+   "erhebung": "saum",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/679660872/large.jpg",
+   "sha256": "40c50456714f4159103e8990b0d285918d6fa15ef2d930e91199a9ee5db335ed",
+   "bytes": 872393,
+   "lizenz": "CC0-1.0",
+   "urheber": "Llydia",
+   "quelle": "https://www.inaturalist.org/photos/679660872",
+   "datensatz": "iNaturalist Research-grade Observations, doi:10.15468/ab3s5x",
+   "ort": {
+    "lat": 51.35,
+    "lon": 12.35,
+    "genauigkeit_m": 6000
+   }
+  },
+  {
+   "datei": "nah/6273870016.jpg",
+   "erhebung": "saum",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/654349729/large.jpg",
+   "sha256": "317627ec886c5f44b85fe703387b0f784771e18b1536d5bc3348695c8d3de03a",
+   "bytes": 990874,
+   "lizenz": "CC0-1.0",
+   "urheber": "Llydia",
+   "quelle": "https://www.inaturalist.org/photos/654349729",
+   "datensatz": "iNaturalist Research-grade Observations, doi:10.15468/ab3s5x",
+   "ort": {
+    "lat": 51.35,
+    "lon": 12.45,
+    "genauigkeit_m": 6000
+   }
+  },
+  {
+   "datei": "nah/6469601774.jpg",
+   "erhebung": "saum",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/702868569/large.jpg",
+   "sha256": "74ca8ccd8500d0c05a965fe3f2f322ce7c4a24b30cb269e79052744b2f222601",
+   "bytes": 1052408,
+   "lizenz": "CC0-1.0",
+   "urheber": "Llydia",
+   "quelle": "https://www.inaturalist.org/photos/702868569",
+   "datensatz": "iNaturalist Research-grade Observations, doi:10.15468/ab3s5x",
+   "ort": {
+    "lat": 51.25,
+    "lon": 12.35,
+    "genauigkeit_m": 6000
+   }
+  },
+  {
+   "datei": "drauf/20210414163442-Grassland.jpg",
+   "erhebung": "bluehflaeche",
+   "url": "https://dataverse.nl/api/access/datafile/427375",
+   "sha256": "90b1630d3591a5d477b48936adb727487d4315c227a4657b2bca64f810253e23",
+   "bytes": 16572280,
+   "lizenz": "CC-BY-4.0",
+   "urheber": "Gerard Schouten, Bas S. H. T. Michielsen, Barbara Gravendeel",
+   "quelle": "https://dataverse.nl/api/access/datafile/427375",
+   "datensatz": "Eindhoven Wildflower Dataset, doi:10.34894/U4VQJ6",
+   "ort": {
+    "lat": 51.45,
+    "lon": 5.45,
+    "genauigkeit_m": 10000
+   }
+  },
+  {
+   "datei": "drauf/20210512191458-Grassland.jpg",
+   "erhebung": "bluehflaeche",
+   "url": "https://dataverse.nl/api/access/datafile/429517",
+   "sha256": "9dafcae619871343b8fff8762dc4715fb4a089de0d5ab898b860e0aa985b94c6",
+   "bytes": 17725081,
+   "lizenz": "CC-BY-4.0",
+   "urheber": "Gerard Schouten, Bas S. H. T. Michielsen, Barbara Gravendeel",
+   "quelle": "https://dataverse.nl/api/access/datafile/429517",
+   "datensatz": "Eindhoven Wildflower Dataset, doi:10.34894/U4VQJ6",
+   "ort": {
+    "lat": 51.45,
+    "lon": 5.45,
+    "genauigkeit_m": 10000
+   }
+  },
+  {
+   "datei": "drauf/20210528192213-Grassland.jpg",
+   "erhebung": "bluehflaeche",
+   "url": "https://dataverse.nl/api/access/datafile/429967",
+   "sha256": "105312cddee99eb0de85f2f5c94b90d6d26b894dc5efa9e5e6fd581757e4da97",
+   "bytes": 12798364,
+   "lizenz": "CC-BY-4.0",
+   "urheber": "Gerard Schouten, Bas S. H. T. Michielsen, Barbara Gravendeel",
+   "quelle": "https://dataverse.nl/api/access/datafile/429967",
+   "datensatz": "Eindhoven Wildflower Dataset, doi:10.34894/U4VQJ6",
+   "ort": {
+    "lat": 51.45,
+    "lon": 5.45,
+    "genauigkeit_m": 10000
+   }
+  },
+  {
+   "datei": "drauf/20210605140236-Cropland.jpg",
+   "erhebung": "bluehflaeche",
+   "url": "https://dataverse.nl/api/access/datafile/430150",
+   "sha256": "30b8bcc92e3366129fc1d77a4c5fac3a46161499b2573038bc136d7fb5dbfb15",
+   "bytes": 16011029,
+   "lizenz": "CC-BY-4.0",
+   "urheber": "Gerard Schouten, Bas S. H. T. Michielsen, Barbara Gravendeel",
+   "quelle": "https://dataverse.nl/api/access/datafile/430150",
+   "datensatz": "Eindhoven Wildflower Dataset, doi:10.34894/U4VQJ6",
+   "ort": {
+    "lat": 51.45,
+    "lon": 5.45,
+    "genauigkeit_m": 10000
+   }
+  },
+  {
+   "datei": "drauf/20210623195934-Roadside.jpg",
+   "erhebung": "bluehflaeche",
+   "url": "https://dataverse.nl/api/access/datafile/430427",
+   "sha256": "05805ee653f110b5fe51155f7e668f5599e09fe10528f5cb6c8cf1726b6d6476",
+   "bytes": 12303412,
+   "lizenz": "CC-BY-4.0",
+   "urheber": "Gerard Schouten, Bas S. H. T. Michielsen, Barbara Gravendeel",
+   "quelle": "https://dataverse.nl/api/access/datafile/430427",
+   "datensatz": "Eindhoven Wildflower Dataset, doi:10.34894/U4VQJ6",
+   "ort": {
+    "lat": 51.45,
+    "lon": 5.45,
+    "genauigkeit_m": 10000
+   }
+  },
+  {
+   "datei": "drauf/20210726120509-Grassland.jpg",
+   "erhebung": "bluehflaeche",
+   "url": "https://dataverse.nl/api/access/datafile/430733",
+   "sha256": "d9ea25a40c2963848884ba41b1defa78930f87b934953a956c8e3bee45260a00",
+   "bytes": 15882757,
+   "lizenz": "CC-BY-4.0",
+   "urheber": "Gerard Schouten, Bas S. H. T. Michielsen, Barbara Gravendeel",
+   "quelle": "https://dataverse.nl/api/access/datafile/430733",
+   "datensatz": "Eindhoven Wildflower Dataset, doi:10.34894/U4VQJ6",
+   "ort": {
+    "lat": 51.45,
+    "lon": 5.45,
+    "genauigkeit_m": 10000
+   }
+  },
+  {
+   "datei": "drauf/20220426185237-Grassland.jpg",
+   "erhebung": "bluehflaeche",
+   "url": "https://dataverse.nl/api/access/datafile/431631",
+   "sha256": "0cb59cbf161c977df58dd3e7a25ba532acdf85323c9a1871eade1acc3883b722",
+   "bytes": 17940967,
+   "lizenz": "CC-BY-4.0",
+   "urheber": "Gerard Schouten, Bas S. H. T. Michielsen, Barbara Gravendeel",
+   "quelle": "https://dataverse.nl/api/access/datafile/431631",
+   "datensatz": "Eindhoven Wildflower Dataset, doi:10.34894/U4VQJ6",
+   "ort": {
+    "lat": 51.45,
+    "lon": 5.45,
+    "genauigkeit_m": 10000
+   }
+  },
+  {
+   "datei": "drauf/20220521194317-Grassland.jpg",
+   "erhebung": "bluehflaeche",
+   "url": "https://dataverse.nl/api/access/datafile/431913",
+   "sha256": "a29834a18e6cf4d13bcc4e5a98e03a2d8e387501f5e27ccdfd1b7da76943a8d1",
+   "bytes": 19327156,
+   "lizenz": "CC-BY-4.0",
+   "urheber": "Gerard Schouten, Bas S. H. T. Michielsen, Barbara Gravendeel",
+   "quelle": "https://dataverse.nl/api/access/datafile/431913",
+   "datensatz": "Eindhoven Wildflower Dataset, doi:10.34894/U4VQJ6",
+   "ort": {
+    "lat": 51.45,
+    "lon": 5.45,
+    "genauigkeit_m": 10000
+   }
+  },
+  {
+   "datei": "luft/2018_SJER_3_253000_4107000_image_637.tif",
+   "erhebung": "kronen",
+   "url": "https://zenodo.org/api/records/5914554/files/evaluation.zip/content",
+   "zip_eintrag": "evaluation/RGB/2018_SJER_3_253000_4107000_image_637.tif",
+   "sha256": "ffeb0fe824b9040c3535634d0b58ea9b0af61986a144f3c0448a1c842f00fb7b",
+   "bytes": 551660,
+   "lizenz": "CC-BY-4.0",
+   "urheber": "Ben G. Weinstein und andere, NeonTreeEvaluation",
+   "quelle": "https://doi.org/10.5281/zenodo.5914554",
+   "datensatz": "NeonTreeEvaluation 0.2.2, doi:10.5281/zenodo.5914554, evaluation/RGB",
+   "ort": null
+  },
+  {
+   "datei": "luft/2018_SJER_3_254000_4107000_image_670.tif",
+   "erhebung": "kronen",
+   "url": "https://zenodo.org/api/records/5914554/files/evaluation.zip/content",
+   "zip_eintrag": "evaluation/RGB/2018_SJER_3_254000_4107000_image_670.tif",
+   "sha256": "a02f5171e803791d71aa4438dd938623de1359d92e2a7781301fdad4ca981d7d",
+   "bytes": 523400,
+   "lizenz": "CC-BY-4.0",
+   "urheber": "Ben G. Weinstein und andere, NeonTreeEvaluation",
+   "quelle": "https://doi.org/10.5281/zenodo.5914554",
+   "datensatz": "NeonTreeEvaluation 0.2.2, doi:10.5281/zenodo.5914554, evaluation/RGB",
+   "ort": null
+  },
+  {
+   "datei": "luft/2018_SJER_3_255000_4108000_image_93.tif",
+   "erhebung": "kronen",
+   "url": "https://zenodo.org/api/records/5914554/files/evaluation.zip/content",
+   "zip_eintrag": "evaluation/RGB/2018_SJER_3_255000_4108000_image_93.tif",
+   "sha256": "2a5893c32cf6b1db7f1572693dea2d8ef16dc81b5f08ea5b0ce8f6ba00942c34",
+   "bytes": 530250,
+   "lizenz": "CC-BY-4.0",
+   "urheber": "Ben G. Weinstein und andere, NeonTreeEvaluation",
+   "quelle": "https://doi.org/10.5281/zenodo.5914554",
+   "datensatz": "NeonTreeEvaluation 0.2.2, doi:10.5281/zenodo.5914554, evaluation/RGB",
+   "ort": null
+  },
+  {
+   "datei": "luft/SJER_025_2018.tif",
+   "erhebung": "kronen",
+   "url": "https://zenodo.org/api/records/5914554/files/evaluation.zip/content",
+   "zip_eintrag": "evaluation/RGB/SJER_025_2018.tif",
+   "sha256": "1a8dafbd13c0950a07a741a22bb958f78afe3bf889be9d4237fcec96424e3b82",
+   "bytes": 546199,
+   "lizenz": "CC-BY-4.0",
+   "urheber": "Ben G. Weinstein und andere, NeonTreeEvaluation",
+   "quelle": "https://doi.org/10.5281/zenodo.5914554",
+   "datensatz": "NeonTreeEvaluation 0.2.2, doi:10.5281/zenodo.5914554, evaluation/RGB",
+   "ort": null
+  },
+  {
+   "datei": "luft/SJER_045_2018.tif",
+   "erhebung": "kronen",
+   "url": "https://zenodo.org/api/records/5914554/files/evaluation.zip/content",
+   "zip_eintrag": "evaluation/RGB/SJER_045_2018.tif",
+   "sha256": "b0da71055c35e9725d0dd4cbe26dd2d3ae20a2eebd409d73e0186e5b375033ca",
+   "bytes": 555547,
+   "lizenz": "CC-BY-4.0",
+   "urheber": "Ben G. Weinstein und andere, NeonTreeEvaluation",
+   "quelle": "https://doi.org/10.5281/zenodo.5914554",
+   "datensatz": "NeonTreeEvaluation 0.2.2, doi:10.5281/zenodo.5914554, evaluation/RGB",
+   "ort": null
+  },
+  {
+   "datei": "luft/SJER_050_2018.tif",
+   "erhebung": "kronen",
+   "url": "https://zenodo.org/api/records/5914554/files/evaluation.zip/content",
+   "zip_eintrag": "evaluation/RGB/SJER_050_2018.tif",
+   "sha256": "90b05ea106a583cd15e7f4672040e47ded42becd2fbdc904e1bcdd9bbe0e2f6c",
+   "bytes": 545389,
+   "lizenz": "CC-BY-4.0",
+   "urheber": "Ben G. Weinstein und andere, NeonTreeEvaluation",
+   "quelle": "https://doi.org/10.5281/zenodo.5914554",
+   "datensatz": "NeonTreeEvaluation 0.2.2, doi:10.5281/zenodo.5914554, evaluation/RGB",
+   "ort": null
+  },
+  {
+   "datei": "luft/SJER_055_2018.tif",
+   "erhebung": "kronen",
+   "url": "https://zenodo.org/api/records/5914554/files/evaluation.zip/content",
+   "zip_eintrag": "evaluation/RGB/SJER_055_2018.tif",
+   "sha256": "e62624a2157e462120edbe3045a05b9aae365125c692ee1f29006fe5372e75d3",
+   "bytes": 534203,
+   "lizenz": "CC-BY-4.0",
+   "urheber": "Ben G. Weinstein und andere, NeonTreeEvaluation",
+   "quelle": "https://doi.org/10.5281/zenodo.5914554",
+   "datensatz": "NeonTreeEvaluation 0.2.2, doi:10.5281/zenodo.5914554, evaluation/RGB",
+   "ort": null
+  },
+  {
+   "datei": "luft/SJER_057_2018.tif",
+   "erhebung": "kronen",
+   "url": "https://zenodo.org/api/records/5914554/files/evaluation.zip/content",
+   "zip_eintrag": "evaluation/RGB/SJER_057_2018.tif",
+   "sha256": "1dc06dc72c70c31f8d8969e958ea1818a0f659f56b653595adeebdf76522de8a",
+   "bytes": 512717,
+   "lizenz": "CC-BY-4.0",
+   "urheber": "Ben G. Weinstein und andere, NeonTreeEvaluation",
+   "quelle": "https://doi.org/10.5281/zenodo.5914554",
+   "datensatz": "NeonTreeEvaluation 0.2.2, doi:10.5281/zenodo.5914554, evaluation/RGB",
+   "ort": null
+  }
+ ]
+}

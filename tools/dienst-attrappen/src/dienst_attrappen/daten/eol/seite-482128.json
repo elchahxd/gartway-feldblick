@@ -1,0 +1,303 @@
+{
+ "taxonConcept": {
+  "identifier": 482128,
+  "scientificName": "Arnica montana L.",
+  "richness_score": null,
+  "vernacularNames": [
+   {
+    "vernacularName": "Berg-Wohlberleih",
+    "language": "de",
+    "eol_preferred": false
+   },
+   {
+    "vernacularName": "arnica",
+    "language": "en",
+    "eol_preferred": false
+   },
+   {
+    "vernacularName": "mountain tobacco",
+    "language": "en",
+    "eol_preferred": false
+   },
+   {
+    "vernacularName": "Leopard's bane",
+    "language": "en",
+    "eol_preferred": false
+   },
+   {
+    "vernacularName": "wolf's bane",
+    "language": "en",
+    "eol_preferred": false
+   },
+   {
+    "vernacularName": "mountain arnica",
+    "language": "en",
+    "eol_preferred": false
+   },
+   {
+    "vernacularName": "Echte Arnika",
+    "language": "de",
+    "eol_preferred": true
+   },
+   {
+    "vernacularName": "mountain arnica",
+    "language": "en",
+    "eol_preferred": true
+   },
+   {
+    "vernacularName": "Berg-Wohlverleih",
+    "language": "de",
+    "eol_preferred": true
+   },
+   {
+    "vernacularName": "Bergwohlverleih",
+    "language": "de",
+    "eol_preferred": false
+   },
+   {
+    "vernacularName": "Echte Arnika",
+    "language": "de",
+    "eol_preferred": false
+   },
+   {
+    "vernacularName": "Wolf's bane",
+    "language": "en",
+    "eol_preferred": true
+   }
+  ],
+  "dataObjects": [
+   {
+    "identifier": "EOL-article-692-207f4e2f06e19ff586f7656b204cce1a",
+    "dataObjectVersionID": 28415115,
+    "dataType": "http://purl.org/dc/dcmitype/Text",
+    "dataSubtype": "",
+    "vettedStatus": "Trusted",
+    "dataRatings": [],
+    "dataRating": "2.5",
+    "subject": [
+     "Brief Summary"
+    ],
+    "created": "2022-06-09T11:21:02.000-04:00",
+    "modified": "2022-06-09T11:21:02.000-04:00",
+    "title": "Arnika: Brief Summary",
+    "license": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "license_id": 12,
+    "language": "de",
+    "rights": "",
+    "rightsHolder": "Autoren und Herausgeber von Wikipedia",
+    "source": "http://de.wikipedia.org/w/index.php?title=Arnika&oldid=217585252",
+    "description": "<img alt=\" src=\" width=\"25\" height=\"19\">   Dieser Artikel beschreibt die Pflanzenart Echte Arnika (Arnica montana); zur biologischen Gattung Arnika (Arnica) siehe <a href=\"http://de.wikipedia.org/wiki/Arnika_(Gattung)\" title=\"Arnika (Gattung)\">Arnika (Gattung)</a>.  <p>Die Echte Arnika (Arnica montana), auch Bergwohlverleih genannt, ist eine <a href=\"http://de.wikipedia.org/wiki/Art_(Biologie)\" ti",
+    "agents": [
+     {
+      "full_name": "wikipedia DE",
+      "homepage": null,
+      "role": "provider"
+     }
+    ]
+   },
+   {
+    "identifier": "EOL-article-693-213539bd38df78a887e5c1ce43ae73a0",
+    "dataObjectVersionID": 28615795,
+    "dataType": "http://purl.org/dc/dcmitype/Text",
+    "dataSubtype": "",
+    "vettedStatus": "Trusted",
+    "dataRatings": [],
+    "dataRating": "2.5",
+    "subject": [
+     "Comprehensive Description"
+    ],
+    "created": "2022-06-10T09:14:48.000-04:00",
+    "modified": "2022-06-10T09:14:48.000-04:00",
+    "title": "Arnica montana",
+    "license": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "license_id": 12,
+    "language": "es",
+    "rights": "",
+    "rightsHolder": "Autores y editores de Wikipedia",
+    "source": "http://es.wikipedia.org/w/index.php?title=Arnica_montana&oldid=137871579",
+    "description": "<div> <div><div>\n<a href=\"http://es.wikipedia.org/wiki/Archivo:Arnica_montana_180605a.jpg\"><img alt=\" src=\" width=\"250\" height=\"328\"></a> <div>\n<div><a href=\"http://es.wikipedia.org/wiki/Archivo:Arnica_montana_180605a.jpg\" title=\"Aumentar\"></a></div>Aspecto general</div>\n</div></div> <div><div>\n<a href=\"http://es.wikipedia.org/wiki/Archivo:Arnica_montana_002.JPG\"><img alt=\" src=\" width=\"250\" heigh",
+    "agents": [
+     {
+      "full_name": "wikipedia ES",
+      "homepage": null,
+      "role": "provider"
+     }
+    ]
+   },
+   {
+    "identifier": "EOL-article-689-055fb1ee87c5a496c2f35f8ef123c2fd",
+    "dataObjectVersionID": 29177952,
+    "dataType": "http://purl.org/dc/dcmitype/Text",
+    "dataSubtype": "",
+    "vettedStatus": "Trusted",
+    "dataRatings": [],
+    "dataRating": "2.5",
+    "subject": [
+     "Brief Summary"
+    ],
+    "created": "2022-06-13T06:52:46.000-04:00",
+    "modified": "2022-06-13T06:52:46.000-04:00",
+    "title": "Arnica montana: Brief Summary",
+    "license": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "license_id": 12,
+    "language": "it",
+    "rights": "",
+    "rightsHolder": "Autori e redattori di Wikipedia",
+    "source": "http://it.wikipedia.org/w/index.php?title=Arnica_montana&oldid=124478924",
+    "description": "<p>L'Arnica (Arnica montana <a href=\"http://it.wikipedia.org/wiki/Linneo\" title=\"Linneo\">L.</a>) è una pianta della <a href=\"http://it.wikipedia.org/wiki/Famiglia_(tassonomia)\" title=\"Famiglia (tassonomia)\">famiglia</a> delle <a href=\"http://it.wikipedia.org/wiki/Asteraceae\" title=\"Asteraceae\">Asteraceae</a>, ghiandolosa, perenne, a <a href=\"http://it.wikipedia.org/wiki/Fusto\" title=\"Fusto\">fusto<",
+    "agents": [
+     {
+      "full_name": "wikipedia IT",
+      "homepage": null,
+      "role": "provider"
+     }
+    ]
+   },
+   {
+    "identifier": "EOL-article-808-54f594fefe8487fb491b553ce71b9a7d",
+    "dataObjectVersionID": 29367932,
+    "dataType": "http://purl.org/dc/dcmitype/Text",
+    "dataSubtype": "",
+    "vettedStatus": "Trusted",
+    "dataRatings": [],
+    "dataRating": "2.5",
+    "subject": [
+     "Brief Summary"
+    ],
+    "created": "2022-06-13T09:45:21.000-04:00",
+    "modified": "2022-06-13T09:45:21.000-04:00",
+    "title": "Arnica montana: Brief Summary",
+    "license": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "license_id": 12,
+    "language": "pt",
+    "rights": "",
+    "rightsHolder": "Autores e editores de Wikipedia",
+    "source": "http://pt.wikipedia.org/w/index.php?title=Arnica_montana&oldid=55373632",
+    "description": "<p>Arnica montana é uma espécie de <a href=\"http://pt.wikipedia.org/wiki/Angiosperma\" title=\"Angiosperma\">planta com flor</a> pertencente à <a href=\"http://pt.wikipedia.org/wiki/Fam%C3%ADlia_(biologia)\" title=\"Família (biologia)\">família</a> <a href=\"http://pt.wikipedia.org/wiki/Asteraceae\" title=\"Asteraceae\">Asteraceae</a>. </p><p>A autoridade científica da espécie é <a href=\"http://pt.wikipedia.",
+    "agents": [
+     {
+      "full_name": "wikipedia PT",
+      "homepage": null,
+      "role": "provider"
+     }
+    ]
+   },
+   {
+    "identifier": "EOL-article-773-66e74ab956a01bd1276686024d6cbe3f",
+    "dataObjectVersionID": 29725976,
+    "dataType": "http://purl.org/dc/dcmitype/Text",
+    "dataSubtype": "",
+    "vettedStatus": "Trusted",
+    "dataRatings": [],
+    "dataRating": "2.5",
+    "subject": [
+     "Comprehensive Description"
+    ],
+    "created": "2022-07-21T14:00:33.000-04:00",
+    "modified": "2022-07-21T14:00:33.000-04:00",
+    "title": "Arnica des montagnes",
+    "license": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "license_id": 12,
+    "language": "fr",
+    "rights": "",
+    "rightsHolder": "Auteurs et éditeurs de Wikipedia",
+    "source": "http://fr.wikipedia.org/w/index.php?title=Arnica_des_montagnes&oldid=193327611",
+    "description": "<div> <p><i>Arnica montana</i></p> <div><div>\n<a href=\"http://fr.wikipedia.org/wiki/Fichier:Arnica_montana.JPG\"><img alt=\" src=\" width=\"220\" height=\"293\"></a> <div>\n<div><a href=\"http://fr.wikipedia.org/wiki/Fichier:Arnica_montana.JPG\" title=\"Agrandir\"></a></div>\n<i>Arnica montana var. montana</i>\n</div>\n</div></div> <p>L’<b>Arnica des montagnes</b> ou <i><b>Arnica montana</b></i> est une <a href=",
+    "agents": [
+     {
+      "full_name": "wikipedia FR",
+      "homepage": null,
+      "role": "provider"
+     }
+    ]
+   },
+   {
+    "identifier": "EOL-article-692-d2eb9d0993715f463015ad4771904134",
+    "dataObjectVersionID": 28415116,
+    "dataType": "http://purl.org/dc/dcmitype/Text",
+    "dataSubtype": "",
+    "vettedStatus": "Trusted",
+    "dataRatings": [],
+    "dataRating": "2.5",
+    "subject": [
+     "Comprehensive Description"
+    ],
+    "created": "2022-06-09T11:21:02.000-04:00",
+    "modified": "2022-06-09T11:21:02.000-04:00",
+    "title": "Arnika",
+    "license": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "license_id": 12,
+    "language": "de",
+    "rights": "",
+    "rightsHolder": "Autoren und Herausgeber von Wikipedia",
+    "source": "http://de.wikipedia.org/w/index.php?title=Arnika&oldid=217585252",
+    "description": "<div>\n<div>\n<div><img alt=\" src=\" width=\"25\" height=\"19\"></div> <div> <div> Dieser Artikel beschreibt die Pflanzenart <i>Echte Arnika</i> (<i>Arnica montana</i>); zur biologischen Gattung <i>Arnika</i> (<i>Arnica</i>) siehe <a href=\"http://de.wikipedia.org/wiki/Arnika_(Gattung)\" title=\"Arnika (Gattung)\">Arnika (Gattung)</a>.</div> </div>\n</div> <p>Die <b>Echte Arnika</b> (<i>Arnica montana</i>), a",
+    "agents": [
+     {
+      "full_name": "wikipedia DE",
+      "homepage": null,
+      "role": "provider"
+     }
+    ]
+   },
+   {
+    "identifier": "EOL-article-693-c190c3b7f4a6366339f3809ea70cd666",
+    "dataObjectVersionID": 28615796,
+    "dataType": "http://purl.org/dc/dcmitype/Text",
+    "dataSubtype": "",
+    "vettedStatus": "Trusted",
+    "dataRatings": [],
+    "dataRating": "2.5",
+    "subject": [
+     "Brief Summary"
+    ],
+    "created": "2022-06-10T09:14:48.000-04:00",
+    "modified": "2022-06-10T09:14:48.000-04:00",
+    "title": "Arnica montana: Brief Summary",
+    "license": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "license_id": 12,
+    "language": "es",
+    "rights": "",
+    "rightsHolder": "Autores y editores de Wikipedia",
+    "source": "http://es.wikipedia.org/w/index.php?title=Arnica_montana&oldid=137871579",
+    "description": "<a href=\"http://es.wikipedia.org/wiki/Archivo:Arnica_montana_180605a.jpg\"><img alt=\" src=\" width=\"250\" height=\"328\"></a> <a href=\"http://es.wikipedia.org/wiki/Archivo:Arnica_montana_180605a.jpg\" title=\"Aumentar\"></a>Aspecto general <a href=\"http://es.wikipedia.org/wiki/Archivo:Arnica_montana_002.JPG\"><img alt=\" src=\" width=\"250\" height=\"333\"></a> <a href=\"http://es.wikipedia.org/wiki/Archivo:Arnic",
+    "agents": [
+     {
+      "full_name": "wikipedia ES",
+      "homepage": null,
+      "role": "provider"
+     }
+    ]
+   },
+   {
+    "identifier": "EOL-article-689-4d24a11b314fef50f8cca943b6bfa303",
+    "dataObjectVersionID": 29177953,
+    "dataType": "http://purl.org/dc/dcmitype/Text",
+    "dataSubtype": "",
+    "vettedStatus": "Trusted",
+    "dataRatings": [],
+    "dataRating": "2.5",
+    "subject": [
+     "Comprehensive Description"
+    ],
+    "created": "2022-06-13T06:52:46.000-04:00",
+    "modified": "2022-06-13T06:52:46.000-04:00",
+    "title": "Arnica montana",
+    "license": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "license_id": 12,
+    "language": "it",
+    "rights": "",
+    "rightsHolder": "Autori e redattori di Wikipedia",
+    "source": "http://it.wikipedia.org/w/index.php?title=Arnica_montana&oldid=124478924",
+    "description": "<div> <p>L'<b>Arnica</b> (<i><b>Arnica montana</b></i> <a href=\"http://it.wikipedia.org/wiki/Linneo\" title=\"Linneo\">L.</a>) è una pianta della <a href=\"http://it.wikipedia.org/wiki/Famiglia_(tassonomia)\" title=\"Famiglia (tassonomia)\">famiglia</a> delle <a href=\"http://it.wikipedia.org/wiki/Asteraceae\" title=\"Asteraceae\">Asteraceae</a>, ghiandolosa, perenne, a <a href=\"http://it.wikipedia.org/wiki/",
+    "agents": [
+     {
+      "full_name": "wikipedia IT",
+      "homepage": null,
+      "role": "provider"
+     }
+    ]
+   }
+  ]
+ }
+}

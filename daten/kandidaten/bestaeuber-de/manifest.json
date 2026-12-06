@@ -1,0 +1,120 @@
+{
+ "group": "bestaeuber",
+ "id": "bestaeuber-de",
+ "list_sha256": "1654700d8f62a9bb77cf324934057d79d91dd0455f9f2f1e67f3fafeae435652",
+ "name": "Bestäuber Deutschland",
+ "postprocessing": "Gleichnamige Arten unter mehreren GBIF-Schlüsseln sind zu einem Eintrag zusammengeführt, die übrigen Schlüssel stehen in merged_keys.",
+ "query": {
+  "endpoint": "https://api.gbif.org/v1/occurrence/search",
+  "facet": "speciesKey",
+  "params": {
+   "basis_of_record": "HUMAN_OBSERVATION",
+   "country": "DE",
+   "occurrence_status": "PRESENT",
+   "taxon_key": [
+    7901,
+    4334,
+    7905,
+    7908,
+    7911,
+    4345,
+    6920,
+    6953,
+    9417,
+    5481,
+    5473,
+    1933999,
+    7017
+   ],
+   "year": "2000,2026"
+  },
+  "sort": "Zahl der Nachweise, absteigend"
+ },
+ "requested_size": 800,
+ "retrieved_at": "2026-12-03T18:21:12+00:00",
+ "roots": [
+  {
+   "name": "Andrenidae",
+   "rank": "FAMILY",
+   "taxon_key": 7901
+  },
+  {
+   "name": "Apidae",
+   "rank": "FAMILY",
+   "taxon_key": 4334
+  },
+  {
+   "name": "Colletidae",
+   "rank": "FAMILY",
+   "taxon_key": 7905
+  },
+  {
+   "name": "Halictidae",
+   "rank": "FAMILY",
+   "taxon_key": 7908
+  },
+  {
+   "name": "Megachilidae",
+   "rank": "FAMILY",
+   "taxon_key": 7911
+  },
+  {
+   "name": "Melittidae",
+   "rank": "FAMILY",
+   "taxon_key": 4345
+  },
+  {
+   "name": "Syrphidae",
+   "rank": "FAMILY",
+   "taxon_key": 6920
+  },
+  {
+   "name": "Hesperiidae",
+   "rank": "FAMILY",
+   "taxon_key": 6953
+  },
+  {
+   "name": "Papilionidae",
+   "rank": "FAMILY",
+   "taxon_key": 9417
+  },
+  {
+   "name": "Pieridae",
+   "rank": "FAMILY",
+   "taxon_key": 5481
+  },
+  {
+   "name": "Lycaenidae",
+   "rank": "FAMILY",
+   "taxon_key": 5473
+  },
+  {
+   "name": "Riodinidae",
+   "rank": "FAMILY",
+   "taxon_key": 1933999
+  },
+  {
+   "name": "Nymphalidae",
+   "rank": "FAMILY",
+   "taxon_key": 7017
+  }
+ ],
+ "scope": "Wildbienen als die sechs europäischen Familien der Anthophila samt Honigbiene, Schwebfliegen (Syrphidae) und Tagfalter als die sechs Familien der Papilionoidea einschließlich der Dickkopffalter",
+ "size": 798,
+ "sources": [
+  {
+   "citation": "GBIF.org (03.12.2026) GBIF Occurrence Search, https://www.gbif.org",
+   "name": "GBIF Occurrence Search, Facette speciesKey",
+   "note": "Gezählt werden Nachweise, nicht Individuen."
+  },
+  {
+   "citation": "GBIF Secretariat: GBIF Backbone Taxonomy. https://doi.org/10.15468/39omei",
+   "license": "CC-BY-4.0",
+   "name": "GBIF Backbone Taxonomy"
+  },
+  {
+   "name": "Volksnamen aus den Checklisten im GBIF-Artenindex",
+   "note": "Quelle je Name in name_sources."
+  }
+ ]
+}

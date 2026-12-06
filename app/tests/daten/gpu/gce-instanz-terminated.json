@@ -1,0 +1,23 @@
+{
+  "kind": "compute#instance",
+  "id": "4711000000000000001",
+  "creationTimestamp": "2026-11-20T08:12:44.123-08:00",
+  "name": "feldblick-gpu",
+  "machineType": "https://www.googleapis.com/compute/v1/projects/beispielprojekt/zones/europe-west4-a/machineTypes/g2-standard-8",
+  "status": "TERMINATED",
+  "zone": "https://www.googleapis.com/compute/v1/projects/beispielprojekt/zones/europe-west4-a",
+  "guestAccelerators": [
+    {
+      "acceleratorType": "https://www.googleapis.com/compute/v1/projects/beispielprojekt/zones/europe-west4-a/acceleratorTypes/nvidia-l4",
+      "acceleratorCount": 1
+    }
+  ],
+  "scheduling": {
+    "onHostMaintenance": "TERMINATE",
+    "automaticRestart": true,
+    "provisioningModel": "STANDARD"
+  },
+  "lastStartTimestamp": "2026-11-30T09:01:12.402-08:00",
+  "lastStopTimestamp": "2026-11-30T09:44:57.118-08:00",
+  "selfLink": "https://www.googleapis.com/compute/v1/projects/beispielprojekt/zones/europe-west4-a/instances/feldblick-gpu"
+}

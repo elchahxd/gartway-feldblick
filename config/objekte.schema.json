@@ -1,0 +1,182 @@
+{
+  "$defs": {
+    "Group": {
+      "additionalProperties": false,
+      "properties": {
+        "label_de": {
+          "maxLength": 80,
+          "minLength": 1,
+          "title": "Label De",
+          "type": "string"
+        },
+        "label_en": {
+          "maxLength": 80,
+          "minLength": 1,
+          "title": "Label En",
+          "type": "string"
+        }
+      },
+      "required": [
+        "label_de",
+        "label_en"
+      ],
+      "title": "Group",
+      "type": "object"
+    },
+    "ObjectClass": {
+      "additionalProperties": false,
+      "properties": {
+        "group": {
+          "pattern": "^[a-z][a-z0-9_]{0,39}$",
+          "title": "Group",
+          "type": "string"
+        },
+        "label_de": {
+          "maxLength": 80,
+          "minLength": 1,
+          "title": "Label De",
+          "type": "string"
+        },
+        "label_en": {
+          "maxLength": 80,
+          "minLength": 1,
+          "title": "Label En",
+          "type": "string"
+        },
+        "prompts": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 8,
+          "minItems": 1,
+          "title": "Prompts",
+          "type": "array"
+        }
+      },
+      "required": [
+        "group",
+        "label_de",
+        "label_en",
+        "prompts"
+      ],
+      "title": "ObjectClass",
+      "type": "object"
+    },
+    "ObjectSet": {
+      "additionalProperties": false,
+      "properties": {
+        "classes": {
+          "additionalProperties": {
+            "$ref": "#/$defs/ObjectClass"
+          },
+          "maxProperties": 32,
+          "minProperties": 1,
+          "title": "Classes",
+          "type": "object"
+        },
+        "description": {
+          "maxLength": 300,
+          "minLength": 1,
+          "title": "Description",
+          "type": "string"
+        },
+        "display_threshold": {
+          "default": 0.3,
+          "exclusiveMaximum": 1.0,
+          "exclusiveMinimum": 0.0,
+          "title": "Display Threshold",
+          "type": "number"
+        },
+        "groups": {
+          "additionalProperties": {
+            "$ref": "#/$defs/Group"
+          },
+          "minProperties": 1,
+          "title": "Groups",
+          "type": "object"
+        },
+        "kind": {
+          "enum": [
+            "FLOWER",
+            "OBJECT"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "max_side": {
+          "default": 4096,
+          "maximum": 12000,
+          "minimum": 512,
+          "title": "Max Side",
+          "type": "integer"
+        },
+        "min_score": {
+          "default": 0.05,
+          "maximum": 0.5,
+          "minimum": 0.0,
+          "title": "Min Score",
+          "type": "number"
+        },
+        "nms_iou": {
+          "default": 0.5,
+          "exclusiveMaximum": 1.0,
+          "exclusiveMinimum": 0.0,
+          "title": "Nms Iou",
+          "type": "number"
+        },
+        "prompt_set": {
+          "maxLength": 80,
+          "minLength": 1,
+          "title": "Prompt Set",
+          "type": "string"
+        },
+        "tile_overlap": {
+          "default": 0.25,
+          "maximum": 0.5,
+          "minimum": 0.0,
+          "title": "Tile Overlap",
+          "type": "number"
+        },
+        "tile_size": {
+          "default": 1024,
+          "maximum": 4096,
+          "minimum": 256,
+          "title": "Tile Size",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "description",
+        "kind",
+        "prompt_set",
+        "groups",
+        "classes"
+      ],
+      "title": "ObjectSet",
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "sets": {
+      "additionalProperties": {
+        "$ref": "#/$defs/ObjectSet"
+      },
+      "minProperties": 1,
+      "title": "Sets",
+      "type": "object"
+    },
+    "version": {
+      "const": 1,
+      "title": "Version",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "version",
+    "sets"
+  ],
+  "title": "Objektsätze von Feldblick",
+  "type": "object"
+}

@@ -1,0 +1,1434 @@
+/* --- Fotoansicht: Betrachter links, Reiter rechts --------------------------------------- */
+.foto-seite {
+  max-width: none;
+  gap: var(--r4);
+  padding-bottom: var(--r6);
+}
+
+.foto-kopf {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: var(--r3) var(--r6);
+}
+
+.foto-titel {
+  display: grid;
+  gap: var(--r1);
+  min-width: 0;
+}
+
+.foto-titel h1 {
+  font-size: var(--text-xl);
+  overflow-wrap: anywhere;
+}
+
+.foto-blaettern {
+  display: flex;
+  align-items: center;
+  gap: var(--r2);
+}
+
+/*
+ * Der Kopf hat drei Zeilen. Dateiname, darunter das Ergebnis mit Art, Wert und Zustand in
+ * reservierter Höhe, darunter klein Erhebung, Status und Aufnahmeart. Eintreffende Ergebnisse
+ * füllen nur die reservierte Zeile, nichts darunter springt.
+ */
+.foto-bestimmung {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--r1) var(--r3);
+  min-height: 28px;
+  margin: 0;
+  font-size: var(--text-m);
+}
+
+.foto-bestimmung .foto-art {
+  min-width: 0;
+}
+
+/* Der Wert tritt hinter Art, Menge und Prüfgrund zurück, er steht nicht fett. */
+.foto-bestimmung .wert {
+  font-weight: 400;
+}
+
+/* Das Ergebnis nach dem Bild allein steht mit eigener Trennlinie neben dem Ergebnis mit Vorwissen. */
+.foto-bestimmung .foto-art-bild {
+  padding-left: var(--r3);
+  border-left: var(--linie);
+}
+
+/* Verweis auf die Erklärung der Menge, als Textverweis in der Zeile des Ergebnisses. */
+.foto-warum {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: var(--text-s);
+  color: var(--akzent-auf-hell);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+.foto-warum:focus-visible {
+  border-radius: var(--radius-s);
+  box-shadow: var(--fokus);
+  outline: none;
+}
+
+.foto-meta {
+  font-size: var(--text-s);
+  color: var(--text-zwei);
+}
+
+@media (width >= 720px) {
+  .foto-kopf {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+}
+
+.foto-position {
+  font-size: var(--text-s);
+  color: var(--text-zwei);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Breite Bildschirme rollen nur die Seite. Die Bildspalte bleibt unter dem Kopf stehen, das Foto
+   folgt seinem Seitenverhältnis, und der freie Platz darunter zeigt das Abfragegebiet. */
+.foto-raster {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(480px, 33vw, 560px);
+  align-items: start;
+  gap: var(--r6);
+}
+
+@media (width >= 1100px) {
+  .foto-raster > .foto-links {
+    --spalte: max(560px, calc(100dvh - var(--band, 0px) - var(--kopf) - var(--r4) - var(--r6)));
+    --betrachter-hoehe: min(var(--spalte), calc(100cqw / (var(--bildverhaeltnis, 4 / 3)) + 48px));
+    position: sticky;
+    top: calc(var(--band, 0px) + var(--kopf) + var(--r4));
+    display: flex;
+    flex-direction: column;
+    gap: var(--r4);
+    height: var(--spalte);
+  }
+
+  /* Im Vergleich bleibt unter dem Foto Platz für Auswahl, Regler und Legende. */
+  .foto-raster > .foto-links[data-vergleich] {
+    --betrachter-hoehe: min(calc(var(--spalte) - 128px), calc(100cqw / (var(--bildverhaeltnis, 4 / 3)) + 48px));
+  }
+
+  .foto-raster > .foto-links > .bildbetrachter {
+    flex: none;
+    height: auto;
+  }
+
+  .foto-rechts .reiter-inhalt {
+    overflow: visible;
+    padding-right: 0;
+  }
+
+  /* Ziele mit Fokus rollen auch unter der festen Reiterleiste hervor. */
+  :root:has(.foto-rechts .reiter-rahmen) {
+    scroll-padding-top: calc(var(--band, 0px) + var(--kopf) + var(--r16) + var(--r4));
+  }
+
+  /* Die Reiter bleiben beim Rollen erreichbar. */
+  .foto-rechts .reiter-rahmen {
+    position: sticky;
+    top: calc(var(--band, 0px) + var(--kopf));
+    z-index: 3;
+    padding-bottom: var(--r2);
+    background: var(--grund);
+  }
+
+  /* Text, der unter der Leiste durchrollt, läuft weich aus statt an der Linie zu enden. */
+  .foto-rechts .reiter-rahmen::after {
+    content: "";
+    position: absolute;
+    inset: 100% 0 auto;
+    height: var(--r6);
+    background: linear-gradient(var(--grund), transparent);
+    pointer-events: none;
+  }
+}
+
+.foto-umkreis .minikarte,
+.foto-umkreis .minikarte > * {
+  height: 100%;
+}
+
+.foto-umkreis {
+  container-type: size;
+  flex: 1 1 0;
+  min-height: 0;
+}
+
+.foto-umkreis .abfragegebiet {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: var(--r2);
+  height: 100%;
+}
+
+.foto-umkreis .minikarte {
+  min-height: 0;
+}
+
+/* Für eine lesbare Karte braucht es etwa 160 Pixel. Sonst bleibt die Fläche leer. */
+@container (max-height: 200px) {
+  .foto-umkreis .abfragegebiet {
+    display: none;
+  }
+}
+
+@media (width < 1100px) {
+  .foto-umkreis {
+    display: none;
+  }
+}
+
+.foto-links,
+.foto-rechts {
+  min-width: 0;
+  min-height: 0;
+}
+
+.foto-platzhalter {
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius-l);
+  background: var(--lichttisch);
+}
+
+/* Eine Spalte, die nie breiter wird als der Platz. Sonst schiebt die Reiterleiste mit ihrer
+   ganzen Breite die Seite auf schmalen Bildschirmen über den Rand. */
+.foto-rechts {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr);
+}
+
+.foto-rechts > div:last-child {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr);
+  min-width: 0;
+  min-height: 0;
+}
+
+/* Sieben Reiter passen ab 1280 Pixeln Breite nebeneinander, auch mit den englischen Namen. */
+.foto-rechts .reiter {
+  flex: none;
+  padding-inline: var(--r2);
+  font-size: var(--text-s);
+}
+
+.foto-rechts .reiter-inhalt {
+  min-height: 0;
+}
+
+.foto-laufend {
+  min-height: 20px;
+  font-size: var(--text-s);
+  color: var(--text-zwei);
+}
+
+/* --- Bildbetrachter ---------------------------------------------------------------------- */
+.bildbetrachter {
+  container-type: inline-size;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  gap: var(--r3);
+  height: 100%;
+  min-height: 0;
+}
+
+.bild-buehne {
+  position: absolute;
+  inset: 0;
+}
+
+/* Ab Tablettbreite folgt die Höhe des Betrachters dem Seitenverhältnis des Fotos, höchstens die
+   Höhe der Spalte. Querformate füllen so die ganze Breite ohne schwarze Bänder, die Leiste mit
+   den Werkzeugen ist 48 Pixel hoch. */
+@media (width >= 520px) {
+  .foto-links {
+    --betrachter-hoehe: min(100%, calc(100cqw / (var(--bildverhaeltnis, 4 / 3)) + 48px));
+  }
+}
+
+.bildbetrachter .betrachter-leiste {
+  flex-wrap: wrap;
+}
+
+.bildbetrachter .betrachter-leiste > * {
+  flex: none;
+}
+
+.bildbetrachter .betrachter-hinweis {
+  display: flex;
+  align-items: center;
+  gap: var(--r4);
+  white-space: nowrap;
+}
+
+/* Legende der Rahmen im Foto, in jedem Reiter dieselbe. */
+.betrachter-legende {
+  display: flex;
+  align-items: center;
+  gap: var(--r3);
+}
+
+.betrachter-legende-eintrag {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--r1);
+}
+
+.betrachter-legende-rahmen {
+  width: 14px;
+  height: 14px;
+  border: 2px solid;
+  border-radius: 2px;
+}
+
+.betrachter-legende-rahmen[data-gestrichelt] {
+  border-style: dashed;
+}
+
+/* In schmalen Betrachtern tragen die Werkzeuge nur ihr Symbol, die Beschriftung bleibt für Vorleser. */
+@container (max-width: 760px) {
+  .bildbetrachter .betrachter-massstab {
+    display: none;
+  }
+
+  .bildbetrachter .leiste-text {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+/* Heller Ring mit dunkler Innenlinie, sichtbar auf hellen wie auf dunklen Stellen des Fotos. */
+.bild-buehne .openseadragon-canvas:focus-visible {
+  outline: 2px solid var(--grau-950);
+  outline-offset: -4px;
+}
+
+.bild-buehne:has(.openseadragon-canvas:focus-visible) {
+  outline: 2px solid var(--text-auf-dunkel);
+  outline-offset: -2px;
+}
+
+.bild-schichten {
+  pointer-events: none;
+}
+
+.bild-schicht {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  user-select: none;
+}
+
+.bild-schicht[data-pixelig] {
+  image-rendering: pixelated;
+}
+
+.bild-marken {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* Feine Rahmen mit schmalem dunklem Saum. Das Foto bleibt auch bei vielen Markierungen sichtbar. */
+.bild-marken rect {
+  fill: none;
+  stroke-width: 1.5;
+  vector-effect: non-scaling-stroke;
+}
+
+.bild-marken .bild-marken-saum {
+  stroke: rgb(14 17 16 / 50%);
+  stroke-width: 3;
+}
+
+.bild-marken .bild-marken-saum[data-gewaehlt] {
+  stroke-width: 6;
+}
+
+/* Markierungen unter 50 % sind gestrichelt. Strich und Saum bleiben kräftig genug, damit sie auf
+ * unruhigem Grund sichtbar sind. */
+.bild-marken rect[data-schwach] {
+  stroke-opacity: 0.9;
+  stroke-dasharray: 5 3;
+}
+
+.bild-marken .bild-marken-saum[data-schwach] {
+  stroke-opacity: 0.6;
+  stroke-dasharray: 5 3;
+}
+
+.bild-marken rect[data-gestrichelt] {
+  stroke-dasharray: 6 4;
+}
+
+.bild-marken rect[data-gewaehlt] {
+  stroke-width: 4;
+  stroke-opacity: 1;
+  filter: drop-shadow(0 0 2px rgb(0 0 0 / 80%));
+}
+
+.bild-marken .bild-auswahl {
+  fill: rgb(255 255 255 / 10%);
+  stroke: #ffffff;
+  stroke-dasharray: 4 3;
+}
+
+.bild-trenner {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  margin-left: -1px;
+  background: #ffffff;
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 35%);
+}
+
+.bild-trenner span {
+  position: absolute;
+  top: var(--r2);
+  padding: 2px var(--r2);
+  border-radius: var(--radius-s);
+  background: rgb(20 24 22 / 78%);
+  color: var(--text-auf-dunkel);
+  font-size: var(--text-xs);
+  white-space: nowrap;
+}
+
+.bild-trenner span:first-child {
+  right: var(--r2);
+}
+
+.bild-trenner span:last-child {
+  left: var(--r2);
+}
+
+.bild-werkzeuge {
+  position: absolute;
+  top: var(--r3);
+  left: var(--r3);
+  z-index: 2;
+  width: min(300px, calc(100% - var(--r6)));
+  max-height: calc(100% - var(--r6));
+  overflow: auto;
+  color: var(--text);
+  box-shadow: var(--schatten-2);
+  border-radius: var(--radius-l);
+}
+
+.bild-laedt {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, var(--lichttisch) 0%, var(--lichttisch-rand) 50%, var(--lichttisch) 100%);
+  background-size: 200% 100%;
+  animation: schimmern 1.6s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bild-laedt {
+    animation: none;
+  }
+}
+
+.bild-fehler {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--text-auf-dunkel);
+}
+
+.bild-kuerzel {
+  position: absolute;
+  right: var(--r3);
+  bottom: var(--r3);
+  z-index: 3;
+  display: flex;
+  align-items: start;
+  gap: var(--r3);
+  padding: var(--r3) var(--r4);
+  border: 1px solid var(--lichttisch-rand);
+  border-radius: var(--radius-l);
+  background: rgb(20 24 22 / 92%);
+  color: var(--text-auf-dunkel);
+  font-size: var(--text-s);
+}
+
+.bild-kuerzel dl {
+  display: grid;
+  gap: var(--r1);
+  margin: 0;
+}
+
+.bild-kuerzel dl > div {
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  gap: var(--r3);
+}
+
+.bild-kuerzel dd {
+  margin: 0;
+  color: var(--text-auf-dunkel-zwei);
+}
+
+.bild-kuerzel kbd {
+  border-color: #46504b;
+  background: var(--lichttisch-rand);
+  color: var(--text-auf-dunkel);
+}
+
+.bild-kuerzel .knopf {
+  color: var(--text-auf-dunkel-zwei);
+}
+
+.leiste-trenner {
+  width: 1px;
+  height: 20px;
+  margin: 0 var(--r1);
+  background: var(--lichttisch-rand);
+}
+
+.bild-steuerung {
+  display: grid;
+  gap: var(--r2);
+}
+
+.bild-steuerung:empty {
+  display: none;
+}
+
+.bild-vergleich,
+.bild-auswahl-leiste {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--r2) var(--r4);
+  padding: var(--r2) var(--r3);
+  border: var(--linie);
+  border-radius: var(--radius-l);
+  background: var(--flaeche);
+}
+
+.bild-auswahl-leiste p {
+  flex: 1 1 240px;
+  font-size: var(--text-s);
+  color: var(--text-zwei);
+}
+
+.bild-regler {
+  flex: 1 1 240px;
+  display: flex;
+}
+
+.bild-regler input {
+  width: 100%;
+}
+
+.feld-klein {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--r2);
+  min-width: 0;
+  max-width: 100%;
+  font-size: var(--text-s);
+  color: var(--text-zwei);
+}
+
+/* Lange Artnamen in der Auswahl kürzen, statt die Seite auf dem Telefon zu verbreitern. */
+.feld-klein select.eingabe {
+  width: auto;
+  min-width: 0;
+  max-width: 100%;
+  text-overflow: ellipsis;
+  min-height: 32px;
+  padding: 0 var(--r8) 0 var(--r3);
+  color: var(--text);
+  font-size: var(--text-s);
+}
+
+/* Der Regler unter dem Bild nimmt dessen volle Breite ein, 50 % stehen unter der Bildmitte. */
+.bild-steuerung > .bild-regler {
+  display: block;
+  width: 100%;
+}
+
+.bild-steuerung > .bild-regler input {
+  display: block;
+  margin: 0;
+}
+
+.bild-legende {
+  display: flex;
+  flex-wrap: wrap;
+  flex-basis: 100%;
+  gap: var(--r1) var(--r4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--text-s);
+  color: var(--text-zwei);
+}
+
+.bild-legende li {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--r2);
+}
+
+.bild-legende-farbe {
+  width: 12px;
+  height: 12px;
+  border-radius: 2px;
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 40%);
+}
+
+.bild-legende-hinweis {
+  flex-basis: 100%;
+  margin: 0;
+  font-size: var(--text-s);
+  color: var(--text-zwei);
+}
+
+/* --- Ergebnisse in den Reitern ----------------------------------------------------------- */
+.ergebnis-flaeche {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: var(--r6);
+  min-height: 520px;
+  padding: var(--r4) 0 var(--r8);
+}
+
+.ergebnis-abschnitt {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--r3);
+}
+
+.ergebnis-abschnitt + .ergebnis-abschnitt {
+  padding-top: var(--r5);
+  border-top: var(--linie-leise);
+}
+
+.ergebnis-kopf {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--r2);
+}
+
+.ergebnis-kopf h2 {
+  font-size: var(--text-m);
+  font-weight: 600;
+}
+
+.ergebnis-fein {
+  font-size: var(--text-s);
+  color: var(--text-zwei);
+}
+
+.ergebnis-leer {
+  display: flex;
+  align-items: center;
+  gap: var(--r2);
+  color: var(--text-zwei);
+}
+
+.ergebnis-leer svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* Raum für Bildzuordnung mit fünf Balken, damit nachfolgende Abschnitte beim Eintreffen bleiben. */
+.ergebnis-reserve {
+  display: grid;
+  align-content: start;
+  gap: var(--r3);
+  min-height: 228px;
+}
+
+.ergebnis-hinweis .zustand {
+  padding: var(--r3) var(--r4);
+}
+
+.merkmale {
+  display: grid;
+  gap: var(--r2);
+  margin: 0;
+}
+
+.merkmale > div {
+  display: grid;
+  grid-template-columns: minmax(120px, 38%) 1fr;
+  gap: var(--r3);
+}
+
+.merkmale dt {
+  color: var(--text-zwei);
+}
+
+.merkmale dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.merkmale a svg,
+.steckbrief-verweise svg,
+.beleg-adresse svg {
+  width: 14px;
+  height: 14px;
+  vertical-align: -2px;
+}
+
+.befunde {
+  display: grid;
+  gap: var(--r2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.befunde li {
+  display: grid;
+  grid-template-columns: 18px 1fr;
+  gap: var(--r2);
+}
+
+.befunde svg {
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  color: var(--hinweis);
+}
+
+.befund-wert {
+  color: var(--text-zwei);
+  font-variant-numeric: tabular-nums;
+}
+
+.kandidaten-kompakt .kandidat {
+  padding: var(--r1) var(--r2);
+}
+
+.minikarte {
+  overflow: hidden;
+  border-radius: var(--radius-l);
+}
+
+.abzeichen-reihe {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--r2);
+}
+
+.arten-kopf {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--r2);
+}
+
+.arten-titel {
+  display: flex;
+  align-items: center;
+  gap: var(--r2);
+  font-weight: 600;
+}
+
+.mengen-satz {
+  font-size: var(--text-s);
+  color: var(--text-zwei);
+}
+
+.vergleich-tabelle {
+  display: grid;
+  gap: var(--r3);
+}
+
+.vergleich-tabelle table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-s);
+}
+
+.vergleich-tabelle th,
+.vergleich-tabelle td {
+  padding: var(--r2) var(--r2);
+  border-bottom: var(--linie-leise);
+  text-align: left;
+}
+
+.vergleich-tabelle thead th {
+  color: var(--text-zwei);
+  font-weight: 600;
+}
+
+.vergleich-tabelle tbody th {
+  width: 11em;
+  white-space: nowrap;
+  font-weight: 400;
+  color: var(--text-zwei);
+}
+
+/* Der wissenschaftliche Name bricht nie zwischen Gattung und Art. Der Volksname steht darunter
+   und bricht nie am Bindestrich. */
+.vergleich-tabelle .art {
+  white-space: nowrap;
+}
+
+.vergleich-tabelle .artpaar-volksname {
+  display: block;
+  white-space: nowrap;
+  color: var(--text-zwei);
+}
+
+.vergleich-tabelle .zahl {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Auf dem Telefon brechen auch Volksnamen um. Bleibt die Tabelle zu breit, rollt nur sie. */
+@media (width < 520px) {
+  .vergleich-tabelle {
+    position: relative;
+    overflow-x: auto;
+  }
+
+  .vergleich-tabelle tbody th {
+    width: auto;
+    white-space: normal;
+  }
+
+  .vergleich-tabelle .artpaar-volksname {
+    white-space: normal;
+  }
+}
+
+.schalter {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--r2);
+  font-size: var(--text-s);
+}
+
+.schalter input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--akzent);
+}
+
+.steckbrief {
+  display: grid;
+  gap: var(--r3);
+  padding: var(--r4);
+  border: var(--linie);
+  border-radius: var(--radius-l);
+  background: var(--flaeche);
+}
+
+.steckbrief h3 {
+  font-size: var(--text-s);
+  font-weight: 600;
+  color: var(--text-zwei);
+}
+
+.steckbrief-name {
+  font-size: var(--text-l);
+}
+
+.steckbrief-name .kandidat-deutsch {
+  font-size: var(--text-m);
+}
+
+.interaktionen,
+.quellenliste,
+.anteil-liste,
+.schutz-liste,
+.ausschnitte,
+.beleg-liste {
+  display: grid;
+  gap: var(--r2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.interaktionen li {
+  display: grid;
+  gap: 2px;
+}
+
+.interaktion-partner {
+  color: var(--text-zwei);
+  font-size: var(--text-s);
+  font-style: italic;
+}
+
+.quellenliste li {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--r3);
+  font-size: var(--text-s);
+}
+
+.quelle-status {
+  color: var(--text-zwei);
+  text-align: right;
+}
+
+.quellenliste li[data-status="nicht_erreichbar"] .quelle-status,
+.quellenliste li[data-status="abgeschaltet"] .quelle-status {
+  color: var(--warnung);
+}
+
+.ausschnitt-knopf {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 2px var(--r3);
+  width: 100%;
+  padding: var(--r2) var(--r3);
+  border: var(--linie);
+  border-radius: var(--radius-m);
+  background: var(--flaeche);
+  color: var(--text);
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+}
+
+.ausschnitt-knopf:hover {
+  border-color: var(--rand-stark);
+}
+
+.ausschnitt-knopf[aria-pressed="true"] {
+  border-color: var(--akzent);
+  background: var(--akzent-schwach);
+}
+
+.ausschnitt-knopf:focus-visible {
+  outline: var(--fokus);
+  outline-offset: 2px;
+}
+
+.ausschnitt-wert {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.ausschnitt-lage {
+  grid-column: 1 / -1;
+  font-size: var(--text-xs);
+  color: var(--text-zwei);
+  font-variant-numeric: tabular-nums;
+}
+
+.anteilsbalken {
+  display: flex;
+  gap: 2px;
+  height: 14px;
+  overflow: hidden;
+  border-radius: var(--radius-s);
+}
+
+/* Der dunkle Saum hält helle Farben wie Gelb vor hellem Grund bei mindestens 3 zu 1. */
+.anteilsbalken span {
+  min-width: 2px;
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 40%);
+}
+
+.cluster-liste {
+  display: grid;
+  gap: var(--r2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cluster-liste li,
+.anteil-liste li {
+  display: grid;
+  grid-template-columns: 14px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 2px var(--r3);
+}
+
+.cluster-farbe {
+  width: 14px;
+  height: 14px;
+  border-radius: 3px;
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 40%);
+}
+
+.cluster-anteil {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  color: var(--text-zwei);
+}
+
+.cluster-vorschlag {
+  grid-column: 2 / -1;
+  font-size: var(--text-s);
+  color: var(--text-zwei);
+}
+
+.kennwert {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--r3);
+}
+
+.kennwert-zahl {
+  font-size: var(--text-2xl);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.schutz-liste li {
+  display: grid;
+  gap: 2px;
+}
+
+.schutz-liste span {
+  font-size: var(--text-s);
+  color: var(--text-zwei);
+}
+
+.dichte {
+  display: grid;
+  gap: var(--r2);
+  padding: var(--r3) var(--r4);
+  border-radius: var(--radius-l);
+  background: var(--flaeche-zwei);
+}
+
+.annahmen summary {
+  font-size: var(--text-s);
+  font-weight: 500;
+  color: var(--akzent-auf-hell);
+}
+
+.annahmen ul {
+  margin: var(--r2) 0 0;
+  padding-left: var(--r5);
+  font-size: var(--text-s);
+}
+
+.beleg {
+  display: grid;
+  gap: var(--r1);
+  padding-bottom: var(--r3);
+  border-bottom: var(--linie-leise);
+}
+
+.beleg-kopf {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: var(--r3);
+}
+
+.beleg-titel {
+  font-weight: 500;
+}
+
+.beleg-zeile {
+  font-size: var(--text-s);
+  color: var(--text-zwei);
+}
+
+.beleg-detail {
+  display: grid;
+  gap: var(--r3);
+}
+
+.beleg-detail h3 {
+  font-size: var(--text-s);
+  font-weight: 600;
+}
+
+.beleg-zitat {
+  font-size: var(--text-s);
+  overflow-wrap: anywhere;
+}
+
+.beleg-inhalt {
+  max-height: 320px;
+  overflow: auto;
+  padding: var(--r3);
+  border-radius: var(--radius-m);
+  background: var(--flaeche-zwei);
+  font-family: var(--schrift-mono);
+  font-size: var(--text-xs);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* --- Lesetext der Hilfe ------------------------------------------------------------------ */
+.lesen {
+  max-width: none;
+}
+
+.lesetext {
+  display: grid;
+  gap: var(--r4);
+  max-width: 72ch;
+  line-height: var(--zeile);
+}
+
+.lesetext section {
+  display: grid;
+  gap: var(--r3);
+  scroll-margin-top: calc(var(--band, 0px) + var(--kopf) + var(--r4));
+}
+
+.lesetext h2 {
+  margin-top: var(--r4);
+  font-size: var(--text-l);
+}
+
+.lesetext-einleitung {
+  font-size: var(--text-m);
+  color: var(--text-zwei);
+}
+
+.lesetext-inhalt ol {
+  display: grid;
+  gap: var(--r1);
+  margin: 0;
+  padding-left: var(--r5);
+}
+
+.lesetext-beispiel {
+  display: grid;
+  gap: var(--r3);
+  margin: var(--r2) 0;
+  padding: var(--r4);
+  border: var(--linie);
+  border-radius: var(--radius-l);
+  background: var(--flaeche);
+}
+
+.lesetext-beispiel figcaption {
+  font-size: var(--text-s);
+  color: var(--text-zwei);
+}
+
+/* --- Schmale Bildschirme: Bild und Reiter untereinander ---------------------------------- */
+@media (width < 1100px) {
+  .foto-raster {
+    grid-template-columns: minmax(0, 1fr);
+    height: auto;
+  }
+
+  .foto-links {
+    height: min(68vh, 640px);
+    min-height: 360px;
+  }
+
+  .foto-rechts .reiter-inhalt {
+    overflow: visible;
+  }
+
+  .ergebnis-flaeche {
+    min-height: 0;
+  }
+}
+
+/* Die Kopfzeile führt auf Telefonen schon zur Erhebung zurück. */
+@media (width < 720px) {
+  .foto-erhebung {
+    display: none;
+  }
+
+  .foto-blaettern {
+    justify-content: space-between;
+    width: calc(100% + 2 * var(--r3));
+    margin-inline: calc(-1 * var(--r3));
+  }
+}
+
+/* Auf Telefonen folgt die Höhe der Bühne dem Seitenverhältnis des Fotos, ohne leere Bänder. */
+@media (width < 520px) {
+  /* Die Reiter folgen dicht unter dem Foto. Die Zeile für laufende Aufträge reserviert hier keinen
+     Platz, weil darunter nur die Reiter stehen und nichts springen kann, worauf man zielt. */
+  .foto-raster {
+    gap: var(--r3);
+  }
+
+  .foto-laufend {
+    min-height: 0;
+  }
+
+  .foto-links {
+    --betrachter-hoehe: auto;
+    height: auto;
+    min-height: 0;
+  }
+
+  .foto-links .betrachter {
+    min-height: 0;
+  }
+
+  .foto-links .betrachter-buehne {
+    aspect-ratio: var(--bildverhaeltnis, 4 / 3);
+    max-height: 64vh;
+  }
+
+  .bild-werkzeuge {
+    position: static;
+    width: auto;
+    max-height: none;
+    box-shadow: none;
+  }
+
+  .merkmale > div {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .bild-kuerzel dl > div {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+}
+
+/* --- Strukturansicht: Kopfaktionen und Benennung ------------------------------------------ */
+.abschnitt-aktionen {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: end;
+  gap: var(--r2);
+}
+
+.cluster-benennen {
+  margin-top: var(--r2);
+  padding-top: var(--r3);
+  border-top: var(--linie-leise);
+}
+
+.cluster-benennen > summary {
+  font-weight: 600;
+  color: var(--akzent-auf-hell);
+}
+
+.cluster-benennen[open] > summary {
+  margin-bottom: var(--r3);
+}
+
+/* Legende der Rahmen im Foto vor dem Titel einer Zählgruppe. */
+.rahmen-farbe {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  margin-right: var(--r2);
+  border: 2px solid;
+  border-radius: 2px;
+  vertical-align: -1px;
+}
+
+/* Wertepaare in Fließtextzeilen: die Bezeichnung trägt Gewicht statt eines Doppelpunkts. */
+.wertepaar-titel {
+  color: var(--text);
+  font-weight: 600;
+}
+
+/* Zählungen der Fundmeldungen im Vorwissen, Namen links, Zahlen rechtsbündig. */
+.fundmeldungen {
+  display: grid;
+  gap: var(--r2);
+  margin-block: var(--r3);
+}
+
+.fundmeldungen-tabelle {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  font-size: var(--text-s);
+}
+
+.fundmeldungen-tabelle th,
+.fundmeldungen-tabelle td {
+  padding: var(--r1) var(--r2);
+  border-bottom: var(--linie-leise);
+  text-align: left;
+  font-weight: 400;
+}
+
+.fundmeldungen-tabelle thead th {
+  color: var(--text-zwei);
+  vertical-align: bottom;
+}
+
+/* Der farbige Punkt vor dem Artnamen entspricht den Punkten dieser Art in der Minikarte. */
+.fundart {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--r2);
+}
+
+.fundpunkt {
+  width: 8px;
+  height: 8px;
+  flex: none;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px rgb(14 17 16 / 35%);
+}
+
+.fundmeldungen-tabelle thead th:first-child {
+  width: 50%;
+}
+
+.fundmeldungen-tabelle .zahl {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Köpfe brechen um, nur die Zahlen bleiben zusammen. So passt die Tabelle auch auf Telefone. */
+.fundmeldungen-tabelle td.zahl {
+  white-space: nowrap;
+}
+
+.fundmeldungen-tabelle th {
+  overflow-wrap: anywhere;
+}
+
+/* Zählen nach Beispielen */
+.vorlage-neu {
+  display: grid;
+  justify-items: start;
+  gap: var(--r2);
+}
+
+.vorlage-beispiele {
+  display: grid;
+  gap: var(--r1);
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.vorlage-beispiele li {
+  display: flex;
+  align-items: center;
+  gap: var(--r2);
+  min-height: 32px;
+  font-size: var(--text-s);
+  font-variant-numeric: tabular-nums;
+}
+
+.vorlage-beispiele li > span:nth-child(2) {
+  flex: 1 1 auto;
+}
+
+.vorlage-nummer {
+  display: inline-grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--daten-7);
+  border-radius: var(--radius-s);
+  outline: 1px solid var(--grau-700);
+  font-size: var(--text-xs);
+  font-weight: 600;
+}
+
+.vorlage-speichern {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--r2);
+  width: 100%;
+}
+
+.vorlage-speichern .feld {
+  flex: 1 1 220px;
+}
+
+.vorlagen-liste-titel {
+  margin: var(--r2) 0 0;
+  font-size: var(--text-s);
+  font-weight: 600;
+}
+
+.vorlagen-liste {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.vorlagen-liste li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--r2);
+  padding: var(--r2) 0;
+  border-top: var(--linie-leise);
+}
+
+.vorlage-name {
+  display: grid;
+}
+
+.vorlage-aktionen {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--r1);
+}
+
+/* Bildbeschreibung durch ein Modell, als Zitat abgesetzt, weil sie ungeprüft ist. */
+.bildbeschreibung {
+  margin: 0;
+  padding: var(--r2) var(--r3);
+  border-left: 3px solid var(--grau-300);
+  background: var(--grau-25);
+  font-size: var(--text-s);
+  line-height: 1.5;
+}
+
+.bildbeschreibung-fuss {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--r2);
+}
+
+/* Im Reiter Arten steht die Erklärung schon im Inhalt. Der Knopf behält seinen Platz. */
+.foto-warum[data-verborgen] {
+  visibility: hidden;
+}
+
+/* Objekt einer Markierung mit dem Knopf, der den Rahmen als Ausschnitt bestimmt. */
+.markierung-objekt {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--r1);
+}

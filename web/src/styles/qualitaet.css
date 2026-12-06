@@ -1,0 +1,1230 @@
+/* Qualität: Reifegrad, Läufe, Bericht, Vergleich, Prüfsätze und Dokumente. */
+
+.qualitaet .leise,
+.qualitaet-dialog .leise {
+  color: var(--text-zwei);
+}
+
+.knopfreihe {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--r2);
+}
+
+.titel-symbol {
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  margin-right: var(--r2);
+  vertical-align: -3px;
+  color: var(--text-zwei);
+}
+
+.dreht {
+  animation: drehen 1.2s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dreht {
+    animation: none;
+  }
+}
+
+/* --- Reifegradleiter ------------------------------------------------------------------------ */
+
+.reifegrad-tafel {
+  display: grid;
+  gap: var(--r4);
+}
+
+.trl-skala,
+.trl-zeile {
+  display: grid;
+  grid-template-columns: minmax(150px, 200px) auto minmax(0, 1fr);
+  align-items: center;
+  gap: var(--r6);
+}
+
+.trl-skala {
+  padding: 0 var(--r3);
+  font-size: var(--text-xs);
+  color: var(--text-leise);
+  font-variant-numeric: tabular-nums;
+}
+
+.trl-leiter {
+  display: inline-grid;
+  grid-template-columns: repeat(6, 28px) 44px;
+  gap: 4px;
+}
+
+.trl-skala-zahl {
+  text-align: center;
+}
+
+.trl-liste {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: var(--linie-leise);
+}
+
+.trl-liste li {
+  border-bottom: var(--linie-leise);
+}
+
+.trl-zeile {
+  padding: var(--r3);
+  color: inherit;
+  text-decoration: none;
+  border-radius: var(--radius-m);
+  transition: background var(--dauer);
+}
+
+.trl-zeile:hover {
+  background: var(--flaeche-zwei);
+}
+
+.trl-zeile:focus-visible {
+  outline: 2px solid var(--akzent);
+  outline-offset: 2px;
+}
+
+.trl-name {
+  font-weight: 600;
+}
+
+.trl-stufe {
+  display: inline-grid;
+  place-items: center;
+  height: 16px;
+  border-radius: 3px;
+  /* Offene Stufen tragen einen Rand mit mindestens 3 zu 1, damit sie auf der Fläche sichtbar sind. */
+  border: 1px solid var(--rand-stark);
+  background: var(--grau-50);
+  color: var(--text-zwei);
+  font-size: var(--text-xs);
+  font-variant-numeric: tabular-nums;
+}
+
+.trl-stufe[data-erreicht] {
+  border-color: var(--akzent);
+  background: var(--akzent);
+  color: var(--akzent-text);
+}
+
+.trl-stufe[data-getragen] {
+  border: 2px solid var(--akzent);
+  background: var(--flaeche);
+  color: var(--akzent-auf-hell);
+}
+
+.trl-stufe.trl-rest {
+  border-style: dashed;
+  border-color: var(--rand);
+  background: transparent;
+  color: var(--text-leise);
+}
+
+.trl-skala .trl-rest {
+  border: 0;
+}
+
+.trl-leiter[data-gross] {
+  grid-template-columns: repeat(6, 48px) 64px;
+  gap: 6px;
+}
+
+.trl-leiter[data-gross] .trl-stufe {
+  height: 32px;
+  border-radius: var(--radius-s);
+  font-size: var(--text-s);
+  font-weight: 600;
+}
+
+.trl-stand {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.trl-stand strong {
+  font-variant-numeric: tabular-nums;
+}
+
+.trl-einstufung {
+  display: flex;
+  gap: var(--r2);
+  align-items: baseline;
+}
+
+.trl-einstufung .leise {
+  font-size: var(--text-s);
+}
+
+.trl-naechstes {
+  font-size: var(--text-s);
+  color: var(--text-zwei);
+  text-wrap: pretty;
+}
+
+.trl-legende {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--r2) var(--r6);
+  font-size: var(--text-s);
+  color: var(--text-zwei);
+}
+
+.trl-legende > span {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--r2);
+}
+
+.trl-legende .trl-stufe {
+  width: 20px;
+}
+
+@media (width < 900px) {
+  .trl-skala {
+    display: none;
+  }
+
+  .trl-zeile {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: var(--r2) var(--r4);
+  }
+
+  .trl-stand {
+    grid-column: 1 / -1;
+  }
+
+  .trl-leiter {
+    grid-template-columns: repeat(6, 18px) 28px;
+    gap: 3px;
+  }
+}
+
+/* --- Einzelansicht des Reifegrads ------------------------------------------------------------ */
+
+.reifegrad-ansicht,
+.laufbericht,
+.laufvergleich,
+.pruefsatz-ansicht,
+.dokument-ansicht {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--r6);
+  min-width: 0;
+}
+
+.reifegrad-kopf {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--r6) var(--r10);
+}
+
+.reifegrad-raster,
+.pruefsatz-raster {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(280px, 2fr);
+  align-items: start;
+  gap: var(--r6);
+}
+
+.reifegrad-seite,
+.pruefsatz-seite {
+  display: grid;
+  gap: var(--r6);
+}
+
+.reifegrad-raster h2,
+.reifegrad-seite h2,
+.pruefsatz-raster h2 {
+  margin-bottom: var(--r3);
+  font-size: var(--text-l);
+}
+
+.nachweis-liste {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nachweis {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr) auto;
+  align-items: start;
+  gap: var(--r3);
+  padding: var(--r3) 0;
+  border-top: var(--linie-leise);
+}
+
+.nachweis:first-child {
+  border-top: 0;
+}
+
+.nachweis-symbol {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-m);
+  background: var(--flaeche-zwei);
+  color: var(--text-zwei);
+}
+
+.nachweis[data-art="lauf"] .nachweis-symbol {
+  background: var(--akzent-schwach);
+  color: var(--akzent-auf-hell);
+}
+
+.nachweis-symbol svg {
+  width: 16px;
+  height: 16px;
+}
+
+.nachweis-text {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.nachweis-art {
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--text-zwei);
+  letter-spacing: 0.02em;
+}
+
+.nachweis-text p {
+  margin: 0;
+}
+
+.nachweis-pfad {
+  overflow-wrap: anywhere;
+  font-size: var(--text-xs);
+  color: var(--text-zwei);
+}
+
+.nachweis-pruefung {
+  font-size: var(--text-s);
+  color: var(--text-zwei);
+}
+
+.nachweis-ziel {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--r1);
+  white-space: nowrap;
+  font-size: var(--text-s);
+  font-weight: 600;
+}
+
+.nachweis-ziel svg {
+  width: 14px;
+  height: 14px;
+}
+
+.schrittliste,
+.risiko-liste,
+.verlauf-liste,
+.einfache-liste {
+  display: grid;
+  gap: var(--r2);
+  margin: 0;
+  padding-left: var(--r5);
+}
+
+.abschnitt-text + .schrittliste {
+  margin-top: var(--r3);
+}
+
+.schrittliste li::marker {
+  color: var(--akzent);
+  font-weight: 600;
+}
+
+/* --- Läufe ----------------------------------------------------------------------------------- */
+
+.laeufe-kopf {
+  align-items: end;
+  flex-wrap: wrap;
+}
+
+.zeilenwahl {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--akzent);
+}
+
+.tabellen-verweis {
+  font-weight: 600;
+}
+
+.zweizeilig {
+  display: grid;
+  gap: 2px;
+}
+
+.zweizeilig code {
+  font-size: var(--text-xs);
+  color: var(--text-zwei);
+}
+
+.leitwert {
+  display: inline-grid;
+  justify-items: end;
+  gap: var(--r1);
+  min-width: 128px;
+}
+
+.leitwert-zahl {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.leitwert-name {
+  font-weight: 400;
+  color: var(--text-zwei);
+}
+
+.intervallstrich {
+  position: relative;
+  display: block;
+  width: 120px;
+  height: 8px;
+  border-radius: 4px;
+  background: var(--flaeche-zwei);
+}
+
+.intervallstrich-spanne {
+  position: absolute;
+  top: 2px;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--akzent-mittel);
+}
+
+.intervallstrich-punkt {
+  position: absolute;
+  top: 0;
+  width: 8px;
+  height: 8px;
+  margin-left: -4px;
+  border-radius: 50%;
+  background: var(--akzent);
+  box-shadow: 0 0 0 2px var(--flaeche);
+}
+
+.laufstatus-offen {
+  display: inline-grid;
+  gap: var(--r1);
+}
+
+.laufbalken {
+  display: block;
+  width: 120px;
+  height: 4px;
+  overflow: hidden;
+  border-radius: 2px;
+  background: var(--flaeche-tief);
+}
+
+.laufbalken > span {
+  display: block;
+  height: 100%;
+  background: var(--akzent);
+  transition: width var(--dauer);
+}
+
+.bericht-wartet .laufbalken {
+  width: 100%;
+  max-width: 480px;
+  height: 6px;
+}
+
+.bericht-wartet {
+  display: grid;
+  gap: var(--r3);
+}
+
+.bericht-wartet h2 {
+  font-size: var(--text-l);
+}
+
+/* --- Bericht --------------------------------------------------------------------------------- */
+
+/* Übernahme der Kalibrierung, Text links und Schaltfläche rechts, auf schmalen Breiten darunter */
+.kalibrierung-tafel {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--r3) var(--r6);
+}
+
+.kalibrierung-tafel > div {
+  flex: 1 1 28rem;
+  max-width: 72ch;
+}
+
+.kalibrierung-tafel h2 {
+  margin-bottom: var(--r1);
+  font-size: var(--text-l);
+}
+
+.bericht-abzeichen {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--r2);
+  margin-top: var(--r3);
+}
+
+/* Grenze der Prüfart direkt unter den Abzeichen, ohne eigenen Kasten. */
+.bericht-pruefart-text {
+  max-width: 72ch;
+  margin: var(--r2) 0 0;
+  font-size: var(--text-s);
+  color: var(--text-zwei);
+}
+
+/* Anmerkung unter den Kennzahlen. */
+.bericht-anmerkung {
+  margin: calc(-1 * var(--r2)) 0 0;
+  font-size: var(--text-s);
+  color: var(--text-zwei);
+}
+
+.herkunftsleiste {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: var(--r4) var(--r6);
+  margin: 0;
+  padding: var(--r4) 0;
+  border-top: var(--linie-leise);
+  border-bottom: var(--linie-leise);
+}
+
+.herkunftsleiste div {
+  display: grid;
+  align-content: start;
+  gap: 2px;
+  min-width: 0;
+}
+
+.herkunftsleiste dt {
+  font-size: var(--text-xs);
+  color: var(--text-leise);
+  letter-spacing: 0.02em;
+}
+
+.herkunftsleiste dd {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--r1) var(--r2);
+  margin: 0;
+  overflow-wrap: anywhere;
+  font-size: var(--text-s);
+}
+
+.herkunft-zusatz {
+  display: block;
+  width: 100%;
+  color: var(--text-zwei);
+}
+
+.lauf-kennzahlen {
+  grid-template-columns: repeat(auto-fit, minmax(136px, 1fr));
+}
+
+.lauf-kennzahlen dd {
+  font-size: var(--text-xl);
+}
+
+.bericht-zwei {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: var(--r6);
+}
+
+.laufbericht .diagramm-tafel,
+.laufvergleich .diagramm-tafel {
+  padding: var(--r4);
+  border: var(--linie);
+  border-radius: var(--radius-l);
+  background: var(--flaeche);
+}
+
+.lauf-abschnitt {
+  display: grid;
+  gap: var(--r3);
+  min-width: 0;
+}
+
+.lauf-abschnitt h2 {
+  font-size: var(--text-l);
+}
+
+.verwechslungen {
+  display: grid;
+  gap: var(--r2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: verwechslung;
+}
+
+.verwechslungen li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 96px 32px;
+  align-items: center;
+  gap: var(--r3);
+  padding: var(--r1) 0;
+  border-bottom: var(--linie-leise);
+  font-size: var(--text-s);
+}
+
+.verwechslung-paar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--r2);
+  min-width: 0;
+}
+
+.verwechslung-pfeil {
+  color: var(--text-leise);
+}
+
+.verwechslung-balken,
+.klassenbalken-spur {
+  display: block;
+  height: 6px;
+  overflow: hidden;
+  border-radius: 3px;
+  background: var(--flaeche-zwei);
+}
+
+.verwechslung-balken > span {
+  display: block;
+  height: 100%;
+  background: var(--daten-6);
+}
+
+.verwechslung-zahl,
+.klassenbalken-wert {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.klassenbalken {
+  display: grid;
+  gap: var(--r3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.klassenbalken li {
+  display: grid;
+  grid-template-columns: 128px minmax(0, 1fr) 88px;
+  align-items: center;
+  gap: var(--r3);
+  font-size: var(--text-s);
+}
+
+.klassenbalken-spur > span {
+  display: block;
+  height: 100%;
+  background: var(--daten-1);
+}
+
+/* Fehlergalerie: Bild oben, darunter richtig und vorgeschlagen, dann Urheber und Lizenz. */
+.fehlergalerie {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(208px, 1fr));
+  gap: var(--r4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.fehlergalerie.stichprobe {
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: var(--r3);
+}
+
+.stichprobe-name {
+  font-style: italic;
+}
+
+.fehlergalerie figure {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  border: var(--linie);
+  border-radius: var(--radius-l);
+  background: var(--flaeche);
+}
+
+.fehlergalerie img,
+.fehlergalerie-ohne {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  background: var(--lichttisch);
+}
+
+.fehlergalerie-ohne {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: var(--r1);
+  color: var(--text-auf-dunkel-zwei);
+  font-size: var(--text-s);
+}
+
+.fehlergalerie figcaption {
+  display: grid;
+  align-content: start;
+  gap: var(--r2);
+  padding: var(--r3);
+  font-size: var(--text-s);
+}
+
+.fehler-paar {
+  display: grid;
+  gap: var(--r2);
+}
+
+.fehler-richtig,
+.fehler-falsch {
+  display: grid;
+  gap: 0;
+}
+
+.fehler-etikett {
+  font-size: var(--text-xs);
+  color: var(--text-leise);
+}
+
+.fehler-falsch i {
+  color: var(--fehler);
+}
+
+.fehler-wert {
+  color: var(--text-zwei);
+  font-variant-numeric: tabular-nums;
+}
+
+.fehler-nachweis {
+  overflow-wrap: anywhere;
+  font-size: var(--text-xs);
+  color: var(--text-leise);
+}
+
+/* --- Vergleich ------------------------------------------------------------------------------- */
+
+.vergleich-karten {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--r4);
+}
+
+.vergleich-karte {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr);
+  align-items: start;
+  gap: var(--r3);
+  padding: var(--r4);
+  border: var(--linie);
+  border-left-width: 4px;
+  border-radius: var(--radius-l);
+  background: var(--flaeche);
+}
+
+.vergleich-karte[data-seite="A"] {
+  border-left-color: var(--daten-1);
+}
+
+.vergleich-karte[data-seite="B"] {
+  border-left-color: var(--daten-6);
+}
+
+.vergleich-karte p {
+  margin: var(--r1) 0 var(--r2);
+  font-size: var(--text-s);
+}
+
+.vergleich-kennung {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-m);
+  background: var(--flaeche-zwei);
+  font-size: var(--text-l);
+  font-weight: 700;
+}
+
+.vergleich-titel {
+  font-weight: 600;
+}
+
+.laufvergleich-tabelle tbody tr:last-child th {
+  border-bottom: 0;
+}
+
+.tafel > h2 + .tabelle-rahmen {
+  margin-top: var(--r3);
+}
+
+.laufvergleich-tabelle th[scope="row"] {
+  font-weight: 600;
+}
+
+.vergleich-richtung {
+  display: block;
+  font-size: var(--text-xs);
+  font-weight: 400;
+  color: var(--text-leise);
+}
+
+.laufvergleich-tabelle tr[data-urteil="besser"] td,
+.laufvergleich-tabelle tr[data-urteil="schlechter"] td,
+.laufvergleich-tabelle tr[data-urteil="besser"] th,
+.laufvergleich-tabelle tr[data-urteil="schlechter"] th {
+  background: var(--akzent-schwach);
+}
+
+.laufvergleich-tabelle tr[data-abweichend] th,
+.laufvergleich-tabelle tr[data-abweichend] td {
+  background: var(--warnung-flaeche);
+}
+
+/* --- Prüfsätze ------------------------------------------------------------------------------- */
+
+.pruefsatz-liste {
+  display: grid;
+  gap: var(--r3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pruefsatz-karte {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr) auto 20px;
+  align-items: center;
+  gap: var(--r4);
+  padding: var(--r4);
+  border: var(--linie);
+  border-radius: var(--radius-l);
+  background: var(--flaeche);
+  color: inherit;
+  text-decoration: none;
+  transition: border-color var(--dauer), box-shadow var(--dauer);
+}
+
+.pruefsatz-karte:hover {
+  border-color: var(--rand-stark);
+  box-shadow: var(--schatten-1);
+}
+
+.pruefsatz-karte:focus-visible {
+  outline: 2px solid var(--akzent);
+  outline-offset: 2px;
+}
+
+.pruefsatz-symbol {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-m);
+  background: var(--akzent-schwach);
+  color: var(--akzent-auf-hell);
+}
+
+.pruefsatz-symbol svg {
+  width: 20px;
+  height: 20px;
+}
+
+.pruefsatz-text {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.pruefsatz-name {
+  font-weight: 600;
+}
+
+.pruefsatz-text code {
+  font-size: var(--text-xs);
+  color: var(--text-zwei);
+}
+
+.pruefsatz-text .leise {
+  font-size: var(--text-s);
+}
+
+.pruefsatz-lizenzen {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: end;
+  gap: var(--r1);
+}
+
+.pruefsatz-lizenzen code {
+  padding: 1px var(--r2);
+  border: var(--linie-leise);
+  border-radius: var(--radius-s);
+  font-size: var(--text-xs);
+}
+
+.pruefsatz-pfeil {
+  width: 18px;
+  height: 18px;
+  color: var(--text-leise);
+}
+
+.verteilung {
+  display: grid;
+  gap: var(--r3);
+  margin: 0;
+}
+
+.verteilung-balken {
+  display: flex;
+  gap: 2px;
+  height: 12px;
+  overflow: hidden;
+  border-radius: 4px;
+}
+
+.verteilung-balken span {
+  flex-basis: 0;
+  min-width: 2px;
+}
+
+.verteilung ul {
+  display: grid;
+  gap: var(--r1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--text-s);
+}
+
+.verteilung li {
+  display: flex;
+  align-items: center;
+  gap: var(--r2);
+}
+
+.verteilung-marke {
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  flex: none;
+}
+
+.verteilung [data-index="0"] { background: var(--daten-1); }
+.verteilung [data-index="1"] { background: var(--daten-2); }
+.verteilung [data-index="2"] { background: var(--daten-3); }
+.verteilung [data-index="3"] { background: var(--daten-4); }
+.verteilung [data-index="4"] { background: var(--daten-5); }
+.verteilung [data-index="5"] { background: var(--daten-6); }
+.verteilung [data-index="6"] { background: var(--daten-7); }
+.verteilung [data-index="7"] { background: var(--daten-8); }
+
+.kurzlaeufe {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.kurzlaeufe li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--r1) var(--r3);
+  padding: var(--r3) 0;
+  border-top: var(--linie-leise);
+  font-size: var(--text-s);
+}
+
+.kurzlaeufe li:first-child {
+  border-top: 0;
+}
+
+.kurzlaeufe li > :nth-child(3) {
+  justify-self: start;
+}
+
+.tafel > .abschnitt-text + .fehlergalerie {
+  margin-top: var(--r4);
+}
+
+/* --- Dokumente ------------------------------------------------------------------------------- */
+
+.dokument {
+  display: grid;
+  gap: var(--r3);
+  max-width: 88ch;
+  line-height: 1.55;
+}
+
+.dokument h2,
+.dokument h3,
+.dokument h4 {
+  margin-top: var(--r4);
+  line-height: 1.3;
+}
+
+.dokument h2 {
+  font-size: var(--text-l);
+}
+
+.dokument h3,
+.dokument h4 {
+  font-size: var(--text-m);
+}
+
+.dokument p,
+.dokument ul,
+.dokument ol {
+  margin: 0;
+}
+
+.dokument ul,
+.dokument ol {
+  display: grid;
+  gap: var(--r1);
+  padding-left: var(--r5);
+}
+
+.dokument code {
+  font-size: 0.92em;
+  overflow-wrap: anywhere;
+}
+
+.dokument blockquote {
+  margin: 0;
+  padding: var(--r2) var(--r4);
+  border-left: 3px solid var(--rand);
+  color: var(--text-zwei);
+}
+
+.dokument hr {
+  width: 100%;
+  border: 0;
+  border-top: var(--linie-leise);
+}
+
+.dokument-code {
+  margin: 0;
+  padding: var(--r3) var(--r4);
+  overflow-x: auto;
+  border-radius: var(--radius-m);
+  background: var(--flaeche-zwei);
+  font-size: var(--text-s);
+}
+
+.dokument-tabelle {
+  max-width: 100%;
+}
+
+.dokument-bild {
+  display: block;
+  max-width: 100%;
+  border: var(--linie-leise);
+  border-radius: var(--radius-m);
+  background: #ffffff;
+}
+
+.dokument-verweis-intern {
+  text-decoration: underline dotted;
+}
+
+.dokument-ansicht .tafel {
+  padding: var(--r6) var(--r8);
+}
+
+/* --- Schmale Bildschirme ----------------------------------------------------------------------- */
+
+@media (width < 1100px) {
+  .bericht-zwei,
+  .reifegrad-raster,
+  .pruefsatz-raster {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (width < 720px) {
+  .vergleich-karten {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pruefsatz-karte {
+    grid-template-columns: 40px minmax(0, 1fr);
+  }
+
+  .pruefsatz-lizenzen,
+  .pruefsatz-pfeil {
+    display: none;
+  }
+
+  .dokument-ansicht .tafel {
+    padding: var(--r4);
+  }
+
+  .nachweis {
+    grid-template-columns: 32px minmax(0, 1fr);
+  }
+
+  .nachweis-ziel {
+    grid-column: 2;
+  }
+
+  .reifegrad-kopf {
+    gap: var(--r4);
+  }
+
+  .trl-leiter[data-gross] {
+    grid-template-columns: repeat(6, minmax(0, 1fr)) minmax(0, 1.3fr);
+    gap: 4px;
+    width: 100%;
+  }
+}
+
+/* Hinweise im Laufbericht stehen in der Größe der Erklärtexte und mit begrenzter Zeilenlänge.
+   So sind sie nicht lauter als Kennzahlen und Diagramme. */
+.laufbericht .meldung {
+  max-width: 88ch;
+  font-size: var(--text-s);
+}
+
+/* --- Fehleranalyse ----------------------------------------------------------------------- */
+
+.fehleranalyse,
+.beobachtung {
+  display: grid;
+  gap: var(--r6);
+}
+
+.fehler-filter {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: var(--r4);
+  align-items: end;
+  padding: var(--r5);
+  border: var(--linie);
+  border-radius: var(--radius-l);
+  background: var(--flaeche);
+}
+
+.fehler-filter-knoepfe {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--r2);
+  grid-column: 1 / -1;
+}
+
+.fehler-paare {
+  display: grid;
+  gap: var(--r2);
+}
+
+.fehler-paare-titel {
+  font-size: var(--text-s);
+  font-weight: 600;
+  color: var(--text-zwei);
+}
+
+.fehler-paare ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--r2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chip-zahl {
+  margin-left: var(--r1);
+  font-variant-numeric: tabular-nums;
+  color: var(--text-zwei);
+}
+
+.fehler-ergebnis {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--r3);
+  font-variant-numeric: tabular-nums;
+}
+
+.fehler-ergebnis p {
+  margin: 0;
+  color: var(--text-zwei);
+}
+
+.fehler-quelle {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--r2);
+}
+
+.fehler-merkmale {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--r1) var(--r3);
+  color: var(--text-zwei);
+}
+
+/* --- Beobachtung -------------------------------------------------------------------------- */
+
+.beobachtung-wahl {
+  max-width: 360px;
+}
+
+.beobachtung-ruhig {
+  margin: 0;
+  color: var(--text-zwei);
+}
+
+.nachtests h2 {
+  margin: 0;
+}
+
+.nachtest-stand {
+  display: block;
+}
+
+.mit-symbol {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--r1);
+}
+
+.mit-symbol svg {
+  width: 16px;
+  height: 16px;
+}
+

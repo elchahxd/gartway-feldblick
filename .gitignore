@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+.coverage
+abdeckung.json
+coverage.xml
+htmlcov/
+
+# Node
+node_modules/
+web/dist/
+web/coverage/
+web/test-results/
+web/playwright-report/
+web/blob-report/
+web/.vitest/
+
+# Laufzeitdaten
+/var/
+.env
+*.gguf
+/modelle/
+/sicherungen/
+
+# Editor und System
+.DS_Store
+*.swp
+.idea/
+.vscode/
+# Auszug der Grundkarte aus make grundkarte
+web/public/karten/grundkarte.*

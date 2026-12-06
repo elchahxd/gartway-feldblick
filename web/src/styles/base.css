@@ -1,0 +1,203 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-family: var(--schrift);
+  font-size: 100%;
+  line-height: var(--zeile);
+  color: var(--text);
+  background: var(--grund);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  font-optical-sizing: auto;
+  /* Schmal und ohne Pfeiltasten. Mit scrollbar-color übergeht Chromium die Regeln für
+     ::-webkit-scrollbar, deshalb steht die Breite hier. */
+  scrollbar-color: var(--grau-300) transparent;
+  scrollbar-width: thin;
+  /* Gleiche Breite mit und ohne Rollbalken, sonst springt das Layout beim Wechsel der Reiter. */
+  scrollbar-gutter: stable;
+}
+
+body {
+  margin: 0;
+  font-size: var(--text-m);
+  min-height: 100dvh;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  margin: 0;
+  line-height: var(--zeile-eng);
+  font-weight: 600;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: var(--text-xl);
+}
+
+h2 {
+  font-size: var(--text-l);
+}
+
+h3 {
+  font-size: var(--text-m);
+}
+
+p {
+  margin: 0;
+  text-wrap: pretty;
+}
+
+a {
+  color: var(--akzent-auf-hell);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--akzent);
+  outline-offset: 2px;
+  border-radius: var(--radius-s);
+}
+
+::selection {
+  background: var(--akzent-mittel);
+  color: var(--text);
+}
+
+img,
+svg,
+canvas {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+table {
+  border-collapse: collapse;
+}
+
+code,
+kbd,
+samp {
+  font-family: var(--schrift-mono);
+  font-size: 0.9em;
+}
+
+kbd {
+  display: inline-block;
+  min-width: 1.6em;
+  padding: 0 var(--r1);
+  border: var(--linie);
+  border-bottom-width: 2px;
+  border-radius: var(--radius-s);
+  background: var(--flaeche);
+  text-align: center;
+  line-height: 1.5;
+}
+
+.zahl,
+td,
+.tabellarisch {
+  font-variant-numeric: tabular-nums;
+}
+
+.art {
+  font-style: italic;
+}
+
+.nur-vorleser {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.sprungmarke {
+  position: absolute;
+  left: var(--r2);
+  top: -100px;
+  z-index: 100;
+  padding: var(--r2) var(--r3);
+  background: var(--flaeche);
+  border: var(--linie);
+  border-radius: var(--radius-m);
+}
+
+.sprungmarke:focus {
+  top: var(--r2);
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--grau-300);
+  border: 2px solid transparent;
+  border-radius: 8px;
+  background-clip: padding-box;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/*
+ * Erzwungene Farben ersetzen Hintergründe und entfernen Schatten. Fokusringe aus Schatten und
+ * gewählte Zustände, die nur der Hintergrund trägt, wären dann unsichtbar. Der Umriss in
+ * Systemfarbe gilt deshalb für jedes Element mit Fokus, gewählte Zustände nehmen die Farben der
+ * Auswahl des Systems. Ziele mit tabindex -1 erhalten den Fokus nur vom Programm und bleiben ohne Ring.
+ */
+@media (forced-colors: active) {
+  :focus-visible:not([tabindex="-1"]) {
+    outline: 2px solid CanvasText !important;
+    outline-offset: 2px;
+  }
+
+  [aria-pressed="true"],
+  [aria-selected="true"],
+  [aria-current]:not([aria-current="false"]) {
+    background-color: Highlight !important;
+    color: HighlightText !important;
+  }
+}
+
+/* Auf Touchgeräten und schmalen Bildschirmen gibt es weder Ziehen und Ablegen noch eine Tastatur. */
+[data-zeiger="grob"] {
+  display: none;
+}
+
+@media (pointer: coarse), (max-width: 640px) {
+  [data-zeiger="fein"],
+  .knopf[data-tastatur] {
+    display: none;
+  }
+
+  [data-zeiger="grob"] {
+    display: inline;
+  }
+}

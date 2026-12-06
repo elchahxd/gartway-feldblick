@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <link rel="icon" type="image/svg+xml" href="/signet.svg" />
+    <title>Schnittstelle · Feldblick</title>
+  </head>
+  <body class="referenz">
+    <header class="referenz-kopf">
+      <a class="referenz-marke" href="/">Feldblick</a>
+      <span class="referenz-titel">Referenz der Schnittstelle</span>
+      <nav aria-label="Verweise">
+        <a href="/entwickler">Entwicklerseite</a>
+        <a href="/api/v1/openapi.json">OpenAPI 3.1</a>
+      </nav>
+    </header>
+    <main class="referenz-inhalt">
+      <rapi-doc
+        id="referenz"
+        spec-url="/api/v1/openapi.json"
+        render-style="read"
+        color-scheme="light"
+        primary-color="#2a4d80"
+        radius="small"
+        show-header="false"
+        allow-spec-url-load="false"
+        allow-spec-file-load="false"
+        allow-spec-file-download="true"
+        allow-server-selection="false"
+        allow-authentication="true"
+        persist-auth="false"
+        api-key-name="x-api-key"
+        api-key-location="header"
+        allow-try="true"
+        show-curl-before-try="true"
+        fill-request-fields-with-example="false"
+        schema-style="table"
+        schema-expand-level="2"
+        update-route="true"
+        mcp="false"
+        mock-server="false"
+      ></rapi-doc>
+    </main>
+    <script type="module" src="/src/referenz/main.ts"></script>
+  </body>
+</html>

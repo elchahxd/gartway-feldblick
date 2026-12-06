@@ -1,0 +1,28 @@
+# Caddy vor Feldblick. Caddy holt das Zertifikat für den Namen selbst und leitet HTTP auf HTTPS
+# um. Feldblick lauscht nach compose.yml nur auf 127.0.0.1:8000. APP_URL in .env muss auf
+# https://feldblick.example.org stehen.
+#
+#   caddy run --config deploy/proxy/Caddyfile
+
+feldblick.example.org {
+	encode zstd gzip
+
+	# Fotos dürfen so groß sein wie UPLOAD_MAX_BYTES, hier 200 MB.
+	request_body {
+		max_size 200MB
+	}
+
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		-Server
+	}
+
+	reverse_proxy 127.0.0.1:8000 {
+		# Caddy setzt X-Forwarded-For und X-Forwarded-Proto selbst und übernimmt keine Werte
+		# des Browsers. Analysen auf der CPU und das Sprachmodell antworten langsam.
+		transport http {
+			read_timeout 10m
+			write_timeout 10m
+		}
+	}
+}

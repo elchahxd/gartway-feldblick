@@ -1,0 +1,48 @@
+# Feste Grenzen für den Validierungslauf gegen den Simulator (app/tests/test_validierung.py).
+#
+# Der Lauf ist deterministisch. Die Grenzen liegen knapp unter den Werten vom 01.12.2026 und
+# schützen die Kette aus Aufträgen, Übernahme, Kalibrierung, Kennzahlen und Bericht vor
+# Rückschritten. Über die Güte eines Modells sagen sie nichts. Pfade zeigen in die Kennzahlen
+# eines Laufs, `mindestens` und `hoechstens` sind die zulässigen Grenzen.
+artbestimmung:
+  mindestens:
+    top1: 0.75
+    top5: 0.95
+    top1_je_art: 0.75
+    gattung: 0.75
+    # Mengen nach LAC seit 06.12.2026, auf 47 Bildern kalibriert (80 % ergab 0,781).
+    mengen.80.abdeckung: 0.75
+    mengen.90.abdeckung: 0.9
+    mengen.95.abdeckung: 0.95
+  hoechstens:
+    ece_nachher: 0.18
+    mengen.90.mittlere_groesse: 1.5
+bildzuordnung:
+  mindestens:
+    genauigkeit: 0.85
+    makro_f1: 0.85
+kronen:
+  mindestens:
+    iou.0.4.f1: 0.78
+    iou.0.5.f1: 0.78
+  hoechstens:
+    mae_anzahl: 2.0
+blueten:
+  mindestens:
+    iou.0.4.f1: 0.78
+    iou.0.5.f1: 0.78
+  hoechstens:
+    mae_anzahl: 2.5
+struktur:
+  mindestens:
+    ari_startwerte_mittel: 0.7
+    ari_gespiegelt_mittel: 0.4
+    bilder: 3
+beschreibung:
+  mindestens:
+    belegquote: 0.95
+    namenstreue: 0.99
+    zahlentreue: 1.0
+    ohne_verbotene_aussage: 1.0
+    fester_hinweis_richtig: 1.0
+    erwartete_belege_genannt: 1.0

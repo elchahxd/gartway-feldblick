@@ -1,0 +1,13 @@
+{
+  "error": {
+    "code": 403,
+    "message": "Required 'compute.instances.start' permission for 'projects/beispielprojekt/zones/europe-west4-a/instances/feldblick-gpu'",
+    "errors": [
+      {
+        "message": "Required 'compute.instances.start' permission for 'projects/beispielprojekt/zones/europe-west4-a/instances/feldblick-gpu'",
+        "domain": "global",
+        "reason": "forbidden"
+      }
+    ]
+  }
+}

@@ -1,0 +1,312 @@
+{
+ "taxonConcept": {
+  "identifier": 467843,
+  "scientificName": "Bellis perennis L.",
+  "richness_score": null,
+  "vernacularNames": [
+   {
+    "vernacularName": "Daisy",
+    "language": "en",
+    "eol_preferred": false
+   },
+   {
+    "vernacularName": "lawndaisy",
+    "language": "en",
+    "eol_preferred": false
+   },
+   {
+    "vernacularName": "Ausdauerndes Gänseblümchen",
+    "language": "de",
+    "eol_preferred": true
+   },
+   {
+    "vernacularName": "Daisy",
+    "language": "en",
+    "eol_preferred": true
+   },
+   {
+    "vernacularName": "Dæges eage",
+    "language": "en",
+    "eol_preferred": true
+   },
+   {
+    "vernacularName": "Gänseblüemli",
+    "language": "en",
+    "eol_preferred": true
+   },
+   {
+    "vernacularName": "Gänseblümchen",
+    "language": "de",
+    "eol_preferred": false
+   },
+   {
+    "vernacularName": "Հայկական Վարդ",
+    "language": "en",
+    "eol_preferred": true
+   },
+   {
+    "vernacularName": "Lawndaisy",
+    "language": "en",
+    "eol_preferred": false
+   },
+   {
+    "vernacularName": "Lawndaisy",
+    "language": "en",
+    "eol_preferred": false
+   },
+   {
+    "vernacularName": "Lawndaisy",
+    "language": "en",
+    "eol_preferred": false
+   },
+   {
+    "vernacularName": "English daisy",
+    "language": "en",
+    "eol_preferred": true
+   },
+   {
+    "vernacularName": "Gänseblümchen",
+    "language": "de",
+    "eol_preferred": true
+   },
+   {
+    "vernacularName": "Lawn daisy",
+    "language": "en",
+    "eol_preferred": false
+   },
+   {
+    "vernacularName": "common daisy",
+    "language": "en",
+    "eol_preferred": false
+   }
+  ],
+  "dataObjects": [
+   {
+    "identifier": "EOL-article-772-26d7c6c0e5780ae01b6c437540c00c1e",
+    "dataObjectVersionID": 14210092,
+    "dataType": "http://purl.org/dc/dcmitype/Text",
+    "dataSubtype": "",
+    "vettedStatus": "Trusted",
+    "dataRatings": [],
+    "dataRating": "2.5",
+    "subject": [
+     "Brief Summary"
+    ],
+    "created": "2019-03-04T13:38:42.000-05:00",
+    "modified": "2019-03-04T13:38:42.000-05:00",
+    "title": "雛菊: Brief Summary",
+    "license": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "license_id": 12,
+    "language": "zh",
+    "rightsHolder": "维基百科作者和编辑",
+    "source": "http://zh.wikipedia.org/w/index.php?title=%E9%9B%9B%E8%8F%8A&oldid=52337113",
+    "description": "<a href=\"http://zh.wikipedia.org/wiki/Wikipedia:%E6%B6%88%E6%AD%A7%E4%B9%89\" title=\"Wikipedia:消歧义\"><img alt=\"Disambig gray.svg\" src=\"https://upload.wikimedia.org/wikipedia/commons/thumb/5/5f/Disambig_gray.svg/25px-Disambig_gray.svg.png\" width=\"25\" height=\"19\"></a> 本文介紹的是<a href=\"http://zh.wikipedia.org/wiki/%E8%8F%8A%E7%A7%91\" title=\"菊科\">菊科</a>植物。關於韓國電影，請見「<a href=\"http://zh.wikipedia.org/wiki/%E9",
+    "agents": [
+     {
+      "full_name": "wikipedia 中文维基百科",
+      "homepage": null,
+      "role": "provider"
+     }
+    ]
+   },
+   {
+    "identifier": "EOL-article-772-85d209d27d15d75cdbdc68c3d2e414e0",
+    "dataObjectVersionID": 14210093,
+    "dataType": "http://purl.org/dc/dcmitype/Text",
+    "dataSubtype": "",
+    "vettedStatus": "Trusted",
+    "dataRatings": [],
+    "dataRating": "2.5",
+    "subject": [
+     "Comprehensive Description"
+    ],
+    "created": "2019-03-04T13:38:42.000-05:00",
+    "modified": "2019-03-04T13:38:42.000-05:00",
+    "title": "雛菊",
+    "license": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "license_id": 12,
+    "language": "zh",
+    "rightsHolder": "维基百科作者和编辑",
+    "source": "http://zh.wikipedia.org/w/index.php?title=%E9%9B%9B%E8%8F%8A&oldid=52337113",
+    "description": "<div>\n<div>\n<a href=\"http://zh.wikipedia.org/wiki/Wikipedia:%E6%B6%88%E6%AD%A7%E4%B9%89\" title=\"Wikipedia:消歧义\"><img alt=\"Disambig gray.svg\" src=\"https://upload.wikimedia.org/wikipedia/commons/thumb/5/5f/Disambig_gray.svg/25px-Disambig_gray.svg.png\" width=\"25\" height=\"19\"></a> 本文介紹的是<a href=\"http://zh.wikipedia.org/wiki/%E8%8F%8A%E7%A7%91\" title=\"菊科\">菊科</a>植物。關於韓國電影，請見「<b><a href=\"http://zh.wikiped",
+    "agents": [
+     {
+      "full_name": "wikipedia 中文维基百科",
+      "homepage": null,
+      "role": "provider"
+     }
+    ]
+   },
+   {
+    "identifier": "EOL-article-620-26d7c6c0e5780ae01b6c437540c00c1e",
+    "dataObjectVersionID": 14565804,
+    "dataType": "http://purl.org/dc/dcmitype/Text",
+    "dataSubtype": "",
+    "vettedStatus": "Trusted",
+    "dataRatings": [],
+    "dataRating": "2.5",
+    "subject": [
+     "Brief Summary"
+    ],
+    "created": "2019-03-05T09:28:03.000-05:00",
+    "modified": "2019-03-05T09:28:03.000-05:00",
+    "title": "ヒナギク: Brief Summary",
+    "license": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "license_id": 12,
+    "language": "jp",
+    "rightsHolder": "ウィキペディアの著者と編集者",
+    "source": "http://ja.wikipedia.org/w/index.php?title=%E3%83%92%E3%83%8A%E3%82%AE%E3%82%AF&oldid=61685839",
+    "description": "<a href=\"http://ja.wikipedia.org/wiki/%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB:Daisies-Focus.jpg\"><img alt=\" src=\" width=\"220\" height=\"163\"></a>  <a href=\"http://ja.wikipedia.org/wiki/%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB:Daisies-Focus.jpg\" title=\"拡大\"></a> ヒナギク    <a href=\"http://ja.wikipedia.org/wiki/%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB:Bellis_perennis_aka.jpg\"><img alt=\" src=\" width=\"220\" height=\"139",
+    "agents": [
+     {
+      "full_name": "wikipedia 日本語",
+      "homepage": null,
+      "role": "provider"
+     }
+    ]
+   },
+   {
+    "identifier": "EOL-article-620-85d209d27d15d75cdbdc68c3d2e414e0",
+    "dataObjectVersionID": 14565805,
+    "dataType": "http://purl.org/dc/dcmitype/Text",
+    "dataSubtype": "",
+    "vettedStatus": "Trusted",
+    "dataRatings": [],
+    "dataRating": "2.5",
+    "subject": [
+     "Comprehensive Description"
+    ],
+    "created": "2019-03-05T09:28:03.000-05:00",
+    "modified": "2019-03-05T09:28:03.000-05:00",
+    "title": "ヒナギク",
+    "license": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "license_id": 12,
+    "language": "jp",
+    "rightsHolder": "ウィキペディアの著者と編集者",
+    "source": "http://ja.wikipedia.org/w/index.php?title=%E3%83%92%E3%83%8A%E3%82%AE%E3%82%AF&oldid=61685839",
+    "description": "<div>\n<div>   <a href=\"http://ja.wikipedia.org/wiki/%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB:Disambig_gray.svg\" title=\"曖昧さ回避\"><img alt=\"曖昧さ回避\" src=\"https://upload.wikimedia.org/wikipedia/commons/thumb/5/5f/Disambig_gray.svg/25px-Disambig_gray.svg.png\" width=\"25\" height=\"19\"></a> 「<b>ヒナギク</b>」のその他の用法については「<a href=\"http://ja.wikipedia.org/wiki/%E3%83%92%E3%83%8A%E3%82%AE%E3%82%AF_(%E6%9B%96%E6%98%A7%E3%",
+    "agents": [
+     {
+      "full_name": "wikipedia 日本語",
+      "homepage": null,
+      "role": "provider"
+     }
+    ]
+   },
+   {
+    "identifier": "EOL-article-774-26d7c6c0e5780ae01b6c437540c00c1e",
+    "dataObjectVersionID": 14760517,
+    "dataType": "http://purl.org/dc/dcmitype/Text",
+    "dataSubtype": "",
+    "vettedStatus": "Trusted",
+    "dataRatings": [],
+    "dataRating": "2.5",
+    "subject": [
+     "Brief Summary"
+    ],
+    "created": "2019-03-05T11:00:22.000-05:00",
+    "modified": "2019-03-05T11:00:22.000-05:00",
+    "title": "Маргаритка многолетняя: Brief Summary",
+    "license": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "license_id": 12,
+    "language": "ru",
+    "rightsHolder": "Авторы и редакторы Википедии",
+    "source": "http://ru.wikipedia.org/w/index.php?title=%D0%9C%D0%B0%D1%80%D0%B3%D0%B0%D1%80%D0%B8%D1%82%D0%BA%D0%B0_%D0%BC%D0%BD%D0%BE%D0%B3%D0%BE%D0%BB%D0%B5%D1%82%D0%BD%D1%8F%D1%8F&oldid=92802013",
+    "description": "<p>Маргари́тка многоле́тняя (<a href=\"http://ru.wikipedia.org/wiki/%D0%9B%D0%B0%D1%82%D0%B8%D0%BD%D1%81%D0%BA%D0%B8%D0%B9_%D1%8F%D0%B7%D1%8B%D0%BA\" title=\"Латинский язык\">лат.</a> Béllis perénnis) — <a href=\"http://ru.wikipedia.org/wiki/%D0%9C%D0%BD%D0%BE%D0%B3%D0%BE%D0%BB%D0%B5%D1%82%D0%BD%D0%B5%D0%B5_%D1%80%D0%B0%D1%81%D1%82%D0%B5%D0%BD%D0%B8%D0%B5\" title=\"Многолетнее растение\">многолетнее</a> <",
+    "agents": [
+     {
+      "full_name": "wikipedia русскую Википедию",
+      "homepage": null,
+      "role": "provider"
+     }
+    ]
+   },
+   {
+    "identifier": "EOL-article-774-85d209d27d15d75cdbdc68c3d2e414e0",
+    "dataObjectVersionID": 14760518,
+    "dataType": "http://purl.org/dc/dcmitype/Text",
+    "dataSubtype": "",
+    "vettedStatus": "Trusted",
+    "dataRatings": [],
+    "dataRating": "2.5",
+    "subject": [
+     "Comprehensive Description"
+    ],
+    "created": "2019-03-05T11:00:22.000-05:00",
+    "modified": "2019-03-05T11:00:22.000-05:00",
+    "title": "Маргаритка многолетняя",
+    "license": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "license_id": 12,
+    "language": "ru",
+    "rightsHolder": "Авторы и редакторы Википедии",
+    "source": "http://ru.wikipedia.org/w/index.php?title=%D0%9C%D0%B0%D1%80%D0%B3%D0%B0%D1%80%D0%B8%D1%82%D0%BA%D0%B0_%D0%BC%D0%BD%D0%BE%D0%B3%D0%BE%D0%BB%D0%B5%D1%82%D0%BD%D1%8F%D1%8F&oldid=92802013",
+    "description": "<div> </div><div> Царство: <a href=\"http://ru.wikipedia.org/wiki/Plantae\" title=\"Plantae\">Растения</a> </div><div> <span>Подцарство</span>: <a href=\"http://ru.wikipedia.org/wiki/Viridiplantae\" title=\"Viridiplantae\">Зелёные растения</a> </div><div> Отдел: <a href=\"http://ru.wikipedia.org/wiki/Magnoliophyta\" title=\"Magnoliophyta\">Цветковые</a> </div><div> Класс: <a href=\"http://ru.wikipedia.org/wiki",
+    "agents": [
+     {
+      "full_name": "wikipedia русскую Википедию",
+      "homepage": null,
+      "role": "provider"
+     }
+    ]
+   },
+   {
+    "identifier": "EOL-article-773-6a0fadc14fd5c3d648a3ac2b888df3f7",
+    "dataObjectVersionID": 29758399,
+    "dataType": "http://purl.org/dc/dcmitype/Text",
+    "dataSubtype": "",
+    "vettedStatus": "Trusted",
+    "dataRatings": [],
+    "dataRating": "2.5",
+    "subject": [
+     "Comprehensive Description"
+    ],
+    "created": "2022-07-21T14:02:44.000-04:00",
+    "modified": "2022-07-21T14:02:44.000-04:00",
+    "title": "Pâquerette",
+    "license": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "license_id": 12,
+    "language": "fr",
+    "rights": "",
+    "rightsHolder": "Auteurs et éditeurs de Wikipedia",
+    "source": "http://fr.wikipedia.org/w/index.php?title=P%C3%A2querette&oldid=192354256",
+    "description": "<div> <p><i>Bellis perennis</i></p> <p>La <b>pâquerette</b> ou <b>pâquerette vivace</b> <i>(<b>Bellis perennis</b>)</i> est une <a href=\"http://fr.wikipedia.org/wiki/Plante_vivace\" title=\"Plante vivace\">plante vivace</a> de la famille des <a href=\"http://fr.wikipedia.org/wiki/Asteraceae\" title=\"Asteraceae\">Astéracées</a>. </p> <div>\n<div>\n<h2>Sommaire</h2>\n<span></span>\n</div> <ul> <li>\n<a href=\"#",
+    "agents": [
+     {
+      "full_name": "wikipedia FR",
+      "homepage": null,
+      "role": "provider"
+     }
+    ]
+   },
+   {
+    "identifier": "EOL-article-692-7dad8c84efbc3e2c8a3423dad3457330",
+    "dataObjectVersionID": 28424936,
+    "dataType": "http://purl.org/dc/dcmitype/Text",
+    "dataSubtype": "",
+    "vettedStatus": "Trusted",
+    "dataRatings": [],
+    "dataRating": "2.5",
+    "subject": [
+     "Comprehensive Description"
+    ],
+    "created": "2022-06-09T11:21:23.000-04:00",
+    "modified": "2022-06-09T11:21:23.000-04:00",
+    "title": "Gänseblümchen",
+    "license": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "license_id": 12,
+    "language": "de",
+    "rights": "",
+    "rightsHolder": "Autoren und Herausgeber von Wikipedia",
+    "source": "http://de.wikipedia.org/w/index.php?title=G%C3%A4nsebl%C3%BCmchen&oldid=222993607",
+    "description": "<div>\n<div>\n<div><img alt=\" src=\" width=\"25\" height=\"19\"></div> <div> <div> Dieser Artikel behandelt die Art. Zur Gattung siehe <a href=\"http://de.wikipedia.org/wiki/G%C3%A4nsebl%C3%BCmchen_(Gattung)\" title=\"Gänseblümchen (Gattung)\">Gänseblümchen (Gattung)</a>, zum Kriminalfilm siehe <a href=\"http://de.wikipedia.org/wiki/Polizeiruf_110:_G%C3%A4nsebl%C3%BCmchen\" title=\"Polizeiruf 110: Gänseblümchen",
+    "agents": [
+     {
+      "full_name": "wikipedia DE",
+      "homepage": null,
+      "role": "provider"
+     }
+    ]
+   }
+  ]
+ }
+}

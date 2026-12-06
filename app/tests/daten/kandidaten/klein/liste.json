@@ -1,0 +1,575 @@
+{
+ "id": "klein",
+ "taxa": [
+  {
+   "canonical_name": "Ranunculus acris",
+   "class": "Magnoliopsida",
+   "family": "Ranunculaceae",
+   "genus": "Ranunculus",
+   "kingdom": "Plantae",
+   "name_de": "Scharfer Hahnenfuss",
+   "name_en": "Common Buttercup",
+   "name_sources": {
+    "de": "Info Flora Schweiz - Ranunculaceae",
+    "en": "Martha's Vineyard species checklist"
+   },
+   "occurrences": 33024,
+   "order": "Ranunculales",
+   "phylum": "Tracheophyta",
+   "rank": "SPECIES",
+   "scientific_name": "Ranunculus acris L.",
+   "taxon_key": 3033363
+  },
+  {
+   "canonical_name": "Ranunculus repens",
+   "class": "Magnoliopsida",
+   "family": "Ranunculaceae",
+   "genus": "Ranunculus",
+   "kingdom": "Plantae",
+   "name_de": "Kriechender Hahnenfuss",
+   "name_en": "Creeping Buttercup",
+   "name_sources": {
+    "de": "Info Flora Schweiz - Ranunculaceae",
+    "en": "Checklist of the Vascular Plants (Tracheophyta) of Vermont, USA"
+   },
+   "occurrences": 27849,
+   "order": "Ranunculales",
+   "phylum": "Tracheophyta",
+   "rank": "SPECIES",
+   "scientific_name": "Ranunculus repens L.",
+   "taxon_key": 3033339
+  },
+  {
+   "canonical_name": "Ranunculus ficaria",
+   "class": "Magnoliopsida",
+   "family": "Ranunculaceae",
+   "genus": "Ranunculus",
+   "kingdom": "Plantae",
+   "name_de": null,
+   "name_en": null,
+   "name_sources": {
+    "de": null,
+    "en": null
+   },
+   "occurrences": 16368,
+   "order": "Ranunculales",
+   "phylum": "Tracheophyta",
+   "rank": "SPECIES",
+   "scientific_name": "Ranunculus ficaria Walter, 1788",
+   "taxon_key": 8397184
+  },
+  {
+   "canonical_name": "Ranunculus bulbosus",
+   "class": "Magnoliopsida",
+   "family": "Ranunculaceae",
+   "genus": "Ranunculus",
+   "kingdom": "Plantae",
+   "name_de": "Knolliger Hahnenfuss",
+   "name_en": "Bulbous Buttercup",
+   "name_sources": {
+    "de": "Red List Vascular Plants (2016, Switzerland) - Rote Liste Gefässpflanzen (2016, Schweiz)",
+    "en": "United Kingdom Species Inventory (UKSI)"
+   },
+   "occurrences": 9614,
+   "order": "Ranunculales",
+   "phylum": "Tracheophyta",
+   "rank": "SPECIES",
+   "scientific_name": "Ranunculus bulbosus L.",
+   "taxon_key": 3033329
+  },
+  {
+   "canonical_name": "Trifolium pratense",
+   "class": "Magnoliopsida",
+   "family": "Fabaceae",
+   "genus": "Trifolium",
+   "kingdom": "Plantae",
+   "name_de": "Rot-Klee",
+   "name_en": "Red Clover",
+   "name_sources": {
+    "de": "Red List Vascular Plants (2018, Germany) - Rote Liste Gefässpflanzen (2018, Deutschland)",
+    "en": "United Kingdom Species Inventory (UKSI)"
+   },
+   "occurrences": 46556,
+   "order": "Fabales",
+   "phylum": "Tracheophyta",
+   "rank": "SPECIES",
+   "scientific_name": "Trifolium pratense L.",
+   "taxon_key": 8324121
+  },
+  {
+   "canonical_name": "Trifolium repens",
+   "class": "Magnoliopsida",
+   "family": "Fabaceae",
+   "genus": "Trifolium",
+   "kingdom": "Plantae",
+   "name_de": "Weiss-Klee",
+   "name_en": "White Clover",
+   "name_sources": {
+    "de": "Belgian Species List",
+    "en": "United Kingdom Species Inventory (UKSI)"
+   },
+   "occurrences": 38135,
+   "order": "Fabales",
+   "phylum": "Tracheophyta",
+   "rank": "SPECIES",
+   "scientific_name": "Trifolium repens L.",
+   "taxon_key": 5358748
+  },
+  {
+   "canonical_name": "Trifolium arvense",
+   "class": "Magnoliopsida",
+   "family": "Fabaceae",
+   "genus": "Trifolium",
+   "kingdom": "Plantae",
+   "name_de": "Hasen-Klee",
+   "name_en": "Hare's-foot Clover",
+   "name_sources": {
+    "de": "Taxon list of vascular plants from Bavaria, Germany compiled in the context of the BFL project",
+    "en": "United Kingdom Species Inventory (UKSI)"
+   },
+   "occurrences": 12975,
+   "order": "Fabales",
+   "phylum": "Tracheophyta",
+   "rank": "SPECIES",
+   "scientific_name": "Trifolium arvense L.",
+   "taxon_key": 5359246
+  },
+  {
+   "canonical_name": "Trifolium medium",
+   "class": "Magnoliopsida",
+   "family": "Fabaceae",
+   "genus": "Trifolium",
+   "kingdom": "Plantae",
+   "name_de": "Mittlerer Klee",
+   "name_en": "Zig-Zag Clover",
+   "name_sources": {
+    "de": "Red List Vascular Plants (2016, Switzerland) - Rote Liste Gefässpflanzen (2016, Schweiz)",
+    "en": "Checklist of the Vascular Plants (Tracheophyta) of Vermont, USA"
+   },
+   "occurrences": 12970,
+   "order": "Fabales",
+   "phylum": "Tracheophyta",
+   "rank": "SPECIES",
+   "scientific_name": "Trifolium medium L.",
+   "taxon_key": 5358812
+  },
+  {
+   "canonical_name": "Plantago lanceolata",
+   "class": "Magnoliopsida",
+   "family": "Plantaginaceae",
+   "genus": "Plantago",
+   "kingdom": "Plantae",
+   "name_de": "Spitz-Wegerich",
+   "name_en": "English Plantain",
+   "name_sources": {
+    "de": "Flora Helvetica - Plantaginaceae",
+    "en": "Checklist of the Vascular Plants (Tracheophyta) of Vermont, USA"
+   },
+   "occurrences": 54178,
+   "order": "Lamiales",
+   "phylum": "Tracheophyta",
+   "rank": "SPECIES",
+   "scientific_name": "Plantago lanceolata L.",
+   "taxon_key": 8208358
+  },
+  {
+   "canonical_name": "Plantago major",
+   "class": "Magnoliopsida",
+   "family": "Plantaginaceae",
+   "genus": "Plantago",
+   "kingdom": "Plantae",
+   "name_de": "Breit-Wegerich",
+   "name_en": "Broadleaf Plantain",
+   "name_sources": {
+    "de": "Taxon list of vascular plants from Bavaria, Germany compiled in the context of the BFL project",
+    "en": "The IUCN Red List of Threatened Species"
+   },
+   "occurrences": 38650,
+   "order": "Lamiales",
+   "phylum": "Tracheophyta",
+   "rank": "SPECIES",
+   "scientific_name": "Plantago major L.",
+   "taxon_key": 3189767
+  },
+  {
+   "canonical_name": "Plantago media",
+   "class": "Magnoliopsida",
+   "family": "Plantaginaceae",
+   "genus": "Plantago",
+   "kingdom": "Plantae",
+   "name_de": "Mittlerer Wegerich",
+   "name_en": "Hoary Plantain",
+   "name_sources": {
+    "de": "Belgian Species List",
+    "en": "United Kingdom Species Inventory (UKSI)"
+   },
+   "occurrences": 22327,
+   "order": "Lamiales",
+   "phylum": "Tracheophyta",
+   "rank": "SPECIES",
+   "scientific_name": "Plantago media L.",
+   "taxon_key": 3189747
+  },
+  {
+   "canonical_name": "Centaurea jacea",
+   "class": "Magnoliopsida",
+   "family": "Asteraceae",
+   "genus": "Centaurea",
+   "kingdom": "Plantae",
+   "name_de": "Wiesen-Flockenblume",
+   "name_en": "Brown Knapweed",
+   "name_sources": {
+    "de": "Red List Vascular Plants (2018, Germany) - Rote Liste Gefässpflanzen (2018, Deutschland)",
+    "en": "United Kingdom Species Inventory (UKSI)"
+   },
+   "occurrences": 37602,
+   "order": "Asterales",
+   "phylum": "Tracheophyta",
+   "rank": "SPECIES",
+   "scientific_name": "Centaurea jacea L.",
+   "taxon_key": 3128547
+  },
+  {
+   "canonical_name": "Centaurea scabiosa",
+   "class": "Magnoliopsida",
+   "family": "Asteraceae",
+   "genus": "Centaurea",
+   "kingdom": "Plantae",
+   "name_de": "Skabiosen-Flockenblume",
+   "name_en": "Greater Knapweed",
+   "name_sources": {
+    "de": "Taxon list of vascular plants from Bavaria, Germany compiled in the context of the BFL project",
+    "en": "United Kingdom Species Inventory (UKSI)"
+   },
+   "occurrences": 17969,
+   "order": "Asterales",
+   "phylum": "Tracheophyta",
+   "rank": "SPECIES",
+   "scientific_name": "Centaurea scabiosa L.",
+   "taxon_key": 8087525
+  },
+  {
+   "canonical_name": "Centaurea cyanus",
+   "class": "Magnoliopsida",
+   "family": "Asteraceae",
+   "genus": "Centaurea",
+   "kingdom": "Plantae",
+   "name_de": "Kornblume",
+   "name_en": "Bachelors Buttons",
+   "name_sources": {
+    "de": "EUNIS Biodiversity Database",
+    "en": "Checklist of the Vascular Plants (Tracheophyta) of Vermont, USA"
+   },
+   "occurrences": 12111,
+   "order": "Asterales",
+   "phylum": "Tracheophyta",
+   "rank": "SPECIES",
+   "scientific_name": "Centaurea cyanus L.",
+   "taxon_key": 3089561
+  },
+  {
+   "canonical_name": "Veronica chamaedrys",
+   "class": "Magnoliopsida",
+   "family": "Plantaginaceae",
+   "genus": "Veronica",
+   "kingdom": "Plantae",
+   "name_de": "Gamander-Ehrenpreis",
+   "name_en": "Germander Speedwell",
+   "name_sources": {
+    "de": "Catalogue of Life",
+    "en": "United Kingdom Species Inventory (UKSI)"
+   },
+   "occurrences": 30909,
+   "order": "Lamiales",
+   "phylum": "Tracheophyta",
+   "rank": "SPECIES",
+   "scientific_name": "Veronica chamaedrys L.",
+   "taxon_key": 7874883
+  },
+  {
+   "canonical_name": "Veronica persica",
+   "class": "Magnoliopsida",
+   "family": "Plantaginaceae",
+   "genus": "Veronica",
+   "kingdom": "Plantae",
+   "name_de": "Persischer Ehrenpreis",
+   "name_en": "Birds-Eye Speedwell",
+   "name_sources": {
+    "de": "Flora Helvetica - Plantaginaceae",
+    "en": "Checklist of the Vascular Plants (Tracheophyta) of Vermont, USA"
+   },
+   "occurrences": 23005,
+   "order": "Lamiales",
+   "phylum": "Tracheophyta",
+   "rank": "SPECIES",
+   "scientific_name": "Veronica persica Poir.",
+   "taxon_key": 3172077
+  },
+  {
+   "canonical_name": "Veronica beccabunga",
+   "class": "Magnoliopsida",
+   "family": "Plantaginaceae",
+   "genus": "Veronica",
+   "kingdom": "Plantae",
+   "name_de": "Bachbungen-Ehrenpreis",
+   "name_en": "Brooklime",
+   "name_sources": {
+    "de": "Catalogue of Life",
+    "en": "The IUCN Red List of Threatened Species"
+   },
+   "occurrences": 15432,
+   "order": "Lamiales",
+   "phylum": "Tracheophyta",
+   "rank": "SPECIES",
+   "scientific_name": "Veronica beccabunga L.",
+   "taxon_key": 3172062
+  },
+  {
+   "canonical_name": "Alliaria petiolata",
+   "class": "Magnoliopsida",
+   "family": "Brassicaceae",
+   "genus": "Alliaria",
+   "kingdom": "Plantae",
+   "name_de": "Knoblauchhederich",
+   "name_en": "Garlic Mustard",
+   "name_sources": {
+    "de": "Catalogue of Life",
+    "en": "United Kingdom Species Inventory (UKSI)"
+   },
+   "occurrences": 122013,
+   "order": "Brassicales",
+   "phylum": "Tracheophyta",
+   "rank": "SPECIES",
+   "scientific_name": "Alliaria petiolata (M.Bieb.) Cavara & Grande",
+   "taxon_key": 5376075
+  },
+  {
+   "canonical_name": "Urtica dioica",
+   "class": "Magnoliopsida",
+   "family": "Urticaceae",
+   "genus": "Urtica",
+   "kingdom": "Plantae",
+   "name_de": "Grosse Brennessel",
+   "name_en": "Common Nettle",
+   "name_sources": {
+    "de": "Belgian Species List",
+    "en": "United Kingdom Species Inventory (UKSI)"
+   },
+   "occurrences": 93814,
+   "order": "Rosales",
+   "phylum": "Tracheophyta",
+   "rank": "SPECIES",
+   "scientific_name": "Urtica dioica L.",
+   "taxon_key": 7960979
+  },
+  {
+   "canonical_name": "Glechoma hederacea",
+   "class": "Magnoliopsida",
+   "family": "Lamiaceae",
+   "genus": "Glechoma",
+   "kingdom": "Plantae",
+   "name_de": "Gundelrebe",
+   "name_en": "Gill-over-the-Ground",
+   "name_sources": {
+    "de": "Flora Helvetica - Lamiaceae",
+    "en": "Checklist of the Vascular Plants (Tracheophyta) of Vermont, USA"
+   },
+   "occurrences": 88580,
+   "order": "Lamiales",
+   "phylum": "Tracheophyta",
+   "rank": "SPECIES",
+   "scientific_name": "Glechoma hederacea L.",
+   "taxon_key": 2926557
+  },
+  {
+   "canonical_name": "Fagus sylvatica",
+   "class": "Magnoliopsida",
+   "family": "Fagaceae",
+   "genus": "Fagus",
+   "kingdom": "Plantae",
+   "name_de": "Rot-Buche",
+   "name_en": "Beech",
+   "name_sources": {
+    "de": "Flora Helvetica - Fagaceae",
+    "en": "United Kingdom Species Inventory (UKSI)"
+   },
+   "occurrences": 87799,
+   "order": "Fagales",
+   "phylum": "Tracheophyta",
+   "rank": "SPECIES",
+   "scientific_name": "Fagus sylvatica L.",
+   "taxon_key": 2882316
+  },
+  {
+   "canonical_name": "Filipendula ulmaria",
+   "class": "Magnoliopsida",
+   "family": "Rosaceae",
+   "genus": "Filipendula",
+   "kingdom": "Plantae",
+   "name_de": "Echtes Mädesüß",
+   "name_en": "European Meadow-Sweet",
+   "name_sources": {
+    "de": "EUNIS Biodiversity Database",
+    "en": "Checklist of the Vascular Plants (Tracheophyta) of Vermont, USA"
+   },
+   "occurrences": 73057,
+   "order": "Rosales",
+   "phylum": "Tracheophyta",
+   "rank": "SPECIES",
+   "scientific_name": "Filipendula ulmaria (L.) Maxim.",
+   "taxon_key": 2987999
+  },
+  {
+   "canonical_name": "Chelidonium majus",
+   "class": "Magnoliopsida",
+   "family": "Papaveraceae",
+   "genus": "Chelidonium",
+   "kingdom": "Plantae",
+   "name_de": "Schöllkraut",
+   "name_en": "Celandine",
+   "name_sources": {
+    "de": "Belgian Species List",
+    "en": "Checklist of the Vascular Plants (Tracheophyta) of Vermont, USA"
+   },
+   "occurrences": 68904,
+   "order": "Ranunculales",
+   "phylum": "Tracheophyta",
+   "rank": "SPECIES",
+   "scientific_name": "Chelidonium majus L.",
+   "taxon_key": 5334186
+  },
+  {
+   "canonical_name": "Impatiens glandulifera",
+   "class": "Magnoliopsida",
+   "family": "Balsaminaceae",
+   "genus": "Impatiens",
+   "kingdom": "Plantae",
+   "name_de": "Drüsiges Springkraut",
+   "name_en": "Himalayan Balsam",
+   "name_sources": {
+    "de": "Taxon list of vascular plants from Bavaria, Germany compiled in the context of the BFL project",
+    "en": "United Kingdom Species Inventory (UKSI)"
+   },
+   "occurrences": 67907,
+   "order": "Ericales",
+   "phylum": "Tracheophyta",
+   "rank": "SPECIES",
+   "scientific_name": "Impatiens glandulifera Royle",
+   "taxon_key": 2891770
+  },
+  {
+   "canonical_name": "Tanacetum vulgare",
+   "class": "Magnoliopsida",
+   "family": "Asteraceae",
+   "genus": "Tanacetum",
+   "kingdom": "Plantae",
+   "name_de": "Rainfarn",
+   "name_en": "Tansy",
+   "name_sources": {
+    "de": "EUNIS Biodiversity Database",
+    "en": "United Kingdom Species Inventory (UKSI)"
+   },
+   "occurrences": 60123,
+   "order": "Asterales",
+   "phylum": "Tracheophyta",
+   "rank": "SPECIES",
+   "scientific_name": "Tanacetum vulgare L.",
+   "taxon_key": 3118274
+  },
+  {
+   "canonical_name": "Sambucus nigra",
+   "class": "Magnoliopsida",
+   "family": "Viburnaceae",
+   "genus": "Sambucus",
+   "kingdom": "Plantae",
+   "name_de": "Schwarzer Holunder",
+   "name_en": "Elder",
+   "name_sources": {
+    "de": "EUNIS Biodiversity Database",
+    "en": "Checklist of the Vascular Plants (Tracheophyta) of Vermont, USA"
+   },
+   "occurrences": 56862,
+   "order": "Dipsacales",
+   "phylum": "Tracheophyta",
+   "rank": "SPECIES",
+   "scientific_name": "Sambucus nigra L.",
+   "taxon_key": 2888728
+  },
+  {
+   "canonical_name": "Corylus avellana",
+   "class": "Magnoliopsida",
+   "family": "Betulaceae",
+   "genus": "Corylus",
+   "kingdom": "Plantae",
+   "name_de": "Haselstrauch",
+   "name_en": "European hazelnut",
+   "name_sources": {
+    "de": "Info Flora Schweiz - Betulaceae",
+    "en": "Database of Vascular Plants of Canada (VASCAN)"
+   },
+   "occurrences": 56497,
+   "order": "Fagales",
+   "phylum": "Tracheophyta",
+   "rank": "SPECIES",
+   "scientific_name": "Corylus avellana L.",
+   "taxon_key": 2875979
+  },
+  {
+   "canonical_name": "Lamium galeobdolon",
+   "class": "Magnoliopsida",
+   "family": "Lamiaceae",
+   "genus": "Lamium",
+   "kingdom": "Plantae",
+   "name_de": "Goldnessel",
+   "name_en": "Yellow Henbit",
+   "name_sources": {
+    "de": "Flora Helvetica - Lamiaceae",
+    "en": "Checklist of the Vascular Plants (Tracheophyta) of Vermont, USA"
+   },
+   "occurrences": 53877,
+   "order": "Lamiales",
+   "phylum": "Tracheophyta",
+   "rank": "SPECIES",
+   "scientific_name": "Lamium galeobdolon (L.) L.",
+   "taxon_key": 2927324
+  },
+  {
+   "canonical_name": "Aegopodium podagraria",
+   "class": "Magnoliopsida",
+   "family": "Apiaceae",
+   "genus": "Aegopodium",
+   "kingdom": "Plantae",
+   "name_de": "Geissfuss",
+   "name_en": "Goutweed",
+   "name_sources": {
+    "de": "Red List Vascular Plants (2016, Switzerland) - Rote Liste Gefässpflanzen (2016, Schweiz)",
+    "en": "Checklist of the Vascular Plants (Tracheophyta) of Vermont, USA"
+   },
+   "occurrences": 51933,
+   "order": "Apiales",
+   "phylum": "Tracheophyta",
+   "rank": "SPECIES",
+   "scientific_name": "Aegopodium podagraria L.",
+   "taxon_key": 3034620
+  },
+  {
+   "canonical_name": "Acer pseudoplatanus",
+   "class": "Magnoliopsida",
+   "family": "Sapindaceae",
+   "genus": "Acer",
+   "kingdom": "Plantae",
+   "name_de": "Berg-Ahorn",
+   "name_en": "Sycamore",
+   "name_sources": {
+    "de": "Red List Vascular Plants (2018, Germany) - Rote Liste Gefässpflanzen (2018, Deutschland)",
+    "en": "United Kingdom Species Inventory (UKSI)"
+   },
+   "occurrences": 47490,
+   "order": "Sapindales",
+   "phylum": "Tracheophyta",
+   "rank": "SPECIES",
+   "scientific_name": "Acer pseudoplatanus L.",
+   "taxon_key": 3189870
+  }
+ ]
+}

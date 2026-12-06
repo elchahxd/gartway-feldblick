@@ -1,0 +1,777 @@
+/* Projekte, Erhebungen, Karte und Upload. */
+.seite-schmal {
+  max-width: 1200px;
+}
+
+.seite-unterzeile {
+  margin: var(--r1) 0 0;
+  color: var(--text-zwei);
+  max-width: 72ch;
+}
+
+.tafel {
+  padding: var(--r5);
+  border: var(--linie);
+  border-radius: var(--radius-l);
+  background: var(--flaeche);
+}
+
+.formular {
+  display: grid;
+  gap: var(--r4);
+}
+
+.raster-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: var(--r4);
+}
+
+/* Aufzählung in einer Zeile, der Trennpunkt steht vor jedem Eintrag außer dem ersten. */
+.aufzaehlung {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--r1) var(--r2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Der Trennpunkt hängt am vorigen Eintrag, nach einem Umbruch steht er am Zeilenende. */
+.aufzaehlung > :not(:last-child)::after {
+  content: "·";
+  margin-left: var(--r2);
+  color: var(--text-leise);
+}
+
+/* Auf schmalen Bildschirmen brechen die Einträge oft um. Dort trennt der Abstand allein, damit
+   kein Punkt verwaist am Zeilenende steht. */
+@media (width < 640px) {
+  .aufzaehlung {
+    column-gap: var(--r3);
+  }
+
+  .aufzaehlung > :not(:last-child)::after {
+    content: none;
+  }
+}
+
+.reihe-ende {
+  justify-content: flex-end;
+}
+
+.reihe-eng {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--r2);
+}
+
+.reihe-zwischen {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--r3);
+}
+
+.reihe-formular {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: var(--r3);
+}
+
+.reihe-formular > :first-child {
+  flex: 1 1 280px;
+}
+
+.stapel-gross {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--r8);
+}
+
+.titel-abschnitt {
+  margin-bottom: var(--r3);
+  font-size: var(--text-l);
+}
+
+.titel-klein {
+  font-size: var(--text-m);
+  overflow-wrap: anywhere;
+}
+
+.ziffern {
+  font-variant-numeric: tabular-nums;
+}
+
+.quelle,
+.leiste-hinweis {
+  margin: 0;
+  font-size: var(--text-s);
+  color: var(--text-leise);
+}
+
+/* Kennzahlen als ruhige Zeile mit tabellarischen Ziffern */
+.kennzahlen {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 0;
+  margin: 0;
+  border: var(--linie);
+  border-radius: var(--radius-l);
+  background: var(--flaeche);
+}
+
+/* Bezeichnung und Wert liegen in gemeinsamen Zeilen, so stehen alle Werte einer Reihe auf einer Höhe. */
+.kennzahlen > div {
+  display: grid;
+  grid-row: span 2;
+  grid-template-rows: subgrid;
+  gap: var(--r1);
+  align-content: start;
+  padding: var(--r3) var(--r4);
+  border-left: var(--linie-leise);
+}
+
+.kennzahlen > div:first-child {
+  border-left: 0;
+}
+
+.kennzahlen dt {
+  font-size: var(--text-xs);
+  color: var(--text-leise);
+  letter-spacing: 0.02em;
+}
+
+.kennzahlen dd {
+  margin: 0;
+  font-size: var(--text-l);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+/* Wörter statt Zahlen stehen in Textgröße, damit sie nicht wie Messwerte wirken. */
+.kennzahlen dd[data-text] {
+  font-size: var(--text-m);
+  font-weight: 500;
+  color: var(--text-zwei);
+}
+
+/* Schritte des Assistenten */
+.schritte {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--r2) var(--r6);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: schritt;
+}
+
+.schritte li {
+  display: flex;
+  align-items: center;
+  gap: var(--r2);
+  font-size: var(--text-s);
+  color: var(--text-leise);
+}
+
+.schritt-zahl {
+  display: inline-grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border: 1px solid var(--rand-stark);
+  border-radius: 50%;
+  font-variant-numeric: tabular-nums;
+}
+
+.schritt-zahl svg {
+  width: 14px;
+  height: 14px;
+}
+
+.schritte li[aria-current="step"] {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.schritte li[aria-current="step"] .schritt-zahl {
+  border-color: var(--akzent);
+  background: var(--akzent);
+  color: var(--akzent-text);
+}
+
+.schritte li[data-erledigt] .schritt-zahl {
+  border-color: var(--erfolg);
+  color: var(--erfolg);
+}
+
+.raster-plan {
+  display: grid;
+  grid-template-columns: minmax(260px, 320px) minmax(0, 1fr);
+  gap: var(--r4);
+  align-items: start;
+}
+
+/* Karte. Die Regel ist spezifischer als die von MapLibre, die position: relative setzt. */
+.kartenrahmen .karte.maplibregl-map,
+.kartenrahmen .karte {
+  position: absolute;
+  inset: 0;
+}
+
+/* Die Zoomknöpfe folgen dem eigenen Knopfstil mit Linie, Radius und 32 Pixel Kantenlänge. */
+.karte .maplibregl-ctrl-group {
+  overflow: hidden;
+  border: var(--linie);
+  border-radius: var(--radius-m);
+  box-shadow: var(--schatten-1);
+}
+
+.karte .maplibregl-ctrl-group button {
+  width: 32px;
+  height: 32px;
+}
+
+.karte .maplibregl-ctrl-group button + button {
+  border-top: var(--linie);
+}
+
+.karte .maplibregl-ctrl-group button:not(:disabled):hover {
+  background-color: var(--grau-50);
+}
+
+.karte .maplibregl-ctrl-group button:focus-visible {
+  box-shadow: var(--fokus);
+}
+
+.karte .maplibregl-ctrl-scale {
+  border-color: var(--grau-700);
+  color: var(--grau-800);
+  font-family: var(--schrift);
+  font-size: var(--text-xs);
+}
+
+.karten-werkzeuge {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--r2);
+}
+
+.karten-buendel {
+  display: inline-grid;
+  place-items: center;
+  min-width: 28px;
+  height: 28px;
+  padding: 0 var(--r2);
+  border: 2px solid var(--grau-0);
+  border-radius: 14px;
+  background: var(--grau-800);
+  color: var(--grau-0);
+  font: 600 var(--text-xs) / 1 var(--schrift);
+  font-variant-numeric: tabular-nums;
+  box-shadow: var(--schatten-1);
+  cursor: pointer;
+}
+
+.karten-buendel[data-groesse="mittel"] {
+  min-width: 34px;
+  height: 34px;
+  border-radius: 17px;
+}
+
+.karten-buendel[data-groesse="gross"] {
+  min-width: 42px;
+  height: 42px;
+  border-radius: 21px;
+}
+
+.karten-buendel:focus-visible {
+  outline: none;
+  box-shadow: var(--fokus);
+}
+
+.karten-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: var(--r4);
+  align-items: start;
+}
+
+.karten-leiste {
+  display: grid;
+  gap: var(--r4);
+  align-content: start;
+}
+
+.karten-auswahl,
+.ohne-ort {
+  display: grid;
+  gap: var(--r3);
+  padding: var(--r4);
+  border: var(--linie);
+  border-radius: var(--radius-l);
+  background: var(--flaeche);
+}
+
+.ohne-ort ul,
+.ort-liste {
+  display: grid;
+  gap: var(--r2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ohne-ort li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--r2);
+  font-size: var(--text-s);
+  overflow-wrap: anywhere;
+}
+
+.vorschaubild {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
+  border-radius: var(--radius-m);
+  background: var(--lichttisch);
+}
+
+.angaben {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: var(--r1) var(--r3);
+  margin: 0;
+  font-size: var(--text-s);
+}
+
+.angaben dt {
+  color: var(--text-leise);
+}
+
+.angaben dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.filterleiste {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: var(--r3) var(--r4);
+}
+
+/* In der Filterzeile haben Chips und Kontrollkästchen die Höhe der Felder, so stehen
+   Beschriftungen und Unterkanten auf einer Linie. */
+.filterleiste .chip,
+.filterleiste .kontrollkasten {
+  min-height: 36px;
+}
+
+.filter-zahl {
+  margin: 0 0 var(--r2) auto;
+  font-size: var(--text-s);
+  color: var(--text-leise);
+  font-variant-numeric: tabular-nums;
+}
+
+.ort-liste li {
+  display: grid;
+  gap: var(--r2);
+  padding: var(--r3) 0;
+  border-top: var(--linie-leise);
+}
+
+.ort-datei {
+  display: flex;
+  align-items: center;
+  gap: var(--r2);
+  font-weight: 600;
+}
+
+.ort-datei svg {
+  width: 16px;
+  height: 16px;
+  color: var(--warnung);
+}
+
+.ort-eingabe {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: var(--r3);
+}
+
+/* Gebiet zeichnen */
+.gebiet {
+  display: grid;
+  gap: var(--r3);
+}
+
+.gebiet-leiste {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--r3);
+}
+
+.gebiet-stand {
+  margin: 0 auto 0 0;
+  font-size: var(--text-s);
+  color: var(--text-zwei);
+}
+
+.datei-wahl:focus-visible + .knopf {
+  box-shadow: var(--fokus);
+}
+
+/* Erzwungene Farben entfernen den Schatten. Der Ring steht dann als Umriss an der sichtbaren Schaltfläche. */
+@media (forced-colors: active) {
+  .datei-wahl:focus-visible + .knopf {
+    outline: 2px solid CanvasText;
+    outline-offset: 2px;
+  }
+}
+
+/* Upload */
+.upload {
+  display: grid;
+  gap: var(--r4);
+}
+
+.upload-stapel {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--r4);
+}
+
+.upload-flaeche {
+  display: grid;
+  justify-items: center;
+  gap: var(--r3);
+  padding: var(--r8) var(--r4);
+  border: 1px dashed var(--rand-stark);
+  border-radius: var(--radius-l);
+  background: var(--flaeche-zwei);
+  text-align: center;
+  transition: background var(--dauer) var(--kurve), border-color var(--dauer) var(--kurve);
+}
+
+/* Gesperrt bleibt die Schrift lesbar. Nur die Fläche wird ruhiger und der Knopf grau. */
+.upload-flaeche[data-gesperrt] {
+  border-style: solid;
+  background: var(--flaeche-zwei);
+}
+
+.upload-flaeche[data-gesperrt] .knopf {
+  pointer-events: none;
+  border-color: var(--grau-200);
+  background: var(--grau-100);
+  color: var(--grau-600);
+}
+
+.upload-flaeche[data-ueber] {
+  border-color: var(--akzent);
+  background: var(--akzent-schwach);
+}
+
+.upload-flaeche > svg {
+  width: 28px;
+  height: 28px;
+  color: var(--text-leise);
+}
+
+.upload-flaeche p {
+  margin: 0;
+}
+
+.upload-hinweis {
+  font-size: var(--text-s);
+  color: var(--text-leise);
+}
+
+.upload-liste {
+  display: grid;
+  gap: var(--r3);
+}
+
+.upload-liste > ul {
+  display: grid;
+  gap: var(--r2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.upload-summe {
+  margin: 0;
+  font-weight: 600;
+}
+
+.upload-eintrag {
+  display: grid;
+  gap: var(--r2);
+  padding: var(--r3);
+  border: var(--linie-leise);
+  border-radius: var(--radius-m);
+  background: var(--flaeche);
+}
+
+.upload-kopf {
+  display: flex;
+  align-items: center;
+  gap: var(--r2);
+  font-size: var(--text-s);
+}
+
+.upload-kopf svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+
+.upload-name {
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+
+.upload-groesse {
+  color: var(--text-leise);
+  font-variant-numeric: tabular-nums;
+}
+
+.upload-balken {
+  width: 100%;
+  height: 4px;
+  appearance: none;
+  border: 0;
+  border-radius: 2px;
+  background: var(--grau-100);
+}
+
+.upload-balken::-webkit-progress-bar {
+  border-radius: 2px;
+  background: var(--grau-100);
+}
+
+.upload-balken::-webkit-progress-value {
+  border-radius: 2px;
+  background: var(--akzent);
+}
+
+.upload-balken::-moz-progress-bar {
+  border-radius: 2px;
+  background: var(--akzent);
+}
+
+/* Ohne Wert, also während der Server verarbeitet, läuft ein Abschnitt durch den Balken. */
+.upload-balken:indeterminate {
+  background: linear-gradient(var(--akzent), var(--akzent)) no-repeat 0 0 / 30% 100% var(--grau-100);
+  animation: upload-laeuft 1.2s ease-in-out infinite alternate;
+}
+
+.upload-balken:indeterminate::-webkit-progress-bar {
+  background: transparent;
+}
+
+@keyframes upload-laeuft {
+  to {
+    background-position: 100% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .upload-balken:indeterminate {
+    animation: none;
+    background-size: 100% 100%;
+  }
+}
+
+.upload-ergebnisse {
+  display: grid;
+  gap: var(--r1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--text-s);
+}
+
+.upload-ergebnisse li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--r2);
+}
+
+.upload-ergebnisse svg {
+  width: 14px;
+  height: 14px;
+}
+
+.upload-ergebnisse li[data-status="angenommen"] svg {
+  color: var(--erfolg);
+}
+
+.upload-ergebnisse li[data-status="dublette"] svg {
+  color: var(--hinweis);
+}
+
+.upload-ergebnisse li[data-status="abgelehnt"] svg,
+.upload-eintrag[data-zustand="fehler"] .upload-kopf svg {
+  color: var(--fehler);
+}
+
+.upload-status {
+  color: var(--text-zwei);
+}
+
+.upload-meldung {
+  margin: 0;
+  color: var(--text-zwei);
+}
+
+.drehend {
+  animation: drehen 900ms linear infinite;
+}
+
+@keyframes drehen {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .drehend {
+    animation: none;
+  }
+}
+
+@media (width < 1100px) {
+  .karten-layout,
+  .raster-plan {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (width < 640px) {
+  .raster-2,
+  .upload-stapel {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .kennzahlen {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .kennzahlen > div {
+    border-left: 0;
+    border-top: var(--linie-leise);
+  }
+
+  .kennzahlen > div:first-child {
+    border-top: 0;
+  }
+}
+
+/* Kennung neben einem Kartenpunkt, hinterlegt, damit sie auf jeder Grundkarte lesbar bleibt. */
+.karten-etikett {
+  padding: 0 var(--r1);
+  border-radius: 2px;
+  background: var(--flaeche);
+  color: var(--text);
+  font: 600 var(--text-xs) / 16px var(--schrift);
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+/* Kennung einer Fläche mit einem Quadrat in der Farbe ihres Rands. */
+.karten-etikett[data-flaeche] {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--r1);
+  box-shadow: 0 0 0 1px rgb(14 17 16 / 20%);
+}
+
+/* Dasselbe Quadrat wie in der Legende, mit Rand und leichter Füllung. */
+.karten-etikett[data-flaeche]::before {
+  width: 10px;
+  height: 10px;
+  border: 2px solid var(--etikett-farbe);
+  background: color-mix(in srgb, var(--etikett-farbe) 25%, transparent);
+  content: "";
+}
+
+/* Die Warnung zur fehlenden Urheberschaft steht über beide Spalten des Stapels. */
+.upload-stapel > .meldung {
+  grid-column: 1 / -1;
+}
+
+/* Öffentliche Freigabe der Erhebung */
+.freigabe {
+  display: grid;
+  gap: var(--r3);
+}
+
+.freigabe-kopf {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--r3);
+}
+
+.freigabe-text {
+  max-width: 72ch;
+  margin: var(--r1) 0 0;
+  color: var(--text-zwei);
+  font-size: var(--text-s);
+}
+
+.freigabe-neu {
+  display: grid;
+  gap: var(--r2);
+}
+
+.freigabe-adresse {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--r2);
+}
+
+.freigabe-adresse .eingabe {
+  flex: 1 1 320px;
+  font-family: var(--schrift-mono);
+  font-size: var(--text-s);
+}
+
+.freigabe-liste {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.freigabe-liste li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--r2);
+  min-height: 40px;
+  padding: var(--r1) 0;
+  border-top: var(--linie-leise);
+  font-size: var(--text-s);
+  font-variant-numeric: tabular-nums;
+}
+
+.freigabe-liste li > span:first-child {
+  flex: 1 1 auto;
+}

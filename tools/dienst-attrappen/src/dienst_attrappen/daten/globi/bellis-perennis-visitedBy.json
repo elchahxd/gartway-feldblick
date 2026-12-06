@@ -1,0 +1,553 @@
+{
+ "columns": [
+  "source_taxon_name",
+  "interaction_type",
+  "target_taxon_name",
+  "target_taxon_path",
+  "study_citation",
+  "study_source_citation",
+  "study_doi"
+ ],
+ "data": [
+  [
+   "Bellis perennis",
+   "flowersVisitedBy",
+   "Bombus lapidarius",
+   "Eukaryota | Animalia | Arthropoda | Hexapoda | Insecta | Hymenoptera | Apocrita | Aculeata | Apoidea | Apidae | Apinae | Bombini | Bombus | Bombus lapidarius",
+   "2011.",
+   "Magrach, Ainhoa et al. (2017), Data from: Plant-pollinator networks in semi-natural grasslands are resistant to the loss of pollinators during blooming of mass-flowering crops, Dryad, Dataset, https://doi.org/10.5061/dryad.k0q1n",
+   null
+  ],
+  [
+   "Bellis perennis",
+   "flowersVisitedBy",
+   "Helophilus pendulus",
+   "Eukaryota | Animalia | Arthropoda | Hexapoda | Insecta | Diptera | Syrphidae | Eristalinae | Eristalini | Helophilina | Helophilus | Helophilus (Helophilus) | Helophilus pendulus",
+   "Russo, Laura; Fitzpatrick, Una; Larkin, Michelle et al. (2022). Database of plant-flower visitor interactions from Ireland [Dataset]. Dryad. https://doi.org/10.5061/dryad.kwh70rz47. Accessed at <https://github.com/globalbioticinteractions/russo2022/archive/1bd53f013d878a3ebfdf1126e2708558973790f6.zip> on 23 Nov 2026.",
+   "Russo, Laura; Fitzpatrick, Una; Larkin, Michelle et al. (2022). Database of plant-flower visitor interactions from Ireland [Dataset]. Dryad. https://doi.org/10.5061/dryad.kwh70rz47",
+   "10.5061/dryad.kwh70rz47"
+  ],
+  [
+   "Bellis perennis",
+   "flowersVisitedBy",
+   "Cheilosia",
+   "Eukaryota | Animalia | Cheilosia",
+   "Russo, Laura; Fitzpatrick, Una; Larkin, Michelle et al. (2022). Database of plant-flower visitor interactions from Ireland [Dataset]. Dryad. https://doi.org/10.5061/dryad.kwh70rz47. Accessed at <https://github.com/globalbioticinteractions/russo2022/archive/1bd53f013d878a3ebfdf1126e2708558973790f6.zip> on 23 Nov 2026.",
+   "Russo, Laura; Fitzpatrick, Una; Larkin, Michelle et al. (2022). Database of plant-flower visitor interactions from Ireland [Dataset]. Dryad. https://doi.org/10.5061/dryad.kwh70rz47",
+   "10.5061/dryad.kwh70rz47"
+  ],
+  [
+   "Bellis perennis",
+   "flowersVisitedBy",
+   "Rhingia campestris",
+   "Eukaryota | Animalia | Arthropoda | Hexapoda | Insecta | Diptera | Syrphidae | Eristalinae | Rhingiini | Rhingia | Rhingia (Rhingia) | Rhingia campestris",
+   "Russo, Laura; Fitzpatrick, Una; Larkin, Michelle et al. (2022). Database of plant-flower visitor interactions from Ireland [Dataset]. Dryad. https://doi.org/10.5061/dryad.kwh70rz47. Accessed at <https://github.com/globalbioticinteractions/russo2022/archive/1bd53f013d878a3ebfdf1126e2708558973790f6.zip> on 23 Nov 2026.",
+   "Russo, Laura; Fitzpatrick, Una; Larkin, Michelle et al. (2022). Database of plant-flower visitor interactions from Ireland [Dataset]. Dryad. https://doi.org/10.5061/dryad.kwh70rz47",
+   "10.5061/dryad.kwh70rz47"
+  ],
+  [
+   "Bellis perennis",
+   "flowersVisitedBy",
+   "Platycheirus albimanus",
+   "Eukaryota | Animalia | Arthropoda | Hexapoda | Insecta | Diptera | Syrphidae | Syrphinae | Bacchini | Platycheirus | Platycheirus albimanus",
+   "Russo, Laura; Fitzpatrick, Una; Larkin, Michelle et al. (2022). Database of plant-flower visitor interactions from Ireland [Dataset]. Dryad. https://doi.org/10.5061/dryad.kwh70rz47. Accessed at <https://github.com/globalbioticinteractions/russo2022/archive/1bd53f013d878a3ebfdf1126e2708558973790f6.zip> on 23 Nov 2026.",
+   "Russo, Laura; Fitzpatrick, Una; Larkin, Michelle et al. (2022). Database of plant-flower visitor interactions from Ireland [Dataset]. Dryad. https://doi.org/10.5061/dryad.kwh70rz47",
+   "10.5061/dryad.kwh70rz47"
+  ],
+  [
+   "Bellis perennis",
+   "flowersVisitedBy",
+   "Syritta pipiens",
+   "Eukaryota | Animalia | Arthropoda | Hexapoda | Insecta | Diptera | Syrphidae | Eristalinae | Milesiini | Criorhinina | Syritta | Syritta pipiens",
+   "Russo, Laura; Fitzpatrick, Una; Larkin, Michelle et al. (2022). Database of plant-flower visitor interactions from Ireland [Dataset]. Dryad. https://doi.org/10.5061/dryad.kwh70rz47. Accessed at <https://github.com/globalbioticinteractions/russo2022/archive/1bd53f013d878a3ebfdf1126e2708558973790f6.zip> on 23 Nov 2026.",
+   "Russo, Laura; Fitzpatrick, Una; Larkin, Michelle et al. (2022). Database of plant-flower visitor interactions from Ireland [Dataset]. Dryad. https://doi.org/10.5061/dryad.kwh70rz47",
+   "10.5061/dryad.kwh70rz47"
+  ],
+  [
+   "Bellis perennis",
+   "flowersVisitedBy",
+   "Syrphus vitripennis",
+   "Eukaryota | Animalia | Arthropoda | Hexapoda | Insecta | Diptera | Syrphidae | Syrphinae | Syrphini | Syrphus | Syrphus (Syrphus) | Syrphus vitripennis",
+   "Russo, Laura; Fitzpatrick, Una; Larkin, Michelle et al. (2022). Database of plant-flower visitor interactions from Ireland [Dataset]. Dryad. https://doi.org/10.5061/dryad.kwh70rz47. Accessed at <https://github.com/globalbioticinteractions/russo2022/archive/1bd53f013d878a3ebfdf1126e2708558973790f6.zip> on 23 Nov 2026.",
+   "Russo, Laura; Fitzpatrick, Una; Larkin, Michelle et al. (2022). Database of plant-flower visitor interactions from Ireland [Dataset]. Dryad. https://doi.org/10.5061/dryad.kwh70rz47",
+   "10.5061/dryad.kwh70rz47"
+  ],
+  [
+   "Bellis perennis",
+   "flowersVisitedBy",
+   "Volucella bombylans",
+   "Eukaryota | Animalia | Arthropoda | Hexapoda | Insecta | Diptera | Syrphidae | Eristalinae | Volucellini | Volucella | Volucella bombylans",
+   "Russo, Laura; Fitzpatrick, Una; Larkin, Michelle et al. (2022). Database of plant-flower visitor interactions from Ireland [Dataset]. Dryad. https://doi.org/10.5061/dryad.kwh70rz47. Accessed at <https://github.com/globalbioticinteractions/russo2022/archive/1bd53f013d878a3ebfdf1126e2708558973790f6.zip> on 23 Nov 2026.",
+   "Russo, Laura; Fitzpatrick, Una; Larkin, Michelle et al. (2022). Database of plant-flower visitor interactions from Ireland [Dataset]. Dryad. https://doi.org/10.5061/dryad.kwh70rz47",
+   "10.5061/dryad.kwh70rz47"
+  ],
+  [
+   "Bellis perennis",
+   "flowersVisitedBy",
+   "Eristalis",
+   "Eukaryota | Animalia | Arthropoda | Hexapoda | Insecta | Diptera | Syrphidae | Eristalinae | Eristalini | Eristalina | Eristalis",
+   "Russo, Laura; Fitzpatrick, Una; Larkin, Michelle et al. (2022). Database of plant-flower visitor interactions from Ireland [Dataset]. Dryad. https://doi.org/10.5061/dryad.kwh70rz47. Accessed at <https://github.com/globalbioticinteractions/russo2022/archive/1bd53f013d878a3ebfdf1126e2708558973790f6.zip> on 23 Nov 2026.",
+   "Russo, Laura; Fitzpatrick, Una; Larkin, Michelle et al. (2022). Database of plant-flower visitor interactions from Ireland [Dataset]. Dryad. https://doi.org/10.5061/dryad.kwh70rz47",
+   "10.5061/dryad.kwh70rz47"
+  ],
+  [
+   "Bellis perennis",
+   "flowersVisitedBy",
+   "Platycheirus scutatus",
+   "Eukaryota | Animalia | Arthropoda | Hexapoda | Insecta | Diptera | Syrphidae | Syrphinae | Bacchini | Platycheirus | Platycheirus scutatus",
+   "Russo, Laura; Fitzpatrick, Una; Larkin, Michelle et al. (2022). Database of plant-flower visitor interactions from Ireland [Dataset]. Dryad. https://doi.org/10.5061/dryad.kwh70rz47. Accessed at <https://github.com/globalbioticinteractions/russo2022/archive/1bd53f013d878a3ebfdf1126e2708558973790f6.zip> on 23 Nov 2026.",
+   "Russo, Laura; Fitzpatrick, Una; Larkin, Michelle et al. (2022). Database of plant-flower visitor interactions from Ireland [Dataset]. Dryad. https://doi.org/10.5061/dryad.kwh70rz47",
+   "10.5061/dryad.kwh70rz47"
+  ],
+  [
+   "Bellis perennis",
+   "flowersVisitedBy",
+   "Episyrphus balteatus",
+   "Eukaryota | Animalia | Arthropoda | Hexapoda | Insecta | Diptera | Syrphidae | Syrphinae | Syrphini | Episyrphus | Episyrphus (Episyrphus) | Episyrphus balteatus",
+   "Russo, Laura; Fitzpatrick, Una; Larkin, Michelle et al. (2022). Database of plant-flower visitor interactions from Ireland [Dataset]. Dryad. https://doi.org/10.5061/dryad.kwh70rz47. Accessed at <https://github.com/globalbioticinteractions/russo2022/archive/1bd53f013d878a3ebfdf1126e2708558973790f6.zip> on 23 Nov 2026.",
+   "Russo, Laura; Fitzpatrick, Una; Larkin, Michelle et al. (2022). Database of plant-flower visitor interactions from Ireland [Dataset]. Dryad. https://doi.org/10.5061/dryad.kwh70rz47",
+   "10.5061/dryad.kwh70rz47"
+  ],
+  [
+   "Bellis perennis",
+   "flowersVisitedBy",
+   "Syrphus vitripennis",
+   "Eukaryota | Animalia | Arthropoda | Hexapoda | Insecta | Diptera | Syrphidae | Syrphinae | Syrphini | Syrphus | Syrphus (Syrphus) | Syrphus vitripennis",
+   "Russo, Laura; Fitzpatrick, Una; Larkin, Michelle et al. (2022). Database of plant-flower visitor interactions from Ireland [Dataset]. Dryad. https://doi.org/10.5061/dryad.kwh70rz47. Accessed at <https://github.com/globalbioticinteractions/russo2022/archive/1bd53f013d878a3ebfdf1126e2708558973790f6.zip> on 23 Nov 2026.",
+   "Russo, Laura; Fitzpatrick, Una; Larkin, Michelle et al. (2022). Database of plant-flower visitor interactions from Ireland [Dataset]. Dryad. https://doi.org/10.5061/dryad.kwh70rz47",
+   "10.5061/dryad.kwh70rz47"
+  ],
+  [
+   "Bellis perennis",
+   "flowersVisitedBy",
+   "Eristalis tenax",
+   "Eukaryota | Animalia | Arthropoda | Hexapoda | Insecta | Diptera | Syrphidae | Eristalinae | Eristalini | Eristalina | Eristalis | Eristalis (Eristalis) | Eristalis tenax",
+   "Russo, Laura; Fitzpatrick, Una; Larkin, Michelle et al. (2022). Database of plant-flower visitor interactions from Ireland [Dataset]. Dryad. https://doi.org/10.5061/dryad.kwh70rz47. Accessed at <https://github.com/globalbioticinteractions/russo2022/archive/1bd53f013d878a3ebfdf1126e2708558973790f6.zip> on 23 Nov 2026.",
+   "Russo, Laura; Fitzpatrick, Una; Larkin, Michelle et al. (2022). Database of plant-flower visitor interactions from Ireland [Dataset]. Dryad. https://doi.org/10.5061/dryad.kwh70rz47",
+   "10.5061/dryad.kwh70rz47"
+  ],
+  [
+   "Bellis perennis",
+   "flowersVisitedBy",
+   "Rhingia campestris",
+   "Eukaryota | Animalia | Arthropoda | Hexapoda | Insecta | Diptera | Syrphidae | Eristalinae | Rhingiini | Rhingia | Rhingia (Rhingia) | Rhingia campestris",
+   "Russo, Laura; Fitzpatrick, Una; Larkin, Michelle et al. (2022). Database of plant-flower visitor interactions from Ireland [Dataset]. Dryad. https://doi.org/10.5061/dryad.kwh70rz47. Accessed at <https://github.com/globalbioticinteractions/russo2022/archive/1bd53f013d878a3ebfdf1126e2708558973790f6.zip> on 23 Nov 2026.",
+   "Russo, Laura; Fitzpatrick, Una; Larkin, Michelle et al. (2022). Database of plant-flower visitor interactions from Ireland [Dataset]. Dryad. https://doi.org/10.5061/dryad.kwh70rz47",
+   "10.5061/dryad.kwh70rz47"
+  ],
+  [
+   "Bellis perennis",
+   "flowersVisitedBy",
+   "Platycheirus albimanus",
+   "Eukaryota | Animalia | Arthropoda | Hexapoda | Insecta | Diptera | Syrphidae | Syrphinae | Bacchini | Platycheirus | Platycheirus albimanus",
+   "Russo, Laura; Fitzpatrick, Una; Larkin, Michelle et al. (2022). Database of plant-flower visitor interactions from Ireland [Dataset]. Dryad. https://doi.org/10.5061/dryad.kwh70rz47. Accessed at <https://github.com/globalbioticinteractions/russo2022/archive/1bd53f013d878a3ebfdf1126e2708558973790f6.zip> on 23 Nov 2026.",
+   "Russo, Laura; Fitzpatrick, Una; Larkin, Michelle et al. (2022). Database of plant-flower visitor interactions from Ireland [Dataset]. Dryad. https://doi.org/10.5061/dryad.kwh70rz47",
+   "10.5061/dryad.kwh70rz47"
+  ],
+  [
+   "Bellis perennis",
+   "flowersVisitedBy",
+   "Lejogaster metallina",
+   "Eukaryota | Animalia | Arthropoda | Hexapoda | Insecta | Diptera | Syrphidae | Eristalinae | Brachyopini | Lejogaster | Lejogaster metallina",
+   "Russo, Laura; Fitzpatrick, Una; Larkin, Michelle et al. (2022). Database of plant-flower visitor interactions from Ireland [Dataset]. Dryad. https://doi.org/10.5061/dryad.kwh70rz47. Accessed at <https://github.com/globalbioticinteractions/russo2022/archive/1bd53f013d878a3ebfdf1126e2708558973790f6.zip> on 23 Nov 2026.",
+   "Russo, Laura; Fitzpatrick, Una; Larkin, Michelle et al. (2022). Database of plant-flower visitor interactions from Ireland [Dataset]. Dryad. https://doi.org/10.5061/dryad.kwh70rz47",
+   "10.5061/dryad.kwh70rz47"
+  ],
+  [
+   "Bellis perennis",
+   "flowersVisitedBy",
+   "Eupeodes latifasciatus",
+   "Eukaryota | Animalia | Arthropoda | Hexapoda | Insecta | Diptera | Syrphidae | Syrphinae | Syrphini | Eupeodes | Eupeodes (Eupeodes) | Eupeodes latifasciatus",
+   "Russo, Laura; Fitzpatrick, Una; Larkin, Michelle et al. (2022). Database of plant-flower visitor interactions from Ireland [Dataset]. Dryad. https://doi.org/10.5061/dryad.kwh70rz47. Accessed at <https://github.com/globalbioticinteractions/russo2022/archive/1bd53f013d878a3ebfdf1126e2708558973790f6.zip> on 23 Nov 2026.",
+   "Russo, Laura; Fitzpatrick, Una; Larkin, Michelle et al. (2022). Database of plant-flower visitor interactions from Ireland [Dataset]. Dryad. https://doi.org/10.5061/dryad.kwh70rz47",
+   "10.5061/dryad.kwh70rz47"
+  ],
+  [
+   "Bellis perennis",
+   "flowersVisitedBy",
+   "Ferdinandea cuprea",
+   "Eukaryota | Animalia | Arthropoda | Hexapoda | Insecta | Diptera | Syrphidae | Eristalinae | Rhingiini | Ferdinandea | Ferdinandea cuprea",
+   "Russo, Laura; Fitzpatrick, Una; Larkin, Michelle et al. (2022). Database of plant-flower visitor interactions from Ireland [Dataset]. Dryad. https://doi.org/10.5061/dryad.kwh70rz47. Accessed at <https://github.com/globalbioticinteractions/russo2022/archive/1bd53f013d878a3ebfdf1126e2708558973790f6.zip> on 23 Nov 2026.",
+   "Russo, Laura; Fitzpatrick, Una; Larkin, Michelle et al. (2022). Database of plant-flower visitor interactions from Ireland [Dataset]. Dryad. https://doi.org/10.5061/dryad.kwh70rz47",
+   "10.5061/dryad.kwh70rz47"
+  ],
+  [
+   "Bellis perennis",
+   "flowersVisitedBy",
+   "Nomada ruficornis",
+   "Eukaryota | Animalia | Arthropoda | Hexapoda | Insecta | Hymenoptera | Apocrita | Aculeata | Apoidea | Apidae | Nomadinae | Nomadini | Nomada | Nomada ruficornis",
+   "Russo, Laura; Fitzpatrick, Una; Larkin, Michelle et al. (2022). Database of plant-flower visitor interactions from Ireland [Dataset]. Dryad. https://doi.org/10.5061/dryad.kwh70rz47. Accessed at <https://github.com/globalbioticinteractions/russo2022/archive/1bd53f013d878a3ebfdf1126e2708558973790f6.zip> on 23 Nov 2026.",
+   "Russo, Laura; Fitzpatrick, Una; Larkin, Michelle et al. (2022). Database of plant-flower visitor interactions from Ireland [Dataset]. Dryad. https://doi.org/10.5061/dryad.kwh70rz47",
+   "10.5061/dryad.kwh70rz47"
+  ],
+  [
+   "Bellis perennis",
+   "flowersVisitedBy",
+   "Helophilus",
+   "Eukaryota | Animalia | Arthropoda | Hexapoda | Insecta | Diptera | Syrphidae | Eristalinae | Eristalini | Helophilina | Helophilus",
+   "Russo, Laura; Fitzpatrick, Una; Larkin, Michelle et al. (2022). Database of plant-flower visitor interactions from Ireland [Dataset]. Dryad. https://doi.org/10.5061/dryad.kwh70rz47. Accessed at <https://github.com/globalbioticinteractions/russo2022/archive/1bd53f013d878a3ebfdf1126e2708558973790f6.zip> on 23 Nov 2026.",
+   "Russo, Laura; Fitzpatrick, Una; Larkin, Michelle et al. (2022). Database of plant-flower visitor interactions from Ireland [Dataset]. Dryad. https://doi.org/10.5061/dryad.kwh70rz47",
+   "10.5061/dryad.kwh70rz47"
+  ],
+  [
+   "Bellis perennis",
+   "flowersVisitedBy",
+   "Eristalis tenax",
+   "Eukaryota | Animalia | Arthropoda | Hexapoda | Insecta | Diptera | Syrphidae | Eristalinae | Eristalini | Eristalina | Eristalis | Eristalis (Eristalis) | Eristalis tenax",
+   "Russo, Laura; Fitzpatrick, Una; Larkin, Michelle et al. (2022). Database of plant-flower visitor interactions from Ireland [Dataset]. Dryad. https://doi.org/10.5061/dryad.kwh70rz47. Accessed at <https://github.com/globalbioticinteractions/russo2022/archive/1bd53f013d878a3ebfdf1126e2708558973790f6.zip> on 23 Nov 2026.",
+   "Russo, Laura; Fitzpatrick, Una; Larkin, Michelle et al. (2022). Database of plant-flower visitor interactions from Ireland [Dataset]. Dryad. https://doi.org/10.5061/dryad.kwh70rz47",
+   "10.5061/dryad.kwh70rz47"
+  ],
+  [
+   "Bellis perennis",
+   "flowersVisitedBy",
+   "Eupeodes corollae",
+   "Eukaryota | Animalia | Arthropoda | Hexapoda | Insecta | Diptera | Syrphidae | Syrphinae | Syrphini | Eupeodes | Eupeodes (Eupeodes) | Eupeodes corollae",
+   "Russo, Laura; Fitzpatrick, Una; Larkin, Michelle et al. (2022). Database of plant-flower visitor interactions from Ireland [Dataset]. Dryad. https://doi.org/10.5061/dryad.kwh70rz47. Accessed at <https://github.com/globalbioticinteractions/russo2022/archive/1bd53f013d878a3ebfdf1126e2708558973790f6.zip> on 23 Nov 2026.",
+   "Russo, Laura; Fitzpatrick, Una; Larkin, Michelle et al. (2022). Database of plant-flower visitor interactions from Ireland [Dataset]. Dryad. https://doi.org/10.5061/dryad.kwh70rz47",
+   "10.5061/dryad.kwh70rz47"
+  ],
+  [
+   "Bellis perennis",
+   "flowersVisitedBy",
+   "Sphaerophoria",
+   "Eukaryota | Animalia | Arthropoda | Hexapoda | Insecta | Diptera | Syrphidae | Syrphinae | Syrphini | Sphaerophoria",
+   "Russo, Laura; Fitzpatrick, Una; Larkin, Michelle et al. (2022). Database of plant-flower visitor interactions from Ireland [Dataset]. Dryad. https://doi.org/10.5061/dryad.kwh70rz47. Accessed at <https://github.com/globalbioticinteractions/russo2022/archive/1bd53f013d878a3ebfdf1126e2708558973790f6.zip> on 23 Nov 2026.",
+   "Russo, Laura; Fitzpatrick, Una; Larkin, Michelle et al. (2022). Database of plant-flower visitor interactions from Ireland [Dataset]. Dryad. https://doi.org/10.5061/dryad.kwh70rz47",
+   "10.5061/dryad.kwh70rz47"
+  ],
+  [
+   "Bellis perennis",
+   "flowersVisitedBy",
+   "Episyrphus balteatus",
+   "Eukaryota | Animalia | Arthropoda | Hexapoda | Insecta | Diptera | Syrphidae | Syrphinae | Syrphini | Episyrphus | Episyrphus (Episyrphus) | Episyrphus balteatus",
+   "Russo, Laura; Fitzpatrick, Una; Larkin, Michelle et al. (2022). Database of plant-flower visitor interactions from Ireland [Dataset]. Dryad. https://doi.org/10.5061/dryad.kwh70rz47. Accessed at <https://github.com/globalbioticinteractions/russo2022/archive/1bd53f013d878a3ebfdf1126e2708558973790f6.zip> on 23 Nov 2026.",
+   "Russo, Laura; Fitzpatrick, Una; Larkin, Michelle et al. (2022). Database of plant-flower visitor interactions from Ireland [Dataset]. Dryad. https://doi.org/10.5061/dryad.kwh70rz47",
+   "10.5061/dryad.kwh70rz47"
+  ],
+  [
+   "Bellis perennis",
+   "flowersVisitedBy",
+   "Melanostoma mellina",
+   "Eukaryota | Animalia | Arthropoda | Hexapoda | Insecta | Diptera | Syrphidae | Syrphinae | Bacchini | Melanostoma | Melanostoma mellina",
+   "Russo, Laura; Fitzpatrick, Una; Larkin, Michelle et al. (2022). Database of plant-flower visitor interactions from Ireland [Dataset]. Dryad. https://doi.org/10.5061/dryad.kwh70rz47. Accessed at <https://github.com/globalbioticinteractions/russo2022/archive/1bd53f013d878a3ebfdf1126e2708558973790f6.zip> on 23 Nov 2026.",
+   "Russo, Laura; Fitzpatrick, Una; Larkin, Michelle et al. (2022). Database of plant-flower visitor interactions from Ireland [Dataset]. Dryad. https://doi.org/10.5061/dryad.kwh70rz47",
+   "10.5061/dryad.kwh70rz47"
+  ],
+  [
+   "Bellis perennis",
+   "flowersVisitedBy",
+   "Rhingia campestris",
+   "Eukaryota | Animalia | Arthropoda | Hexapoda | Insecta | Diptera | Syrphidae | Eristalinae | Rhingiini | Rhingia | Rhingia (Rhingia) | Rhingia campestris",
+   "Russo, Laura; Fitzpatrick, Una; Larkin, Michelle et al. (2022). Database of plant-flower visitor interactions from Ireland [Dataset]. Dryad. https://doi.org/10.5061/dryad.kwh70rz47. Accessed at <https://github.com/globalbioticinteractions/russo2022/archive/1bd53f013d878a3ebfdf1126e2708558973790f6.zip> on 23 Nov 2026.",
+   "Russo, Laura; Fitzpatrick, Una; Larkin, Michelle et al. (2022). Database of plant-flower visitor interactions from Ireland [Dataset]. Dryad. https://doi.org/10.5061/dryad.kwh70rz47",
+   "10.5061/dryad.kwh70rz47"
+  ],
+  [
+   "Bellis perennis",
+   "flowersVisitedBy",
+   "Andrena minutula",
+   "Eukaryota | Animalia | Arthropoda | Hexapoda | Insecta | Hymenoptera | Apocrita | Aculeata | Apoidea | Andrenidae | Andreninae | Andrenini | Andrena | Andrena minutula",
+   "Russo, Laura; Fitzpatrick, Una; Larkin, Michelle et al. (2022). Database of plant-flower visitor interactions from Ireland [Dataset]. Dryad. https://doi.org/10.5061/dryad.kwh70rz47. Accessed at <https://github.com/globalbioticinteractions/russo2022/archive/1bd53f013d878a3ebfdf1126e2708558973790f6.zip> on 23 Nov 2026.",
+   "Russo, Laura; Fitzpatrick, Una; Larkin, Michelle et al. (2022). Database of plant-flower visitor interactions from Ireland [Dataset]. Dryad. https://doi.org/10.5061/dryad.kwh70rz47",
+   "10.5061/dryad.kwh70rz47"
+  ],
+  [
+   "Bellis perennis",
+   "flowersVisitedBy",
+   "Sphaerophoria",
+   "Eukaryota | Animalia | Arthropoda | Hexapoda | Insecta | Diptera | Syrphidae | Syrphinae | Syrphini | Sphaerophoria",
+   "Russo, Laura; Fitzpatrick, Una; Larkin, Michelle et al. (2022). Database of plant-flower visitor interactions from Ireland [Dataset]. Dryad. https://doi.org/10.5061/dryad.kwh70rz47. Accessed at <https://github.com/globalbioticinteractions/russo2022/archive/1bd53f013d878a3ebfdf1126e2708558973790f6.zip> on 23 Nov 2026.",
+   "Russo, Laura; Fitzpatrick, Una; Larkin, Michelle et al. (2022). Database of plant-flower visitor interactions from Ireland [Dataset]. Dryad. https://doi.org/10.5061/dryad.kwh70rz47",
+   "10.5061/dryad.kwh70rz47"
+  ],
+  [
+   "Bellis perennis",
+   "flowersVisitedBy",
+   "Andrena minutula",
+   "Eukaryota | Animalia | Arthropoda | Hexapoda | Insecta | Hymenoptera | Apocrita | Aculeata | Apoidea | Andrenidae | Andreninae | Andrenini | Andrena | Andrena minutula",
+   "Russo, Laura; Fitzpatrick, Una; Larkin, Michelle et al. (2022). Database of plant-flower visitor interactions from Ireland [Dataset]. Dryad. https://doi.org/10.5061/dryad.kwh70rz47. Accessed at <https://github.com/globalbioticinteractions/russo2022/archive/1bd53f013d878a3ebfdf1126e2708558973790f6.zip> on 23 Nov 2026.",
+   "Russo, Laura; Fitzpatrick, Una; Larkin, Michelle et al. (2022). Database of plant-flower visitor interactions from Ireland [Dataset]. Dryad. https://doi.org/10.5061/dryad.kwh70rz47",
+   "10.5061/dryad.kwh70rz47"
+  ],
+  [
+   "Bellis perennis",
+   "flowersVisitedBy",
+   "Neoascia podagrica",
+   "Eukaryota | Animalia | Arthropoda | Hexapoda | Insecta | Diptera | Syrphidae | Eristalinae | Brachyopini | Spheginina | Neoascia | Neoascia (Neoascia) | Neoascia podagrica",
+   "Russo, Laura; Fitzpatrick, Una; Larkin, Michelle et al. (2022). Database of plant-flower visitor interactions from Ireland [Dataset]. Dryad. https://doi.org/10.5061/dryad.kwh70rz47. Accessed at <https://github.com/globalbioticinteractions/russo2022/archive/1bd53f013d878a3ebfdf1126e2708558973790f6.zip> on 23 Nov 2026.",
+   "Russo, Laura; Fitzpatrick, Una; Larkin, Michelle et al. (2022). Database of plant-flower visitor interactions from Ireland [Dataset]. Dryad. https://doi.org/10.5061/dryad.kwh70rz47",
+   "10.5061/dryad.kwh70rz47"
+  ],
+  [
+   "Bellis perennis",
+   "flowersVisitedBy",
+   "Melanostoma mellina",
+   "Eukaryota | Animalia | Arthropoda | Hexapoda | Insecta | Diptera | Syrphidae | Syrphinae | Bacchini | Melanostoma | Melanostoma mellina",
+   "Russo, Laura; Fitzpatrick, Una; Larkin, Michelle et al. (2022). Database of plant-flower visitor interactions from Ireland [Dataset]. Dryad. https://doi.org/10.5061/dryad.kwh70rz47. Accessed at <https://github.com/globalbioticinteractions/russo2022/archive/1bd53f013d878a3ebfdf1126e2708558973790f6.zip> on 23 Nov 2026.",
+   "Russo, Laura; Fitzpatrick, Una; Larkin, Michelle et al. (2022). Database of plant-flower visitor interactions from Ireland [Dataset]. Dryad. https://doi.org/10.5061/dryad.kwh70rz47",
+   "10.5061/dryad.kwh70rz47"
+  ],
+  [
+   "Bellis perennis",
+   "flowersVisitedBy",
+   "Melanostoma scalare",
+   "Eukaryota | Animalia | Arthropoda | Hexapoda | Insecta | Diptera | Syrphidae | Syrphinae | Bacchini | Melanostoma | Melanostoma scalare",
+   "Russo, Laura; Fitzpatrick, Una; Larkin, Michelle et al. (2022). Database of plant-flower visitor interactions from Ireland [Dataset]. Dryad. https://doi.org/10.5061/dryad.kwh70rz47. Accessed at <https://github.com/globalbioticinteractions/russo2022/archive/1bd53f013d878a3ebfdf1126e2708558973790f6.zip> on 23 Nov 2026.",
+   "Russo, Laura; Fitzpatrick, Una; Larkin, Michelle et al. (2022). Database of plant-flower visitor interactions from Ireland [Dataset]. Dryad. https://doi.org/10.5061/dryad.kwh70rz47",
+   "10.5061/dryad.kwh70rz47"
+  ],
+  [
+   "Bellis perennis",
+   "flowersVisitedBy",
+   "Coenonympha pamphilus",
+   "Eukaryota | Animalia | Arthropoda | Hexapoda | Insecta | Lepidoptera | Papilionoidea | Nymphalidae | Satyrinae | Satyrini | Coenonympha | Coenonympha pamphilus",
+   "Russo, Laura; Fitzpatrick, Una; Larkin, Michelle et al. (2022). Database of plant-flower visitor interactions from Ireland [Dataset]. Dryad. https://doi.org/10.5061/dryad.kwh70rz47. Accessed at <https://github.com/globalbioticinteractions/russo2022/archive/1bd53f013d878a3ebfdf1126e2708558973790f6.zip> on 23 Nov 2026.",
+   "Russo, Laura; Fitzpatrick, Una; Larkin, Michelle et al. (2022). Database of plant-flower visitor interactions from Ireland [Dataset]. Dryad. https://doi.org/10.5061/dryad.kwh70rz47",
+   "10.5061/dryad.kwh70rz47"
+  ],
+  [
+   "Bellis perennis",
+   "flowersVisitedBy",
+   "Andrena minutula",
+   "Eukaryota | Animalia | Arthropoda | Hexapoda | Insecta | Hymenoptera | Apocrita | Aculeata | Apoidea | Andrenidae | Andreninae | Andrenini | Andrena | Andrena minutula",
+   "Russo, Laura; Fitzpatrick, Una; Larkin, Michelle et al. (2022). Database of plant-flower visitor interactions from Ireland [Dataset]. Dryad. https://doi.org/10.5061/dryad.kwh70rz47. Accessed at <https://github.com/globalbioticinteractions/russo2022/archive/1bd53f013d878a3ebfdf1126e2708558973790f6.zip> on 23 Nov 2026.",
+   "Russo, Laura; Fitzpatrick, Una; Larkin, Michelle et al. (2022). Database of plant-flower visitor interactions from Ireland [Dataset]. Dryad. https://doi.org/10.5061/dryad.kwh70rz47",
+   "10.5061/dryad.kwh70rz47"
+  ],
+  [
+   "Bellis perennis",
+   "flowersVisitedBy",
+   "Syritta pipiens",
+   "Eukaryota | Animalia | Arthropoda | Hexapoda | Insecta | Diptera | Syrphidae | Eristalinae | Milesiini | Criorhinina | Syritta | Syritta pipiens",
+   "Russo, Laura; Fitzpatrick, Una; Larkin, Michelle et al. (2022). Database of plant-flower visitor interactions from Ireland [Dataset]. Dryad. https://doi.org/10.5061/dryad.kwh70rz47. Accessed at <https://github.com/globalbioticinteractions/russo2022/archive/1bd53f013d878a3ebfdf1126e2708558973790f6.zip> on 23 Nov 2026.",
+   "Russo, Laura; Fitzpatrick, Una; Larkin, Michelle et al. (2022). Database of plant-flower visitor interactions from Ireland [Dataset]. Dryad. https://doi.org/10.5061/dryad.kwh70rz47",
+   "10.5061/dryad.kwh70rz47"
+  ],
+  [
+   "Bellis perennis",
+   "flowersVisitedBy",
+   "Melanostoma",
+   "Life | Cellular Organisms | Eukaryota | Opisthokonta | Metazoa | Bilateria | Protostomia | Ecdysozoa | Arthropoda | Pancrustacea | Hexapoda | Insecta | Pterygota | Neoptera | Endopterygota | Diptera | Brachycera | Cyclorrhapha | Syrphidae | Melanostoma",
+   "Russo, Laura; Fitzpatrick, Una; Larkin, Michelle et al. (2022). Database of plant-flower visitor interactions from Ireland [Dataset]. Dryad. https://doi.org/10.5061/dryad.kwh70rz47. Accessed at <https://github.com/globalbioticinteractions/russo2022/archive/1bd53f013d878a3ebfdf1126e2708558973790f6.zip> on 23 Nov 2026.",
+   "Russo, Laura; Fitzpatrick, Una; Larkin, Michelle et al. (2022). Database of plant-flower visitor interactions from Ireland [Dataset]. Dryad. https://doi.org/10.5061/dryad.kwh70rz47",
+   "10.5061/dryad.kwh70rz47"
+  ],
+  [
+   "Bellis perennis",
+   "flowersVisitedBy",
+   "Platycheirus manicatus",
+   "Eukaryota | Animalia | Arthropoda | Hexapoda | Insecta | Diptera | Syrphidae | Syrphinae | Bacchini | Platycheirus | Platycheirus manicatus",
+   "Russo, Laura; Fitzpatrick, Una; Larkin, Michelle et al. (2022). Database of plant-flower visitor interactions from Ireland [Dataset]. Dryad. https://doi.org/10.5061/dryad.kwh70rz47. Accessed at <https://github.com/globalbioticinteractions/russo2022/archive/1bd53f013d878a3ebfdf1126e2708558973790f6.zip> on 23 Nov 2026.",
+   "Russo, Laura; Fitzpatrick, Una; Larkin, Michelle et al. (2022). Database of plant-flower visitor interactions from Ireland [Dataset]. Dryad. https://doi.org/10.5061/dryad.kwh70rz47",
+   "10.5061/dryad.kwh70rz47"
+  ],
+  [
+   "Bellis perennis",
+   "flowersVisitedBy",
+   "Sphaerophoria scripta",
+   "Eukaryota | Animalia | Arthropoda | Hexapoda | Insecta | Diptera | Syrphidae | Syrphinae | Syrphini | Sphaerophoria | Sphaerophoria (Sphaerophoria) | Sphaerophoria scripta",
+   "Russo, Laura; Fitzpatrick, Una; Larkin, Michelle et al. (2022). Database of plant-flower visitor interactions from Ireland [Dataset]. Dryad. https://doi.org/10.5061/dryad.kwh70rz47. Accessed at <https://github.com/globalbioticinteractions/russo2022/archive/1bd53f013d878a3ebfdf1126e2708558973790f6.zip> on 23 Nov 2026.",
+   "Russo, Laura; Fitzpatrick, Una; Larkin, Michelle et al. (2022). Database of plant-flower visitor interactions from Ireland [Dataset]. Dryad. https://doi.org/10.5061/dryad.kwh70rz47",
+   "10.5061/dryad.kwh70rz47"
+  ],
+  [
+   "Bellis perennis",
+   "flowersVisitedBy",
+   "Meligethes solidus",
+   "Eukaryota | Animalia | Arthropoda | Hexapoda | Insecta | Coleoptera | Polyphaga | Cucujiformia | Nitiduloidea | Nitidulidae | Meligethinae | Meligethes | Meligethes solidus",
+   "WorldFAIR pilot data from: VisitationData_Luisa_Carvalheiro. Accessed at <https://docs.google.com/spreadsheets/u/1/d/1cJ0qX9ppqHoSyqFykwYJef-DFOzoutthBXjwKRY81T8/export?format=tsv&gid=776329546> on 23 Nov 2026.",
+   "WorldFAIR pilot data from: VisitationData_Luisa_Carvalheiro.",
+   null
+  ],
+  [
+   "Bellis perennis",
+   "flowersVisitedBy",
+   "Hymenoptera",
+   "Life | Cellular Organisms | Eukaryota | Opisthokonta | Metazoa | Bilateria | Protostomia | Ecdysozoa | Arthropoda | Pancrustacea | Hexapoda | Insecta | Pterygota | Neoptera | Endopterygota | Hymenoptera",
+   "WorldFAIR pilot data from: VisitationData_Luisa_Carvalheiro. Accessed at <https://docs.google.com/spreadsheets/u/1/d/1cJ0qX9ppqHoSyqFykwYJef-DFOzoutthBXjwKRY81T8/export?format=tsv&gid=776329546> on 23 Nov 2026.",
+   "WorldFAIR pilot data from: VisitationData_Luisa_Carvalheiro.",
+   null
+  ],
+  [
+   "Bellis perennis",
+   "visitedBy",
+   "Syritta pipiens",
+   "Life | Cellular Organisms | Eukaryota | Opisthokonta | Metazoa | Bilateria | Protostomia | Ecdysozoa | Arthropoda | Pancrustacea | Hexapoda | Insecta | Pterygota | Neoptera | Endopterygota | Diptera | Brachycera | Cyclorrhapha | Syrphidae | Syritta | Syritta pipiens",
+   "ie.nbdc.dataset.SyrphidsOfIreland.98732814903542682",
+   "Speight, M. and Gittings, T.. 2025. Hoverflies (Syrphrids) of Ireland. National Biodiversity Data Centre. https://maps.biodiversityireland.ie/Dataset/159 https://www.gbif.org/dataset/9bd520e3-00fa-4955-a554-924ea440862c https://doi.org/10.15468/ptfdd4",
+   null
+  ],
+  [
+   "Bellis perennis",
+   "visitedBy",
+   "Helophilus pendulus",
+   "Life | Cellular Organisms | Eukaryota | Opisthokonta | Metazoa | Bilateria | Protostomia | Ecdysozoa | Arthropoda | Pancrustacea | Hexapoda | Insecta | Pterygota | Neoptera | Endopterygota | Diptera | Brachycera | Cyclorrhapha | Syrphidae | Helophilus | Helophilus pendulus",
+   "ie.nbdc.dataset.SyrphidsOfIreland.98732814903542337",
+   "Speight, M. and Gittings, T.. 2025. Hoverflies (Syrphrids) of Ireland. National Biodiversity Data Centre. https://maps.biodiversityireland.ie/Dataset/159 https://www.gbif.org/dataset/9bd520e3-00fa-4955-a554-924ea440862c https://doi.org/10.15468/ptfdd4",
+   null
+  ],
+  [
+   "Bellis perennis",
+   "visitedBy",
+   "Eristalis nemorum",
+   "Aschiza | Syrphoidea | Syrphidae | Eristalis | Eristalis nemorum",
+   "ie.nbdc.dataset.SyrphidsOfIreland.100431687220994997",
+   "Speight, M. and Gittings, T.. 2025. Hoverflies (Syrphrids) of Ireland. National Biodiversity Data Centre. https://maps.biodiversityireland.ie/Dataset/159 https://www.gbif.org/dataset/9bd520e3-00fa-4955-a554-924ea440862c https://doi.org/10.15468/ptfdd4",
+   null
+  ],
+  [
+   "Bellis perennis",
+   "visitedBy",
+   "Episyrphus balteatus",
+   "Life | Cellular Organisms | Eukaryota | Opisthokonta | Metazoa | Bilateria | Protostomia | Ecdysozoa | Arthropoda | Pancrustacea | Hexapoda | Insecta | Pterygota | Neoptera | Endopterygota | Diptera | Brachycera | Cyclorrhapha | Syrphidae | Episyrphus | Episyrphus balteatus",
+   "ie.nbdc.dataset.SyrphidsOfIreland.98732814903541847",
+   "Speight, M. and Gittings, T.. 2025. Hoverflies (Syrphrids) of Ireland. National Biodiversity Data Centre. https://maps.biodiversityireland.ie/Dataset/159 https://www.gbif.org/dataset/9bd520e3-00fa-4955-a554-924ea440862c https://doi.org/10.15468/ptfdd4",
+   null
+  ],
+  [
+   "Bellis perennis",
+   "visitedBy",
+   "Meliscaeva cinctella",
+   "Eukaryota | Animalia | Arthropoda | Hexapoda | Insecta | Diptera | Syrphidae | Syrphinae | Syrphini | Meliscaeva | Meliscaeva cinctella",
+   "ie.nbdc.dataset.SyrphidsOfIreland.101805792214147205",
+   "Speight, M. and Gittings, T.. 2025. Hoverflies (Syrphrids) of Ireland. National Biodiversity Data Centre. https://maps.biodiversityireland.ie/Dataset/159 https://www.gbif.org/dataset/9bd520e3-00fa-4955-a554-924ea440862c https://doi.org/10.15468/ptfdd4",
+   null
+  ],
+  [
+   "Bellis perennis",
+   "flowersVisitedBy",
+   "Lycaena tityrus",
+   "Eukaryota | Animalia | Arthropoda | Hexapoda | Insecta | Lepidoptera | Papilionoidea | Lycaenidae | Lycaeninae | Lycaena | Lycaena tityrus",
+   "Menares, Esteban (2025): Literature-based, long-term interaction database for grasslands  vascular plants and day-active (adult) Lepidoptera, region Brandenburg including Schorfheide-Chorin, 1960 to 2018. Version 4. Biodiversity Exploratories Information System. Dataset. https://www.bexis.uni-jena.de/ddm/data/Showdata/31736?version=4; Menares, Esteban (2025): Literature-based, long-term interaction database for grasslands vascular plants and day-active (adult) Lepidoptera, region Baden-Württemberg including Schwäbische Alb, 1975 to 2005. Version 9. Biodiversity Exploratories Information System. Dataset. https://www.bexis.uni-jena.de/ddm/data/Showdata/31734?version=9. Accessed at <https://github.com/globalbioticinteractions/menares2025-flowervisitation/archive/487df85849cb3380e3b3bf51764318347a77ade6.zip> on 23 Nov 2026.",
+   "Menares, Esteban (2025): Literature-based, long-term interaction database for grasslands  vascular plants and day-active (adult) Lepidoptera, region Brandenburg including Schorfheide-Chorin, 1960 to 2018. Version 4. Biodiversity Exploratories Information System. Dataset. https://www.bexis.uni-jena.de/ddm/data/Showdata/31736?version=4; Menares, Esteban (2025): Literature-based, long-term interaction database for grasslands vascular plants and day-active (adult) Lepidoptera, region Baden-Württemberg including Schwäbische Alb, 1975 to 2005. Version 9. Biodiversity Exploratories Information System. Dataset. https://www.bexis.uni-jena.de/ddm/data/Showdata/31734?version=9",
+   null
+  ],
+  [
+   "Bellis perennis",
+   "flowersVisitedBy",
+   "Coenonympha pamphilus",
+   "Eukaryota | Animalia | Arthropoda | Hexapoda | Insecta | Lepidoptera | Papilionoidea | Nymphalidae | Satyrinae | Satyrini | Coenonympha | Coenonympha pamphilus",
+   "Menares, Esteban (2025): Literature-based, long-term interaction database for grasslands  vascular plants and day-active (adult) Lepidoptera, region Brandenburg including Schorfheide-Chorin, 1960 to 2018. Version 4. Biodiversity Exploratories Information System. Dataset. https://www.bexis.uni-jena.de/ddm/data/Showdata/31736?version=4; Menares, Esteban (2025): Literature-based, long-term interaction database for grasslands vascular plants and day-active (adult) Lepidoptera, region Baden-Württemberg including Schwäbische Alb, 1975 to 2005. Version 9. Biodiversity Exploratories Information System. Dataset. https://www.bexis.uni-jena.de/ddm/data/Showdata/31734?version=9. Accessed at <https://github.com/globalbioticinteractions/menares2025-flowervisitation/archive/487df85849cb3380e3b3bf51764318347a77ade6.zip> on 23 Nov 2026.",
+   "Menares, Esteban (2025): Literature-based, long-term interaction database for grasslands  vascular plants and day-active (adult) Lepidoptera, region Brandenburg including Schorfheide-Chorin, 1960 to 2018. Version 4. Biodiversity Exploratories Information System. Dataset. https://www.bexis.uni-jena.de/ddm/data/Showdata/31736?version=4; Menares, Esteban (2025): Literature-based, long-term interaction database for grasslands vascular plants and day-active (adult) Lepidoptera, region Baden-Württemberg including Schwäbische Alb, 1975 to 2005. Version 9. Biodiversity Exploratories Information System. Dataset. https://www.bexis.uni-jena.de/ddm/data/Showdata/31734?version=9",
+   null
+  ],
+  [
+   "Bellis perennis",
+   "flowersVisitedBy",
+   "Aglais urticae",
+   "Eukaryota | Animalia | Arthropoda | Hexapoda | Insecta | Lepidoptera | Papilionoidea | Nymphalidae | Nymphalinae | Nymphalini | Aglais | Aglais urticae",
+   "Menares, Esteban (2025): Literature-based, long-term interaction database for grasslands  vascular plants and day-active (adult) Lepidoptera, region Brandenburg including Schorfheide-Chorin, 1960 to 2018. Version 4. Biodiversity Exploratories Information System. Dataset. https://www.bexis.uni-jena.de/ddm/data/Showdata/31736?version=4; Menares, Esteban (2025): Literature-based, long-term interaction database for grasslands vascular plants and day-active (adult) Lepidoptera, region Baden-Württemberg including Schwäbische Alb, 1975 to 2005. Version 9. Biodiversity Exploratories Information System. Dataset. https://www.bexis.uni-jena.de/ddm/data/Showdata/31734?version=9. Accessed at <https://github.com/globalbioticinteractions/menares2025-flowervisitation/archive/487df85849cb3380e3b3bf51764318347a77ade6.zip> on 23 Nov 2026.",
+   "Menares, Esteban (2025): Literature-based, long-term interaction database for grasslands  vascular plants and day-active (adult) Lepidoptera, region Brandenburg including Schorfheide-Chorin, 1960 to 2018. Version 4. Biodiversity Exploratories Information System. Dataset. https://www.bexis.uni-jena.de/ddm/data/Showdata/31736?version=4; Menares, Esteban (2025): Literature-based, long-term interaction database for grasslands vascular plants and day-active (adult) Lepidoptera, region Baden-Württemberg including Schwäbische Alb, 1975 to 2005. Version 9. Biodiversity Exploratories Information System. Dataset. https://www.bexis.uni-jena.de/ddm/data/Showdata/31734?version=9",
+   null
+  ],
+  [
+   "Bellis perennis",
+   "flowersVisitedBy",
+   "Pieris napi",
+   "Eukaryota | Animalia | Arthropoda | Hexapoda | Insecta | Lepidoptera | Papilionoidea | Pieridae | Pieris | Pieris napi",
+   "Menares, Esteban (2025): Literature-based, long-term interaction database for grasslands  vascular plants and day-active (adult) Lepidoptera, region Brandenburg including Schorfheide-Chorin, 1960 to 2018. Version 4. Biodiversity Exploratories Information System. Dataset. https://www.bexis.uni-jena.de/ddm/data/Showdata/31736?version=4; Menares, Esteban (2025): Literature-based, long-term interaction database for grasslands vascular plants and day-active (adult) Lepidoptera, region Baden-Württemberg including Schwäbische Alb, 1975 to 2005. Version 9. Biodiversity Exploratories Information System. Dataset. https://www.bexis.uni-jena.de/ddm/data/Showdata/31734?version=9. Accessed at <https://github.com/globalbioticinteractions/menares2025-flowervisitation/archive/487df85849cb3380e3b3bf51764318347a77ade6.zip> on 23 Nov 2026.",
+   "Menares, Esteban (2025): Literature-based, long-term interaction database for grasslands  vascular plants and day-active (adult) Lepidoptera, region Brandenburg including Schorfheide-Chorin, 1960 to 2018. Version 4. Biodiversity Exploratories Information System. Dataset. https://www.bexis.uni-jena.de/ddm/data/Showdata/31736?version=4; Menares, Esteban (2025): Literature-based, long-term interaction database for grasslands vascular plants and day-active (adult) Lepidoptera, region Baden-Württemberg including Schwäbische Alb, 1975 to 2005. Version 9. Biodiversity Exploratories Information System. Dataset. https://www.bexis.uni-jena.de/ddm/data/Showdata/31734?version=9",
+   null
+  ],
+  [
+   "Bellis perennis",
+   "flowersVisitedBy",
+   "Polyommatus icarus",
+   "Eukaryota | Animalia | Arthropoda | Hexapoda | Insecta | Lepidoptera | Papilionoidea | Lycaenidae | Polyommatinae | Polyommatini | Polyommatus | Polyommatus icarus",
+   "Menares, Esteban (2025): Literature-based, long-term interaction database for grasslands  vascular plants and day-active (adult) Lepidoptera, region Brandenburg including Schorfheide-Chorin, 1960 to 2018. Version 4. Biodiversity Exploratories Information System. Dataset. https://www.bexis.uni-jena.de/ddm/data/Showdata/31736?version=4; Menares, Esteban (2025): Literature-based, long-term interaction database for grasslands vascular plants and day-active (adult) Lepidoptera, region Baden-Württemberg including Schwäbische Alb, 1975 to 2005. Version 9. Biodiversity Exploratories Information System. Dataset. https://www.bexis.uni-jena.de/ddm/data/Showdata/31734?version=9. Accessed at <https://github.com/globalbioticinteractions/menares2025-flowervisitation/archive/487df85849cb3380e3b3bf51764318347a77ade6.zip> on 23 Nov 2026.",
+   "Menares, Esteban (2025): Literature-based, long-term interaction database for grasslands  vascular plants and day-active (adult) Lepidoptera, region Brandenburg including Schorfheide-Chorin, 1960 to 2018. Version 4. Biodiversity Exploratories Information System. Dataset. https://www.bexis.uni-jena.de/ddm/data/Showdata/31736?version=4; Menares, Esteban (2025): Literature-based, long-term interaction database for grasslands vascular plants and day-active (adult) Lepidoptera, region Baden-Württemberg including Schwäbische Alb, 1975 to 2005. Version 9. Biodiversity Exploratories Information System. Dataset. https://www.bexis.uni-jena.de/ddm/data/Showdata/31734?version=9",
+   null
+  ],
+  [
+   "Bellis perennis",
+   "flowersVisitedBy",
+   "Carterocephalus palaemon",
+   "Eukaryota | Animalia | Arthropoda | Hexapoda | Insecta | Lepidoptera | Papilionoidea | Hesperiidae | Heteropterinae | Carterocephalus | Carterocephalus palaemon",
+   "Menares, Esteban (2025): Literature-based, long-term interaction database for grasslands  vascular plants and day-active (adult) Lepidoptera, region Brandenburg including Schorfheide-Chorin, 1960 to 2018. Version 4. Biodiversity Exploratories Information System. Dataset. https://www.bexis.uni-jena.de/ddm/data/Showdata/31736?version=4; Menares, Esteban (2025): Literature-based, long-term interaction database for grasslands vascular plants and day-active (adult) Lepidoptera, region Baden-Württemberg including Schwäbische Alb, 1975 to 2005. Version 9. Biodiversity Exploratories Information System. Dataset. https://www.bexis.uni-jena.de/ddm/data/Showdata/31734?version=9. Accessed at <https://github.com/globalbioticinteractions/menares2025-flowervisitation/archive/487df85849cb3380e3b3bf51764318347a77ade6.zip> on 23 Nov 2026.",
+   "Menares, Esteban (2025): Literature-based, long-term interaction database for grasslands  vascular plants and day-active (adult) Lepidoptera, region Brandenburg including Schorfheide-Chorin, 1960 to 2018. Version 4. Biodiversity Exploratories Information System. Dataset. https://www.bexis.uni-jena.de/ddm/data/Showdata/31736?version=4; Menares, Esteban (2025): Literature-based, long-term interaction database for grasslands vascular plants and day-active (adult) Lepidoptera, region Baden-Württemberg including Schwäbische Alb, 1975 to 2005. Version 9. Biodiversity Exploratories Information System. Dataset. https://www.bexis.uni-jena.de/ddm/data/Showdata/31734?version=9",
+   null
+  ],
+  [
+   "Bellis perennis",
+   "flowersVisitedBy",
+   "Anthocharis cardamines",
+   "Eukaryota | Animalia | Arthropoda | Hexapoda | Insecta | Lepidoptera | Papilionoidea | Pieridae | Anthocharis | Anthocharis cardamines",
+   "Menares, Esteban (2025): Literature-based, long-term interaction database for grasslands  vascular plants and day-active (adult) Lepidoptera, region Brandenburg including Schorfheide-Chorin, 1960 to 2018. Version 4. Biodiversity Exploratories Information System. Dataset. https://www.bexis.uni-jena.de/ddm/data/Showdata/31736?version=4; Menares, Esteban (2025): Literature-based, long-term interaction database for grasslands vascular plants and day-active (adult) Lepidoptera, region Baden-Württemberg including Schwäbische Alb, 1975 to 2005. Version 9. Biodiversity Exploratories Information System. Dataset. https://www.bexis.uni-jena.de/ddm/data/Showdata/31734?version=9. Accessed at <https://github.com/globalbioticinteractions/menares2025-flowervisitation/archive/487df85849cb3380e3b3bf51764318347a77ade6.zip> on 23 Nov 2026.",
+   "Menares, Esteban (2025): Literature-based, long-term interaction database for grasslands  vascular plants and day-active (adult) Lepidoptera, region Brandenburg including Schorfheide-Chorin, 1960 to 2018. Version 4. Biodiversity Exploratories Information System. Dataset. https://www.bexis.uni-jena.de/ddm/data/Showdata/31736?version=4; Menares, Esteban (2025): Literature-based, long-term interaction database for grasslands vascular plants and day-active (adult) Lepidoptera, region Baden-Württemberg including Schwäbische Alb, 1975 to 2005. Version 9. Biodiversity Exploratories Information System. Dataset. https://www.bexis.uni-jena.de/ddm/data/Showdata/31734?version=9",
+   null
+  ],
+  [
+   "Bellis perennis",
+   "flowersVisitedBy",
+   "Pieris rapae",
+   "Eukaryota | Animalia | Arthropoda | Hexapoda | Insecta | Lepidoptera | Papilionoidea | Pieridae | Pieris | Pieris rapae",
+   "Menares, Esteban (2025): Literature-based, long-term interaction database for grasslands  vascular plants and day-active (adult) Lepidoptera, region Brandenburg including Schorfheide-Chorin, 1960 to 2018. Version 4. Biodiversity Exploratories Information System. Dataset. https://www.bexis.uni-jena.de/ddm/data/Showdata/31736?version=4; Menares, Esteban (2025): Literature-based, long-term interaction database for grasslands vascular plants and day-active (adult) Lepidoptera, region Baden-Württemberg including Schwäbische Alb, 1975 to 2005. Version 9. Biodiversity Exploratories Information System. Dataset. https://www.bexis.uni-jena.de/ddm/data/Showdata/31734?version=9. Accessed at <https://github.com/globalbioticinteractions/menares2025-flowervisitation/archive/487df85849cb3380e3b3bf51764318347a77ade6.zip> on 23 Nov 2026.",
+   "Menares, Esteban (2025): Literature-based, long-term interaction database for grasslands  vascular plants and day-active (adult) Lepidoptera, region Brandenburg including Schorfheide-Chorin, 1960 to 2018. Version 4. Biodiversity Exploratories Information System. Dataset. https://www.bexis.uni-jena.de/ddm/data/Showdata/31736?version=4; Menares, Esteban (2025): Literature-based, long-term interaction database for grasslands vascular plants and day-active (adult) Lepidoptera, region Baden-Württemberg including Schwäbische Alb, 1975 to 2005. Version 9. Biodiversity Exploratories Information System. Dataset. https://www.bexis.uni-jena.de/ddm/data/Showdata/31734?version=9",
+   null
+  ],
+  [
+   "Bellis perennis",
+   "flowersVisitedBy",
+   "Lycaena tityrus",
+   "Eukaryota | Animalia | Arthropoda | Hexapoda | Insecta | Lepidoptera | Papilionoidea | Lycaenidae | Lycaeninae | Lycaena | Lycaena tityrus",
+   "Menares, Esteban (2025): Literature-based, long-term interaction database for grasslands  vascular plants and day-active (adult) Lepidoptera, region Brandenburg including Schorfheide-Chorin, 1960 to 2018. Version 4. Biodiversity Exploratories Information System. Dataset. https://www.bexis.uni-jena.de/ddm/data/Showdata/31736?version=4; Menares, Esteban (2025): Literature-based, long-term interaction database for grasslands vascular plants and day-active (adult) Lepidoptera, region Baden-Württemberg including Schwäbische Alb, 1975 to 2005. Version 9. Biodiversity Exploratories Information System. Dataset. https://www.bexis.uni-jena.de/ddm/data/Showdata/31734?version=9. Accessed at <https://github.com/globalbioticinteractions/menares2025-flowervisitation/archive/487df85849cb3380e3b3bf51764318347a77ade6.zip> on 23 Nov 2026.",
+   "Menares, Esteban (2025): Literature-based, long-term interaction database for grasslands  vascular plants and day-active (adult) Lepidoptera, region Brandenburg including Schorfheide-Chorin, 1960 to 2018. Version 4. Biodiversity Exploratories Information System. Dataset. https://www.bexis.uni-jena.de/ddm/data/Showdata/31736?version=4; Menares, Esteban (2025): Literature-based, long-term interaction database for grasslands vascular plants and day-active (adult) Lepidoptera, region Baden-Württemberg including Schwäbische Alb, 1975 to 2005. Version 9. Biodiversity Exploratories Information System. Dataset. https://www.bexis.uni-jena.de/ddm/data/Showdata/31734?version=9",
+   null
+  ],
+  [
+   "Bellis perennis",
+   "flowersVisitedBy",
+   "Aglais urticae",
+   "Eukaryota | Animalia | Arthropoda | Hexapoda | Insecta | Lepidoptera | Papilionoidea | Nymphalidae | Nymphalinae | Nymphalini | Aglais | Aglais urticae",
+   "Menares, Esteban (2025): Literature-based, long-term interaction database for grasslands  vascular plants and day-active (adult) Lepidoptera, region Brandenburg including Schorfheide-Chorin, 1960 to 2018. Version 4. Biodiversity Exploratories Information System. Dataset. https://www.bexis.uni-jena.de/ddm/data/Showdata/31736?version=4; Menares, Esteban (2025): Literature-based, long-term interaction database for grasslands vascular plants and day-active (adult) Lepidoptera, region Baden-Württemberg including Schwäbische Alb, 1975 to 2005. Version 9. Biodiversity Exploratories Information System. Dataset. https://www.bexis.uni-jena.de/ddm/data/Showdata/31734?version=9. Accessed at <https://github.com/globalbioticinteractions/menares2025-flowervisitation/archive/487df85849cb3380e3b3bf51764318347a77ade6.zip> on 23 Nov 2026.",
+   "Menares, Esteban (2025): Literature-based, long-term interaction database for grasslands  vascular plants and day-active (adult) Lepidoptera, region Brandenburg including Schorfheide-Chorin, 1960 to 2018. Version 4. Biodiversity Exploratories Information System. Dataset. https://www.bexis.uni-jena.de/ddm/data/Showdata/31736?version=4; Menares, Esteban (2025): Literature-based, long-term interaction database for grasslands vascular plants and day-active (adult) Lepidoptera, region Baden-Württemberg including Schwäbische Alb, 1975 to 2005. Version 9. Biodiversity Exploratories Information System. Dataset. https://www.bexis.uni-jena.de/ddm/data/Showdata/31734?version=9",
+   null
+  ],
+  [
+   "Bellis perennis",
+   "flowersVisitedBy",
+   "Maniola jurtina",
+   "Eukaryota | Animalia | Arthropoda | Hexapoda | Insecta | Lepidoptera | Papilionoidea | Nymphalidae | Satyrinae | Satyrini | Maniola | Maniola jurtina",
+   "Menares, Esteban (2025): Literature-based, long-term interaction database for grasslands  vascular plants and day-active (adult) Lepidoptera, region Brandenburg including Schorfheide-Chorin, 1960 to 2018. Version 4. Biodiversity Exploratories Information System. Dataset. https://www.bexis.uni-jena.de/ddm/data/Showdata/31736?version=4; Menares, Esteban (2025): Literature-based, long-term interaction database for grasslands vascular plants and day-active (adult) Lepidoptera, region Baden-Württemberg including Schwäbische Alb, 1975 to 2005. Version 9. Biodiversity Exploratories Information System. Dataset. https://www.bexis.uni-jena.de/ddm/data/Showdata/31734?version=9. Accessed at <https://github.com/globalbioticinteractions/menares2025-flowervisitation/archive/487df85849cb3380e3b3bf51764318347a77ade6.zip> on 23 Nov 2026.",
+   "Menares, Esteban (2025): Literature-based, long-term interaction database for grasslands  vascular plants and day-active (adult) Lepidoptera, region Brandenburg including Schorfheide-Chorin, 1960 to 2018. Version 4. Biodiversity Exploratories Information System. Dataset. https://www.bexis.uni-jena.de/ddm/data/Showdata/31736?version=4; Menares, Esteban (2025): Literature-based, long-term interaction database for grasslands vascular plants and day-active (adult) Lepidoptera, region Baden-Württemberg including Schwäbische Alb, 1975 to 2005. Version 9. Biodiversity Exploratories Information System. Dataset. https://www.bexis.uni-jena.de/ddm/data/Showdata/31734?version=9",
+   null
+  ],
+  [
+   "Bellis perennis",
+   "flowersVisitedBy",
+   "Papilio machaon",
+   "Eukaryota | Animalia | Arthropoda | Hexapoda | Insecta | Lepidoptera | Papilionoidea | Papilionidae | Papilio | Papilio machaon",
+   "Menares, Esteban (2025): Literature-based, long-term interaction database for grasslands  vascular plants and day-active (adult) Lepidoptera, region Brandenburg including Schorfheide-Chorin, 1960 to 2018. Version 4. Biodiversity Exploratories Information System. Dataset. https://www.bexis.uni-jena.de/ddm/data/Showdata/31736?version=4; Menares, Esteban (2025): Literature-based, long-term interaction database for grasslands vascular plants and day-active (adult) Lepidoptera, region Baden-Württemberg including Schwäbische Alb, 1975 to 2005. Version 9. Biodiversity Exploratories Information System. Dataset. https://www.bexis.uni-jena.de/ddm/data/Showdata/31734?version=9. Accessed at <https://github.com/globalbioticinteractions/menares2025-flowervisitation/archive/487df85849cb3380e3b3bf51764318347a77ade6.zip> on 23 Nov 2026.",
+   "Menares, Esteban (2025): Literature-based, long-term interaction database for grasslands  vascular plants and day-active (adult) Lepidoptera, region Brandenburg including Schorfheide-Chorin, 1960 to 2018. Version 4. Biodiversity Exploratories Information System. Dataset. https://www.bexis.uni-jena.de/ddm/data/Showdata/31736?version=4; Menares, Esteban (2025): Literature-based, long-term interaction database for grasslands vascular plants and day-active (adult) Lepidoptera, region Baden-Württemberg including Schwäbische Alb, 1975 to 2005. Version 9. Biodiversity Exploratories Information System. Dataset. https://www.bexis.uni-jena.de/ddm/data/Showdata/31734?version=9",
+   null
+  ],
+  [
+   "Bellis perennis",
+   "flowersVisitedBy",
+   "Coenonympha pamphilus",
+   "Eukaryota | Animalia | Arthropoda | Hexapoda | Insecta | Lepidoptera | Papilionoidea | Nymphalidae | Satyrinae | Satyrini | Coenonympha | Coenonympha pamphilus",
+   "Menares, Esteban (2025): Literature-based, long-term interaction database for grasslands  vascular plants and day-active (adult) Lepidoptera, region Brandenburg including Schorfheide-Chorin, 1960 to 2018. Version 4. Biodiversity Exploratories Information System. Dataset. https://www.bexis.uni-jena.de/ddm/data/Showdata/31736?version=4; Menares, Esteban (2025): Literature-based, long-term interaction database for grasslands vascular plants and day-active (adult) Lepidoptera, region Baden-Württemberg including Schwäbische Alb, 1975 to 2005. Version 9. Biodiversity Exploratories Information System. Dataset. https://www.bexis.uni-jena.de/ddm/data/Showdata/31734?version=9. Accessed at <https://github.com/globalbioticinteractions/menares2025-flowervisitation/archive/487df85849cb3380e3b3bf51764318347a77ade6.zip> on 23 Nov 2026.",
+   "Menares, Esteban (2025): Literature-based, long-term interaction database for grasslands  vascular plants and day-active (adult) Lepidoptera, region Brandenburg including Schorfheide-Chorin, 1960 to 2018. Version 4. Biodiversity Exploratories Information System. Dataset. https://www.bexis.uni-jena.de/ddm/data/Showdata/31736?version=4; Menares, Esteban (2025): Literature-based, long-term interaction database for grasslands vascular plants and day-active (adult) Lepidoptera, region Baden-Württemberg including Schwäbische Alb, 1975 to 2005. Version 9. Biodiversity Exploratories Information System. Dataset. https://www.bexis.uni-jena.de/ddm/data/Showdata/31734?version=9",
+   null
+  ],
+  [
+   "Bellis perennis",
+   "flowersVisitedBy",
+   "Araschnia levana",
+   "Eukaryota | Animalia | Arthropoda | Hexapoda | Insecta | Lepidoptera | Papilionoidea | Nymphalidae | Nymphalinae | Nymphalini | Araschnia | Araschnia levana",
+   "Menares, Esteban (2025): Literature-based, long-term interaction database for grasslands  vascular plants and day-active (adult) Lepidoptera, region Brandenburg including Schorfheide-Chorin, 1960 to 2018. Version 4. Biodiversity Exploratories Information System. Dataset. https://www.bexis.uni-jena.de/ddm/data/Showdata/31736?version=4; Menares, Esteban (2025): Literature-based, long-term interaction database for grasslands vascular plants and day-active (adult) Lepidoptera, region Baden-Württemberg including Schwäbische Alb, 1975 to 2005. Version 9. Biodiversity Exploratories Information System. Dataset. https://www.bexis.uni-jena.de/ddm/data/Showdata/31734?version=9. Accessed at <https://github.com/globalbioticinteractions/menares2025-flowervisitation/archive/487df85849cb3380e3b3bf51764318347a77ade6.zip> on 23 Nov 2026.",
+   "Menares, Esteban (2025): Literature-based, long-term interaction database for grasslands  vascular plants and day-active (adult) Lepidoptera, region Brandenburg including Schorfheide-Chorin, 1960 to 2018. Version 4. Biodiversity Exploratories Information System. Dataset. https://www.bexis.uni-jena.de/ddm/data/Showdata/31736?version=4; Menares, Esteban (2025): Literature-based, long-term interaction database for grasslands vascular plants and day-active (adult) Lepidoptera, region Baden-Württemberg including Schwäbische Alb, 1975 to 2005. Version 9. Biodiversity Exploratories Information System. Dataset. https://www.bexis.uni-jena.de/ddm/data/Showdata/31734?version=9",
+   null
+  ],
+  [
+   "Bellis perennis",
+   "flowersVisitedBy",
+   "Aphantopus hyperantus",
+   "Eukaryota | Animalia | Arthropoda | Hexapoda | Insecta | Lepidoptera | Papilionoidea | Nymphalidae | Satyrinae | Satyrini | Aphantopus | Aphantopus hyperantus",
+   "Menares, Esteban (2025): Literature-based, long-term interaction database for grasslands  vascular plants and day-active (adult) Lepidoptera, region Brandenburg including Schorfheide-Chorin, 1960 to 2018. Version 4. Biodiversity Exploratories Information System. Dataset. https://www.bexis.uni-jena.de/ddm/data/Showdata/31736?version=4; Menares, Esteban (2025): Literature-based, long-term interaction database for grasslands vascular plants and day-active (adult) Lepidoptera, region Baden-Württemberg including Schwäbische Alb, 1975 to 2005. Version 9. Biodiversity Exploratories Information System. Dataset. https://www.bexis.uni-jena.de/ddm/data/Showdata/31734?version=9. Accessed at <https://github.com/globalbioticinteractions/menares2025-flowervisitation/archive/487df85849cb3380e3b3bf51764318347a77ade6.zip> on 23 Nov 2026.",
+   "Menares, Esteban (2025): Literature-based, long-term interaction database for grasslands  vascular plants and day-active (adult) Lepidoptera, region Brandenburg including Schorfheide-Chorin, 1960 to 2018. Version 4. Biodiversity Exploratories Information System. Dataset. https://www.bexis.uni-jena.de/ddm/data/Showdata/31736?version=4; Menares, Esteban (2025): Literature-based, long-term interaction database for grasslands vascular plants and day-active (adult) Lepidoptera, region Baden-Württemberg including Schwäbische Alb, 1975 to 2005. Version 9. Biodiversity Exploratories Information System. Dataset. https://www.bexis.uni-jena.de/ddm/data/Showdata/31734?version=9",
+   null
+  ]
+ ]
+}

@@ -1,0 +1,21 @@
+{
+ "lauf": "a0cba4fd-d823-481f-b1a4-c427c36607c5",
+ "ablauf": "artbestimmung",
+ "art_der_pruefung": "mit echtem Modell auf CPU gemessen",
+ "simulator": false,
+ "pruefsatz": "pflanzen-de-2026",
+ "pruefsatz_version": "20261201",
+ "pruefsatz_art": "SPECIES",
+ "konfiguration": "cpu@1",
+ "startwert": 20261201,
+ "modelle": [
+  "bioclip-2@2957b322090f9cb17ae72c71981c7218a28d81e0"
+ ],
+ "geraete": [
+  "cpu Intel(R) Xeon(R) Processor @ 2.10GHz (4 Threads, 16 GB)",
+  "cpu Intel(R) Xeon(R) Processor @ 2.30GHz (4 Threads, 16 GB)"
+ ],
+ "codeversion": "0.1.0",
+ "begonnen": "2026-12-01T22:33:51.086907+00:00",
+ "abgeschlossen": "2026-12-02T05:43:40.529165+00:00"
+}

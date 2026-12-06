@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../validierungslauf.schema.json
+#
+# Standardkonfiguration der Validierungsläufe. Ändert sich eine Angabe, steigt die Version,
+# und `reason` nennt den Grund. Temperatur, Konformitätsschwellen, Gewicht des Vorwissens und
+# Schwellen der Erkennung stehen hier nicht. Der Lauf wählt sie auf dem Kalibrierteil.
+name: standard
+version: 1
+reason: Erste Konfiguration mit den Einstellungen des Betriebs.
+seed: 20261201
+species:
+  candidate_list: gefaesspflanzen-de
+  levels: [0.8, 0.9, 0.95]
+  prior: true
+  prior_weights: [0.0, 0.25, 0.5, 0.75, 1.0]
+  queue: GPU
+capture_kind:
+  queue: CPU
+crowns:
+  iou: [0.4, 0.5]
+  queue: GPU
+flowers:
+  iou: [0.4, 0.5]
+  object_set: blueten
+  queue: GPU
+structure:
+  seeds: [1, 2, 3]
+  flips: true
+  quality: vorschau
+  clusters: 6
+  limit: 10
+  queue: GPU
+summary:
+  languages: [de]

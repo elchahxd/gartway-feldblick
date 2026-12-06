@@ -1,0 +1,23 @@
+{
+ "usageKey": 5405976,
+ "scientificName": "Arnica montana L.",
+ "canonicalName": "Arnica montana",
+ "rank": "SPECIES",
+ "status": "ACCEPTED",
+ "confidence": 99,
+ "matchType": "EXACT",
+ "kingdom": "Plantae",
+ "phylum": "Tracheophyta",
+ "order": "Asterales",
+ "family": "Asteraceae",
+ "genus": "Arnica",
+ "species": "Arnica montana",
+ "kingdomKey": 6,
+ "phylumKey": 7707728,
+ "classKey": 220,
+ "orderKey": 414,
+ "familyKey": 3065,
+ "genusKey": 7885920,
+ "speciesKey": 5405976,
+ "class": "Magnoliopsida"
+}

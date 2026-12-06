@@ -1,0 +1,10 @@
+# Ergänzung zu deploy/ca-bundle.yml für die Demo. Der Dienst demo lädt die Fotos der Demo aus
+# offenen Quellen und braucht dafür dieselbe Zertifizierungsstelle wie app und app-worker.
+# make demo nimmt beide Dateien auf, sobald CA_BUNDLE in .env oder in der Umgebung steht.
+
+services:
+  demo:
+    volumes:
+      - ${CA_BUNDLE:?CA_BUNDLE in .env auf die PEM-Datei der Zertifizierungsstelle setzen}:/etc/feldblick/ca-bundle.pem:ro
+    environment:
+      SSL_CERT_FILE: /etc/feldblick/ca-bundle.pem

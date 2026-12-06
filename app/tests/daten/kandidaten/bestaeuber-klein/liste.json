@@ -1,0 +1,233 @@
+{
+ "id": "bestaeuber-klein",
+ "taxa": [
+  {
+   "canonical_name": "Aglais io",
+   "class": "Insecta",
+   "family": "Nymphalidae",
+   "genus": "Aglais",
+   "kingdom": "Animalia",
+   "name_de": "Tagpfauenauge",
+   "name_en": "European Peacock",
+   "name_sources": {
+    "de": "Swiss National Butterflies and Forester Moths Databank (Checklist)",
+    "en": "Checklist of Vermont Species"
+   },
+   "occurrences": 179756,
+   "order": "Lepidoptera",
+   "phylum": "Arthropoda",
+   "rank": "SPECIES",
+   "scientific_name": "Aglais io (Linnaeus, 1758)",
+   "taxon_key": 4535827
+  },
+  {
+   "canonical_name": "Vanessa atalanta",
+   "class": "Insecta",
+   "family": "Nymphalidae",
+   "genus": "Vanessa",
+   "kingdom": "Animalia",
+   "name_de": "Admiral",
+   "name_en": "Red Admiral",
+   "name_sources": {
+    "de": "Swiss National Butterflies and Forester Moths Databank (Checklist)",
+    "en": "Propuesta actualizada de nombres comunes en castellano para las mariposas de la península ibérica, Baleares, Ceuta, Melilla y Canarias (Lepidoptera: Papilionoidea)"
+   },
+   "occurrences": 155542,
+   "order": "Lepidoptera",
+   "phylum": "Arthropoda",
+   "rank": "SPECIES",
+   "scientific_name": "Vanessa atalanta (Linnaeus, 1758)",
+   "taxon_key": 1898286
+  },
+  {
+   "canonical_name": "Bombus terrestris",
+   "class": "Insecta",
+   "family": "Apidae",
+   "genus": "Bombus",
+   "kingdom": "Animalia",
+   "name_de": "Dunkle Erdhummel",
+   "name_en": "Buff-tailed Bumblebee",
+   "name_sources": {
+    "de": "Catalogue of Life",
+    "en": "United Kingdom Species Inventory (UKSI)"
+   },
+   "occurrences": 151959,
+   "order": "Hymenoptera",
+   "phylum": "Arthropoda",
+   "rank": "SPECIES",
+   "scientific_name": "Bombus terrestris (Linnaeus, 1758)",
+   "taxon_key": 1340503
+  },
+  {
+   "canonical_name": "Apis mellifera",
+   "class": "Insecta",
+   "family": "Apidae",
+   "genus": "Apis",
+   "kingdom": "Animalia",
+   "name_de": "Honigbiene",
+   "name_en": "European Honey Bee",
+   "name_sources": {
+    "de": "Anthophila- an online repository of bee diversity",
+    "en": "Martha's Vineyard species checklist"
+   },
+   "occurrences": 142825,
+   "order": "Hymenoptera",
+   "phylum": "Arthropoda",
+   "rank": "SPECIES",
+   "scientific_name": "Apis mellifera Linnaeus, 1758",
+   "taxon_key": 1341976
+  },
+  {
+   "canonical_name": "Gonepteryx rhamni",
+   "class": "Insecta",
+   "family": "Pieridae",
+   "genus": "Gonepteryx",
+   "kingdom": "Animalia",
+   "name_de": "Zitronenfalter",
+   "name_en": "Brimstone",
+   "name_sources": {
+    "de": "Taxon list of animals with German names (worldwide) compiled at the SMNS",
+    "en": "Propuesta actualizada de nombres comunes en castellano para las mariposas de la península ibérica, Baleares, Ceuta, Melilla y Canarias (Lepidoptera: Papilionoidea)"
+   },
+   "occurrences": 128766,
+   "order": "Lepidoptera",
+   "phylum": "Arthropoda",
+   "rank": "SPECIES",
+   "scientific_name": "Gonepteryx rhamni (Linnaeus, 1758)",
+   "taxon_key": 1920712
+  },
+  {
+   "canonical_name": "Maniola jurtina",
+   "class": "Insecta",
+   "family": "Nymphalidae",
+   "genus": "Maniola",
+   "kingdom": "Animalia",
+   "name_de": "Großes Ochsenauge",
+   "name_en": "Meadow Brown",
+   "name_sources": {
+    "de": "Belgian Species List",
+    "en": "United Kingdom Species Inventory (UKSI)"
+   },
+   "occurrences": 125002,
+   "order": "Lepidoptera",
+   "phylum": "Arthropoda",
+   "rank": "SPECIES",
+   "scientific_name": "Maniola jurtina (Linnaeus, 1758)",
+   "taxon_key": 5135513
+  },
+  {
+   "canonical_name": "Bombus pascuorum",
+   "class": "Insecta",
+   "family": "Apidae",
+   "genus": "Bombus",
+   "kingdom": "Animalia",
+   "name_de": "Ackerhummel",
+   "name_en": "Common Carder Bee",
+   "name_sources": {
+    "de": "Taxon list of Hymenoptera from Germany compiled in the context of the GBOL project",
+    "en": "United Kingdom Species Inventory (UKSI)"
+   },
+   "occurrences": 122022,
+   "order": "Hymenoptera",
+   "phylum": "Arthropoda",
+   "rank": "SPECIES",
+   "scientific_name": "Bombus pascuorum (Scopoli, 1763)",
+   "taxon_key": 1340405
+  },
+  {
+   "canonical_name": "Pieris rapae",
+   "class": "Insecta",
+   "family": "Pieridae",
+   "genus": "Pieris",
+   "kingdom": "Animalia",
+   "name_de": "Kleiner Kohlweißling",
+   "name_en": "Cabbage Butterfly",
+   "name_sources": {
+    "de": "Taxon list of animals with German names (worldwide) compiled at the SMNS",
+    "en": "Dyntaxa. Svensk taxonomisk databas"
+   },
+   "occurrences": 101790,
+   "order": "Lepidoptera",
+   "phylum": "Arthropoda",
+   "rank": "SPECIES",
+   "scientific_name": "Pieris rapae (Linnaeus, 1758)",
+   "taxon_key": 1920496
+  },
+  {
+   "canonical_name": "Pieris napi",
+   "class": "Insecta",
+   "family": "Pieridae",
+   "genus": "Pieris",
+   "kingdom": "Animalia",
+   "name_de": "Rapsweißling",
+   "name_en": "Green-veined White",
+   "name_sources": {
+    "de": "Belgian Species List",
+    "en": "Dyntaxa. Svensk taxonomisk databas"
+   },
+   "occurrences": 99435,
+   "order": "Lepidoptera",
+   "phylum": "Arthropoda",
+   "rank": "SPECIES",
+   "scientific_name": "Pieris napi (Linnaeus, 1758)",
+   "taxon_key": 1920494
+  },
+  {
+   "canonical_name": "Polyommatus icarus",
+   "class": "Insecta",
+   "family": "Lycaenidae",
+   "genus": "Polyommatus",
+   "kingdom": "Animalia",
+   "name_de": "Hauhechel-Bläuling",
+   "name_en": "Common Blue",
+   "name_sources": {
+    "de": "Catalogue of Life",
+    "en": "Checklist of the Butterflies (Papilionoidea) of Vermont, USA"
+   },
+   "occurrences": 93561,
+   "order": "Lepidoptera",
+   "phylum": "Arthropoda",
+   "rank": "SPECIES",
+   "scientific_name": "Polyommatus icarus (von Rottemburg, 1775)",
+   "taxon_key": 5140214
+  },
+  {
+   "canonical_name": "Aglais urticae",
+   "class": "Insecta",
+   "family": "Nymphalidae",
+   "genus": "Aglais",
+   "kingdom": "Animalia",
+   "name_de": "Kleiner Fuchs",
+   "name_en": "Small Tortoiseshell",
+   "name_sources": {
+    "de": "Catalogue of the Lepidoptera of Belgium",
+    "en": "United Kingdom Species Inventory (UKSI)"
+   },
+   "occurrences": 85877,
+   "order": "Lepidoptera",
+   "phylum": "Arthropoda",
+   "rank": "SPECIES",
+   "scientific_name": "Aglais urticae (Linnaeus, 1758)",
+   "taxon_key": 1894840
+  },
+  {
+   "canonical_name": "Coenonympha pamphilus",
+   "class": "Insecta",
+   "family": "Nymphalidae",
+   "genus": "Coenonympha",
+   "kingdom": "Animalia",
+   "name_de": "Kleines Wiesenvögelchen",
+   "name_en": "Small Heath",
+   "name_sources": {
+    "de": "Catalogue of Life",
+    "en": "United Kingdom Species Inventory (UKSI)"
+   },
+   "occurrences": 82330,
+   "order": "Lepidoptera",
+   "phylum": "Arthropoda",
+   "rank": "SPECIES",
+   "scientific_name": "Coenonympha pamphilus (Linnaeus, 1758)",
+   "taxon_key": 1911461
+  }
+ ]
+}

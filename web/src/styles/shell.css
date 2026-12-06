@@ -1,0 +1,642 @@
+/* Rahmen der Anwendung: schmale Navigation links, Kopfzeile, Inhalt. */
+.rahmen {
+  display: grid;
+  grid-template-columns: var(--navi-breit) minmax(0, 1fr);
+  grid-template-rows: auto var(--kopf) minmax(0, 1fr);
+  grid-template-areas:
+    "band band"
+    "navi kopf"
+    "navi inhalt";
+  min-height: 100dvh;
+}
+
+.rahmen[data-eingeklappt] {
+  grid-template-columns: var(--navi-schmal) minmax(0, 1fr);
+}
+
+.baender {
+  grid-area: band;
+  position: sticky;
+  top: 0;
+  z-index: 11;
+}
+
+.hinweisband {
+  padding: var(--r2) var(--r4);
+  background: var(--warnung-flaeche);
+  border-bottom: 1px solid color-mix(in oklab, var(--warnung) 25%, white);
+  color: var(--warnung);
+  font-size: var(--text-s);
+  text-align: center;
+}
+
+.hinweisband[data-art="offline"] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--r2);
+  background: var(--hinweis-flaeche);
+  border-bottom-color: color-mix(in oklab, var(--hinweis) 25%, white);
+  color: var(--hinweis);
+}
+
+.hinweisband[data-art="offline"] svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+
+.hinweisband a {
+  color: inherit;
+  font-weight: 600;
+}
+
+.navi {
+  grid-area: navi;
+  position: sticky;
+  top: var(--band, 0px);
+  display: flex;
+  flex-direction: column;
+  height: calc(100dvh - var(--band, 0px));
+  padding: var(--r3) var(--r2);
+  border-right: var(--linie);
+  background: var(--flaeche-zwei);
+  overflow: hidden auto;
+}
+
+.navi-marke {
+  display: flex;
+  align-items: center;
+  gap: var(--r2);
+  height: 40px;
+  margin-bottom: var(--r4);
+  padding: 0 var(--r2);
+  color: var(--text);
+  font-size: var(--text-l);
+  font-weight: 650;
+  text-decoration: none;
+  letter-spacing: -0.01em;
+}
+
+.navi-marke svg {
+  width: 24px;
+  height: 24px;
+  flex: none;
+}
+
+.navi-liste {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.navi-verweis {
+  display: flex;
+  align-items: center;
+  gap: var(--r3);
+  min-height: 36px;
+  padding: 0 var(--r2);
+  border-radius: var(--radius-m);
+  color: var(--text-zwei);
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    background-color var(--dauer) var(--kurve),
+    color var(--dauer) var(--kurve);
+}
+
+.navi-verweis svg {
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
+
+.navi-verweis:hover {
+  background: var(--flaeche-tief);
+  color: var(--text);
+  text-decoration: none;
+}
+
+.navi-verweis[aria-current="page"] {
+  background: var(--flaeche);
+  color: var(--akzent-auf-hell);
+  box-shadow:
+    var(--schatten-1),
+    inset 0 0 0 1px var(--rand);
+}
+
+.navi-trenner {
+  margin: var(--r3) var(--r2);
+  border: 0;
+  border-top: var(--linie);
+}
+
+.navi-fuss {
+  display: grid;
+  gap: 2px;
+  margin-top: auto;
+  padding-top: var(--r3);
+}
+
+.rahmen[data-eingeklappt] .navi-text {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.rahmen[data-eingeklappt] .navi-verweis,
+.rahmen[data-eingeklappt] .navi-marke {
+  justify-content: center;
+  padding: 0;
+}
+
+/* Ein Ziel, das den Fokus erhält, rollt unter Band und Kopf hervor statt unter sie (WCAG 2.4.11). */
+:root {
+  scroll-padding-top: calc(var(--band, 0px) + var(--kopf) + var(--r2));
+}
+
+.kopf {
+  grid-area: kopf;
+  position: sticky;
+  top: var(--band, 0px);
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: var(--r3);
+  padding: 0 var(--r6) 0 var(--r4);
+  border-bottom: var(--linie);
+  background: var(--grund);
+}
+
+.kopf-pfad {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--text-zwei);
+  font-size: var(--text-s);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.kopf-rechts {
+  display: flex;
+  align-items: center;
+  gap: var(--r2);
+  margin-left: auto;
+}
+
+.inhalt {
+  grid-area: inhalt;
+  min-width: 0;
+}
+
+.inhalt:focus {
+  outline: none;
+}
+
+/* GPU-Anzeige */
+.gpu-anzeige {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--r2);
+  min-height: 32px;
+  padding: 0 var(--r3);
+  border: var(--linie);
+  border-radius: 16px;
+  background: var(--flaeche);
+  color: var(--text-zwei);
+  font-size: var(--text-s);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.gpu-anzeige:hover {
+  border-color: var(--rand-stark);
+  color: var(--text);
+  text-decoration: none;
+}
+
+.gpu-anzeige strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.gpu-punkt {
+  position: relative;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--grau-300);
+}
+
+.gpu-anzeige[data-zustand="startet"] .gpu-punkt {
+  background: var(--daten-2);
+}
+
+.gpu-anzeige[data-zustand="startet"] .gpu-punkt::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border: 2px solid var(--daten-2);
+  border-radius: 50%;
+  animation: puls 1.6s var(--kurve) infinite;
+}
+
+.gpu-anzeige[data-zustand="bereit"] .gpu-punkt,
+.gpu-anzeige[data-zustand="arbeitet"] .gpu-punkt {
+  background: var(--erfolg);
+}
+
+.gpu-anzeige[data-zustand="gesperrt"] .gpu-punkt {
+  background: var(--fehler);
+}
+
+@keyframes puls {
+  from {
+    opacity: 0.8;
+    transform: scale(0.6);
+  }
+
+  to {
+    opacity: 0;
+    transform: scale(1.4);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gpu-anzeige[data-zustand="startet"] .gpu-punkt::after {
+    animation: none;
+    opacity: 0.4;
+  }
+}
+
+/* Kontomenü und Sprachwahl */
+.menue {
+  position: relative;
+}
+
+.menue-liste {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  z-index: 40;
+  display: grid;
+  min-width: 240px;
+  padding: var(--r2);
+  border: var(--linie);
+  border-radius: var(--radius-l);
+  background: var(--flaeche);
+  box-shadow: var(--schatten-2);
+}
+
+.menue-kopf {
+  display: grid;
+  gap: 2px;
+  padding: var(--r2) var(--r2) var(--r3);
+  border-bottom: var(--linie-leise);
+  margin-bottom: var(--r2);
+}
+
+.menue-kopf span {
+  color: var(--text-zwei);
+  font-size: var(--text-s);
+}
+
+.menue-eintrag {
+  display: flex;
+  align-items: center;
+  gap: var(--r2);
+  min-height: 32px;
+  padding: 0 var(--r2);
+  border: 0;
+  border-radius: var(--radius-s);
+  background: none;
+  text-align: left;
+  cursor: pointer;
+}
+
+.menue-eintrag:hover,
+.menue-eintrag:focus-visible {
+  background: var(--flaeche-tief);
+  outline: none;
+}
+
+.menue-eintrag svg {
+  width: 16px;
+  height: 16px;
+}
+
+.sprachwahl {
+  display: inline-flex;
+  padding: 2px;
+  border: var(--linie);
+  border-radius: var(--radius-m);
+  background: var(--flaeche);
+}
+
+.sprachwahl button {
+  min-width: 32px;
+  height: 28px;
+  border: 0;
+  border-radius: var(--radius-s);
+  background: transparent;
+  color: var(--text-zwei);
+  font-size: var(--text-s);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.sprachwahl button[aria-pressed="true"] {
+  background: var(--flaeche-tief);
+  color: var(--text);
+}
+
+.sprachwahl button:focus-visible {
+  outline: none;
+  box-shadow: var(--fokus);
+}
+
+/* Anmeldung */
+.anmeldung {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(360px, 480px);
+  min-height: 100dvh;
+}
+
+.anmeldung-bild {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  gap: var(--r8);
+  padding: var(--r8) var(--r12) var(--r12);
+  overflow: hidden;
+  background: var(--lichttisch);
+  color: var(--text-auf-dunkel);
+}
+
+.anmeldung-raster {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  color: var(--text-auf-dunkel);
+}
+
+.anmeldung-bild p {
+  max-width: 44ch;
+  color: var(--text-auf-dunkel-zwei);
+  font-size: var(--text-l);
+  line-height: 1.5;
+}
+
+.anmeldung-form {
+  display: grid;
+  align-content: center;
+  gap: var(--r6);
+  padding: var(--r12) var(--r10);
+  background: var(--flaeche);
+}
+
+.anmeldung-form form {
+  display: grid;
+  gap: var(--r4);
+}
+
+.anmeldung-marke {
+  display: flex;
+  align-items: center;
+  gap: var(--r2);
+  font-size: var(--text-xl);
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+
+.anmeldung-marke svg {
+  width: 32px;
+  height: 32px;
+}
+
+@media (width < 1024px) {
+  .rahmen,
+  .rahmen[data-eingeklappt] {
+    grid-template-columns: var(--navi-schmal) minmax(0, 1fr);
+  }
+
+  .rahmen .navi-text {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .rahmen .navi-verweis,
+  .rahmen .navi-marke {
+    justify-content: center;
+    padding: 0;
+  }
+
+  .navi-umschalter {
+    display: none;
+  }
+}
+
+@media (width < 720px) {
+  .rahmen,
+  .rahmen[data-eingeklappt] {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto var(--kopf) minmax(0, 1fr) auto;
+    grid-template-areas:
+      "band"
+      "kopf"
+      "inhalt"
+      "navi";
+  }
+
+  /* Auf dem Telefon rollt das Band mit dem Inhalt weg und nimmt keinen festen Platz ein. Unten
+     liegt die Navigation fest über dem Inhalt. */
+  .baender {
+    position: static;
+  }
+
+  :root {
+    scroll-padding-top: calc(var(--kopf) + var(--r2));
+    scroll-padding-bottom: calc(var(--r16) + var(--r2));
+  }
+
+  .kopf {
+    top: 0;
+  }
+
+  .navi {
+    position: sticky;
+    top: auto;
+    bottom: 0;
+    z-index: 20;
+    flex-direction: row;
+    height: auto;
+    padding: var(--r1) var(--r2);
+    border-top: var(--linie);
+    border-right: 0;
+  }
+
+  .navi-marke,
+  .navi-fuss,
+  .navi-trenner {
+    display: none;
+  }
+
+  .navi-liste {
+    display: flex;
+    justify-content: space-around;
+    width: 100%;
+  }
+
+  .kopf {
+    padding: 0 var(--r4);
+  }
+
+  .anmeldung {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .anmeldung-bild {
+    display: none;
+  }
+
+  .anmeldung-form {
+    padding: var(--r10) var(--r4);
+  }
+}
+
+.navi-umschalter {
+  width: 100%;
+  border: 0;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+}
+
+.anmeldung-band {
+  grid-column: 1 / -1;
+}
+
+.anmeldung:has(.anmeldung-band) {
+  grid-template-rows: auto minmax(0, 1fr);
+}
+
+.plan-flaeche {
+  fill: none;
+}
+
+.plan-geprueft {
+  fill: var(--akzent-mittel);
+  fill-opacity: 0.7;
+}
+
+.menue-telefon {
+  display: none;
+}
+
+@media (width < 720px) {
+  .menue-telefon {
+    display: flex;
+  }
+
+  .rahmen .navi-text,
+  .rahmen[data-eingeklappt] .navi-text {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip-path: none;
+    font-size: var(--text-xs);
+  }
+
+  .rahmen .navi-verweis,
+  .rahmen[data-eingeklappt] .navi-verweis {
+    flex-direction: column;
+    justify-content: center;
+    gap: 2px;
+    width: auto;
+    min-width: 72px;
+    min-height: 48px;
+    padding: var(--r1) var(--r2);
+  }
+
+  .kopf-konto,
+  .gpu-details {
+    display: none;
+  }
+}
+
+.kopf-pfad ol {
+  display: flex;
+  gap: var(--r2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.kopf-pfad li + li::before {
+  content: "/";
+  margin-right: var(--r2);
+  color: var(--grau-300);
+}
+
+.kopf-pfad li[aria-current="page"] {
+  color: var(--text);
+  font-weight: 600;
+}
+
+/* Lange Pfade kürzen die einzelnen Stufen mit Auslassungszeichen statt hart abzuschneiden. */
+.kopf-pfad li {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Verweise im Pfad bleiben als Ziel mindestens 24 px groß (WCAG 2.5.8), auch wenn ein langer Name gekürzt wird. */
+.kopf-pfad li:has(> a) {
+  display: flex;
+  align-items: center;
+  min-width: calc(24px + 1em + var(--r2));
+}
+
+.kopf-pfad li > a {
+  min-width: 24px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 24px;
+}
+
+/* Auf dem Telefon bleibt nur die übergeordnete Stufe als Rückweg, die aktuelle steht als Überschrift in der Seite. */
+@media (width < 640px) {
+  .kopf-pfad li:not(:nth-last-child(2)) {
+    display: none;
+  }
+
+  .kopf-pfad li:nth-last-child(2)::before {
+    content: "";
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    margin-right: var(--r2);
+    border-bottom: 1.5px solid var(--text-zwei);
+    border-left: 1.5px solid var(--text-zwei);
+    transform: translateY(-1px) rotate(45deg);
+  }
+
+  /* Auf dem Telefon zeigt die Sprachwahl nur die andere Sprache. So bleibt Platz für den Rückweg,
+     und die GPU-Anzeige behält ihren Zustand als Text. */
+  .sprachwahl button[aria-pressed="true"] {
+    display: none;
+  }
+
+  .gpu-details {
+    display: none;
+  }
+}

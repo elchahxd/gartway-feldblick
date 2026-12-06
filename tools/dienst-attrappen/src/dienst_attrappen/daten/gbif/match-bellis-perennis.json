@@ -1,0 +1,23 @@
+{
+ "usageKey": 3117424,
+ "scientificName": "Bellis perennis L.",
+ "canonicalName": "Bellis perennis",
+ "rank": "SPECIES",
+ "status": "ACCEPTED",
+ "confidence": 100,
+ "matchType": "EXACT",
+ "kingdom": "Plantae",
+ "phylum": "Tracheophyta",
+ "order": "Asterales",
+ "family": "Asteraceae",
+ "genus": "Bellis",
+ "species": "Bellis perennis",
+ "kingdomKey": 6,
+ "phylumKey": 7707728,
+ "classKey": 220,
+ "orderKey": 414,
+ "familyKey": 3065,
+ "genusKey": 3117399,
+ "speciesKey": 3117424,
+ "class": "Magnoliopsida"
+}

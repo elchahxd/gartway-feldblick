@@ -1,0 +1,173 @@
+/* Öffentliche Leseansicht einer freigegebenen Erhebung. Eine ruhige Lesespalte mit Karte,
+   Artenliste und Fotos, ohne Navigation der Anwendung. */
+.oeffentlich {
+  min-height: 100vh;
+  background: var(--grund);
+}
+
+.oeffentlich-kopf {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--r3);
+  height: var(--kopf);
+  padding: 0 var(--r6);
+  border-bottom: var(--linie);
+  background: var(--flaeche);
+}
+
+.oeffentlich-marke {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--r2);
+  font-weight: 600;
+}
+
+.oeffentlich-marke svg,
+.oeffentlich-marke img {
+  width: 24px;
+  height: 24px;
+}
+
+.oeffentlich-inhalt {
+  display: grid;
+  align-content: start;
+  gap: var(--r8);
+  width: min(1120px, 100%);
+  margin: 0 auto;
+  padding: var(--r10) var(--r6) var(--r16);
+}
+
+.oeffentlich-titel {
+  display: grid;
+  gap: var(--r2);
+}
+
+.oeffentlich-titel h1 {
+  font-size: var(--text-2xl);
+  line-height: 1.2;
+}
+
+.oeffentlich-angaben {
+  margin: 0;
+  color: var(--text-zwei);
+  font-variant-numeric: tabular-nums;
+}
+
+.oeffentlich-beschreibung {
+  max-width: 72ch;
+  margin: var(--r2) 0 0;
+  text-wrap: pretty;
+}
+
+.oeffentlich-abschnitt {
+  display: grid;
+  gap: var(--r3);
+}
+
+.oeffentlich-abschnitt h2 {
+  font-size: var(--text-l);
+}
+
+.oeffentlich-hinweis {
+  margin: 0;
+  color: var(--text-zwei);
+}
+
+.oeffentlich-stand {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: var(--r1);
+}
+
+/* Fotos in einem Raster mit gleichem Seitenverhältnis. Ein Klick öffnet das ganze Bild. */
+.oeffentlich-fotos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: var(--r6) var(--r4);
+}
+
+.oeffentlich-foto {
+  display: grid;
+  gap: var(--r2);
+  margin: 0;
+}
+
+.oeffentlich-foto a {
+  display: block;
+  border-radius: var(--radius-m);
+  overflow: hidden;
+}
+
+.oeffentlich-foto img,
+.oeffentlich-foto-leer {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius-m);
+  background: var(--lichttisch);
+}
+
+.oeffentlich-foto img {
+  object-fit: cover;
+  transition: opacity var(--dauer) var(--kurve);
+}
+
+.oeffentlich-foto a:hover img {
+  opacity: 0.92;
+}
+
+.oeffentlich-foto-leer {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: var(--r2);
+  padding: var(--r4);
+  border: 1px dashed var(--rand);
+  background: var(--flaeche-zwei);
+  color: var(--text-zwei);
+  font-size: var(--text-s);
+  text-align: center;
+}
+
+.oeffentlich-foto-leer svg {
+  width: 20px;
+  height: 20px;
+}
+
+.oeffentlich-foto figcaption {
+  display: grid;
+  gap: 2px;
+  font-size: var(--text-s);
+  color: var(--text-zwei);
+  font-variant-numeric: tabular-nums;
+}
+
+.oeffentlich-foto-titel {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.oeffentlich-fuss {
+  max-width: 72ch;
+  margin: 0;
+  padding-top: var(--r4);
+  border-top: var(--linie-leise);
+  color: var(--text-zwei);
+  font-size: var(--text-s);
+}
+
+@media (max-width: 640px) {
+  .oeffentlich-kopf {
+    padding: 0 var(--r4);
+  }
+
+  .oeffentlich-inhalt {
+    gap: var(--r6);
+    padding: var(--r6) var(--r4) var(--r12);
+  }
+
+  .oeffentlich-titel h1 {
+    font-size: var(--text-xl);
+  }
+}

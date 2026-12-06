@@ -1,0 +1,84 @@
+{
+ "ablauf": "struktur",
+ "ergebnisse": 40,
+ "fehlgeschlagen": 0,
+ "modelle": [
+  "dinov3-vitb16@5931719e67bbdb9737e363e781fb0c67687896bc"
+ ],
+ "kennzahlen": {
+  "art": "qualitative Prüfung der Stabilität, keine Genauigkeit",
+  "bilder": 10,
+  "ari_startwerte_mittel": 0.6725,
+  "ari_startwerte_min": 0.2695,
+  "ari_gespiegelt_mittel": 0.5683,
+  "ari_gespiegelt_min": 0.3473,
+  "sekunden_je_megapixel": {
+   "median_ms": 10498.063483205784,
+   "p90_ms": 23919.273490646265
+  },
+  "je_bild": [
+   {
+    "eintrag": "ewd-20210414163442-Grassland",
+    "ari_startwerte": 0.763,
+    "ari_gespiegelt": 0.6492
+   },
+   {
+    "eintrag": "ewd-20210510185131-Grassland",
+    "ari_startwerte": 0.552,
+    "ari_gespiegelt": 0.5359
+   },
+   {
+    "eintrag": "ewd-20210510191606-Grassland",
+    "ari_startwerte": 0.7896,
+    "ari_gespiegelt": 0.6292
+   },
+   {
+    "eintrag": "ewd-20210512191040-Grassland",
+    "ari_startwerte": 0.7652,
+    "ari_gespiegelt": 0.668
+   },
+   {
+    "eintrag": "ewd-20210519194820-Grassland",
+    "ari_startwerte": 0.375,
+    "ari_gespiegelt": 0.3473
+   },
+   {
+    "eintrag": "ewd-20210524143913-Grassland",
+    "ari_startwerte": 0.5462,
+    "ari_gespiegelt": 0.384
+   },
+   {
+    "eintrag": "ewd-20210525185945-Grassland",
+    "ari_startwerte": 0.7633,
+    "ari_gespiegelt": 0.6406
+   },
+   {
+    "eintrag": "ewd-20210528192243-Grassland",
+    "ari_startwerte": 0.7393,
+    "ari_gespiegelt": 0.4448
+   },
+   {
+    "eintrag": "ewd-20210605135753-Cropland",
+    "ari_startwerte": 0.5813,
+    "ari_gespiegelt": 0.6735
+   },
+   {
+    "eintrag": "ewd-20210605140035-Cropland",
+    "ari_startwerte": 0.8504,
+    "ari_gespiegelt": 0.7108
+   }
+  ]
+ },
+ "laufzeit": {
+  "je_geraet": {
+   "cpu Intel(R) Xeon(R) Processor @ 2.30GHz (2 Threads, 16 GB)": {
+    "auftraege": 40,
+    "median_ms": 316050.5,
+    "p90_ms": 720104.1,
+    "durchsatz_je_stunde": 9.6
+   }
+  },
+  "kosten_je_100_eur": null,
+  "kosten_hinweis": "Kosten nur für Läufe auf der GPU mit eingestelltem Preis"
+ }
+}

@@ -1,0 +1,14 @@
+# yaml-language-server: $schema=../validierungslauf.schema.json
+#
+# Modellvergleich der Artbestimmung auf der CPU. BioCLIP 2.5 ist die neuere Fassung derselben
+# Familie mit ViT-H/14 und rechnet auf demselben Prüfteil mit derselben Kandidatenliste und
+# Kalibrierung wie BioCLIP 2.
+name: cpu-bioclip25
+version: 1
+reason: BioCLIP 2.5 als neuere Fassung derselben Familie im Vergleich zu BioCLIP 2 auf der CPU.
+seed: 20261201
+species:
+  candidate_list: gefaesspflanzen-de
+  model: bioclip-2.5-vith14
+  prior: true
+  queue: CPU

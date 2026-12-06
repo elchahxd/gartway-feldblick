@@ -1,0 +1,527 @@
+/*
+ * Feldmodus: eigener schmaler Rahmen für Telefone, eine Spalte, große Bedienflächen
+ * (mindestens 48 px, der Auslöser 64 px) und ein Auslöser, der unten stehen bleibt.
+ */
+.feldmodus {
+  --feld-bedien: 48px;
+  min-height: 100dvh;
+  background: var(--grund);
+}
+
+.feldmodus-kopf {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: var(--r3);
+  /* Auf breiten Bildschirmen steht der Kopf über der Spalte des Inhalts. */
+  padding: var(--r3) max(var(--r4), calc((100% - 720px) / 2 + var(--r4)));
+  border-bottom: var(--linie);
+  background: var(--flaeche);
+}
+
+.feldmodus-zurueck {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--feld-bedien);
+  height: var(--feld-bedien);
+  margin-left: calc(var(--r2) * -1);
+  border-radius: var(--radius-m);
+  color: var(--text);
+}
+
+.feldmodus-zurueck:hover {
+  background: var(--flaeche-zwei);
+}
+
+.feldmodus-zurueck:focus-visible {
+  outline: none;
+  box-shadow: var(--fokus);
+}
+
+.feldmodus-zurueck svg {
+  width: 24px;
+  height: 24px;
+}
+
+.feldmodus-kopf-titel {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+  gap: 2px;
+}
+
+.feldmodus-kopf-bereich {
+  display: flex;
+  align-items: center;
+  gap: var(--r1);
+  margin: 0;
+  color: var(--text-zwei);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.feldmodus-kopf-bereich svg {
+  width: 16px;
+  height: 16px;
+}
+
+.feldmodus-kopf h1 {
+  margin: 0;
+  overflow: hidden;
+  font-size: var(--text-l);
+  line-height: var(--zeile-eng);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.feldmodus-kopf-unterzeile {
+  margin: 0;
+  overflow: hidden;
+  color: var(--text-zwei);
+  font-size: var(--text-s);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.feldmodus-netz {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: var(--r1);
+  padding: var(--r1) var(--r2);
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-size: var(--text-s);
+  font-weight: 600;
+}
+
+.feldmodus-netz svg {
+  width: 16px;
+  height: 16px;
+}
+
+.feldmodus-netz[data-online="ja"] {
+  background: var(--erfolg-flaeche);
+  color: var(--erfolg);
+}
+
+.feldmodus-netz[data-online="nein"] {
+  border-color: color-mix(in oklab, var(--warnung) 30%, white);
+  background: var(--warnung-flaeche);
+  color: var(--warnung);
+}
+
+.feldmodus-inhalt {
+  display: grid;
+  gap: var(--r4);
+  align-content: start;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: var(--r4) var(--r4) 0;
+}
+
+.feldmodus-inhalt:focus {
+  outline: none;
+}
+
+/* Bedienflächen im Feld sind größer als am Arbeitsplatz. */
+.feldmodus .knopf,
+.feldmodus .eingabe {
+  min-height: var(--feld-bedien);
+}
+
+.feldmodus .knopf {
+  padding: 0 var(--r5);
+}
+
+.feldmodus-tafel {
+  display: grid;
+  gap: var(--r3);
+  padding: var(--r4);
+  border: var(--linie);
+  border-radius: var(--radius-l);
+  background: var(--flaeche);
+}
+
+.feldmodus-tafel h2 {
+  margin: 0;
+  font-size: var(--text-m);
+  font-weight: 650;
+}
+
+.feldmodus-tafel p {
+  margin: 0;
+}
+
+.feldmodus-tafel-kopf {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--r2);
+}
+
+.feldmodus-hinweis {
+  color: var(--text-zwei);
+  font-size: var(--text-s);
+}
+
+.feldmodus-unterkopf {
+  margin: var(--r2) 0 0;
+  color: var(--text-zwei);
+  font-size: var(--text-s);
+  font-weight: 650;
+}
+
+/* Standort */
+.feldmodus-standort-wert {
+  display: flex;
+  align-items: center;
+  gap: var(--r2);
+  font-size: var(--text-l);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.feldmodus-standort-wert svg {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  color: var(--text-zwei);
+}
+
+.feldmodus-standort-zuordnung {
+  color: var(--text);
+}
+
+/* Warteschlange */
+.feldmodus-schlange-summe {
+  color: var(--text-zwei);
+}
+
+.feldmodus-auftraege,
+.feldmodus-erledigt,
+.feldmodus-erhebungen,
+.feldmodus-flaechen-liste {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.feldmodus-auftraege {
+  gap: var(--r3);
+}
+
+.feldmodus-auftrag {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr);
+  gap: var(--r3);
+  padding-top: var(--r3);
+  border-top: var(--linie-leise);
+}
+
+.feldmodus-vorschau {
+  width: 64px;
+  height: 64px;
+  border-radius: var(--radius-m);
+  background: var(--flaeche-tief);
+  object-fit: cover;
+}
+
+.feldmodus-auftrag-text {
+  display: grid;
+  gap: var(--r1);
+  min-width: 0;
+}
+
+.feldmodus-auftrag-name {
+  overflow: hidden;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.feldmodus-auftrag-angaben {
+  color: var(--text-zwei);
+  font-size: var(--text-s);
+  font-variant-numeric: tabular-nums;
+}
+
+.feldmodus-auftrag-status {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--r1);
+  font-size: var(--text-s);
+}
+
+.feldmodus-auftrag-status svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  margin-top: 2px;
+}
+
+.feldmodus-auftrag[data-zustand="fehler"] .feldmodus-auftrag-status {
+  color: var(--fehler);
+}
+
+.feldmodus-auftrag-aktionen {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--r2);
+  margin-top: var(--r1);
+}
+
+.feldmodus-erledigt {
+  gap: var(--r2);
+}
+
+.feldmodus-erledigt-zeile {
+  display: grid;
+  grid-template-columns: 16px minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: var(--r2);
+  min-height: var(--feld-bedien);
+  font-size: var(--text-s);
+}
+
+.feldmodus-erledigt-zeile > svg {
+  width: 16px;
+  height: 16px;
+  grid-row: 1 / 3;
+}
+
+.feldmodus-erledigt-zeile[data-status="angenommen"] > svg {
+  color: var(--erfolg);
+}
+
+.feldmodus-erledigt-zeile[data-status="abgelehnt"] > svg {
+  color: var(--fehler);
+}
+
+.feldmodus-erledigt-name {
+  overflow: hidden;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.feldmodus-erledigt-text {
+  grid-column: 2;
+  color: var(--text-zwei);
+}
+
+.feldmodus-erledigt-zeile > a {
+  display: inline-flex;
+  grid-column: 3;
+  grid-row: 1 / 3;
+  align-items: center;
+  min-height: var(--feld-bedien);
+  padding: 0 var(--r2);
+}
+
+/* Probeflächen */
+.feldmodus-flaechen-liste {
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: var(--r2);
+}
+
+.feldmodus-flaeche {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: baseline;
+  gap: 2px var(--r2);
+  min-height: 64px;
+  padding: var(--r2) var(--r3);
+  border: var(--linie);
+  border-radius: var(--radius-m);
+  background: var(--flaeche);
+}
+
+.feldmodus-flaeche[data-fotos="ja"] {
+  border-color: color-mix(in oklab, var(--erfolg) 35%, white);
+  background: var(--erfolg-flaeche);
+}
+
+.feldmodus-flaeche[data-hier="ja"] {
+  box-shadow: inset 0 0 0 2px var(--akzent);
+}
+
+.feldmodus-flaeche-code {
+  font-family: var(--schrift-mono);
+  font-size: var(--text-m);
+  font-weight: 600;
+}
+
+.feldmodus-flaeche-abstand {
+  justify-self: end;
+  color: var(--text-zwei);
+  font-size: var(--text-s);
+  font-variant-numeric: tabular-nums;
+}
+
+.feldmodus-flaeche-status {
+  display: flex;
+  flex-wrap: wrap;
+  grid-column: 1 / -1;
+  align-items: center;
+  gap: var(--r1) var(--r2);
+  color: var(--text-zwei);
+  font-size: var(--text-s);
+}
+
+.feldmodus-flaeche[data-fotos="ja"] .feldmodus-flaeche-status {
+  color: var(--erfolg);
+}
+
+.feldmodus-flaeche-status svg {
+  width: 14px;
+  height: 14px;
+  flex: none;
+}
+
+.feldmodus-flaeche-wartet {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--r1);
+  color: var(--text-zwei);
+}
+
+/* Angaben */
+.feldmodus-angaben {
+  display: block;
+  padding-block: var(--r2);
+}
+
+.feldmodus-angaben summary {
+  display: flex;
+  align-items: center;
+  gap: var(--r2);
+  min-height: var(--feld-bedien);
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.feldmodus-angaben summary:focus-visible {
+  outline: none;
+  border-radius: var(--radius-s);
+  box-shadow: var(--fokus);
+}
+
+.feldmodus-angaben-felder {
+  display: grid;
+  gap: var(--r4);
+  padding-top: var(--r3);
+}
+
+/* Auswahl der Erhebung */
+.feldmodus-erhebungen {
+  gap: var(--r2);
+}
+
+.feldmodus-erhebung {
+  display: flex;
+  align-items: center;
+  gap: var(--r3);
+  min-height: 72px;
+  padding: var(--r3) var(--r4);
+  border: var(--linie);
+  border-radius: var(--radius-l);
+  background: var(--flaeche);
+  color: var(--text);
+  text-decoration: none;
+  transition: border-color var(--dauer) var(--kurve);
+}
+
+.feldmodus-erhebung:hover {
+  border-color: var(--rand-stark);
+}
+
+.feldmodus-erhebung:focus-visible {
+  outline: none;
+  box-shadow: var(--fokus);
+}
+
+.feldmodus-erhebung svg {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  color: var(--text-leise);
+}
+
+.feldmodus-erhebung-text {
+  display: grid;
+  flex: 1;
+  gap: 2px;
+  min-width: 0;
+}
+
+.feldmodus-erhebung-name {
+  font-size: var(--text-l);
+  font-weight: 600;
+}
+
+.feldmodus-erhebung-angaben {
+  color: var(--text-zwei);
+  font-size: var(--text-s);
+}
+
+.feldmodus-fuss {
+  margin: 0;
+  padding: var(--r2) 0;
+  font-size: var(--text-s);
+}
+
+.feldmodus-fuss a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--feld-bedien);
+}
+
+/* Auslöser, unten stehend */
+.feldmodus-ausloeser-leiste {
+  position: sticky;
+  bottom: 0;
+  z-index: 4;
+  display: grid;
+  gap: var(--r2);
+  margin: 0 calc(var(--r4) * -1);
+  padding: var(--r3) var(--r4);
+  border-top: var(--linie);
+  background: var(--grund);
+}
+
+.feldmodus .feldmodus-ausloeser {
+  width: 100%;
+  min-height: 64px;
+  font-size: var(--text-l);
+}
+
+.feldmodus-ausloeser svg {
+  width: 24px;
+  height: 24px;
+}
+
+.feldmodus-ausloeser[aria-disabled="true"] {
+  pointer-events: none;
+  border-color: var(--grau-200);
+  background: var(--grau-100);
+  color: var(--grau-600);
+}
+
+.datei-wahl:focus-visible + .feldmodus-ausloeser {
+  box-shadow: var(--fokus);
+}
+
+.feldmodus-ausloeser-hinweis {
+  margin: 0;
+  color: var(--text-zwei);
+  font-size: var(--text-s);
+}

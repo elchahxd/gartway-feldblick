@@ -1,0 +1,15 @@
+{
+  "kind": "compute#operation",
+  "id": "8150000000000000002",
+  "name": "operation-1764600000000-start-0001",
+  "zone": "https://www.googleapis.com/compute/v1/projects/beispielprojekt/zones/europe-west4-a",
+  "operationType": "start",
+  "targetLink": "https://www.googleapis.com/compute/v1/projects/beispielprojekt/zones/europe-west4-a/instances/feldblick-gpu",
+  "targetId": "4711000000000000001",
+  "status": "RUNNING",
+  "user": "gpu-steuerung@beispielprojekt.iam.gserviceaccount.com",
+  "progress": 0,
+  "insertTime": "2026-12-01T10:00:00.000-08:00",
+  "startTime": "2026-12-01T10:00:00.250-08:00",
+  "selfLink": "https://www.googleapis.com/compute/v1/projects/beispielprojekt/zones/europe-west4-a/operations/operation-1764600000000-start-0001"
+}

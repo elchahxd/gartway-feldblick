@@ -1,0 +1,20 @@
+{
+ "lauf": "8249a1ca-0443-47bc-be9c-df9eefd475b7",
+ "ablauf": "beschreibung",
+ "art_der_pruefung": "mit echtem Sprachmodell gemessen",
+ "simulator": false,
+ "pruefsatz": "belegpakete",
+ "pruefsatz_version": "20261201",
+ "pruefsatz_art": "EVIDENCE",
+ "konfiguration": "standard@1",
+ "startwert": 20261201,
+ "modelle": [
+  "qwen3-4b-instruct-2507"
+ ],
+ "geraete": [
+  "sprachmodell"
+ ],
+ "codeversion": "0.1.0",
+ "begonnen": "2026-12-05T10:05:31.423587+00:00",
+ "abgeschlossen": "2026-12-05T10:45:03.099972+00:00"
+}

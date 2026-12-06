@@ -1,0 +1,60 @@
+{
+ "group": "moose",
+ "id": "moose-de",
+ "list_sha256": "27010c110c6c9a586f4e30c803f8a4eb9c015022b886c13134ab7bd71561e2e1",
+ "name": "Moose Deutschland",
+ "postprocessing": "Gleichnamige Arten unter mehreren GBIF-Schlüsseln sind zu einem Eintrag zusammengeführt, die übrigen Schlüssel stehen in merged_keys. Ein englischer Volksname ist nicht übernommen.",
+ "query": {
+  "endpoint": "https://api.gbif.org/v1/occurrence/search",
+  "facet": "speciesKey",
+  "params": {
+   "basis_of_record": "HUMAN_OBSERVATION",
+   "country": "DE",
+   "occurrence_status": "PRESENT",
+   "taxon_key": [
+    35,
+    9,
+    13
+   ],
+   "year": "2000,2026"
+  },
+  "sort": "Zahl der Nachweise, absteigend"
+ },
+ "requested_size": 500,
+ "retrieved_at": "2026-12-03T18:21:51+00:00",
+ "roots": [
+  {
+   "name": "Bryophyta",
+   "rank": "PHYLUM",
+   "taxon_key": 35
+  },
+  {
+   "name": "Marchantiophyta",
+   "rank": "PHYLUM",
+   "taxon_key": 9
+  },
+  {
+   "name": "Anthocerotophyta",
+   "rank": "PHYLUM",
+   "taxon_key": 13
+  }
+ ],
+ "scope": "Moose im weiteren Sinn als Laubmoose (Bryophyta), Lebermoose (Marchantiophyta) und Hornmoose (Anthocerotophyta)",
+ "size": 499,
+ "sources": [
+  {
+   "citation": "GBIF.org (03.12.2026) GBIF Occurrence Search, https://www.gbif.org",
+   "name": "GBIF Occurrence Search, Facette speciesKey",
+   "note": "Gezählt werden Nachweise, nicht Individuen."
+  },
+  {
+   "citation": "GBIF Secretariat: GBIF Backbone Taxonomy. https://doi.org/10.15468/39omei",
+   "license": "CC-BY-4.0",
+   "name": "GBIF Backbone Taxonomy"
+  },
+  {
+   "name": "Volksnamen aus den Checklisten im GBIF-Artenindex",
+   "note": "Quelle je Name in name_sources."
+  }
+ ]
+}

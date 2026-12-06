@@ -1,0 +1,141 @@
+/*
+ * Gestaltungsgrößen von Feldblick. Alle Bausteine lesen nur diese Variablen.
+ * Raster 4 px, feste Typoskala, neutrale Grautöne mit leichtem Grünstich,
+ * eine einstellbare Akzentfarbe, Datenfarben nach Okabe-Ito und viridis.
+ */
+:root {
+  /* Neutralskala. Text ab grau-500 hält 4,5 zu 1 auf grau-0 bis grau-50. */
+  --grau-0: #ffffff;
+  --grau-25: #f7f8f7;
+  --grau-50: #f0f2f1;
+  --grau-100: #e3e7e5;
+  --grau-200: #cdd3d0;
+  --grau-300: #aab2ae;
+  --grau-400: #84908a;
+  --grau-500: #5f6a65;
+  --grau-600: #4b5550;
+  --grau-700: #363e3a;
+  --grau-800: #252b28;
+  --grau-900: #161a18;
+  --grau-950: #0e1110;
+
+  /* Rollen der Flächen und Texte */
+  --grund: var(--grau-25);
+  --flaeche: var(--grau-0);
+  --flaeche-zwei: var(--grau-50);
+  --flaeche-tief: var(--grau-100);
+  --lichttisch: #1b1f1d;
+  --lichttisch-rand: #2c322f;
+  --text: var(--grau-900);
+  --text-zwei: var(--grau-600);
+  --text-leise: var(--grau-500);
+  --text-auf-dunkel: #eef1ef;
+  --text-auf-dunkel-zwei: #b9c1bd;
+  --rand: var(--grau-200);
+  --rand-leise: var(--grau-100);
+  --rand-stark: var(--grau-400);
+
+  /* Akzent. Die Anwendung setzt --akzent und --akzent-text aus den Einstellungen. */
+  --akzent: #2a4d80;
+  --akzent-text: #ffffff;
+  --akzent-stark: color-mix(in oklab, var(--akzent) 82%, black);
+  --akzent-schwach: color-mix(in oklab, var(--akzent) 10%, white);
+  --akzent-mittel: color-mix(in oklab, var(--akzent) 22%, white);
+  --akzent-auf-hell: color-mix(in oklab, var(--akzent) 88%, black);
+
+  /* Status, immer mit Symbol und Text */
+  --erfolg: #1d6b3f;
+  --erfolg-flaeche: #e6f2ea;
+  --warnung: #7c5200;
+  --warnung-flaeche: #fcf1d8;
+  --fehler: #a8261b;
+  --fehler-flaeche: #fbe9e7;
+  --hinweis: #24557f;
+  --hinweis-flaeche: #e7eff6;
+  --unsicher: #8a4b00;
+  --unsicher-flaeche: #fdf0e0;
+
+  /* Datenfarben, kategorial nach Okabe-Ito in fester Reihenfolge */
+  --daten-1: #0072b2;
+  --daten-2: #e69f00;
+  --daten-3: #009e73;
+  --daten-4: #cc79a7;
+  --daten-5: #56b4e9;
+  --daten-6: #d55e00;
+  --daten-7: #f0e442;
+  --daten-8: #000000;
+
+  /* Stetige Skala viridis in neun Stützstellen */
+  --viridis-0: #440154;
+  --viridis-1: #472d7b;
+  --viridis-2: #3b528b;
+  --viridis-3: #2c728e;
+  --viridis-4: #21918c;
+  --viridis-5: #28ae80;
+  --viridis-6: #5ec962;
+  --viridis-7: #addc30;
+  --viridis-8: #fde725;
+  --viridis: linear-gradient(
+    90deg,
+    var(--viridis-0),
+    var(--viridis-1),
+    var(--viridis-2),
+    var(--viridis-3),
+    var(--viridis-4),
+    var(--viridis-5),
+    var(--viridis-6),
+    var(--viridis-7),
+    var(--viridis-8)
+  );
+
+  /* Abstände im 4-px-Raster */
+  --r1: 4px;
+  --r2: 8px;
+  --r3: 12px;
+  --r4: 16px;
+  --r5: 20px;
+  --r6: 24px;
+  --r8: 32px;
+  --r10: 40px;
+  --r12: 48px;
+  --r16: 64px;
+
+  /* Radien und Linien */
+  --radius-s: 4px;
+  --radius-m: 6px;
+  --radius-l: 8px;
+  --linie: 1px solid var(--rand);
+  --linie-leise: 1px solid var(--rand-leise);
+
+  /* Schatten mit Versatz und weicher Unschärfe */
+  --schatten-1: 0 1px 2px rgb(14 17 16 / 6%), 0 1px 1px rgb(14 17 16 / 4%);
+  --schatten-2: 0 8px 24px -8px rgb(14 17 16 / 22%), 0 2px 6px rgb(14 17 16 / 8%);
+
+  /* Typografie */
+  --schrift: "Source Sans 3 Variable", "Source Sans 3", system-ui, sans-serif;
+  --schrift-mono: "Source Code Pro Variable", "Source Code Pro", ui-monospace, monospace;
+  --text-xs: 0.75rem;
+  --text-s: 0.8125rem;
+  --text-m: 0.9375rem;
+  --text-l: 1.125rem;
+  --text-xl: 1.375rem;
+  --text-2xl: 1.75rem;
+  --zeile: 1.45;
+  --zeile-eng: 1.2;
+
+  /* Bewegung */
+  --dauer: 150ms;
+  --kurve: cubic-bezier(0.2, 0, 0, 1);
+
+  /* Maße des Rahmens */
+  --navi-breit: 232px;
+  --navi-schmal: 56px;
+  --kopf: 56px;
+  --fokus: 0 0 0 2px var(--flaeche), 0 0 0 4px var(--akzent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dauer: 0ms;
+  }
+}

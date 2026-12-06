@@ -1,0 +1,199 @@
+{
+  "art": "Simulator-Lauf",
+  "simulator": true,
+  "erstellt": "02.12.2026 10:32",
+  "laeufe": [
+    {
+      "id": "069bcf5a-4bf8-4ee0-8364-722c684c9180",
+      "ablauf": "artbestimmung",
+      "pruefsatz": "pflanzen-de-2026",
+      "konfiguration": "standard@1",
+      "status": "SUCCEEDED",
+      "simulator": true,
+      "hardware": {
+        "geraete": [
+          "cpu"
+        ]
+      },
+      "dauer_s": 1620.245408
+    },
+    {
+      "id": "f32e04a3-ae20-4af7-857d-46b6a354f3c6",
+      "ablauf": "bildzuordnung",
+      "pruefsatz": "aufnahmearten",
+      "konfiguration": "standard@1",
+      "status": "SUCCEEDED",
+      "simulator": true,
+      "hardware": {
+        "geraete": [
+          "cpu"
+        ]
+      },
+      "dauer_s": 159.335234
+    },
+    {
+      "id": "370b3093-f92b-4d78-87e7-713b0c12a8e6",
+      "ablauf": "kronen",
+      "pruefsatz": "baumkronen-neon",
+      "konfiguration": "standard@1",
+      "status": "SUCCEEDED",
+      "simulator": true,
+      "hardware": {
+        "geraete": [
+          "cpu"
+        ]
+      },
+      "dauer_s": 10.261209
+    },
+    {
+      "id": "cb6998a9-7ea6-42f5-87e8-afcb43710580",
+      "ablauf": "blueten",
+      "pruefsatz": "blueten-ewd",
+      "konfiguration": "standard@1",
+      "status": "SUCCEEDED",
+      "simulator": true,
+      "hardware": {
+        "geraete": [
+          "cpu"
+        ]
+      },
+      "dauer_s": 123.83273
+    },
+    {
+      "id": "bb5af4b1-5643-4aee-b62a-e82b7afc6a8a",
+      "ablauf": "struktur",
+      "pruefsatz": "blueten-ewd",
+      "konfiguration": "gpu-struktur-voll@1",
+      "status": "SUCCEEDED",
+      "simulator": true,
+      "hardware": {
+        "geraete": [
+          "cpu"
+        ]
+      },
+      "dauer_s": 360.089615
+    },
+    {
+      "id": "db482999-2173-4d00-a73f-7433fd421409",
+      "ablauf": "struktur",
+      "pruefsatz": "blueten-ewd",
+      "konfiguration": "standard@1",
+      "status": "SUCCEEDED",
+      "simulator": true,
+      "hardware": {
+        "geraete": [
+          "cpu"
+        ]
+      },
+      "dauer_s": 134.094608
+    },
+    {
+      "id": "999f85ef-5486-45bc-a944-b56d593af04a",
+      "ablauf": "beschreibung",
+      "pruefsatz": "belegpakete",
+      "konfiguration": "standard@1",
+      "status": "SUCCEEDED",
+      "simulator": true,
+      "hardware": {
+        "geraete": [
+          "sprachmodell"
+        ]
+      },
+      "dauer_s": 0.526842
+    }
+  ],
+  "laufzeiten": [
+    {
+      "lauf": "069bcf5a-4bf8-4ee0-8364-722c684c9180",
+      "ablauf": "artbestimmung",
+      "pruefsatz": "pflanzen-de-2026",
+      "konfiguration": "standard@1",
+      "geraet": "cpu",
+      "auftraege": 2790,
+      "median_ms": 23.8,
+      "p90_ms": 39.2,
+      "durchsatz_je_stunde": 132883.3,
+      "kosten_je_100_eur": null
+    },
+    {
+      "lauf": "f32e04a3-ae20-4af7-857d-46b6a354f3c6",
+      "ablauf": "bildzuordnung",
+      "pruefsatz": "aufnahmearten",
+      "konfiguration": "standard@1",
+      "geraet": "cpu",
+      "auftraege": 278,
+      "median_ms": 1.7,
+      "p90_ms": 42.9,
+      "durchsatz_je_stunde": 324072.3,
+      "kosten_je_100_eur": null
+    },
+    {
+      "lauf": "370b3093-f92b-4d78-87e7-713b0c12a8e6",
+      "ablauf": "kronen",
+      "pruefsatz": "baumkronen-neon",
+      "konfiguration": "standard@1",
+      "geraet": "cpu",
+      "auftraege": 194,
+      "median_ms": 7.0,
+      "p90_ms": 11.4,
+      "durchsatz_je_stunde": 461721.5,
+      "kosten_je_100_eur": null
+    },
+    {
+      "lauf": "cb6998a9-7ea6-42f5-87e8-afcb43710580",
+      "ablauf": "blueten",
+      "pruefsatz": "blueten-ewd",
+      "konfiguration": "standard@1",
+      "geraet": "cpu",
+      "auftraege": 60,
+      "median_ms": 521.6,
+      "p90_ms": 599.9,
+      "durchsatz_je_stunde": 6953.8,
+      "kosten_je_100_eur": null
+    },
+    {
+      "lauf": "bb5af4b1-5643-4aee-b62a-e82b7afc6a8a",
+      "ablauf": "struktur",
+      "pruefsatz": "blueten-ewd",
+      "konfiguration": "gpu-struktur-voll@1",
+      "geraet": "cpu",
+      "auftraege": 144,
+      "median_ms": 479.5,
+      "p90_ms": 1161.1,
+      "durchsatz_je_stunde": 5673.9,
+      "kosten_je_100_eur": null
+    },
+    {
+      "lauf": "db482999-2173-4d00-a73f-7433fd421409",
+      "ablauf": "struktur",
+      "pruefsatz": "blueten-ewd",
+      "konfiguration": "standard@1",
+      "geraet": "cpu",
+      "auftraege": 40,
+      "median_ms": 438.1,
+      "p90_ms": 1117.0,
+      "durchsatz_je_stunde": 5941.6,
+      "kosten_je_100_eur": null
+    },
+    {
+      "lauf": "999f85ef-5486-45bc-a944-b56d593af04a",
+      "ablauf": "beschreibung",
+      "pruefsatz": "belegpakete",
+      "konfiguration": "standard@1",
+      "geraet": "sprachmodell",
+      "auftraege": 32,
+      "median_ms": 13.6,
+      "p90_ms": 17.8,
+      "durchsatz_je_stunde": 279533.6,
+      "kosten_je_100_eur": null
+    }
+  ],
+  "speicher_gpu": null,
+  "kaltstart": {
+    "quelle": "worker",
+    "anzahl": 3,
+    "median_s": 1.0,
+    "hoechstens_s": 1.0
+  },
+  "preis_eur_stunde": null
+}

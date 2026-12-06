@@ -1,0 +1,18 @@
+# Ergänzung zu compose.yml: Modellgewichte in einem Ordner des Rechners statt in einem Volume.
+#
+#   docker compose -f compose.yml -f deploy/modelle-ordner.yml \
+#     --profile analyse --profile sprachmodell up -d --build
+#
+# Der Ordner kann auf einem eigenen Datenträger liegen oder Gewichte enthalten, die ohne Netz
+# von einer anderen Installation übernommen wurden. MODELLE_ORDNER in .env nennt den absoluten
+# Pfad. Der Dienst modelle prüft jede Datei gegen deploy/modelle.lock und lädt nur, was fehlt.
+# Der Ordner muss für den Nutzer 10001 lesbar sein, zum Nachladen auch beschreibbar.
+# Ein schon angelegtes Volume modelle muss vorher mit docker volume rm entfernt werden.
+
+volumes:
+  modelle:
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: ${MODELLE_ORDNER:?MODELLE_ORDNER fehlt in .env}

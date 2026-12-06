@@ -1,0 +1,3390 @@
+{
+ "beschreibung": "Bekannte Beispielfotos für den Analyse-Simulator, siehe beispiele.py.",
+ "fotos": [
+  {
+   "datei": "20210414163442-Grassland.jpg",
+   "abdruck": "b5a56191aae7a5d0",
+   "art": "Cardamine pratensis",
+   "quelle": "Eindhoven Wildflower Dataset, doi:10.34894/U4VQJ6, CC BY 4.0",
+   "blueten": [
+    [
+     0.14,
+     0.0002,
+     0.1856,
+     0.0663,
+     "Cardamine pratensis"
+    ],
+    [
+     0.3168,
+     0.0451,
+     0.346,
+     0.0891,
+     "Cardamine pratensis"
+    ],
+    [
+     0.1122,
+     0.1462,
+     0.1504,
+     0.1922,
+     "Cardamine pratensis"
+    ],
+    [
+     0.1298,
+     0.1826,
+     0.1658,
+     0.2339,
+     "Cardamine pratensis"
+    ],
+    [
+     0.1536,
+     0.1759,
+     0.2,
+     0.2496,
+     "Cardamine pratensis"
+    ],
+    [
+     0.2082,
+     0.1835,
+     0.233,
+     0.2313,
+     "Cardamine pratensis"
+    ],
+    [
+     0.0071,
+     0.1799,
+     0.054,
+     0.2388,
+     "Cardamine pratensis"
+    ],
+    [
+     0.0237,
+     0.2306,
+     0.0652,
+     0.2835,
+     "Cardamine pratensis"
+    ],
+    [
+     0.1391,
+     0.2475,
+     0.174,
+     0.2996,
+     "Cardamine pratensis"
+    ],
+    [
+     0.192,
+     0.3342,
+     0.2226,
+     0.3728,
+     "Cardamine pratensis"
+    ],
+    [
+     0.2555,
+     0.2982,
+     0.2824,
+     0.3362,
+     "Cardamine pratensis"
+    ],
+    [
+     0.3911,
+     0.2998,
+     0.4211,
+     0.3513,
+     "Cardamine pratensis"
+    ],
+    [
+     0.4025,
+     0.3078,
+     0.454,
+     0.3902,
+     "Cardamine pratensis"
+    ],
+    [
+     0.4183,
+     0.2772,
+     0.4598,
+     0.3362,
+     "Cardamine pratensis"
+    ],
+    [
+     0.4604,
+     0.3569,
+     0.492,
+     0.4221,
+     "Cardamine pratensis"
+    ],
+    [
+     0.5125,
+     0.2902,
+     0.5387,
+     0.35,
+     "Cardamine pratensis"
+    ],
+    [
+     0.5265,
+     0.2683,
+     0.5601,
+     0.3116,
+     "Cardamine pratensis"
+    ],
+    [
+     0.3985,
+     0.0951,
+     0.4274,
+     0.1275,
+     "Cardamine pratensis"
+    ],
+    [
+     0.2667,
+     0.4728,
+     0.3083,
+     0.5268,
+     "Cardamine pratensis"
+    ],
+    [
+     0.1482,
+     0.3971,
+     0.196,
+     0.4558,
+     "Cardamine pratensis"
+    ],
+    [
+     0.1866,
+     0.4607,
+     0.2313,
+     0.5221,
+     "Cardamine pratensis"
+    ],
+    [
+     0.2177,
+     0.481,
+     0.2664,
+     0.5487,
+     "Cardamine pratensis"
+    ],
+    [
+     0.1933,
+     0.4065,
+     0.242,
+     0.4661,
+     "Cardamine pratensis"
+    ],
+    [
+     0.2253,
+     0.3708,
+     0.2708,
+     0.4478,
+     "Cardamine pratensis"
+    ],
+    [
+     0.2632,
+     0.4045,
+     0.2857,
+     0.4504,
+     "Cardamine pratensis"
+    ],
+    [
+     0.522,
+     0.5018,
+     0.5501,
+     0.5529,
+     "Cardamine pratensis"
+    ],
+    [
+     0.5662,
+     0.3241,
+     0.6077,
+     0.3808,
+     "Cardamine pratensis"
+    ],
+    [
+     0.5882,
+     0.2772,
+     0.6238,
+     0.3382,
+     "Cardamine pratensis"
+    ],
+    [
+     0.6082,
+     0.4991,
+     0.6499,
+     0.5772,
+     "Cardamine pratensis"
+    ],
+    [
+     0.0738,
+     0.5547,
+     0.1211,
+     0.6172,
+     "Cardamine pratensis"
+    ],
+    [
+     0.1442,
+     0.5788,
+     0.185,
+     0.6484,
+     "Cardamine pratensis"
+    ],
+    [
+     0.1589,
+     0.5348,
+     0.1997,
+     0.5853,
+     "Cardamine pratensis"
+    ],
+    [
+     0.908,
+     0.0839,
+     0.9613,
+     0.1569,
+     "Cardamine pratensis"
+    ],
+    [
+     0.7999,
+     0.065,
+     0.8458,
+     0.131,
+     "Cardamine pratensis"
+    ],
+    [
+     0.7348,
+     0.1576,
+     0.7688,
+     0.2163,
+     "Cardamine pratensis"
+    ],
+    [
+     0.7079,
+     0.1949,
+     0.743,
+     0.2558,
+     "Cardamine pratensis"
+    ],
+    [
+     0.8196,
+     0.1685,
+     0.8463,
+     0.2087,
+     "Cardamine pratensis"
+    ],
+    [
+     0.8121,
+     0.2712,
+     0.8485,
+     0.3179,
+     "Cardamine pratensis"
+    ],
+    [
+     0.7804,
+     0.2618,
+     0.8214,
+     0.3254,
+     "Cardamine pratensis"
+    ],
+    [
+     0.7845,
+     0.2225,
+     0.8052,
+     0.2725,
+     "Cardamine pratensis"
+    ],
+    [
+     0.7068,
+     0.5359,
+     0.7362,
+     0.6027,
+     "Cardamine pratensis"
+    ],
+    [
+     0.6781,
+     0.3281,
+     0.7141,
+     0.3754,
+     "Cardamine pratensis"
+    ],
+    [
+     0.6704,
+     0.2739,
+     0.6966,
+     0.3105,
+     "Cardamine pratensis"
+    ],
+    [
+     0.6966,
+     0.2982,
+     0.7376,
+     0.3511,
+     "Cardamine pratensis"
+    ],
+    [
+     0.932,
+     0.5357,
+     0.9618,
+     0.5824,
+     "Cardamine pratensis"
+    ],
+    [
+     0.8214,
+     0.4906,
+     0.8868,
+     0.5583,
+     "Cardamine pratensis"
+    ],
+    [
+     0.9226,
+     0.7484,
+     0.9827,
+     0.8348,
+     "Cardamine pratensis"
+    ],
+    [
+     0.9473,
+     0.6797,
+     0.9996,
+     0.76,
+     "Cardamine pratensis"
+    ],
+    [
+     0.9811,
+     0.6589,
+     1.0,
+     0.702,
+     "Cardamine pratensis"
+    ],
+    [
+     0.8247,
+     0.6279,
+     0.8708,
+     0.7087,
+     "Cardamine pratensis"
+    ],
+    [
+     0.6241,
+     0.683,
+     0.6418,
+     0.7228,
+     "Cardamine pratensis"
+    ],
+    [
+     0.5004,
+     0.6268,
+     0.5442,
+     0.6926,
+     "Cardamine pratensis"
+    ],
+    [
+     0.4259,
+     0.7603,
+     0.4619,
+     0.8283,
+     "Cardamine pratensis"
+    ],
+    [
+     0.4329,
+     0.8172,
+     0.4574,
+     0.8621,
+     "Cardamine pratensis"
+    ],
+    [
+     0.3519,
+     0.6092,
+     0.3801,
+     0.6554,
+     "Cardamine pratensis"
+    ],
+    [
+     0.3051,
+     0.6636,
+     0.369,
+     0.7484,
+     "Cardamine pratensis"
+    ],
+    [
+     0.2924,
+     0.6397,
+     0.3455,
+     0.7025,
+     "Cardamine pratensis"
+    ],
+    [
+     0.2708,
+     0.5667,
+     0.3124,
+     0.617,
+     "Cardamine pratensis"
+    ],
+    [
+     0.2298,
+     0.7,
+     0.2699,
+     0.7536,
+     "Cardamine pratensis"
+    ],
+    [
+     0.1577,
+     0.7444,
+     0.2042,
+     0.8154,
+     "Cardamine pratensis"
+    ],
+    [
+     0.154,
+     0.7203,
+     0.1879,
+     0.7603,
+     "Cardamine pratensis"
+    ],
+    [
+     0.0948,
+     0.6844,
+     0.1348,
+     0.7333,
+     "Cardamine pratensis"
+    ],
+    [
+     0.19,
+     0.6453,
+     0.2381,
+     0.7,
+     "Cardamine pratensis"
+    ],
+    [
+     0.3153,
+     0.7493,
+     0.3433,
+     0.7728,
+     "Cardamine pratensis"
+    ],
+    [
+     0.3737,
+     0.7069,
+     0.3976,
+     0.7589,
+     "Cardamine pratensis"
+    ],
+    [
+     0.8811,
+     0.592,
+     0.9165,
+     0.6525,
+     "Cardamine pratensis"
+    ],
+    [
+     0.0963,
+     0.3482,
+     0.1153,
+     0.3873,
+     "Cardamine pratensis"
+    ],
+    [
+     0.9098,
+     0.2522,
+     0.9371,
+     0.2949,
+     "Cardamine pratensis"
+    ],
+    [
+     0.7967,
+     0.5971,
+     0.8327,
+     0.6467,
+     "Cardamine pratensis"
+    ],
+    [
+     0.046,
+     0.6748,
+     0.0766,
+     0.717,
+     "Cardamine pratensis"
+    ],
+    [
+     0.539,
+     0.6996,
+     0.5574,
+     0.7373,
+     "Cardamine pratensis"
+    ],
+    [
+     0.8993,
+     0.6933,
+     0.9265,
+     0.7243,
+     "Cardamine pratensis"
+    ]
+   ]
+  },
+  {
+   "datei": "20210512191458-Grassland.jpg",
+   "abdruck": "22a951e950a3a855",
+   "art": "Ranunculus acris",
+   "quelle": "Eindhoven Wildflower Dataset, doi:10.34894/U4VQJ6, CC BY 4.0",
+   "blueten": [
+    [
+     0.3906,
+     0.1033,
+     0.4313,
+     0.1792,
+     "Cardamine pratensis"
+    ],
+    [
+     0.4107,
+     0.231,
+     0.4539,
+     0.2908,
+     "Cardamine pratensis"
+    ],
+    [
+     0.6961,
+     0.0558,
+     0.7393,
+     0.135,
+     "Cardamine pratensis"
+    ],
+    [
+     0.3673,
+     0.3991,
+     0.3854,
+     0.4248,
+     "Ranunculus acris"
+    ],
+    [
+     0.4874,
+     0.4705,
+     0.5064,
+     0.5018,
+     "Ranunculus acris"
+    ],
+    [
+     0.4509,
+     0.0721,
+     0.468,
+     0.096,
+     "Ranunculus acris"
+    ],
+    [
+     0.4107,
+     0.1395,
+     0.4231,
+     0.1592,
+     "Ranunculus acris"
+    ],
+    [
+     0.0875,
+     0.6094,
+     0.1098,
+     0.6357,
+     "Ranunculus acris"
+    ],
+    [
+     0.1592,
+     0.7924,
+     0.1812,
+     0.8225,
+     "Ranunculus acris"
+    ],
+    [
+     0.214,
+     0.7478,
+     0.243,
+     0.7891,
+     "Ranunculus acris"
+    ],
+    [
+     0.3888,
+     0.9493,
+     0.4077,
+     0.9806,
+     "Ranunculus acris"
+    ],
+    [
+     0.5436,
+     0.769,
+     0.5652,
+     0.8054,
+     "Ranunculus acris"
+    ],
+    [
+     0.5272,
+     0.6513,
+     0.5424,
+     0.6741,
+     "Ranunculus acris"
+    ],
+    [
+     0.8531,
+     0.8065,
+     0.8918,
+     0.86,
+     "Ranunculus acris"
+    ],
+    [
+     0.9424,
+     0.8549,
+     0.9725,
+     0.8884,
+     "Ranunculus acris"
+    ],
+    [
+     0.59,
+     0.3857,
+     0.6039,
+     0.4058,
+     "Ranunculus acris"
+    ],
+    [
+     0.9189,
+     0.6283,
+     0.936,
+     0.6569,
+     "Ranunculus acris"
+    ],
+    [
+     0.5376,
+     0.2757,
+     0.5536,
+     0.3013,
+     "Ranunculus acris"
+    ],
+    [
+     0.6284,
+     0.1908,
+     0.6463,
+     0.221,
+     "Ranunculus acris"
+    ],
+    [
+     0.6562,
+     0.1536,
+     0.6731,
+     0.1786,
+     "Ranunculus acris"
+    ],
+    [
+     0.7371,
+     0.2138,
+     0.7557,
+     0.2395,
+     "Ranunculus acris"
+    ],
+    [
+     0.8278,
+     0.0208,
+     0.843,
+     0.0408,
+     "Ranunculus acris"
+    ],
+    [
+     0.0604,
+     0.4078,
+     0.0793,
+     0.4364,
+     "Ranunculus acris"
+    ],
+    [
+     0.2504,
+     0.3359,
+     0.2674,
+     0.3625,
+     "Ranunculus acris"
+    ],
+    [
+     0.3734,
+     0.4161,
+     0.3879,
+     0.4366,
+     "Ranunculus acris"
+    ],
+    [
+     0.4591,
+     0.3395,
+     0.4792,
+     0.3681,
+     "Ranunculus acris"
+    ],
+    [
+     0.097,
+     0.831,
+     0.1158,
+     0.8616,
+     "Ranunculus acris"
+    ]
+   ]
+  },
+  {
+   "datei": "20210528192213-Grassland.jpg",
+   "abdruck": "d4b2b214235884e6",
+   "art": "Ranunculus acris",
+   "quelle": "Eindhoven Wildflower Dataset, doi:10.34894/U4VQJ6, CC BY 4.0",
+   "blueten": [
+    [
+     0.1954,
+     0.2127,
+     0.2147,
+     0.2391,
+     "Ranunculus acris"
+    ],
+    [
+     0.3177,
+     0.0737,
+     0.34,
+     0.1027,
+     "Ranunculus acris"
+    ],
+    [
+     0.4201,
+     0.1558,
+     0.4539,
+     0.2083,
+     "Ranunculus acris"
+    ],
+    [
+     0.4417,
+     0.206,
+     0.458,
+     0.2344,
+     "Ranunculus acris"
+    ],
+    [
+     0.4603,
+     0.254,
+     0.4754,
+     0.2746,
+     "Ranunculus acris"
+    ],
+    [
+     0.3522,
+     0.3449,
+     0.3769,
+     0.3821,
+     "Ranunculus acris"
+    ],
+    [
+     0.1905,
+     0.504,
+     0.208,
+     0.5279,
+     "Ranunculus acris"
+    ],
+    [
+     0.256,
+     0.6574,
+     0.282,
+     0.6975,
+     "Ranunculus acris"
+    ],
+    [
+     0.3643,
+     0.6786,
+     0.3811,
+     0.7071,
+     "Ranunculus acris"
+    ],
+    [
+     0.3874,
+     0.596,
+     0.4085,
+     0.629,
+     "Ranunculus acris"
+    ],
+    [
+     0.49,
+     0.5051,
+     0.5112,
+     0.5435,
+     "Ranunculus acris"
+    ],
+    [
+     0.5012,
+     0.5554,
+     0.519,
+     0.5837,
+     "Ranunculus acris"
+    ],
+    [
+     0.4722,
+     0.74,
+     0.4926,
+     0.7645,
+     "Ranunculus acris"
+    ],
+    [
+     0.5577,
+     0.9281,
+     0.5741,
+     0.9542,
+     "Ranunculus acris"
+    ],
+    [
+     0.6426,
+     0.6134,
+     0.6577,
+     0.6382,
+     "Ranunculus acris"
+    ],
+    [
+     0.6783,
+     0.7433,
+     0.7068,
+     0.7752,
+     "Ranunculus acris"
+    ],
+    [
+     0.7107,
+     0.8277,
+     0.7262,
+     0.8496,
+     "Ranunculus acris"
+    ],
+    [
+     0.7876,
+     0.7004,
+     0.8028,
+     0.7221,
+     "Ranunculus acris"
+    ],
+    [
+     0.7741,
+     0.6402,
+     0.7921,
+     0.665,
+     "Ranunculus acris"
+    ],
+    [
+     0.8234,
+     0.74,
+     0.8445,
+     0.7719,
+     "Ranunculus acris"
+    ],
+    [
+     0.8338,
+     0.8694,
+     0.8467,
+     0.8935,
+     "Ranunculus acris"
+    ],
+    [
+     0.894,
+     0.7092,
+     0.9113,
+     0.7377,
+     "Ranunculus acris"
+    ],
+    [
+     0.8205,
+     0.9487,
+     0.835,
+     0.9717,
+     "Ranunculus acris"
+    ],
+    [
+     0.5277,
+     0.3348,
+     0.5647,
+     0.3866,
+     "Ranunculus acris"
+    ],
+    [
+     0.5714,
+     0.4275,
+     0.5899,
+     0.4556,
+     "Ranunculus acris"
+    ],
+    [
+     0.6265,
+     0.4326,
+     0.6455,
+     0.4627,
+     "Ranunculus acris"
+    ],
+    [
+     0.6723,
+     0.2484,
+     0.6882,
+     0.2708,
+     "Ranunculus acris"
+    ],
+    [
+     0.879,
+     0.2685,
+     0.8899,
+     0.3078,
+     "Ranunculus acris"
+    ],
+    [
+     0.7388,
+     0.081,
+     0.7507,
+     0.1016,
+     "Ranunculus acris"
+    ],
+    [
+     0.7664,
+     0.2998,
+     0.7854,
+     0.3321,
+     "Ranunculus acris"
+    ],
+    [
+     0.5283,
+     0.196,
+     0.5454,
+     0.2199,
+     "Ranunculus acris"
+    ],
+    [
+     0.5179,
+     0.0609,
+     0.5399,
+     0.0904,
+     "Ranunculus acris"
+    ],
+    [
+     0.5838,
+     0.0312,
+     0.6098,
+     0.0621,
+     "Ranunculus acris"
+    ],
+    [
+     0.5432,
+     0.2355,
+     0.5565,
+     0.2589,
+     "Ranunculus acris"
+    ],
+    [
+     0.4869,
+     0.2371,
+     0.5253,
+     0.2958,
+     "Ranunculus acris"
+    ],
+    [
+     0.1481,
+     0.5926,
+     0.1626,
+     0.6116,
+     "Plantago lanceolata"
+    ],
+    [
+     0.1321,
+     0.6,
+     0.1473,
+     0.6145,
+     "Plantago lanceolata"
+    ],
+    [
+     0.1555,
+     0.6585,
+     0.1734,
+     0.6763,
+     "Plantago lanceolata"
+    ],
+    [
+     0.2244,
+     0.6469,
+     0.2437,
+     0.6708,
+     "Plantago lanceolata"
+    ],
+    [
+     0.1391,
+     0.76,
+     0.1592,
+     0.7935,
+     "Plantago lanceolata"
+    ],
+    [
+     0.6473,
+     0.7964,
+     0.6649,
+     0.8176,
+     "Plantago lanceolata"
+    ],
+    [
+     0.6443,
+     0.7377,
+     0.6597,
+     0.7634,
+     "Plantago lanceolata"
+    ],
+    [
+     0.6321,
+     0.6904,
+     0.6421,
+     0.7087,
+     "Plantago lanceolata"
+    ],
+    [
+     0.6704,
+     0.7228,
+     0.682,
+     0.7433,
+     "Plantago lanceolata"
+    ],
+    [
+     0.2195,
+     0.0201,
+     0.2329,
+     0.0413,
+     "Plantago lanceolata"
+    ],
+    [
+     0.0174,
+     0.4741,
+     0.0384,
+     0.4958,
+     "Plantago lanceolata"
+    ],
+    [
+     0.8318,
+     0.2908,
+     0.8568,
+     0.3217,
+     "Ranunculus acris"
+    ],
+    [
+     0.7661,
+     0.4069,
+     0.7848,
+     0.4283,
+     "Ranunculus acris"
+    ],
+    [
+     0.7311,
+     0.7989,
+     0.7451,
+     0.8203,
+     "Ranunculus acris"
+    ]
+   ]
+  },
+  {
+   "datei": "20210605140236-Cropland.jpg",
+   "abdruck": "aa56ca4a6ad23335",
+   "art": "Papaver rhoeas",
+   "quelle": "Eindhoven Wildflower Dataset, doi:10.34894/U4VQJ6, CC BY 4.0",
+   "blueten": [
+    [
+     0.0196,
+     0.1031,
+     0.0696,
+     0.2094,
+     "Papaver rhoeas"
+    ],
+    [
+     0.0689,
+     0.1529,
+     0.1045,
+     0.1924,
+     "Papaver rhoeas"
+    ],
+    [
+     0.0116,
+     0.2415,
+     0.0525,
+     0.2935,
+     "Papaver rhoeas"
+    ],
+    [
+     0.0899,
+     0.4002,
+     0.1323,
+     0.4424,
+     "Papaver rhoeas"
+    ],
+    [
+     0.1769,
+     0.3996,
+     0.2036,
+     0.4406,
+     "Papaver rhoeas"
+    ],
+    [
+     0.2646,
+     0.0234,
+     0.3063,
+     0.0886,
+     "Papaver rhoeas"
+    ],
+    [
+     0.3021,
+     0.1208,
+     0.3653,
+     0.21,
+     "Papaver rhoeas"
+    ],
+    [
+     0.3162,
+     0.2243,
+     0.3501,
+     0.2696,
+     "Papaver rhoeas"
+    ],
+    [
+     0.3924,
+     0.1596,
+     0.4429,
+     0.2174,
+     "Papaver rhoeas"
+    ],
+    [
+     0.4314,
+     0.0257,
+     0.4905,
+     0.1339,
+     "Papaver rhoeas"
+    ],
+    [
+     0.4016,
+     0.2444,
+     0.4856,
+     0.4036,
+     "Papaver rhoeas"
+    ],
+    [
+     0.397,
+     0.3663,
+     0.4185,
+     0.4058,
+     "Papaver rhoeas"
+    ],
+    [
+     0.4917,
+     0.2067,
+     0.5397,
+     0.2513,
+     "Papaver rhoeas"
+    ],
+    [
+     0.5004,
+     0.2895,
+     0.5509,
+     0.3656,
+     "Papaver rhoeas"
+    ],
+    [
+     0.5473,
+     0.1368,
+     0.5851,
+     0.19,
+     "Papaver rhoeas"
+    ],
+    [
+     0.6359,
+     0.123,
+     0.6768,
+     0.1866,
+     "Papaver rhoeas"
+    ],
+    [
+     0.7046,
+     0.3045,
+     0.7759,
+     0.3886,
+     "Papaver rhoeas"
+    ],
+    [
+     0.7068,
+     0.0623,
+     0.7466,
+     0.1069,
+     "Papaver rhoeas"
+    ],
+    [
+     0.9007,
+     0.2038,
+     0.9381,
+     0.2569,
+     "Papaver rhoeas"
+    ],
+    [
+     0.9381,
+     0.1866,
+     0.9949,
+     0.2426,
+     "Papaver rhoeas"
+    ],
+    [
+     0.8747,
+     0.4143,
+     0.8996,
+     0.4487,
+     "Papaver rhoeas"
+    ],
+    [
+     0.9164,
+     0.5467,
+     0.9659,
+     0.6074,
+     "Papaver rhoeas"
+    ],
+    [
+     0.811,
+     0.4929,
+     0.8686,
+     0.5621,
+     "Papaver rhoeas"
+    ],
+    [
+     0.7019,
+     0.5694,
+     0.758,
+     0.6415,
+     "Papaver rhoeas"
+    ],
+    [
+     0.7546,
+     0.6627,
+     0.781,
+     0.7029,
+     "Papaver rhoeas"
+    ],
+    [
+     0.7085,
+     0.7063,
+     0.7763,
+     0.8248,
+     "Papaver rhoeas"
+    ],
+    [
+     0.6454,
+     0.6806,
+     0.7019,
+     0.7647,
+     "Papaver rhoeas"
+    ],
+    [
+     0.5993,
+     0.7246,
+     0.6417,
+     0.7955,
+     "Papaver rhoeas"
+    ],
+    [
+     0.5859,
+     0.7714,
+     0.6515,
+     0.8522,
+     "Papaver rhoeas"
+    ],
+    [
+     0.536,
+     0.7172,
+     0.578,
+     0.779,
+     "Papaver rhoeas"
+    ],
+    [
+     0.592,
+     0.5141,
+     0.6263,
+     0.5598,
+     "Papaver rhoeas"
+    ],
+    [
+     0.7271,
+     0.502,
+     0.7527,
+     0.5431,
+     "Papaver rhoeas"
+    ],
+    [
+     0.4379,
+     0.4391,
+     0.507,
+     0.5533,
+     "Papaver rhoeas"
+    ],
+    [
+     0.4878,
+     0.7538,
+     0.5321,
+     0.8185,
+     "Papaver rhoeas"
+    ],
+    [
+     0.3521,
+     0.7069,
+     0.399,
+     0.7819,
+     "Papaver rhoeas"
+    ],
+    [
+     0.244,
+     0.6085,
+     0.2711,
+     0.6484,
+     "Papaver rhoeas"
+    ],
+    [
+     0.1994,
+     0.6634,
+     0.2357,
+     0.7212,
+     "Papaver rhoeas"
+    ],
+    [
+     0.1387,
+     0.7366,
+     0.2021,
+     0.8179,
+     "Papaver rhoeas"
+    ],
+    [
+     0.104,
+     0.5665,
+     0.1823,
+     0.6634,
+     "Papaver rhoeas"
+    ],
+    [
+     0.0948,
+     0.4417,
+     0.1406,
+     0.5225,
+     "Papaver rhoeas"
+    ],
+    [
+     0.022,
+     0.4929,
+     0.0796,
+     0.554,
+     "Papaver rhoeas"
+    ],
+    [
+     0.2524,
+     0.8391,
+     0.3268,
+     0.9152,
+     "Papaver rhoeas"
+    ],
+    [
+     0.3304,
+     0.925,
+     0.3899,
+     0.9924,
+     "Papaver rhoeas"
+    ],
+    [
+     0.7668,
+     0.8529,
+     0.8595,
+     0.9404,
+     "Papaver rhoeas"
+    ],
+    [
+     0.7735,
+     0.9406,
+     0.8485,
+     1.0,
+     "Papaver rhoeas"
+    ],
+    [
+     0.9244,
+     0.9444,
+     0.9571,
+     1.0,
+     "Papaver rhoeas"
+    ],
+    [
+     0.858,
+     0.9129,
+     0.8993,
+     0.9741,
+     "Centaurea cyanus"
+    ],
+    [
+     0.022,
+     0.8746,
+     0.0777,
+     0.9478,
+     "Centaurea cyanus"
+    ],
+    [
+     0.8214,
+     0.2118,
+     0.8527,
+     0.2609,
+     "Centaurea cyanus"
+    ],
+    [
+     0.2158,
+     0.9571,
+     0.2624,
+     1.0,
+     "Papaver rhoeas"
+    ],
+    [
+     0.6182,
+     0.3574,
+     0.6551,
+     0.4089,
+     "Papaver rhoeas"
+    ],
+    [
+     0.0356,
+     0.967,
+     0.065,
+     1.0,
+     "Papaver rhoeas"
+    ]
+   ]
+  },
+  {
+   "datei": "20210623195934-Roadside.jpg",
+   "abdruck": "65121695a6c2d255",
+   "art": "Achillea millefolium",
+   "quelle": "Eindhoven Wildflower Dataset, doi:10.34894/U4VQJ6, CC BY 4.0",
+   "blueten": [
+    [
+     0.8533,
+     0.8502,
+     0.9225,
+     0.944,
+     "Achillea millefolium"
+    ],
+    [
+     0.8615,
+     0.7538,
+     0.8896,
+     0.8069,
+     "Achillea millefolium"
+    ],
+    [
+     0.8202,
+     0.76,
+     0.842,
+     0.7989,
+     "Achillea millefolium"
+    ],
+    [
+     0.8458,
+     0.6893,
+     0.8844,
+     0.7542,
+     "Achillea millefolium"
+    ]
+   ]
+  },
+  {
+   "datei": "20210726120509-Grassland.jpg",
+   "abdruck": "d070a8d492b2b095",
+   "art": "Daucus carota",
+   "quelle": "Eindhoven Wildflower Dataset, doi:10.34894/U4VQJ6, CC BY 4.0",
+   "blueten": [
+    [
+     0.21,
+     0.0002,
+     0.2765,
+     0.0801,
+     "Daucus carota"
+    ],
+    [
+     0.0213,
+     0.579,
+     0.0629,
+     0.6507,
+     "Daucus carota"
+    ],
+    [
+     0.1013,
+     0.5266,
+     0.1469,
+     0.606,
+     "Daucus carota"
+    ],
+    [
+     0.16,
+     0.5962,
+     0.2064,
+     0.6663,
+     "Daucus carota"
+    ],
+    [
+     0.2783,
+     0.6145,
+     0.3067,
+     0.6598,
+     "Daucus carota"
+    ],
+    [
+     0.2939,
+     0.4623,
+     0.3435,
+     0.533,
+     "Daucus carota"
+    ],
+    [
+     0.2418,
+     0.3487,
+     0.3141,
+     0.4498,
+     "Daucus carota"
+    ],
+    [
+     0.199,
+     0.3612,
+     0.2621,
+     0.4792,
+     "Daucus carota"
+    ],
+    [
+     0.1592,
+     0.8665,
+     0.2375,
+     0.9875,
+     "Daucus carota"
+    ],
+    [
+     0.276,
+     0.8817,
+     0.3299,
+     0.954,
+     "Daucus carota"
+    ],
+    [
+     0.1683,
+     0.7163,
+     0.2493,
+     0.8364,
+     "Daucus carota"
+    ],
+    [
+     0.0786,
+     0.7799,
+     0.1504,
+     0.8817,
+     "Daucus carota"
+    ],
+    [
+     0.0423,
+     0.8154,
+     0.0914,
+     0.8922,
+     "Daucus carota"
+    ],
+    [
+     0.4129,
+     0.7156,
+     0.483,
+     0.8181,
+     "Daucus carota"
+    ],
+    [
+     0.5119,
+     0.8489,
+     0.5653,
+     0.9335,
+     "Daucus carota"
+    ],
+    [
+     0.483,
+     0.7654,
+     0.5421,
+     0.8725,
+     "Daucus carota"
+    ],
+    [
+     0.582,
+     0.4911,
+     0.6415,
+     0.5746,
+     "Daucus carota"
+    ],
+    [
+     0.5198,
+     0.7346,
+     0.5915,
+     0.8496,
+     "Daucus carota"
+    ],
+    [
+     0.6589,
+     0.8252,
+     0.7487,
+     0.9551,
+     "Daucus carota"
+    ],
+    [
+     0.7789,
+     0.5882,
+     0.8438,
+     0.6978,
+     "Daucus carota"
+    ],
+    [
+     0.9146,
+     0.8429,
+     1.0,
+     0.9967,
+     "Daucus carota"
+    ],
+    [
+     0.6179,
+     0.4379,
+     0.6643,
+     0.4951,
+     "Daucus carota"
+    ],
+    [
+     0.6966,
+     0.281,
+     0.7615,
+     0.3636,
+     "Daucus carota"
+    ],
+    [
+     0.874,
+     0.1799,
+     0.9286,
+     0.2384,
+     "Daucus carota"
+    ],
+    [
+     0.7089,
+     0.1569,
+     0.7772,
+     0.231,
+     "Daucus carota"
+    ],
+    [
+     0.7054,
+     0.4504,
+     0.7899,
+     0.5587,
+     "Daucus carota"
+    ],
+    [
+     0.7824,
+     0.5167,
+     0.8442,
+     0.5969,
+     "Daucus carota"
+    ],
+    [
+     0.8043,
+     0.342,
+     0.8603,
+     0.4379,
+     "Daucus carota"
+    ],
+    [
+     0.5374,
+     0.1018,
+     0.6048,
+     0.1714,
+     "Daucus carota"
+    ],
+    [
+     0.5342,
+     0.2875,
+     0.6021,
+     0.4123,
+     "Daucus carota"
+    ],
+    [
+     0.5881,
+     0.254,
+     0.6275,
+     0.3071,
+     "Daucus carota"
+    ],
+    [
+     0.501,
+     0.1989,
+     0.5671,
+     0.2848,
+     "Daucus carota"
+    ],
+    [
+     0.322,
+     0.2272,
+     0.4003,
+     0.3493,
+     "Daucus carota"
+    ],
+    [
+     0.3881,
+     0.2797,
+     0.4629,
+     0.3788,
+     "Daucus carota"
+    ],
+    [
+     0.3286,
+     0.3085,
+     0.4025,
+     0.3984,
+     "Daucus carota"
+    ],
+    [
+     0.476,
+     0.4417,
+     0.5387,
+     0.5462,
+     "Daucus carota"
+    ]
+   ]
+  },
+  {
+   "datei": "20220426185237-Grassland.jpg",
+   "abdruck": "f469c9e56a892c6c",
+   "art": "Ranunculus acris",
+   "quelle": "Eindhoven Wildflower Dataset, doi:10.34894/U4VQJ6, CC BY 4.0",
+   "blueten": [
+    [
+     0.6445,
+     0.5509,
+     0.6704,
+     0.5857,
+     "Ranunculus acris"
+    ],
+    [
+     0.642,
+     0.715,
+     0.6594,
+     0.7406,
+     "Ranunculus acris"
+    ],
+    [
+     0.7333,
+     0.4241,
+     0.754,
+     0.4549,
+     "Ranunculus acris"
+    ],
+    [
+     0.2238,
+     0.1734,
+     0.244,
+     0.2013,
+     "Ranunculus acris"
+    ],
+    [
+     0.4293,
+     0.1949,
+     0.4479,
+     0.2243,
+     "Ranunculus acris"
+    ],
+    [
+     0.3259,
+     0.3221,
+     0.3438,
+     0.3504,
+     "Ranunculus acris"
+    ],
+    [
+     0.5433,
+     0.1132,
+     0.5674,
+     0.1451,
+     "Ranunculus acris"
+    ],
+    [
+     0.9187,
+     0.379,
+     0.9381,
+     0.4085,
+     "Ranunculus acris"
+    ],
+    [
+     0.9211,
+     0.5368,
+     0.9448,
+     0.5652,
+     "Ranunculus acris"
+    ],
+    [
+     0.7487,
+     0.8538,
+     0.7649,
+     0.8766,
+     "Ranunculus acris"
+    ],
+    [
+     0.501,
+     0.5692,
+     0.5247,
+     0.6011,
+     "Ranunculus acris"
+    ],
+    [
+     0.4158,
+     0.8136,
+     0.4314,
+     0.835,
+     "Ranunculus acris"
+    ],
+    [
+     0.285,
+     0.8772,
+     0.306,
+     0.9112,
+     "Ranunculus acris"
+    ],
+    [
+     0.151,
+     0.7801,
+     0.168,
+     0.806,
+     "Ranunculus acris"
+    ],
+    [
+     0.2,
+     0.4388,
+     0.221,
+     0.4728,
+     "Ranunculus acris"
+    ],
+    [
+     0.3022,
+     0.4551,
+     0.3238,
+     0.4879,
+     "Ranunculus acris"
+    ],
+    [
+     0.2134,
+     0.2016,
+     0.2616,
+     0.275,
+     "Cardamine pratensis"
+    ]
+   ]
+  },
+  {
+   "datei": "20220521194317-Grassland.jpg",
+   "abdruck": "490c8fa35786aead",
+   "art": "Dactylorhiza majalis",
+   "quelle": "Eindhoven Wildflower Dataset, doi:10.34894/U4VQJ6, CC BY 4.0",
+   "blueten": [
+    [
+     0.0199,
+     0.4201,
+     0.0686,
+     0.4654,
+     "Dactylorhiza majalis"
+    ],
+    [
+     0.2551,
+     0.0321,
+     0.2799,
+     0.0768,
+     "Dactylorhiza majalis"
+    ],
+    [
+     0.269,
+     0.5567,
+     0.2918,
+     0.5969,
+     "Dactylorhiza majalis"
+    ],
+    [
+     0.4003,
+     0.4025,
+     0.4253,
+     0.4431,
+     "Dactylorhiza majalis"
+    ],
+    [
+     0.5644,
+     0.1708,
+     0.589,
+     0.2114,
+     "Dactylorhiza majalis"
+    ],
+    [
+     0.5833,
+     0.3092,
+     0.6122,
+     0.3571,
+     "Dactylorhiza majalis"
+    ],
+    [
+     0.5903,
+     0.5435,
+     0.6196,
+     0.59,
+     "Dactylorhiza majalis"
+    ],
+    [
+     0.8226,
+     0.1721,
+     0.8612,
+     0.2185,
+     "Dactylorhiza majalis"
+    ],
+    [
+     0.9263,
+     0.0002,
+     0.9689,
+     0.0446,
+     "Dactylorhiza majalis"
+    ],
+    [
+     0.8731,
+     0.5212,
+     0.8966,
+     0.5621,
+     "Dactylorhiza majalis"
+    ],
+    [
+     0.9037,
+     0.5167,
+     0.9369,
+     0.5527,
+     "Dactylorhiza majalis"
+    ],
+    [
+     0.6296,
+     0.7518,
+     0.6568,
+     0.7911,
+     "Dactylorhiza majalis"
+    ],
+    [
+     0.6048,
+     0.9217,
+     0.6336,
+     0.9737,
+     "Dactylorhiza majalis"
+    ],
+    [
+     0.3216,
+     0.7661,
+     0.3473,
+     0.8094,
+     "Dactylorhiza majalis"
+    ],
+    [
+     0.1216,
+     0.25,
+     0.1348,
+     0.2714,
+     "Ranunculus acris"
+    ],
+    [
+     0.1442,
+     0.1096,
+     0.1588,
+     0.1299,
+     "Ranunculus acris"
+    ],
+    [
+     0.107,
+     0.1877,
+     0.124,
+     0.2125,
+     "Ranunculus acris"
+    ],
+    [
+     0.031,
+     0.1922,
+     0.053,
+     0.2268,
+     "Ranunculus acris"
+    ],
+    [
+     0.3955,
+     0.0002,
+     0.4088,
+     0.0116,
+     "Ranunculus acris"
+    ],
+    [
+     0.7077,
+     0.3444,
+     0.7213,
+     0.3667,
+     "Ranunculus acris"
+    ],
+    [
+     0.6357,
+     0.3806,
+     0.6464,
+     0.3967,
+     "Ranunculus acris"
+    ],
+    [
+     0.5013,
+     0.7792,
+     0.5167,
+     0.804,
+     "Ranunculus acris"
+    ],
+    [
+     0.4423,
+     0.7254,
+     0.4545,
+     0.7482,
+     "Ranunculus acris"
+    ],
+    [
+     0.2037,
+     0.4225,
+     0.244,
+     0.4911,
+     "Silene flos-cuculi"
+    ],
+    [
+     0.8228,
+     0.0283,
+     0.8436,
+     0.0563,
+     "Silene flos-cuculi"
+    ],
+    [
+     0.6347,
+     0.8971,
+     0.6515,
+     0.9277,
+     "Ranunculus acris"
+    ]
+   ]
+  },
+  {
+   "datei": "6234739502.jpg",
+   "abdruck": "04105c13654b2385",
+   "art": "Hypericum perforatum",
+   "quelle": "iNaturalist Research-grade Observations, doi:10.15468/ab3s5x, CC0-1.0",
+   "blueten": []
+  },
+  {
+   "datei": "6273870016.jpg",
+   "abdruck": "a42829f719361933",
+   "art": "Trifolium pratense",
+   "quelle": "iNaturalist Research-grade Observations, doi:10.15468/ab3s5x, CC0-1.0",
+   "blueten": []
+  },
+  {
+   "datei": "6320161979.jpg",
+   "abdruck": "592427cec96b6a9b",
+   "art": "Silene flos-cuculi",
+   "quelle": "iNaturalist Research-grade Observations, doi:10.15468/ab3s5x, CC0-1.0",
+   "blueten": []
+  },
+  {
+   "datei": "6320192416.jpg",
+   "abdruck": "45485a3c4ac9954e",
+   "art": "Knautia arvensis",
+   "quelle": "iNaturalist Research-grade Observations, doi:10.15468/ab3s5x, CC0-1.0",
+   "blueten": []
+  },
+  {
+   "datei": "6321022767.jpg",
+   "abdruck": "321395b28a6b7914",
+   "art": "Lotus corniculatus",
+   "quelle": "iNaturalist Research-grade Observations, doi:10.15468/ab3s5x, CC0-1.0",
+   "blueten": []
+  },
+  {
+   "datei": "6321224761.jpg",
+   "abdruck": "e4e96b78b0962e29",
+   "art": "Achillea millefolium",
+   "quelle": "iNaturalist Research-grade Observations, doi:10.15468/ab3s5x, CC0-1.0",
+   "blueten": []
+  },
+  {
+   "datei": "6398671618.jpg",
+   "abdruck": "0622634ebc96ef6c",
+   "art": "Tanacetum vulgare",
+   "quelle": "iNaturalist Research-grade Observations, doi:10.15468/ab3s5x, CC0-1.0",
+   "blueten": []
+  },
+  {
+   "datei": "6400179798.jpg",
+   "abdruck": "1359c457668cb529",
+   "art": "Daucus carota",
+   "quelle": "iNaturalist Research-grade Observations, doi:10.15468/ab3s5x, CC0-1.0",
+   "blueten": []
+  },
+  {
+   "datei": "6400594539.jpg",
+   "abdruck": "2147ce5c97725c0a",
+   "art": "Cichorium intybus",
+   "quelle": "iNaturalist Research-grade Observations, doi:10.15468/ab3s5x, CC0-1.0",
+   "blueten": []
+  },
+  {
+   "datei": "6413165986.jpg",
+   "abdruck": "35b181a7109138b7",
+   "art": "Origanum vulgare",
+   "quelle": "iNaturalist Research-grade Observations, doi:10.15468/ab3s5x, CC0-1.0",
+   "blueten": []
+  },
+  {
+   "datei": "6413597700.jpg",
+   "abdruck": "5a1cb8c189b95b51",
+   "art": "Galium verum",
+   "quelle": "iNaturalist Research-grade Observations, doi:10.15468/ab3s5x, CC0-1.0",
+   "blueten": []
+  },
+  {
+   "datei": "6413647078.jpg",
+   "abdruck": "b3999c0cee5771b6",
+   "art": "Prunella vulgaris",
+   "quelle": "iNaturalist Research-grade Observations, doi:10.15468/ab3s5x, CC0-1.0",
+   "blueten": []
+  },
+  {
+   "datei": "6441374008.jpg",
+   "abdruck": "793292ca4c9dcf2c",
+   "art": "Centaurea jacea",
+   "quelle": "iNaturalist Research-grade Observations, doi:10.15468/ab3s5x, CC0-1.0",
+   "blueten": []
+  },
+  {
+   "datei": "6469601774.jpg",
+   "abdruck": "6a2d8b95978e4685",
+   "art": "Vicia cracca",
+   "quelle": "iNaturalist Research-grade Observations, doi:10.15468/ab3s5x, CC0-1.0",
+   "blueten": []
+  },
+  {
+   "datei": "fall-1.jpg",
+   "abdruck": "b5a56191aae5a5d0",
+   "art": "Cardamine pratensis",
+   "quelle": "Eindhoven Wildflower Dataset, doi:10.34894/U4VQJ6, CC BY 4.0",
+   "blueten": [
+    [
+     0.14,
+     0.0002,
+     0.1856,
+     0.0663,
+     "Cardamine pratensis"
+    ],
+    [
+     0.3168,
+     0.0451,
+     0.346,
+     0.0891,
+     "Cardamine pratensis"
+    ],
+    [
+     0.1122,
+     0.1462,
+     0.1504,
+     0.1922,
+     "Cardamine pratensis"
+    ],
+    [
+     0.1298,
+     0.1826,
+     0.1658,
+     0.2339,
+     "Cardamine pratensis"
+    ],
+    [
+     0.1536,
+     0.1759,
+     0.2,
+     0.2496,
+     "Cardamine pratensis"
+    ],
+    [
+     0.2082,
+     0.1835,
+     0.233,
+     0.2313,
+     "Cardamine pratensis"
+    ],
+    [
+     0.0071,
+     0.1799,
+     0.054,
+     0.2388,
+     "Cardamine pratensis"
+    ],
+    [
+     0.0237,
+     0.2306,
+     0.0652,
+     0.2835,
+     "Cardamine pratensis"
+    ],
+    [
+     0.1391,
+     0.2475,
+     0.174,
+     0.2996,
+     "Cardamine pratensis"
+    ],
+    [
+     0.192,
+     0.3342,
+     0.2226,
+     0.3728,
+     "Cardamine pratensis"
+    ],
+    [
+     0.2555,
+     0.2982,
+     0.2824,
+     0.3362,
+     "Cardamine pratensis"
+    ],
+    [
+     0.3911,
+     0.2998,
+     0.4211,
+     0.3513,
+     "Cardamine pratensis"
+    ],
+    [
+     0.4025,
+     0.3078,
+     0.454,
+     0.3902,
+     "Cardamine pratensis"
+    ],
+    [
+     0.4183,
+     0.2772,
+     0.4598,
+     0.3362,
+     "Cardamine pratensis"
+    ],
+    [
+     0.4604,
+     0.3569,
+     0.492,
+     0.4221,
+     "Cardamine pratensis"
+    ],
+    [
+     0.5125,
+     0.2902,
+     0.5387,
+     0.35,
+     "Cardamine pratensis"
+    ],
+    [
+     0.5265,
+     0.2683,
+     0.5601,
+     0.3116,
+     "Cardamine pratensis"
+    ],
+    [
+     0.3985,
+     0.0951,
+     0.4274,
+     0.1275,
+     "Cardamine pratensis"
+    ],
+    [
+     0.2667,
+     0.4728,
+     0.3083,
+     0.5268,
+     "Cardamine pratensis"
+    ],
+    [
+     0.1482,
+     0.3971,
+     0.196,
+     0.4558,
+     "Cardamine pratensis"
+    ],
+    [
+     0.1866,
+     0.4607,
+     0.2313,
+     0.5221,
+     "Cardamine pratensis"
+    ],
+    [
+     0.2177,
+     0.481,
+     0.2664,
+     0.5487,
+     "Cardamine pratensis"
+    ],
+    [
+     0.1933,
+     0.4065,
+     0.242,
+     0.4661,
+     "Cardamine pratensis"
+    ],
+    [
+     0.2253,
+     0.3708,
+     0.2708,
+     0.4478,
+     "Cardamine pratensis"
+    ],
+    [
+     0.2632,
+     0.4045,
+     0.2857,
+     0.4504,
+     "Cardamine pratensis"
+    ],
+    [
+     0.522,
+     0.5018,
+     0.5501,
+     0.5529,
+     "Cardamine pratensis"
+    ],
+    [
+     0.5662,
+     0.3241,
+     0.6077,
+     0.3808,
+     "Cardamine pratensis"
+    ],
+    [
+     0.5882,
+     0.2772,
+     0.6238,
+     0.3382,
+     "Cardamine pratensis"
+    ],
+    [
+     0.6082,
+     0.4991,
+     0.6499,
+     0.5772,
+     "Cardamine pratensis"
+    ],
+    [
+     0.0738,
+     0.5547,
+     0.1211,
+     0.6172,
+     "Cardamine pratensis"
+    ],
+    [
+     0.1442,
+     0.5788,
+     0.185,
+     0.6484,
+     "Cardamine pratensis"
+    ],
+    [
+     0.1589,
+     0.5348,
+     0.1997,
+     0.5853,
+     "Cardamine pratensis"
+    ],
+    [
+     0.908,
+     0.0839,
+     0.9613,
+     0.1569,
+     "Cardamine pratensis"
+    ],
+    [
+     0.7999,
+     0.065,
+     0.8458,
+     0.131,
+     "Cardamine pratensis"
+    ],
+    [
+     0.7348,
+     0.1576,
+     0.7688,
+     0.2163,
+     "Cardamine pratensis"
+    ],
+    [
+     0.7079,
+     0.1949,
+     0.743,
+     0.2558,
+     "Cardamine pratensis"
+    ],
+    [
+     0.8196,
+     0.1685,
+     0.8463,
+     0.2087,
+     "Cardamine pratensis"
+    ],
+    [
+     0.8121,
+     0.2712,
+     0.8485,
+     0.3179,
+     "Cardamine pratensis"
+    ],
+    [
+     0.7804,
+     0.2618,
+     0.8214,
+     0.3254,
+     "Cardamine pratensis"
+    ],
+    [
+     0.7845,
+     0.2225,
+     0.8052,
+     0.2725,
+     "Cardamine pratensis"
+    ],
+    [
+     0.7068,
+     0.5359,
+     0.7362,
+     0.6027,
+     "Cardamine pratensis"
+    ],
+    [
+     0.6781,
+     0.3281,
+     0.7141,
+     0.3754,
+     "Cardamine pratensis"
+    ],
+    [
+     0.6704,
+     0.2739,
+     0.6966,
+     0.3105,
+     "Cardamine pratensis"
+    ],
+    [
+     0.6966,
+     0.2982,
+     0.7376,
+     0.3511,
+     "Cardamine pratensis"
+    ],
+    [
+     0.932,
+     0.5357,
+     0.9618,
+     0.5824,
+     "Cardamine pratensis"
+    ],
+    [
+     0.8214,
+     0.4906,
+     0.8868,
+     0.5583,
+     "Cardamine pratensis"
+    ],
+    [
+     0.9226,
+     0.7484,
+     0.9827,
+     0.8348,
+     "Cardamine pratensis"
+    ],
+    [
+     0.9473,
+     0.6797,
+     0.9996,
+     0.76,
+     "Cardamine pratensis"
+    ],
+    [
+     0.9811,
+     0.6589,
+     1.0,
+     0.702,
+     "Cardamine pratensis"
+    ],
+    [
+     0.8247,
+     0.6279,
+     0.8708,
+     0.7087,
+     "Cardamine pratensis"
+    ],
+    [
+     0.6241,
+     0.683,
+     0.6418,
+     0.7228,
+     "Cardamine pratensis"
+    ],
+    [
+     0.5004,
+     0.6268,
+     0.5442,
+     0.6926,
+     "Cardamine pratensis"
+    ],
+    [
+     0.4259,
+     0.7603,
+     0.4619,
+     0.8283,
+     "Cardamine pratensis"
+    ],
+    [
+     0.4329,
+     0.8172,
+     0.4574,
+     0.8621,
+     "Cardamine pratensis"
+    ],
+    [
+     0.3519,
+     0.6092,
+     0.3801,
+     0.6554,
+     "Cardamine pratensis"
+    ],
+    [
+     0.3051,
+     0.6636,
+     0.369,
+     0.7484,
+     "Cardamine pratensis"
+    ],
+    [
+     0.2924,
+     0.6397,
+     0.3455,
+     0.7025,
+     "Cardamine pratensis"
+    ],
+    [
+     0.2708,
+     0.5667,
+     0.3124,
+     0.617,
+     "Cardamine pratensis"
+    ],
+    [
+     0.2298,
+     0.7,
+     0.2699,
+     0.7536,
+     "Cardamine pratensis"
+    ],
+    [
+     0.1577,
+     0.7444,
+     0.2042,
+     0.8154,
+     "Cardamine pratensis"
+    ],
+    [
+     0.154,
+     0.7203,
+     0.1879,
+     0.7603,
+     "Cardamine pratensis"
+    ],
+    [
+     0.0948,
+     0.6844,
+     0.1348,
+     0.7333,
+     "Cardamine pratensis"
+    ],
+    [
+     0.19,
+     0.6453,
+     0.2381,
+     0.7,
+     "Cardamine pratensis"
+    ],
+    [
+     0.3153,
+     0.7493,
+     0.3433,
+     0.7728,
+     "Cardamine pratensis"
+    ],
+    [
+     0.3737,
+     0.7069,
+     0.3976,
+     0.7589,
+     "Cardamine pratensis"
+    ],
+    [
+     0.8811,
+     0.592,
+     0.9165,
+     0.6525,
+     "Cardamine pratensis"
+    ],
+    [
+     0.0963,
+     0.3482,
+     0.1153,
+     0.3873,
+     "Cardamine pratensis"
+    ],
+    [
+     0.9098,
+     0.2522,
+     0.9371,
+     0.2949,
+     "Cardamine pratensis"
+    ],
+    [
+     0.7967,
+     0.5971,
+     0.8327,
+     0.6467,
+     "Cardamine pratensis"
+    ],
+    [
+     0.046,
+     0.6748,
+     0.0766,
+     0.717,
+     "Cardamine pratensis"
+    ],
+    [
+     0.539,
+     0.6996,
+     0.5574,
+     0.7373,
+     "Cardamine pratensis"
+    ],
+    [
+     0.8993,
+     0.6933,
+     0.9265,
+     0.7243,
+     "Cardamine pratensis"
+    ]
+   ]
+  },
+  {
+   "datei": "fall-2.jpg",
+   "abdruck": "888c8610041a128a",
+   "art": "Ranunculus acris",
+   "quelle": "Eindhoven Wildflower Dataset, doi:10.34894/U4VQJ6, CC BY 4.0",
+   "blueten": [
+    [
+     0.0655,
+     0.0002,
+     0.0801,
+     0.0143,
+     "Ranunculus acris"
+    ],
+    [
+     0.2009,
+     0.3846,
+     0.2192,
+     0.4114,
+     "Ranunculus acris"
+    ],
+    [
+     0.2128,
+     0.2719,
+     0.2296,
+     0.2987,
+     "Ranunculus acris"
+    ],
+    [
+     0.2638,
+     0.2674,
+     0.2839,
+     0.2987,
+     "Ranunculus acris"
+    ],
+    [
+     0.4003,
+     0.2239,
+     0.4126,
+     0.2384,
+     "Ranunculus acris"
+    ],
+    [
+     0.4226,
+     0.3254,
+     0.4394,
+     0.3567,
+     "Ranunculus acris"
+    ],
+    [
+     0.3914,
+     0.0308,
+     0.4174,
+     0.0699,
+     "Ranunculus acris"
+    ],
+    [
+     0.4446,
+     0.8036,
+     0.4621,
+     0.8299,
+     "Ranunculus acris"
+    ],
+    [
+     0.4379,
+     0.8594,
+     0.4513,
+     0.885,
+     "Ranunculus acris"
+    ],
+    [
+     0.4387,
+     0.5475,
+     0.4558,
+     0.5737,
+     "Ranunculus acris"
+    ],
+    [
+     0.4231,
+     0.6473,
+     0.4382,
+     0.673,
+     "Ranunculus acris"
+    ],
+    [
+     0.4573,
+     0.6473,
+     0.4722,
+     0.6737,
+     "Ranunculus acris"
+    ],
+    [
+     0.4885,
+     0.5614,
+     0.5094,
+     0.5911,
+     "Ranunculus acris"
+    ],
+    [
+     0.3862,
+     0.9315,
+     0.4077,
+     0.9616,
+     "Ranunculus acris"
+    ],
+    [
+     0.4007,
+     0.9571,
+     0.4164,
+     0.9806,
+     "Ranunculus acris"
+    ],
+    [
+     0.5451,
+     0.8237,
+     0.5741,
+     0.8556,
+     "Ranunculus acris"
+    ],
+    [
+     0.5644,
+     0.971,
+     0.5804,
+     0.9973,
+     "Ranunculus acris"
+    ],
+    [
+     0.6507,
+     0.9616,
+     0.6656,
+     0.9922,
+     "Ranunculus acris"
+    ],
+    [
+     0.685,
+     0.9114,
+     0.6999,
+     0.9382,
+     "Ranunculus acris"
+    ],
+    [
+     0.5543,
+     0.5848,
+     0.5685,
+     0.6049,
+     "Ranunculus acris"
+    ],
+    [
+     0.5722,
+     0.5446,
+     0.5841,
+     0.5647,
+     "Ranunculus acris"
+    ],
+    [
+     0.5778,
+     0.5279,
+     0.5897,
+     0.5531,
+     "Ranunculus acris"
+    ],
+    [
+     0.6004,
+     0.635,
+     0.6153,
+     0.6562,
+     "Ranunculus acris"
+    ],
+    [
+     0.7902,
+     0.8958,
+     0.8048,
+     0.9174,
+     "Ranunculus acris"
+    ],
+    [
+     0.9484,
+     0.8482,
+     0.9606,
+     0.8679,
+     "Ranunculus acris"
+    ],
+    [
+     0.8326,
+     0.7596,
+     0.8534,
+     0.8058,
+     "Ranunculus acris"
+    ],
+    [
+     0.4915,
+     0.4464,
+     0.5176,
+     0.4884,
+     "Ranunculus acris"
+    ],
+    [
+     0.4975,
+     0.4799,
+     0.5116,
+     0.5018,
+     "Ranunculus acris"
+    ],
+    [
+     0.653,
+     0.4777,
+     0.683,
+     0.5196,
+     "Ranunculus acris"
+    ],
+    [
+     0.6711,
+     0.5167,
+     0.6932,
+     0.5475,
+     "Ranunculus acris"
+    ],
+    [
+     0.7586,
+     0.365,
+     0.776,
+     0.3868,
+     "Ranunculus acris"
+    ],
+    [
+     0.8601,
+     0.3969,
+     0.881,
+     0.4241,
+     "Ranunculus acris"
+    ],
+    [
+     0.6763,
+     0.0625,
+     0.6894,
+     0.0799,
+     "Ranunculus acris"
+    ],
+    [
+     0.6964,
+     0.1529,
+     0.7232,
+     0.1875,
+     "Ranunculus acris"
+    ],
+    [
+     0.7043,
+     0.1819,
+     0.7188,
+     0.2009,
+     "Ranunculus acris"
+    ],
+    [
+     0.769,
+     0.1786,
+     0.7832,
+     0.1987,
+     "Ranunculus acris"
+    ],
+    [
+     0.7713,
+     0.1942,
+     0.7872,
+     0.2176,
+     "Ranunculus acris"
+    ],
+    [
+     0.5082,
+     0.2734,
+     0.531,
+     0.3069,
+     "Ranunculus acris"
+    ],
+    [
+     0.031,
+     0.0732,
+     0.0729,
+     0.1067,
+     "Cardamine pratensis"
+    ],
+    [
+     0.0513,
+     0.119,
+     0.0763,
+     0.1592,
+     "Cardamine pratensis"
+    ],
+    [
+     0.1176,
+     0.0335,
+     0.1577,
+     0.0888,
+     "Cardamine pratensis"
+    ],
+    [
+     0.0662,
+     0.0002,
+     0.0997,
+     0.0234,
+     "Cardamine pratensis"
+    ],
+    [
+     0.1731,
+     0.2875,
+     0.2125,
+     0.3315,
+     "Cardamine pratensis"
+    ],
+    [
+     0.3412,
+     0.2228,
+     0.3888,
+     0.3471,
+     "Cardamine pratensis"
+    ],
+    [
+     0.2943,
+     0.8288,
+     0.3497,
+     0.9632,
+     "Cardamine pratensis"
+    ],
+    [
+     0.4878,
+     0.7757,
+     0.5231,
+     0.85,
+     "Cardamine pratensis"
+    ],
+    [
+     0.7336,
+     0.7116,
+     0.7626,
+     0.7574,
+     "Cardamine pratensis"
+    ],
+    [
+     0.8341,
+     0.6982,
+     0.8795,
+     0.7696,
+     "Cardamine pratensis"
+    ],
+    [
+     0.7118,
+     0.5386,
+     0.7497,
+     0.6116,
+     "Cardamine pratensis"
+    ],
+    [
+     0.8512,
+     0.9576,
+     0.9018,
+     1.0,
+     "Cardamine pratensis"
+    ],
+    [
+     0.9397,
+     0.7132,
+     0.9762,
+     0.7652,
+     "Cardamine pratensis"
+    ],
+    [
+     0.8571,
+     0.4839,
+     0.9037,
+     0.5379,
+     "Cardamine pratensis"
+    ],
+    [
+     0.8869,
+     0.5223,
+     0.933,
+     0.5837,
+     "Cardamine pratensis"
+    ],
+    [
+     0.9484,
+     0.4817,
+     0.9759,
+     0.5368,
+     "Cardamine pratensis"
+    ],
+    [
+     0.9313,
+     0.0859,
+     0.9722,
+     0.1194,
+     "Cardamine pratensis"
+    ],
+    [
+     0.7006,
+     0.1451,
+     0.7217,
+     0.1915,
+     "Cardamine pratensis"
+    ],
+    [
+     0.506,
+     0.0737,
+     0.5302,
+     0.1167,
+     "Cardamine pratensis"
+    ],
+    [
+     0.4188,
+     0.9212,
+     0.4359,
+     0.9462,
+     "Ranunculus acris"
+    ],
+    [
+     0.6043,
+     0.3888,
+     0.6214,
+     0.4359,
+     "Cardamine pratensis"
+    ]
+   ]
+  },
+  {
+   "datei": "fall-3.jpg",
+   "abdruck": "c8e68ae27ac2c9d4",
+   "art": "Taraxacum officinale",
+   "quelle": "Eindhoven Wildflower Dataset, doi:10.34894/U4VQJ6, CC BY 4.0",
+   "blueten": [
+    [
+     0.2158,
+     0.0571,
+     0.2287,
+     0.0842,
+     "Taraxacum officinale"
+    ],
+    [
+     0.268,
+     0.1536,
+     0.2836,
+     0.1801,
+     "Taraxacum officinale"
+    ],
+    [
+     0.358,
+     0.1759,
+     0.3753,
+     0.2092,
+     "Taraxacum officinale"
+    ],
+    [
+     0.3454,
+     0.1417,
+     0.3659,
+     0.1708,
+     "Taraxacum officinale"
+    ],
+    [
+     0.3268,
+     0.1993,
+     0.3435,
+     0.2275,
+     "Taraxacum officinale"
+    ],
+    [
+     0.1552,
+     0.683,
+     0.1774,
+     0.7156,
+     "Taraxacum officinale"
+    ],
+    [
+     0.3311,
+     0.5679,
+     0.3509,
+     0.6007,
+     "Taraxacum officinale"
+    ],
+    [
+     0.3598,
+     0.7879,
+     0.3817,
+     0.8179,
+     "Taraxacum officinale"
+    ],
+    [
+     0.351,
+     0.8317,
+     0.3784,
+     0.8717,
+     "Taraxacum officinale"
+    ],
+    [
+     0.2254,
+     0.9022,
+     0.2507,
+     0.9357,
+     "Taraxacum officinale"
+    ],
+    [
+     0.2982,
+     0.9692,
+     0.3249,
+     1.0,
+     "Taraxacum officinale"
+    ],
+    [
+     0.376,
+     0.3127,
+     0.3909,
+     0.3453,
+     "Taraxacum officinale"
+    ],
+    [
+     0.4847,
+     0.121,
+     0.5024,
+     0.1478,
+     "Taraxacum officinale"
+    ],
+    [
+     0.4982,
+     0.1167,
+     0.5141,
+     0.144,
+     "Taraxacum officinale"
+    ],
+    [
+     0.5902,
+     0.179,
+     0.6089,
+     0.2114,
+     "Taraxacum officinale"
+    ],
+    [
+     0.6487,
+     0.2835,
+     0.6705,
+     0.3203,
+     "Taraxacum officinale"
+    ],
+    [
+     0.4504,
+     0.2616,
+     0.4661,
+     0.2949,
+     "Taraxacum officinale"
+    ],
+    [
+     0.4335,
+     0.1357,
+     0.4487,
+     0.1656,
+     "Taraxacum officinale"
+    ],
+    [
+     0.4269,
+     0.1612,
+     0.4414,
+     0.1864,
+     "Taraxacum officinale"
+    ],
+    [
+     0.5082,
+     0.5594,
+     0.5293,
+     0.5933,
+     "Taraxacum officinale"
+    ],
+    [
+     0.6845,
+     0.5996,
+     0.7037,
+     0.6328,
+     "Taraxacum officinale"
+    ],
+    [
+     0.6393,
+     0.5879,
+     0.6601,
+     0.6219,
+     "Taraxacum officinale"
+    ],
+    [
+     0.7606,
+     0.5975,
+     0.7841,
+     0.6333,
+     "Taraxacum officinale"
+    ],
+    [
+     0.776,
+     0.4929,
+     0.7982,
+     0.5263,
+     "Taraxacum officinale"
+    ],
+    [
+     0.7802,
+     0.6199,
+     0.8058,
+     0.6547,
+     "Taraxacum officinale"
+    ],
+    [
+     0.8045,
+     0.5792,
+     0.8299,
+     0.6161,
+     "Taraxacum officinale"
+    ],
+    [
+     0.6079,
+     0.6143,
+     0.6278,
+     0.6395,
+     "Taraxacum officinale"
+    ],
+    [
+     0.6118,
+     0.631,
+     0.6312,
+     0.6551,
+     "Taraxacum officinale"
+    ],
+    [
+     0.6144,
+     0.5761,
+     0.6314,
+     0.6069,
+     "Taraxacum officinale"
+    ],
+    [
+     0.6504,
+     0.5792,
+     0.6664,
+     0.6022,
+     "Taraxacum officinale"
+    ],
+    [
+     0.7792,
+     0.5772,
+     0.8,
+     0.6123,
+     "Taraxacum officinale"
+    ],
+    [
+     0.8726,
+     0.3842,
+     0.8958,
+     0.421,
+     "Taraxacum officinale"
+    ],
+    [
+     0.8561,
+     0.5377,
+     0.8786,
+     0.5683,
+     "Taraxacum officinale"
+    ],
+    [
+     0.8689,
+     0.7221,
+     0.8955,
+     0.7621,
+     "Taraxacum officinale"
+    ],
+    [
+     0.8942,
+     0.721,
+     0.9176,
+     0.7498,
+     "Taraxacum officinale"
+    ],
+    [
+     0.8293,
+     0.6355,
+     0.8551,
+     0.669,
+     "Taraxacum officinale"
+    ],
+    [
+     0.9747,
+     0.6054,
+     1.0,
+     0.6395,
+     "Taraxacum officinale"
+    ],
+    [
+     0.9699,
+     0.9147,
+     0.9943,
+     0.9469,
+     "Taraxacum officinale"
+    ],
+    [
+     0.9394,
+     0.7036,
+     0.9643,
+     0.7382,
+     "Taraxacum officinale"
+    ],
+    [
+     0.8792,
+     0.6377,
+     0.9006,
+     0.665,
+     "Taraxacum officinale"
+    ],
+    [
+     0.524,
+     0.16,
+     0.5381,
+     0.1882,
+     "Taraxacum officinale"
+    ]
+   ]
+  },
+  {
+   "datei": "wiese-1.jpg",
+   "abdruck": "14959cb85ccc4a45",
+   "art": "Knautia arvensis",
+   "quelle": "iNaturalist, Foto 669682614, Knautia arvensis, CC0-1.0",
+   "blueten": []
+  },
+  {
+   "datei": "wiese-2.jpg",
+   "abdruck": "5656d2848e64346d",
+   "art": "Cichorium intybus",
+   "quelle": "iNaturalist, Foto 691254261, Cichorium intybus, CC0-1.0",
+   "blueten": []
+  }
+ ]
+}

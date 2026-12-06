@@ -1,0 +1,415 @@
+/* Entwicklerseite: Ablauf mit Code auf dem Lichttisch, eigene Schlüssel, Regeln und Webhooks. */
+
+.seite-aktionen {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--r2);
+}
+
+.seite-aktionen a.knopf {
+  text-decoration: none;
+}
+
+.entwickler .leise-text {
+  font-size: var(--text-s);
+  color: var(--text-zwei);
+}
+
+/* --- Ablauf ------------------------------------------------------------------------------ */
+
+.ablauf,
+.ablauf-skript {
+  display: grid;
+  grid-template-columns: minmax(260px, 340px) minmax(0, 1fr);
+  gap: var(--r6);
+}
+
+/* Der Code ist so hoch wie sein Inhalt, nicht so hoch wie die Liste der Schritte. */
+.ablauf {
+  align-items: start;
+}
+
+.ablauf-skript {
+  align-items: center;
+}
+
+.ablauf-skript h3 {
+  margin-bottom: var(--r1);
+}
+
+.ablauf-schritte {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: var(--r1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ablauf-schritte::before {
+  content: "";
+  position: absolute;
+  top: var(--r6);
+  bottom: var(--r6);
+  left: 26px;
+  border-left: 1px solid var(--rand);
+}
+
+.ablauf-schritt {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+  gap: var(--r3);
+  width: 100%;
+  padding: var(--r3);
+  border: 1px solid transparent;
+  border-radius: var(--radius-l);
+  background: transparent;
+  color: var(--text);
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background-color var(--dauer) var(--kurve),
+    border-color var(--dauer) var(--kurve);
+}
+
+.ablauf-schritt:hover {
+  background: var(--flaeche-zwei);
+}
+
+.ablauf-schritt[aria-selected="true"] {
+  border-color: var(--rand);
+  background: var(--flaeche);
+  box-shadow: var(--schatten-1);
+}
+
+.ablauf-schritt:focus-visible {
+  outline: none;
+  box-shadow: var(--fokus);
+}
+
+.ablauf-nummer {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--rand-stark);
+  border-radius: 50%;
+  background: var(--flaeche);
+  font: 600 var(--text-s) / 1 var(--schrift-mono);
+  color: var(--text-zwei);
+}
+
+li[data-erledigt] .ablauf-nummer {
+  border-color: var(--akzent);
+  background: var(--akzent-schwach);
+  color: var(--akzent-auf-hell);
+}
+
+.ablauf-schritt[aria-selected="true"] .ablauf-nummer {
+  border-color: var(--akzent);
+  background: var(--akzent);
+  color: var(--akzent-text);
+}
+
+.ablauf-titel {
+  display: block;
+  font-weight: 600;
+  line-height: 28px;
+}
+
+.ablauf-erklaerung {
+  display: block;
+  font-size: var(--text-s);
+  color: var(--text-zwei);
+}
+
+.ablauf-code {
+  display: grid;
+  min-width: 0;
+}
+
+.ablauf-code .codeblock pre {
+  min-height: 248px;
+}
+
+/* --- Code auf dem Lichttisch ------------------------------------------------------------- */
+
+.codeblock {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  min-width: 0;
+  margin: 0;
+  border: 1px solid var(--lichttisch-rand);
+  border-radius: var(--radius-l);
+  background: var(--lichttisch);
+  color: var(--text-auf-dunkel);
+  overflow: hidden;
+}
+
+.codeblock-kopf {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--r2) var(--r3);
+  padding: var(--r2) var(--r2) var(--r2) var(--r4);
+  border-bottom: 1px solid var(--lichttisch-rand);
+}
+
+.codeblock-titel {
+  font-size: var(--text-s);
+  font-weight: 600;
+  color: var(--text-auf-dunkel-zwei);
+}
+
+.codeblock-werkzeug {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--r2);
+}
+
+.codeblock pre {
+  margin: 0;
+  padding: var(--r4);
+  overflow-x: auto;
+  font-family: var(--schrift-mono);
+  font-size: var(--text-s);
+  line-height: 1.6;
+  tab-size: 4;
+}
+
+.codeblock pre:focus-visible {
+  outline: 2px solid var(--daten-5);
+  outline-offset: -2px;
+}
+
+.codeblock-fuss {
+  padding: var(--r3) var(--r4);
+  border-top: 1px solid var(--lichttisch-rand);
+  font-size: var(--text-s);
+  color: var(--text-auf-dunkel-zwei);
+}
+
+.codeblock-hinweis {
+  margin: 0;
+  padding: 0 var(--r4) var(--r3);
+  font-size: var(--text-s);
+  color: var(--text-auf-dunkel);
+}
+
+/* Farben aus Okabe-Ito, jede mit mindestens 4,5 zu 1 auf dem Lichttisch. */
+.code-zeichenkette {
+  color: var(--daten-2);
+}
+
+.code-option {
+  color: var(--daten-5);
+}
+
+.code-variable {
+  color: var(--daten-7);
+}
+
+.code-wort {
+  color: var(--daten-4);
+}
+
+.code-zahl {
+  color: var(--daten-3);
+}
+
+.code-kommentar {
+  color: var(--text-auf-dunkel-zwei);
+}
+
+.codeblock .chip {
+  border-color: var(--lichttisch-rand);
+  background: transparent;
+  color: var(--text-auf-dunkel-zwei);
+}
+
+.codeblock .chip:hover {
+  border-color: var(--text-auf-dunkel-zwei);
+  color: var(--text-auf-dunkel);
+}
+
+.codeblock .chip[aria-pressed="true"] {
+  border-color: var(--text-auf-dunkel);
+  background: var(--text-auf-dunkel);
+  color: var(--lichttisch);
+}
+
+.codesprachen {
+  display: flex;
+  gap: var(--r1);
+}
+
+.codeblock .knopf[data-art="leise"] {
+  color: var(--text-auf-dunkel-zwei);
+}
+
+.codeblock .knopf[data-art="leise"]:hover:not(:disabled) {
+  background: var(--lichttisch-rand);
+  color: var(--text-auf-dunkel);
+}
+
+/* --- Regeln -------------------------------------------------------------------------------- */
+
+.regeln {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: var(--r4);
+  margin: 0;
+}
+
+.regel {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: var(--r2);
+  padding: var(--r4);
+  border: var(--linie);
+  border-radius: var(--radius-l);
+  background: var(--flaeche);
+}
+
+.regel dt {
+  font-weight: 600;
+}
+
+.regel dd {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  gap: var(--r3);
+  margin: 0;
+  color: var(--text-zwei);
+}
+
+.regel dd p {
+  margin: 0;
+}
+
+.regel-beispiel {
+  margin: 0;
+  padding: var(--r2) var(--r3);
+  border-radius: var(--radius-m);
+  background: var(--flaeche-zwei);
+  font-family: var(--schrift-mono);
+  font-size: var(--text-xs);
+  line-height: 1.6;
+  color: var(--text);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* --- Webhooks ------------------------------------------------------------------------------ */
+
+.webhook-raster {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(320px, 1fr);
+  gap: var(--r6);
+  align-items: start;
+}
+
+.webhook-tafel {
+  display: grid;
+  gap: var(--r4);
+}
+
+.webhook-werkzeug {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: var(--r3);
+}
+
+.webhook-werkzeug .feld {
+  min-width: 240px;
+  max-width: 360px;
+  flex: 1;
+}
+
+.webhook-liste {
+  display: grid;
+  gap: var(--r3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.webhook-karte {
+  display: grid;
+  gap: var(--r3);
+  padding: var(--r3) var(--r4);
+  border: var(--linie);
+  border-radius: var(--radius-l);
+  background: var(--flaeche);
+}
+
+.webhook-kopf {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: var(--r3);
+  align-items: start;
+}
+
+.webhook-symbol {
+  width: 20px;
+  height: 20px;
+  margin-top: 2px;
+  color: var(--akzent);
+}
+
+.webhook-adresse {
+  font-family: var(--schrift-mono);
+  font-size: var(--text-s);
+  overflow-wrap: anywhere;
+}
+
+.webhook-ereignisse {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--r2);
+  margin-top: var(--r2);
+}
+
+.webhook-aktionen {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: end;
+  gap: var(--r1);
+}
+
+.webhook-zustellungen {
+  min-width: 0;
+  overflow-x: auto;
+}
+
+.webhook-signatur {
+  display: grid;
+  gap: var(--r2);
+}
+
+@media (width < 1100px) {
+  .ablauf,
+  .ablauf-skript,
+  .webhook-raster {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (width < 720px) {
+  .webhook-kopf {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .webhook-aktionen {
+    grid-column: 1 / -1;
+    justify-content: start;
+  }
+}

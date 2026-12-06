@@ -1,0 +1,262 @@
+# Betrieb von Feldblick mit Docker Compose.
+#
+#   docker compose up -d --build                         Anwendung, App-Worker und Datenbank
+#   docker compose --profile analyse up -d --build       dazu der Analyse-Worker auf der CPU
+#   docker compose --profile sprachmodell up -d          dazu das Sprachmodell auf der CPU
+#
+# Beim ersten Start legt der Dienst `geheimnisse` Datenbankpasswort, Sitzungsgeheimnis und
+# Worker-Token als Dateien im Volume `geheim` an. Die Dienste lesen sie über NAME_FILE, in der
+# Umgebung der Container stehen sie nicht. Die Anwendung prüft beim Start ihre Konfiguration
+# und führt die Migrationen aus. Ports sind nur an localhost gebunden. Von außen führt ein
+# Proxy mit TLS zur Anwendung, Beispiele für Caddy und nginx liegen in deploy/proxy.
+# Einstellungen stehen in einer Datei .env neben dieser Datei, siehe docs/installation.md.
+#
+# Alle Container laufen ohne Root-Rechte mit schreibgeschütztem Dateisystem. Beschreibbar sind
+# nur die Volumes und /tmp.
+
+name: feldblick
+
+# Jedes Abbild baut genau ein Dienst, die anderen nutzen es nur. Sonst entstünde dasselbe Abbild
+# mehrmals gleichzeitig, mit doppeltem Bedarf an Zeit und Platz. Alle Abbilder tragen die Version
+# im Namen, so bleibt nach einem Update die vorige Version für den Rückfall erhalten.
+x-app-bau: &app-bau
+  context: .
+  dockerfile: deploy/app/Dockerfile
+  args:
+    VERSION: ${FELDBLICK_VERSION:-0.1.0}
+    COMMIT: ${FELDBLICK_COMMIT:-unbekannt}
+
+x-app: &app
+  image: feldblick-app:${FELDBLICK_VERSION:-0.1.0}
+  read_only: true
+  # Starlette puffert Uploads in /tmp. Die Größe begrenzt den Speicher bei parallelen Uploads.
+  tmpfs:
+    - /tmp:size=1g
+  restart: unless-stopped
+  environment: &app-umgebung
+    APP_URL: ${APP_URL:-http://localhost:8000}
+    DATA_DIR: /daten
+    DATABASE_URL_FILE: /geheim/database_url
+    SESSION_SECRET_FILE: /geheim/session_secret
+    WORKER_TOKENS_FILE: /geheim/worker_tokens
+    LLM_BASE_URL: ${LLM_BASE_URL:-http://sprachmodell:8080/v1}
+    LLM_MODEL: ${LLM_MODEL:-qwen3-4b-instruct-2507}
+    LLM_CONTEXT_TOKENS: ${LLM_CONTEXT_TOKENS:-8192}
+    LLM_TIMEOUT_SECONDS: ${LLM_TIMEOUT_SECONDS:-600}
+    GPU_PROVIDER: ${GPU_PROVIDER:-none}
+    OFFLINE_MODE: ${OFFLINE_MODE:-false}
+    LOG_LEVEL: ${LOG_LEVEL:-INFO}
+    # Der Port ist nur an localhost gebunden, Anfragen kommen also vom Proxy auf demselben
+    # Rechner über das Gateway der Brücke. Nur diesem Absender glaubt die Anwendung
+    # X-Forwarded-For, andere Container im Netz können keine Adresse vortäuschen.
+    FORWARDED_ALLOW_IPS: ${FORWARDED_ALLOW_IPS:-gateway}
+    # Die folgenden Einstellungen kommen nur in den Container, wenn sie in .env stehen. Sonst
+    # gilt die Voreinstellung der Anwendung, siehe docs/betriebshandbuch.md. Schlüssel stehen
+    # nicht in .env, sie kommen als Datei in das Volume geheim und werden über NAME_FILE gelesen.
+    GPU_IDLE_MINUTES:
+    GPU_BUDGET_EUR_MONTH:
+    GPU_PRICE_EUR_HOUR:
+    GPU_MAX_SESSION_MINUTES:
+    GPU_HEARTBEAT_TIMEOUT_MINUTES:
+    GPU_SIMULATOR_START_SECONDS:
+    GCE_PROJECT:
+    GCE_ZONE:
+    GCE_INSTANCE:
+    GCE_CREDENTIALS_FILE:
+    SCALEWAY_ZONE:
+    SCALEWAY_SERVER_ID:
+    SCALEWAY_SECRET_KEY_FILE:
+    LLM_EMBEDDING_MODEL:
+    LLM_API_KEY_FILE:
+    LLM_MAX_CONCURRENCY:
+    ALLOW_EXTERNAL_LLM:
+    EXTERNAL_SERVICES:
+    WEBHOOK_HOSTS:
+    BETREIBER_KONTAKT:
+    GBIF_API_URL:
+    WORLDCOVER_URL:
+    BFN_WFS_URL:
+    BASEMAP_URL:
+    BASEMAP_ATTRIBUTION:
+    UPLOAD_MAX_BYTES:
+    UPLOAD_MAX_PIXELS:
+    REQUEST_LIMIT_PER_MINUTE:
+    SESSION_IDLE_MINUTES:
+    SESSION_MAX_HOURS:
+    INSTANCE_CONFIG_FILE:
+    ANALYSIS_PATHWAYS_FILE:
+    OBJECT_SETS_FILE:
+    PRUEFSAETZE_DIR:
+    ALERT_EMAILS:
+    ALERT_WEBHOOK_URL:
+    SMTP_HOST:
+    SMTP_PORT:
+    SMTP_SECURITY:
+    SMTP_USER:
+    SMTP_PASSWORD_FILE:
+    SMTP_FROM:
+  volumes:
+    - daten:/daten
+    - geheim:/geheim:ro
+
+x-analyse: &analyse
+  image: feldblick-analyse:${FELDBLICK_VERSION:-0.1.0}-cpu
+  read_only: true
+  tmpfs:
+    - /tmp
+  volumes:
+    - modelle:/modelle
+
+services:
+  geheimnisse:
+    <<: *app
+    build: *app-bau
+    restart: "no"
+    healthcheck:
+      disable: true
+    command: [geheimnisse, --ziel, /geheim]
+    environment: {}
+    volumes:
+      - geheim:/geheim
+
+  db:
+    image: feldblick-db:16-${FELDBLICK_VERSION:-0.1.0}
+    build:
+      context: deploy/db
+      args:
+        VERSION: ${FELDBLICK_VERSION:-0.1.0}
+        COMMIT: ${FELDBLICK_COMMIT:-unbekannt}
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: feldblick
+      POSTGRES_DB: feldblick
+      POSTGRES_PASSWORD_FILE: /geheim/postgres_passwort
+    # Die Geheimnisse gehören der Gruppe 10001 der Anwendung.
+    group_add:
+      - "10001"
+    read_only: true
+    tmpfs:
+      - /tmp
+      - /var/run/postgresql
+    shm_size: 256mb
+    volumes:
+      - db:/var/lib/postgresql/data
+      - geheim:/geheim:ro
+    # Auf einem neuen Volume richtet sich PostgreSQL zuerst mit einem Server nur am Socket ein und
+    # startet dann neu. Die Prüfung über TCP wird erst nach dieser Einrichtung grün.
+    healthcheck:
+      test: [CMD-SHELL, pg_isready -h 127.0.0.1 -U feldblick -d feldblick]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+      start_period: 30s
+      start_interval: 2s
+    depends_on:
+      geheimnisse:
+        condition: service_completed_successfully
+
+  app:
+    <<: *app
+    pull_policy: never
+    ports:
+      - 127.0.0.1:${FELDBLICK_PORT:-8000}:8000
+    healthcheck:
+      test: [CMD, python, -c, "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health/ready', timeout=4)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 120s
+      start_interval: 2s
+    depends_on:
+      db:
+        condition: service_healthy
+
+  app-worker:
+    <<: *app
+    pull_policy: never
+    entrypoint: [python, -m, feldblick.worker]
+    command: []
+    # Der App-Worker lauscht auf keinem Port, die Prüfung des Abbilds gilt nur der Anwendung.
+    healthcheck:
+      disable: true
+    depends_on:
+      app:
+        condition: service_healthy
+
+  # `modelle` gehört zu beiden Profilen und baut deshalb das Abbild, das `analyse` nutzt.
+  modelle:
+    <<: *analyse
+    build:
+      context: .
+      dockerfile: deploy/analyse/Dockerfile
+      args:
+        VARIANTE: cpu
+        VERSION: ${FELDBLICK_VERSION:-0.1.0}
+        COMMIT: ${FELDBLICK_COMMIT:-unbekannt}
+    profiles: [analyse, sprachmodell]
+    command: [laden]
+    environment:
+      HF_TOKEN: ${HF_TOKEN:-}
+
+  analyse:
+    <<: *analyse
+    pull_policy: never
+    profiles: [analyse]
+    restart: unless-stopped
+    environment:
+      FELDBLICK_URL: http://app:8000
+      WORKER_ID: analyse-cpu
+      WORKER_TOKEN_FILE: /geheim/worker_token
+      ANALYSE_GERAET: cpu
+      ANALYSE_THREADS: ${ANALYSE_THREADS:-4}
+      # Ohne GPU übernimmt der Worker auf der CPU auch die Aufträge für die GPU. Mit einer GPU
+      # nach Bedarf ANALYSE_QUEUES=CPU setzen, dann warten diese Aufträge auf die GPU.
+      ANALYSE_QUEUES: ${ANALYSE_QUEUES:-CPU,GPU}
+      # Modelle, die statt des Standards rechnen, etwa bioclip-2.5-vith14 (docs/modellwahl.md).
+      ANALYSE_BEVORZUGT: ${ANALYSE_BEVORZUGT:-}
+    volumes:
+      - modelle:/modelle:ro
+      - geheim:/geheim:ro
+      - zwischenspeicher:/zwischenspeicher
+    depends_on:
+      modelle:
+        condition: service_completed_successfully
+      app:
+        condition: service_healthy
+
+  sprachmodell:
+    image: ghcr.io/ggml-org/llama.cpp:server@sha256:11db9939fa0e13f9710791550f6f1b9601ebb9a4c70d63b6aae828d69bb82e6f
+    profiles: [sprachmodell]
+    restart: unless-stopped
+    command:
+      - --model
+      - /modelle/unsloth--Qwen3-4B-Instruct-2507-GGUF/Qwen3-4B-Instruct-2507-Q4_K_M.gguf
+      - --alias
+      - qwen3-4b-instruct-2507
+      - --ctx-size
+      - "8192"
+      - --parallel
+      - "1"
+      - --threads
+      - ${LLM_THREADS:-4}
+      - --jinja
+      - --host
+      - 0.0.0.0
+      - --port
+      - "8080"
+    user: "65534:65534"
+    read_only: true
+    tmpfs:
+      - /tmp
+    volumes:
+      - modelle:/modelle:ro
+    depends_on:
+      modelle:
+        condition: service_completed_successfully
+
+volumes:
+  db:
+  daten:
+  geheim:
+  modelle:
+  zwischenspeicher:

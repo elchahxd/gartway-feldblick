@@ -1,0 +1,23 @@
+{
+  "server": {
+    "id": "0b7d1f4e-5a6c-4e1d-9c2b-3f8a7e6d5c4b",
+    "name": "feldblick-gpu",
+    "commercial_type": "L4-1-24G",
+    "state": "starting",
+    "state_detail": "provisioning node",
+    "zone": "fr-par-2",
+    "arch": "x86_64",
+    "dynamic_ip_required": false,
+    "enable_ipv6": false,
+    "creation_date": "2026-11-20T16:12:44.123456+00:00",
+    "modification_date": "2026-12-01T09:00:00.000000+00:00",
+    "tags": [
+      "feldblick"
+    ],
+    "allowed_actions": [
+      "poweroff",
+      "reboot",
+      "stop_in_place"
+    ]
+  }
+}

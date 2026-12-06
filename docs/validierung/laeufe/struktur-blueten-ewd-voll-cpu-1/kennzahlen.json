@@ -1,0 +1,44 @@
+{
+ "ablauf": "struktur",
+ "ergebnisse": 6,
+ "fehlgeschlagen": 0,
+ "modelle": [
+  "dinov3-vitb16@5931719e67bbdb9737e363e781fb0c67687896bc"
+ ],
+ "kennzahlen": {
+  "art": "qualitative Prüfung der Stabilität, keine Genauigkeit",
+  "bilder": 2,
+  "ari_startwerte_mittel": 0.8517,
+  "ari_startwerte_min": 0.7929,
+  "ari_gespiegelt_mittel": 0.6832,
+  "ari_gespiegelt_min": 0.6815,
+  "sekunden_je_megapixel": {
+   "median_ms": 57558.59541082058,
+   "p90_ms": 82293.88884460035
+  },
+  "je_bild": [
+   {
+    "eintrag": "ewd-20210414163442-Grassland",
+    "ari_startwerte": 0.7929,
+    "ari_gespiegelt": 0.6848
+   },
+   {
+    "eintrag": "ewd-20210510185131-Grassland",
+    "ari_startwerte": 0.9105,
+    "ari_gespiegelt": 0.6815
+   }
+  ]
+ },
+ "laufzeit": {
+  "je_geraet": {
+   "cpu Intel(R) Xeon(R) Processor @ 2.10GHz (2 Threads, 16 GB)": {
+    "auftraege": 6,
+    "median_ms": 1732836.1,
+    "p90_ms": 2477506.9,
+    "durchsatz_je_stunde": 1.8
+   }
+  },
+  "kosten_je_100_eur": null,
+  "kosten_hinweis": "Kosten nur für Läufe auf der GPU mit eingestelltem Preis"
+ }
+}

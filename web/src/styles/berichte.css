@@ -1,0 +1,79 @@
+/* Berichte als Belegquelle im Projekt */
+.berichte {
+  display: grid;
+  gap: var(--r5);
+}
+
+.berichte-formular {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: var(--r3);
+  padding-top: var(--r4);
+  border-top: var(--linie-leise);
+}
+
+.berichte-felder {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: var(--r3);
+  width: 100%;
+}
+
+.berichte-datei {
+  color: var(--text-zwei);
+  font-size: var(--text-s);
+  overflow-wrap: anywhere;
+}
+
+.berichte-titel,
+.berichte-status {
+  display: grid;
+  gap: var(--r1);
+  justify-items: start;
+}
+
+.berichte-titel > :first-child {
+  overflow-wrap: anywhere;
+}
+
+.berichte-aktionen {
+  flex-wrap: nowrap;
+  gap: var(--r1);
+}
+
+.berichte-treffer {
+  display: grid;
+  gap: var(--r3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.berichte-treffer li {
+  display: grid;
+  gap: var(--r1);
+  padding: var(--r3) 0;
+  border-bottom: var(--linie-leise);
+}
+
+.berichte-treffer-kopf {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--r2);
+  font-size: var(--text-s);
+  color: var(--text-zwei);
+  font-variant-numeric: tabular-nums;
+}
+
+.berichte-treffer-titel {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.berichte-treffer-text {
+  margin: 0;
+  max-width: 72ch;
+  white-space: pre-line;
+}

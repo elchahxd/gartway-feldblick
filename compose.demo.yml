@@ -1,0 +1,55 @@
+# Demo mit Fotos aus offenen Quellen, als Ergänzung zu compose.yml.
+#
+#   make demo
+#
+# startet Anwendung, App-Worker, Datenbank, Analyse-Worker und Sprachmodell auf der CPU mit
+#
+#   docker compose -f compose.yml -f compose.demo.yml --profile analyse --profile sprachmodell \
+#     up -d --build
+#
+# und zeigt danach die Zugänge der drei Demokonten. Beim ersten Start lädt der Dienst `modelle`
+# die Modellgewichte und der Dienst `demo` etwa 30 Fotos nach Manifest, jeweils mit Prüfsumme.
+# Liegt in daten/demo/paket ein Demo-Paket mit vorberechneten Ergebnissen, übernimmt die
+# Einrichtung dessen Ergebnisse. Sonst rechnet der Analyse-Worker die Fotos im Hintergrund, den
+# Fortschritt zeigt die Ansicht Betrieb. Die Daten liegen in eigenen Volumes und bleiben über
+# einen Neustart erhalten. `make demo-ende` hält die Demo an, `make demo-loeschen` entfernt sie
+# samt Volumes.
+
+name: feldblick-demo
+
+services:
+  demo:
+    image: feldblick-app:${FELDBLICK_VERSION:-0.1.0}
+    restart: "no"
+    healthcheck:
+      disable: true
+    read_only: true
+    tmpfs:
+      - /tmp
+    command:
+      - demo
+      - einrichten
+      - --fotos
+      - /demo/fotos
+      - --zugaenge
+      - /geheim/demo-zugaenge
+    environment:
+      APP_URL: ${APP_URL:-http://localhost:8000}
+      DATA_DIR: /daten
+      DATABASE_URL_FILE: /geheim/database_url
+      SESSION_SECRET_FILE: /geheim/session_secret
+      WORKER_TOKENS_FILE: /geheim/worker_tokens
+      LLM_BASE_URL: http://sprachmodell:8080/v1
+      LLM_MODEL: qwen3-4b-instruct-2507
+      LLM_CONTEXT_TOKENS: "8192"
+      LOG_LEVEL: ${LOG_LEVEL:-INFO}
+    volumes:
+      - daten:/daten
+      - geheim:/geheim
+      - demo-fotos:/demo
+    depends_on:
+      app:
+        condition: service_healthy
+
+volumes:
+  demo-fotos:

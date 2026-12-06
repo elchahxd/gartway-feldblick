@@ -1,0 +1,328 @@
+{
+  "$defs": {
+    "BoxSection": {
+      "additionalProperties": false,
+      "description": "Kronen und Blüten. `object_set` gilt nur für die Blütenzählung.",
+      "properties": {
+        "iou": {
+          "default": [
+            0.4,
+            0.5
+          ],
+          "items": {
+            "type": "number"
+          },
+          "title": "Iou",
+          "type": "array"
+        },
+        "object_set": {
+          "default": "blueten",
+          "maxLength": 40,
+          "minLength": 1,
+          "title": "Object Set",
+          "type": "string"
+        },
+        "queue": {
+          "default": "GPU",
+          "enum": [
+            "CPU",
+            "GPU"
+          ],
+          "title": "Queue",
+          "type": "string"
+        }
+      },
+      "title": "BoxSection",
+      "type": "object"
+    },
+    "CaptureSection": {
+      "additionalProperties": false,
+      "properties": {
+        "queue": {
+          "default": "CPU",
+          "enum": [
+            "CPU",
+            "GPU"
+          ],
+          "title": "Queue",
+          "type": "string"
+        }
+      },
+      "title": "CaptureSection",
+      "type": "object"
+    },
+    "SimulatorSection": {
+      "additionalProperties": false,
+      "description": "Trefferquote, mit der der Simulator im Validierungsmodus die Wahrheit trifft.",
+      "properties": {
+        "hit_rate": {
+          "default": 0.8,
+          "exclusiveMinimum": 0,
+          "maximum": 1,
+          "title": "Hit Rate",
+          "type": "number"
+        }
+      },
+      "title": "SimulatorSection",
+      "type": "object"
+    },
+    "SpeciesSection": {
+      "additionalProperties": false,
+      "properties": {
+        "candidate_list": {
+          "default": "gefaesspflanzen-de",
+          "maxLength": 120,
+          "minLength": 1,
+          "title": "Candidate List",
+          "type": "string"
+        },
+        "model": {
+          "anyOf": [
+            {
+              "pattern": "^[a-z0-9][a-z0-9._-]{0,79}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Model"
+        },
+        "levels": {
+          "default": [
+            0.8,
+            0.9,
+            0.95
+          ],
+          "items": {
+            "type": "number"
+          },
+          "title": "Levels",
+          "type": "array"
+        },
+        "prior": {
+          "default": false,
+          "title": "Prior",
+          "type": "boolean"
+        },
+        "prior_weights": {
+          "default": [
+            0.0,
+            0.25,
+            0.5,
+            0.75,
+            1.0
+          ],
+          "items": {
+            "type": "number"
+          },
+          "title": "Prior Weights",
+          "type": "array"
+        },
+        "queue": {
+          "default": "GPU",
+          "enum": [
+            "CPU",
+            "GPU"
+          ],
+          "title": "Queue",
+          "type": "string"
+        }
+      },
+      "title": "SpeciesSection",
+      "type": "object"
+    },
+    "StructureSection": {
+      "additionalProperties": false,
+      "properties": {
+        "seeds": {
+          "default": [
+            1,
+            2,
+            3
+          ],
+          "items": {
+            "type": "integer"
+          },
+          "title": "Seeds",
+          "type": "array"
+        },
+        "flips": {
+          "default": true,
+          "title": "Flips",
+          "type": "boolean"
+        },
+        "quality": {
+          "default": "vorschau",
+          "enum": [
+            "voll",
+            "vorschau"
+          ],
+          "title": "Quality",
+          "type": "string"
+        },
+        "clusters": {
+          "default": 6,
+          "maximum": 24,
+          "minimum": 2,
+          "title": "Clusters",
+          "type": "integer"
+        },
+        "limit": {
+          "default": 10,
+          "maximum": 500,
+          "minimum": 1,
+          "title": "Limit",
+          "type": "integer"
+        },
+        "queue": {
+          "default": "GPU",
+          "enum": [
+            "CPU",
+            "GPU"
+          ],
+          "title": "Queue",
+          "type": "string"
+        }
+      },
+      "title": "StructureSection",
+      "type": "object"
+    },
+    "SummarySection": {
+      "additionalProperties": false,
+      "properties": {
+        "languages": {
+          "default": [
+            "de"
+          ],
+          "items": {
+            "enum": [
+              "de",
+              "en"
+            ],
+            "type": "string"
+          },
+          "title": "Languages",
+          "type": "array"
+        }
+      },
+      "title": "SummarySection",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "name": {
+      "maxLength": 40,
+      "minLength": 1,
+      "pattern": "^[a-z0-9][a-z0-9-]*$",
+      "title": "Name",
+      "type": "string"
+    },
+    "version": {
+      "minimum": 1,
+      "title": "Version",
+      "type": "integer"
+    },
+    "reason": {
+      "maxLength": 500,
+      "minLength": 5,
+      "title": "Reason",
+      "type": "string"
+    },
+    "seed": {
+      "default": 20261201,
+      "maximum": 2147483647,
+      "minimum": 0,
+      "title": "Seed",
+      "type": "integer"
+    },
+    "species": {
+      "$ref": "#/$defs/SpeciesSection",
+      "default": {
+        "candidate_list": "gefaesspflanzen-de",
+        "model": null,
+        "levels": [
+          0.8,
+          0.9,
+          0.95
+        ],
+        "prior": false,
+        "prior_weights": [
+          0.0,
+          0.25,
+          0.5,
+          0.75,
+          1.0
+        ],
+        "queue": "GPU"
+      }
+    },
+    "capture_kind": {
+      "$ref": "#/$defs/CaptureSection",
+      "default": {
+        "queue": "CPU"
+      }
+    },
+    "crowns": {
+      "$ref": "#/$defs/BoxSection",
+      "default": {
+        "iou": [
+          0.4,
+          0.5
+        ],
+        "object_set": "blueten",
+        "queue": "GPU"
+      }
+    },
+    "flowers": {
+      "$ref": "#/$defs/BoxSection",
+      "default": {
+        "iou": [
+          0.4,
+          0.5
+        ],
+        "object_set": "blueten",
+        "queue": "GPU"
+      }
+    },
+    "structure": {
+      "$ref": "#/$defs/StructureSection",
+      "default": {
+        "seeds": [
+          1,
+          2,
+          3
+        ],
+        "flips": true,
+        "quality": "vorschau",
+        "clusters": 6,
+        "limit": 10,
+        "queue": "GPU"
+      }
+    },
+    "summary": {
+      "$ref": "#/$defs/SummarySection",
+      "default": {
+        "languages": [
+          "de"
+        ]
+      }
+    },
+    "simulator": {
+      "$ref": "#/$defs/SimulatorSection",
+      "default": {
+        "hit_rate": 0.8
+      }
+    }
+  },
+  "required": [
+    "name",
+    "version",
+    "reason"
+  ],
+  "title": "Konfiguration eines Validierungslaufs",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

@@ -1,0 +1,190 @@
+{
+ "ablauf": "blueten",
+ "ergebnisse": 60,
+ "fehlgeschlagen": 0,
+ "modelle": [
+  "owlv2-base-ensemble@cfd3195ba4ea9592eec887ded089f4c08eff231d"
+ ],
+ "kennzahlen": {
+  "anzahl": {
+   "kalibrierteil": 24,
+   "pruefteil": 36
+  },
+  "schwelle": 0.25,
+  "schwelle_quelle": "kalibrierteil, beste F1 bei IoU 0.5",
+  "iou": {
+   "0.4": {
+    "iou": 0.4,
+    "richtig": 579,
+    "falsch": 1060,
+    "verpasst": 787,
+    "praezision": 0.3533,
+    "trefferquote": 0.4239,
+    "f1": 0.3854,
+    "f1_ki": {
+     "unten": 0.3261,
+     "oben": 0.4385
+    }
+   },
+   "0.5": {
+    "iou": 0.5,
+    "richtig": 558,
+    "falsch": 1081,
+    "verpasst": 808,
+    "praezision": 0.3405,
+    "trefferquote": 0.4085,
+    "f1": 0.3714,
+    "f1_ki": {
+     "unten": 0.3118,
+     "oben": 0.4241
+    }
+   }
+  },
+  "mae_anzahl": 33.528,
+  "mae_anzahl_ki": {
+   "unten": 21.4437,
+   "oben": 47.25
+  },
+  "mittlere_anzahl": 37.94,
+  "fehler": [
+   {
+    "eintrag": "ewd-20210703162457-Cropland",
+    "erwartet": 278,
+    "gefunden": 93
+   },
+   {
+    "eintrag": "ewd-20210605140035-Cropland",
+    "erwartet": 20,
+    "gefunden": 144
+   },
+   {
+    "eintrag": "ewd-20210718195111-Grassland",
+    "erwartet": 52,
+    "gefunden": 168
+   },
+   {
+    "eintrag": "ewd-20220426190347-Grassland",
+    "erwartet": 136,
+    "gefunden": 27
+   },
+   {
+    "eintrag": "ewd-20210512191040-Grassland",
+    "erwartet": 59,
+    "gefunden": 122
+   },
+   {
+    "eintrag": "ewd-20210605135753-Cropland",
+    "erwartet": 12,
+    "gefunden": 74
+   },
+   {
+    "eintrag": "ewd-20210623195934-Roadside",
+    "erwartet": 37,
+    "gefunden": 95
+   },
+   {
+    "eintrag": "ewd-20220421182039-Roadside",
+    "erwartet": 113,
+    "gefunden": 59
+   },
+   {
+    "eintrag": "ewd-20220604194606-Cropland",
+    "erwartet": 11,
+    "gefunden": 50
+   },
+   {
+    "eintrag": "ewd-20210623194326-Roadside",
+    "erwartet": 33,
+    "gefunden": 65
+   },
+   {
+    "eintrag": "ewd-20220509191708-Grassland",
+    "erwartet": 10,
+    "gefunden": 42
+   },
+   {
+    "eintrag": "ewd-20210718195653-Grassland",
+    "erwartet": 17,
+    "gefunden": 47
+   },
+   {
+    "eintrag": "ewd-20220521193219-Grassland",
+    "erwartet": 12,
+    "gefunden": 41
+   },
+   {
+    "eintrag": "ewd-20210510191606-Grassland",
+    "erwartet": 41,
+    "gefunden": 14
+   },
+   {
+    "eintrag": "ewd-20220521194317-Grassland",
+    "erwartet": 26,
+    "gefunden": 53
+   },
+   {
+    "eintrag": "ewd-20210605140236-Cropland",
+    "erwartet": 52,
+    "gefunden": 74
+   },
+   {
+    "eintrag": "ewd-20210703163756-Cropland",
+    "erwartet": 10,
+    "gefunden": 31
+   },
+   {
+    "eintrag": "ewd-20210703163809-Cropland",
+    "erwartet": 9,
+    "gefunden": 28
+   },
+   {
+    "eintrag": "ewd-20210726192615-Roadside",
+    "erwartet": 34,
+    "gefunden": 15
+   },
+   {
+    "eintrag": "ewd-20220626130054-Roadside",
+    "erwartet": 53,
+    "gefunden": 35
+   },
+   {
+    "eintrag": "ewd-20220528111235-Roadside",
+    "erwartet": 33,
+    "gefunden": 17
+   },
+   {
+    "eintrag": "ewd-20210528192243-Grassland",
+    "erwartet": 1,
+    "gefunden": 15
+   },
+   {
+    "eintrag": "ewd-20210623191531-Cropland",
+    "erwartet": 64,
+    "gefunden": 50
+   },
+   {
+    "eintrag": "ewd-20220521195107-Grassland",
+    "erwartet": 7,
+    "gefunden": 20
+   }
+  ]
+ },
+ "laufzeit": {
+  "je_geraet": {
+   "cpu Intel(R) Xeon(R) Processor @ 2.10GHz (4 Threads, 16 GB)": {
+    "auftraege": 35,
+    "median_ms": 65625.0,
+    "p90_ms": 83806.7,
+    "durchsatz_je_stunde": 44.9
+   },
+   "cpu Intel(R) Xeon(R) Processor @ 2.30GHz (4 Threads, 16 GB)": {
+    "auftraege": 25,
+    "median_ms": 53256.3,
+    "p90_ms": 80947.5,
+    "durchsatz_je_stunde": 52.3
+   }
+  },
+  "kosten_je_100_eur": null,
+  "kosten_hinweis": "Kosten nur für Läufe auf der GPU mit eingestelltem Preis"
+ }
+}

@@ -1,0 +1,1997 @@
+{
+ "ablauf": "artbestimmung",
+ "ergebnisse": 2790,
+ "fehlgeschlagen": 0,
+ "modelle": [
+  "siglip2-base-patch16-224@75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2"
+ ],
+ "kennzahlen": {
+  "anzahl": {
+   "kalibrierteil": 1116,
+   "pruefteil": 1674
+  },
+  "nicht_unter_kandidaten": 679,
+  "temperatur": 0.7315,
+  "top1": 0.1577,
+  "top1_ki": {
+   "unten": 0.141,
+   "oben": 0.1759
+  },
+  "top5": 0.3507,
+  "top5_ki": {
+   "unten": 0.3282,
+   "oben": 0.3738
+  },
+  "top1_je_art": 0.1504,
+  "top5_je_art": 0.3382,
+  "gattung": 0.3722,
+  "familie": 0.5376,
+  "ece_vorher": 0.0415,
+  "ece_nachher": 0.07,
+  "ece_nachher_ki": {
+   "unten": 0.0584,
+   "oben": 0.0884
+  },
+  "zuverlaessigkeit_vorher": [
+   {
+    "von": 0.0,
+    "bis": 0.06666666666666667,
+    "anzahl": 9,
+    "trefferquote": 0.1111111111111111,
+    "wahrscheinlichkeit": 0.0625200657159799
+   },
+   {
+    "von": 0.06666666666666667,
+    "bis": 0.13333333333333333,
+    "anzahl": 828,
+    "trefferquote": 0.05555555555555555,
+    "wahrscheinlichkeit": 0.1023245084575115
+   },
+   {
+    "von": 0.13333333333333333,
+    "bis": 0.2,
+    "anzahl": 442,
+    "trefferquote": 0.15384615384615385,
+    "wahrscheinlichkeit": 0.1599362604120642
+   },
+   {
+    "von": 0.2,
+    "bis": 0.26666666666666666,
+    "anzahl": 190,
+    "trefferquote": 0.26842105263157895,
+    "wahrscheinlichkeit": 0.22532097069400242
+   },
+   {
+    "von": 0.26666666666666666,
+    "bis": 0.3333333333333333,
+    "anzahl": 89,
+    "trefferquote": 0.3707865168539326,
+    "wahrscheinlichkeit": 0.2958636091021508
+   },
+   {
+    "von": 0.3333333333333333,
+    "bis": 0.4,
+    "anzahl": 62,
+    "trefferquote": 0.3870967741935484,
+    "wahrscheinlichkeit": 0.3636582743268551
+   },
+   {
+    "von": 0.4,
+    "bis": 0.4666666666666667,
+    "anzahl": 19,
+    "trefferquote": 0.5789473684210527,
+    "wahrscheinlichkeit": 0.4350101518885444
+   },
+   {
+    "von": 0.4666666666666667,
+    "bis": 0.5333333333333333,
+    "anzahl": 10,
+    "trefferquote": 0.7,
+    "wahrscheinlichkeit": 0.5042129650110763
+   },
+   {
+    "von": 0.5333333333333333,
+    "bis": 0.6,
+    "anzahl": 9,
+    "trefferquote": 1.0,
+    "wahrscheinlichkeit": 0.5618432139882402
+   },
+   {
+    "von": 0.6,
+    "bis": 0.6666666666666666,
+    "anzahl": 9,
+    "trefferquote": 0.7777777777777778,
+    "wahrscheinlichkeit": 0.6313845024922915
+   },
+   {
+    "von": 0.6666666666666666,
+    "bis": 0.7333333333333333,
+    "anzahl": 3,
+    "trefferquote": 1.0,
+    "wahrscheinlichkeit": 0.6866257552957497
+   },
+   {
+    "von": 0.7333333333333333,
+    "bis": 0.8,
+    "anzahl": 1,
+    "trefferquote": 1.0,
+    "wahrscheinlichkeit": 0.771703759272419
+   },
+   {
+    "von": 0.8,
+    "bis": 0.8666666666666667,
+    "anzahl": 1,
+    "trefferquote": 1.0,
+    "wahrscheinlichkeit": 0.8257596624534075
+   },
+   {
+    "von": 0.9333333333333333,
+    "bis": 1.0,
+    "anzahl": 2,
+    "trefferquote": 1.0,
+    "wahrscheinlichkeit": 0.9530078286864383
+   }
+  ],
+  "zuverlaessigkeit_nachher": [
+   {
+    "von": 0.0,
+    "bis": 0.06666666666666667,
+    "anzahl": 3,
+    "trefferquote": 0.0,
+    "wahrscheinlichkeit": 0.06307632670778807
+   },
+   {
+    "von": 0.06666666666666667,
+    "bis": 0.13333333333333333,
+    "anzahl": 467,
+    "trefferquote": 0.05139186295503212,
+    "wahrscheinlichkeit": 0.10730264311565778
+   },
+   {
+    "von": 0.13333333333333333,
+    "bis": 0.2,
+    "anzahl": 499,
+    "trefferquote": 0.07615230460921844,
+    "wahrscheinlichkeit": 0.16248587098701892
+   },
+   {
+    "von": 0.2,
+    "bis": 0.26666666666666666,
+    "anzahl": 289,
+    "trefferquote": 0.17647058823529413,
+    "wahrscheinlichkeit": 0.2282024479599568
+   },
+   {
+    "von": 0.26666666666666666,
+    "bis": 0.3333333333333333,
+    "anzahl": 138,
+    "trefferquote": 0.2028985507246377,
+    "wahrscheinlichkeit": 0.3003547605143389
+   },
+   {
+    "von": 0.3333333333333333,
+    "bis": 0.4,
+    "anzahl": 99,
+    "trefferquote": 0.31313131313131315,
+    "wahrscheinlichkeit": 0.36506089574736716
+   },
+   {
+    "von": 0.4,
+    "bis": 0.4666666666666667,
+    "anzahl": 60,
+    "trefferquote": 0.36666666666666664,
+    "wahrscheinlichkeit": 0.4342059860585267
+   },
+   {
+    "von": 0.4666666666666667,
+    "bis": 0.5333333333333333,
+    "anzahl": 37,
+    "trefferquote": 0.4864864864864865,
+    "wahrscheinlichkeit": 0.5006114793165111
+   },
+   {
+    "von": 0.5333333333333333,
+    "bis": 0.6,
+    "anzahl": 28,
+    "trefferquote": 0.42857142857142855,
+    "wahrscheinlichkeit": 0.5663692856099984
+   },
+   {
+    "von": 0.6,
+    "bis": 0.6666666666666666,
+    "anzahl": 19,
+    "trefferquote": 0.5263157894736842,
+    "wahrscheinlichkeit": 0.6251400539498707
+   },
+   {
+    "von": 0.6666666666666666,
+    "bis": 0.7333333333333333,
+    "anzahl": 8,
+    "trefferquote": 0.625,
+    "wahrscheinlichkeit": 0.703984000864966
+   },
+   {
+    "von": 0.7333333333333333,
+    "bis": 0.8,
+    "anzahl": 10,
+    "trefferquote": 0.9,
+    "wahrscheinlichkeit": 0.7613251948166374
+   },
+   {
+    "von": 0.8,
+    "bis": 0.8666666666666667,
+    "anzahl": 9,
+    "trefferquote": 1.0,
+    "wahrscheinlichkeit": 0.8382806430715439
+   },
+   {
+    "von": 0.8666666666666667,
+    "bis": 0.9333333333333333,
+    "anzahl": 5,
+    "trefferquote": 0.8,
+    "wahrscheinlichkeit": 0.8900614576544154
+   },
+   {
+    "von": 0.9333333333333333,
+    "bis": 1.0,
+    "anzahl": 3,
+    "trefferquote": 1.0,
+    "wahrscheinlichkeit": 0.9757995360264182
+   }
+  ],
+  "brier": 0.9456,
+  "enthaltung": [
+   {
+    "abdeckung": 0.1,
+    "genauigkeit": 0.5238095238095238
+   },
+   {
+    "abdeckung": 0.2,
+    "genauigkeit": 0.417910447761194
+   },
+   {
+    "abdeckung": 0.3,
+    "genauigkeit": 0.3379721669980119
+   },
+   {
+    "abdeckung": 0.4,
+    "genauigkeit": 0.2955223880597015
+   },
+   {
+    "abdeckung": 0.5,
+    "genauigkeit": 0.25686977299880526
+   },
+   {
+    "abdeckung": 0.6,
+    "genauigkeit": 0.22786069651741295
+   },
+   {
+    "abdeckung": 0.7,
+    "genauigkeit": 0.20477815699658702
+   },
+   {
+    "abdeckung": 0.8,
+    "genauigkeit": 0.18507462686567164
+   },
+   {
+    "abdeckung": 0.9,
+    "genauigkeit": 0.16987392169873922
+   },
+   {
+    "abdeckung": 1.0,
+    "genauigkeit": 0.15770609318996415
+   }
+  ],
+  "mengen": {
+   "80": {
+    "niveau": 0.8,
+    "schwelle": null,
+    "abdeckung": 0.5944,
+    "abdeckung_ki": {
+     "unten": 0.5707,
+     "oben": 0.6177
+    },
+    "mittlere_groesse": 20.0
+   },
+   "90": {
+    "niveau": 0.9,
+    "schwelle": null,
+    "abdeckung": 0.5944,
+    "abdeckung_ki": {
+     "unten": 0.5707,
+     "oben": 0.6177
+    },
+    "mittlere_groesse": 20.0
+   },
+   "95": {
+    "niveau": 0.95,
+    "schwelle": null,
+    "abdeckung": 0.5944,
+    "abdeckung_ki": {
+     "unten": 0.5707,
+     "oben": 0.6177
+    },
+    "mittlere_groesse": 20.0
+   }
+  },
+  "verwechslungen": [
+   {
+    "richtig": "Anemone nemorosa",
+    "vorhergesagt": "Anemone sylvestris",
+    "anzahl": 9
+   },
+   {
+    "richtig": "Lamium purpureum",
+    "vorhergesagt": "Lamium amplexicaule",
+    "anzahl": 9
+   },
+   {
+    "richtig": "Lathyrus pratensis",
+    "vorhergesagt": "Hippocrepis comosa",
+    "anzahl": 9
+   },
+   {
+    "richtig": "Primula elatior",
+    "vorhergesagt": "Primula veris",
+    "anzahl": 9
+   },
+   {
+    "richtig": "Veronica persica",
+    "vorhergesagt": "Veronica dillenii",
+    "anzahl": 9
+   },
+   {
+    "richtig": "Fragaria vesca",
+    "vorhergesagt": "Fragaria moschata x vesca",
+    "anzahl": 8
+   },
+   {
+    "richtig": "Veronica chamaedrys",
+    "vorhergesagt": "Veronica dillenii",
+    "anzahl": 8
+   },
+   {
+    "richtig": "Convolvulus arvensis",
+    "vorhergesagt": "Calystegia pulchra",
+    "anzahl": 7
+   },
+   {
+    "richtig": "Cornus sanguinea",
+    "vorhergesagt": "Cornus sericea",
+    "anzahl": 7
+   },
+   {
+    "richtig": "Epilobium hirsutum",
+    "vorhergesagt": "Epilobium roseum",
+    "anzahl": 7
+   }
+  ],
+  "je_art": [
+   {
+    "taxon_key": 3189863,
+    "name": "Acer campestre",
+    "anzahl": 12,
+    "top1": 0.3333,
+    "top5": 0.5833,
+    "verwechselt_mit": "Hedera colchica",
+    "verwechselt_anzahl": 3
+   },
+   {
+    "taxon_key": 3189846,
+    "name": "Acer platanoides",
+    "anzahl": 12,
+    "top1": 0.1667,
+    "top5": 0.6667,
+    "verwechselt_mit": "Acer pseudoplatanus",
+    "verwechselt_anzahl": 2
+   },
+   {
+    "taxon_key": 3189870,
+    "name": "Acer pseudoplatanus",
+    "anzahl": 12,
+    "top1": 0.5,
+    "top5": 0.5833,
+    "verwechselt_mit": "Ostrya carpinifolia",
+    "verwechselt_anzahl": 1
+   },
+   {
+    "taxon_key": 3120060,
+    "name": "Achillea millefolium",
+    "anzahl": 12,
+    "top1": 0.0833,
+    "top5": 0.3333,
+    "verwechselt_mit": "Achillea setacea",
+    "verwechselt_anzahl": 2
+   },
+   {
+    "taxon_key": 3034620,
+    "name": "Aegopodium podagraria",
+    "anzahl": 12,
+    "top1": 0.3333,
+    "top5": 0.5833,
+    "verwechselt_mit": "Sambucus ebulus",
+    "verwechselt_anzahl": 2
+   },
+   {
+    "taxon_key": 3001956,
+    "name": "Agrimonia eupatoria",
+    "anzahl": 12,
+    "top1": 0.3333,
+    "top5": 0.4167,
+    "verwechselt_mit": "Reseda lutea",
+    "verwechselt_anzahl": 4
+   },
+   {
+    "taxon_key": 2706490,
+    "name": "Agrostis capillaris",
+    "anzahl": 2,
+    "top1": 0.0,
+    "top5": 0.0,
+    "verwechselt_mit": "Eragrostis minor",
+    "verwechselt_anzahl": 1
+   },
+   {
+    "taxon_key": 2927078,
+    "name": "Ajuga reptans",
+    "anzahl": 12,
+    "top1": 0.0,
+    "top5": 0.5,
+    "verwechselt_mit": "Ajuga genevensis x reptans",
+    "verwechselt_anzahl": 3
+   },
+   {
+    "taxon_key": 5376075,
+    "name": "Alliaria petiolata",
+    "anzahl": 12,
+    "top1": 0.0,
+    "top5": 0.5833,
+    "verwechselt_mit": "Adenostyles alliariae",
+    "verwechselt_anzahl": 6
+   },
+   {
+    "taxon_key": 2857601,
+    "name": "Allium ursinum",
+    "anzahl": 12,
+    "top1": 0.4167,
+    "top5": 0.6667,
+    "verwechselt_mit": "Scilla mischtschenkoana",
+    "verwechselt_anzahl": 2
+   },
+   {
+    "taxon_key": 2876213,
+    "name": "Alnus glutinosa",
+    "anzahl": 12,
+    "top1": 0.0,
+    "top5": 0.4167,
+    "verwechselt_mit": "Alnus alnobetula",
+    "verwechselt_anzahl": 5
+   },
+   {
+    "taxon_key": 3033263,
+    "name": "Anemone nemorosa",
+    "anzahl": 12,
+    "top1": 0.0,
+    "top5": 0.75,
+    "verwechselt_mit": "Anemone sylvestris",
+    "verwechselt_anzahl": 9
+   },
+   {
+    "taxon_key": 5371818,
+    "name": "Angelica sylvestris",
+    "anzahl": 8,
+    "top1": 0.0,
+    "top5": 0.125,
+    "verwechselt_mit": "Pimpinella major",
+    "verwechselt_anzahl": 2
+   },
+   {
+    "taxon_key": 5371742,
+    "name": "Anthriscus sylvestris",
+    "anzahl": 12,
+    "top1": 0.0,
+    "top5": 0.5,
+    "verwechselt_mit": "Orlaya grandiflora",
+    "verwechselt_anzahl": 3
+   },
+   {
+    "taxon_key": 5367246,
+    "name": "Argentina anserina",
+    "anzahl": 12,
+    "top1": 0.0,
+    "top5": 0.0833,
+    "verwechselt_mit": "Potentilla anserina",
+    "verwechselt_anzahl": 4
+   },
+   {
+    "taxon_key": 2704505,
+    "name": "Arrhenatherum elatius",
+    "anzahl": 5,
+    "top1": 0.0,
+    "top5": 0.0,
+    "verwechselt_mit": "Agrostis canina",
+    "verwechselt_anzahl": 1
+   },
+   {
+    "taxon_key": 3120946,
+    "name": "Artemisia vulgaris",
+    "anzahl": 12,
+    "top1": 0.0,
+    "top5": 0.0833,
+    "verwechselt_mit": "Levisticum officinale",
+    "verwechselt_anzahl": 3
+   },
+   {
+    "taxon_key": 3117424,
+    "name": "Bellis perennis",
+    "anzahl": 12,
+    "top1": 0.4167,
+    "top5": 0.6667,
+    "verwechselt_mit": "Erigeron karvinskianus",
+    "verwechselt_anzahl": 2
+   },
+   {
+    "taxon_key": 5331916,
+    "name": "Betula pendula",
+    "anzahl": 12,
+    "top1": 0.25,
+    "top5": 0.5833,
+    "verwechselt_mit": "Betula pendula x pubescens",
+    "verwechselt_anzahl": 4
+   },
+   {
+    "taxon_key": 2926110,
+    "name": "Borago officinalis",
+    "anzahl": 5,
+    "top1": 0.6,
+    "top5": 0.8,
+    "verwechselt_mit": "Phyteuma betonicifolium",
+    "verwechselt_anzahl": 1
+   },
+   {
+    "taxon_key": 2882482,
+    "name": "Calluna vulgaris",
+    "anzahl": 12,
+    "top1": 0.0,
+    "top5": 0.0,
+    "verwechselt_mit": "Rumex acetosella",
+    "verwechselt_anzahl": 1
+   },
+   {
+    "taxon_key": 5371685,
+    "name": "Caltha palustris",
+    "anzahl": 12,
+    "top1": 0.3333,
+    "top5": 0.5,
+    "verwechselt_mit": "Tussilago farfara",
+    "verwechselt_anzahl": 1
+   },
+   {
+    "taxon_key": 5410907,
+    "name": "Campanula rotundifolia",
+    "anzahl": 9,
+    "top1": 0.0,
+    "top5": 0.0,
+    "verwechselt_mit": "Campanula carpatica",
+    "verwechselt_anzahl": 6
+   },
+   {
+    "taxon_key": 5375388,
+    "name": "Capsella bursa-pastoris",
+    "anzahl": 12,
+    "top1": 0.0,
+    "top5": 0.0,
+    "verwechselt_mit": "Valerianella locusta",
+    "verwechselt_anzahl": 2
+   },
+   {
+    "taxon_key": 7972010,
+    "name": "Cardamine pratensis",
+    "anzahl": 12,
+    "top1": 0.3333,
+    "top5": 0.5,
+    "verwechselt_mit": "Cardamine resedifolia",
+    "verwechselt_anzahl": 2
+   },
+   {
+    "taxon_key": 2875818,
+    "name": "Carpinus betulus",
+    "anzahl": 12,
+    "top1": 0.25,
+    "top5": 0.5833,
+    "verwechselt_mit": "Ostrya carpinifolia",
+    "verwechselt_anzahl": 3
+   },
+   {
+    "taxon_key": 3128547,
+    "name": "Centaurea jacea",
+    "anzahl": 12,
+    "top1": 0.0,
+    "top5": 0.0,
+    "verwechselt_mit": "Centaurea triumfettii",
+    "verwechselt_anzahl": 5
+   },
+   {
+    "taxon_key": 2795952,
+    "name": "Cephalanthera damasonium",
+    "anzahl": 12,
+    "top1": 0.1667,
+    "top5": 0.4167,
+    "verwechselt_mit": "Linnaea borealis",
+    "verwechselt_anzahl": 2
+   },
+   {
+    "taxon_key": 5334186,
+    "name": "Chelidonium majus",
+    "anzahl": 12,
+    "top1": 0.1667,
+    "top5": 0.1667,
+    "verwechselt_mit": "Alchemilla alpigena",
+    "verwechselt_anzahl": 2
+   },
+   {
+    "taxon_key": 5392252,
+    "name": "Cichorium intybus",
+    "anzahl": 12,
+    "top1": 0.6667,
+    "top5": 0.75,
+    "verwechselt_mit": "Lactuca saligna",
+    "verwechselt_anzahl": 1
+   },
+   {
+    "taxon_key": 3113414,
+    "name": "Cirsium arvense",
+    "anzahl": 12,
+    "top1": 0.0,
+    "top5": 0.0,
+    "verwechselt_mit": "Carduus crispus",
+    "verwechselt_anzahl": 3
+   },
+   {
+    "taxon_key": 3113650,
+    "name": "Cirsium oleraceum",
+    "anzahl": 12,
+    "top1": 0.0,
+    "top5": 0.0,
+    "verwechselt_mit": "Lactuca saligna",
+    "verwechselt_anzahl": 1
+   },
+   {
+    "taxon_key": 3113239,
+    "name": "Cirsium palustre",
+    "anzahl": 10,
+    "top1": 0.0,
+    "top5": 0.0,
+    "verwechselt_mit": "Carduus crispus",
+    "verwechselt_anzahl": 4
+   },
+   {
+    "taxon_key": 3112801,
+    "name": "Cirsium vulgare",
+    "anzahl": 12,
+    "top1": 0.0,
+    "top5": 0.0,
+    "verwechselt_mit": "Carduus crispus",
+    "verwechselt_anzahl": 5
+   },
+   {
+    "taxon_key": 3033558,
+    "name": "Clematis vitalba",
+    "anzahl": 12,
+    "top1": 0.0,
+    "top5": 0.0,
+    "verwechselt_mit": "Tragopogon minor",
+    "verwechselt_anzahl": 2
+   },
+   {
+    "taxon_key": 7459480,
+    "name": "Convallaria majalis",
+    "anzahl": 12,
+    "top1": 0.0833,
+    "top5": 0.1667,
+    "verwechselt_mit": "Scilla mischtschenkoana",
+    "verwechselt_anzahl": 3
+   },
+   {
+    "taxon_key": 2928390,
+    "name": "Convolvulus arvensis",
+    "anzahl": 12,
+    "top1": 0.25,
+    "top5": 0.8333,
+    "verwechselt_mit": "Calystegia pulchra",
+    "verwechselt_anzahl": 7
+   },
+   {
+    "taxon_key": 3082263,
+    "name": "Cornus mas",
+    "anzahl": 12,
+    "top1": 0.0,
+    "top5": 0.3333,
+    "verwechselt_mit": "Hamamelis virginiana",
+    "verwechselt_anzahl": 2
+   },
+   {
+    "taxon_key": 3082234,
+    "name": "Cornus sanguinea",
+    "anzahl": 12,
+    "top1": 0.0833,
+    "top5": 0.75,
+    "verwechselt_mit": "Cornus sericea",
+    "verwechselt_anzahl": 7
+   },
+   {
+    "taxon_key": 2875979,
+    "name": "Corylus avellana",
+    "anzahl": 12,
+    "top1": 0.25,
+    "top5": 0.6667,
+    "verwechselt_mit": "Corylopsis pauciflora",
+    "verwechselt_anzahl": 4
+   },
+   {
+    "taxon_key": 9220780,
+    "name": "Crataegus monogyna",
+    "anzahl": 8,
+    "top1": 0.25,
+    "top5": 0.25,
+    "verwechselt_mit": "Physocarpus opulifolius",
+    "verwechselt_anzahl": 1
+   },
+   {
+    "taxon_key": 2705308,
+    "name": "Dactylis glomerata",
+    "anzahl": 12,
+    "top1": 0.1667,
+    "top5": 0.1667,
+    "verwechselt_mit": "Eragrostis minor",
+    "verwechselt_anzahl": 2
+   },
+   {
+    "taxon_key": 3034742,
+    "name": "Daucus carota",
+    "anzahl": 12,
+    "top1": 0.5,
+    "top5": 0.5833,
+    "verwechselt_mit": "Artemisia scoparia",
+    "verwechselt_anzahl": 2
+   },
+   {
+    "taxon_key": 8059811,
+    "name": "Deschampsia cespitosa",
+    "anzahl": 2,
+    "top1": 0.0,
+    "top5": 0.0,
+    "verwechselt_mit": "Gypsophila vaccaria",
+    "verwechselt_anzahl": 1
+   },
+   {
+    "taxon_key": 8435025,
+    "name": "Dipsacus fullonum",
+    "anzahl": 12,
+    "top1": 0.0833,
+    "top5": 0.5833,
+    "verwechselt_mit": "Dipsacus strigosus",
+    "verwechselt_anzahl": 6
+   },
+   {
+    "taxon_key": 2925892,
+    "name": "Echium vulgare",
+    "anzahl": 12,
+    "top1": 0.0,
+    "top5": 0.5,
+    "verwechselt_mit": "Echium simplex",
+    "verwechselt_anzahl": 4
+   },
+   {
+    "taxon_key": 3189172,
+    "name": "Epilobium hirsutum",
+    "anzahl": 12,
+    "top1": 0.0,
+    "top5": 0.25,
+    "verwechselt_mit": "Epilobium roseum",
+    "verwechselt_anzahl": 7
+   },
+   {
+    "taxon_key": 8998684,
+    "name": "Epipactis helleborine",
+    "anzahl": 12,
+    "top1": 0.25,
+    "top5": 0.3333,
+    "verwechselt_mit": "Epipactis atrorubens x helleborine",
+    "verwechselt_anzahl": 2
+   },
+   {
+    "taxon_key": 7924597,
+    "name": "Equisetum arvense",
+    "anzahl": 12,
+    "top1": 0.0,
+    "top5": 0.25,
+    "verwechselt_mit": "Equisetum ramosissimum",
+    "verwechselt_anzahl": 5
+   },
+   {
+    "taxon_key": 3033227,
+    "name": "Eranthis hyemalis",
+    "anzahl": 12,
+    "top1": 0.6667,
+    "top5": 0.9167,
+    "verwechselt_mit": "Berberis vulgaris",
+    "verwechselt_anzahl": 1
+   },
+   {
+    "taxon_key": 3117449,
+    "name": "Erigeron annuus",
+    "anzahl": 12,
+    "top1": 0.0,
+    "top5": 0.0833,
+    "verwechselt_mit": "Erigeron karvinskianus",
+    "verwechselt_anzahl": 6
+   },
+   {
+    "taxon_key": 3169131,
+    "name": "Euonymus europaeus",
+    "anzahl": 12,
+    "top1": 0.0,
+    "top5": 0.25,
+    "verwechselt_mit": "Euonymus latifolius",
+    "verwechselt_anzahl": 4
+   },
+   {
+    "taxon_key": 5402943,
+    "name": "Eupatorium cannabinum",
+    "anzahl": 12,
+    "top1": 0.4167,
+    "top5": 0.5833,
+    "verwechselt_mit": "Sambucus ebulus",
+    "verwechselt_anzahl": 1
+   },
+   {
+    "taxon_key": 3070106,
+    "name": "Euphorbia cyparissias",
+    "anzahl": 12,
+    "top1": 0.0,
+    "top5": 0.1667,
+    "verwechselt_mit": "Rhodiola rosea",
+    "verwechselt_anzahl": 2
+   },
+   {
+    "taxon_key": 2882316,
+    "name": "Fagus sylvatica",
+    "anzahl": 12,
+    "top1": 0.3333,
+    "top5": 0.5833,
+    "verwechselt_mit": "Populus nigra",
+    "verwechselt_anzahl": 2
+   },
+   {
+    "taxon_key": 9094061,
+    "name": "Ficaria verna",
+    "anzahl": 12,
+    "top1": 0.75,
+    "top5": 0.9167,
+    "verwechselt_mit": "Cymbalaria muralis",
+    "verwechselt_anzahl": 1
+   },
+   {
+    "taxon_key": 2987999,
+    "name": "Filipendula ulmaria",
+    "anzahl": 12,
+    "top1": 0.0,
+    "top5": 0.0,
+    "verwechselt_mit": "Rubus plicatus",
+    "verwechselt_anzahl": 3
+   },
+   {
+    "taxon_key": 3029817,
+    "name": "Fragaria vesca",
+    "anzahl": 11,
+    "top1": 0.0909,
+    "top5": 0.5455,
+    "verwechselt_mit": "Fragaria moschata x vesca",
+    "verwechselt_anzahl": 8
+   },
+   {
+    "taxon_key": 3172358,
+    "name": "Fraxinus excelsior",
+    "anzahl": 12,
+    "top1": 0.0833,
+    "top5": 0.3333,
+    "verwechselt_mit": "Rubus elegantispinosus",
+    "verwechselt_anzahl": 2
+   },
+   {
+    "taxon_key": 2913931,
+    "name": "Galium album",
+    "anzahl": 7,
+    "top1": 0.0,
+    "top5": 0.1429,
+    "verwechselt_mit": "Sedum hispanicum",
+    "verwechselt_anzahl": 1
+   },
+   {
+    "taxon_key": 2913548,
+    "name": "Galium aparine",
+    "anzahl": 12,
+    "top1": 0.0,
+    "top5": 0.0,
+    "verwechselt_mit": "Androsace obtusifolia",
+    "verwechselt_anzahl": 2
+   },
+   {
+    "taxon_key": 2914642,
+    "name": "Galium odoratum",
+    "anzahl": 12,
+    "top1": 0.0,
+    "top5": 0.1667,
+    "verwechselt_mit": "Galium elongatum",
+    "verwechselt_anzahl": 2
+   },
+   {
+    "taxon_key": 9063248,
+    "name": "Galium verum",
+    "anzahl": 12,
+    "top1": 0.0,
+    "top5": 0.0,
+    "verwechselt_mit": "Solidago gigantea",
+    "verwechselt_anzahl": 3
+   },
+   {
+    "taxon_key": 2890668,
+    "name": "Geranium robertianum",
+    "anzahl": 12,
+    "top1": 0.0,
+    "top5": 0.0,
+    "verwechselt_mit": "Geranium molle",
+    "verwechselt_anzahl": 3
+   },
+   {
+    "taxon_key": 5369701,
+    "name": "Geum rivale",
+    "anzahl": 12,
+    "top1": 0.0,
+    "top5": 0.25,
+    "verwechselt_mit": "Geum canadense",
+    "verwechselt_anzahl": 4
+   },
+   {
+    "taxon_key": 5369652,
+    "name": "Geum urbanum",
+    "anzahl": 12,
+    "top1": 0.0,
+    "top5": 0.0,
+    "verwechselt_mit": "Adenostyles alliariae",
+    "verwechselt_anzahl": 6
+   },
+   {
+    "taxon_key": 2926557,
+    "name": "Glechoma hederacea",
+    "anzahl": 12,
+    "top1": 0.4167,
+    "top5": 0.6667,
+    "verwechselt_mit": "Erucastrum nasturtiifolium",
+    "verwechselt_anzahl": 1
+   },
+   {
+    "taxon_key": 8351737,
+    "name": "Hedera helix",
+    "anzahl": 12,
+    "top1": 0.0,
+    "top5": 0.75,
+    "verwechselt_mit": "Hedera hibernica",
+    "verwechselt_anzahl": 7
+   },
+   {
+    "taxon_key": 3034830,
+    "name": "Heracleum sphondylium",
+    "anzahl": 12,
+    "top1": 0.0,
+    "top5": 0.0,
+    "verwechselt_mit": "Torilis arvensis",
+    "verwechselt_anzahl": 2
+   },
+   {
+    "taxon_key": 2706164,
+    "name": "Holcus lanatus",
+    "anzahl": 12,
+    "top1": 0.0,
+    "top5": 0.0833,
+    "verwechselt_mit": "Calamagrostis purpurea",
+    "verwechselt_anzahl": 5
+   },
+   {
+    "taxon_key": 2984535,
+    "name": "Humulus lupulus",
+    "anzahl": 12,
+    "top1": 0.0833,
+    "top5": 0.25,
+    "verwechselt_mit": "Adenostyles alliariae",
+    "verwechselt_anzahl": 4
+   },
+   {
+    "taxon_key": 3189486,
+    "name": "Hypericum perforatum",
+    "anzahl": 12,
+    "top1": 0.0,
+    "top5": 0.0,
+    "verwechselt_mit": "Juncus minutulus",
+    "verwechselt_anzahl": 1
+   },
+   {
+    "taxon_key": 5414222,
+    "name": "Ilex aquifolium",
+    "anzahl": 12,
+    "top1": 0.75,
+    "top5": 0.75,
+    "verwechselt_mit": "Quercus coccinea",
+    "verwechselt_anzahl": 1
+   },
+   {
+    "taxon_key": 2891770,
+    "name": "Impatiens glandulifera",
+    "anzahl": 12,
+    "top1": 0.0,
+    "top5": 0.0833,
+    "verwechselt_mit": "Veronica cymbalaria",
+    "verwechselt_anzahl": 1
+   },
+   {
+    "taxon_key": 2891782,
+    "name": "Impatiens parviflora",
+    "anzahl": 12,
+    "top1": 0.0,
+    "top5": 0.1667,
+    "verwechselt_mit": "Mercurialis perennis",
+    "verwechselt_anzahl": 2
+   },
+   {
+    "taxon_key": 5298231,
+    "name": "Iris pseudacorus",
+    "anzahl": 12,
+    "top1": 1.0,
+    "top5": 1.0,
+    "verwechselt_mit": null,
+    "verwechselt_anzahl": 0
+   },
+   {
+    "taxon_key": 2701311,
+    "name": "Juncus effusus",
+    "anzahl": 5,
+    "top1": 0.0,
+    "top5": 0.0,
+    "verwechselt_mit": "Juncus jacquinii",
+    "verwechselt_anzahl": 1
+   },
+   {
+    "taxon_key": 2888808,
+    "name": "Knautia arvensis",
+    "anzahl": 12,
+    "top1": 0.5833,
+    "top5": 0.8333,
+    "verwechselt_mit": "Knautia dipsacifolia",
+    "verwechselt_anzahl": 3
+   },
+   {
+    "taxon_key": 2926683,
+    "name": "Lamium album",
+    "anzahl": 12,
+    "top1": 0.5,
+    "top5": 0.8333,
+    "verwechselt_mit": "Lamium album x maculatum",
+    "verwechselt_anzahl": 3
+   },
+   {
+    "taxon_key": 2927324,
+    "name": "Lamium galeobdolon",
+    "anzahl": 12,
+    "top1": 0.25,
+    "top5": 0.25,
+    "verwechselt_mit": "Adenostyles alliariae",
+    "verwechselt_anzahl": 5
+   },
+   {
+    "taxon_key": 2926682,
+    "name": "Lamium purpureum",
+    "anzahl": 12,
+    "top1": 0.0,
+    "top5": 0.6667,
+    "verwechselt_mit": "Lamium amplexicaule",
+    "verwechselt_anzahl": 9
+   },
+   {
+    "taxon_key": 3134857,
+    "name": "Lapsana communis",
+    "anzahl": 12,
+    "top1": 0.0,
+    "top5": 0.0833,
+    "verwechselt_mit": "Adenostyles alliariae",
+    "verwechselt_anzahl": 3
+   },
+   {
+    "taxon_key": 5356701,
+    "name": "Lathyrus pratensis",
+    "anzahl": 12,
+    "top1": 0.0,
+    "top5": 0.0833,
+    "verwechselt_mit": "Hippocrepis comosa",
+    "verwechselt_anzahl": 9
+   },
+   {
+    "taxon_key": 3172300,
+    "name": "Ligustrum vulgare",
+    "anzahl": 10,
+    "top1": 0.1,
+    "top5": 0.6,
+    "verwechselt_mit": "Aronia melanocarpa",
+    "verwechselt_anzahl": 2
+   },
+   {
+    "taxon_key": 5415020,
+    "name": "Linaria vulgaris",
+    "anzahl": 12,
+    "top1": 0.0833,
+    "top5": 0.3333,
+    "verwechselt_mit": "Hippocrepis comosa",
+    "verwechselt_anzahl": 2
+   },
+   {
+    "taxon_key": 5334259,
+    "name": "Lonicera xylosteum",
+    "anzahl": 11,
+    "top1": 0.0909,
+    "top5": 0.4545,
+    "verwechselt_mit": "Cornus sericea",
+    "verwechselt_anzahl": 3
+   },
+   {
+    "taxon_key": 5357013,
+    "name": "Lotus corniculatus",
+    "anzahl": 12,
+    "top1": 0.0833,
+    "top5": 0.5,
+    "verwechselt_mit": "Hippocrepis comosa",
+    "verwechselt_anzahl": 5
+   },
+   {
+    "taxon_key": 5341478,
+    "name": "Lycopus europaeus",
+    "anzahl": 12,
+    "top1": 0.0,
+    "top5": 0.0833,
+    "verwechselt_mit": "Artemisia spec",
+    "verwechselt_anzahl": 3
+   },
+   {
+    "taxon_key": 3169386,
+    "name": "Lysimachia vulgaris",
+    "anzahl": 12,
+    "top1": 0.0833,
+    "top5": 0.25,
+    "verwechselt_mit": "Solidago gigantea",
+    "verwechselt_anzahl": 3
+   },
+   {
+    "taxon_key": 3188736,
+    "name": "Lythrum salicaria",
+    "anzahl": 12,
+    "top1": 0.9167,
+    "top5": 1.0,
+    "verwechselt_mit": "Lythrum hyssopifolia",
+    "verwechselt_anzahl": 1
+   },
+   {
+    "taxon_key": 2965201,
+    "name": "Medicago lupulina",
+    "anzahl": 12,
+    "top1": 0.0,
+    "top5": 0.3333,
+    "verwechselt_mit": "Medicago minima",
+    "verwechselt_anzahl": 4
+   },
+   {
+    "taxon_key": 3063016,
+    "name": "Mercurialis perennis",
+    "anzahl": 12,
+    "top1": 0.0833,
+    "top5": 0.0833,
+    "verwechselt_mit": "Mentha suaveolens",
+    "verwechselt_anzahl": 3
+   },
+   {
+    "taxon_key": 2816250,
+    "name": "Neottia ovata",
+    "anzahl": 12,
+    "top1": 0.0,
+    "top5": 0.0,
+    "verwechselt_mit": "Lysichiton americanus",
+    "verwechselt_anzahl": 3
+   },
+   {
+    "taxon_key": 2926612,
+    "name": "Origanum vulgare",
+    "anzahl": 12,
+    "top1": 0.0,
+    "top5": 0.1667,
+    "verwechselt_mit": "Thymus origanoides",
+    "verwechselt_anzahl": 6
+   },
+   {
+    "taxon_key": 8211958,
+    "name": "Oxalis acetosella",
+    "anzahl": 12,
+    "top1": 0.1667,
+    "top5": 0.5,
+    "verwechselt_mit": "Claytonia perfoliata",
+    "verwechselt_anzahl": 3
+   },
+   {
+    "taxon_key": 5289756,
+    "name": "Phalaris arundinacea",
+    "anzahl": 1,
+    "top1": 0.0,
+    "top5": 0.0,
+    "verwechselt_mit": "Calamagrostis arundinacea",
+    "verwechselt_anzahl": 1
+   },
+   {
+    "taxon_key": 5290149,
+    "name": "Phragmites australis",
+    "anzahl": 12,
+    "top1": 0.5,
+    "top5": 0.8333,
+    "verwechselt_mit": "Calamagrostis pseudophragmites",
+    "verwechselt_anzahl": 3
+   },
+   {
+    "taxon_key": 5284884,
+    "name": "Picea abies",
+    "anzahl": 12,
+    "top1": 0.0,
+    "top5": 0.0833,
+    "verwechselt_mit": "Picea sitchensis",
+    "verwechselt_anzahl": 2
+   },
+   {
+    "taxon_key": 5285637,
+    "name": "Pinus sylvestris",
+    "anzahl": 12,
+    "top1": 0.1667,
+    "top5": 0.5,
+    "verwechselt_mit": "Picea glauca",
+    "verwechselt_anzahl": 2
+   },
+   {
+    "taxon_key": 8208358,
+    "name": "Plantago lanceolata",
+    "anzahl": 12,
+    "top1": 0.0,
+    "top5": 0.1667,
+    "verwechselt_mit": "Plantago lanceolata x media",
+    "verwechselt_anzahl": 4
+   },
+   {
+    "taxon_key": 3189767,
+    "name": "Plantago major",
+    "anzahl": 12,
+    "top1": 0.3333,
+    "top5": 0.4167,
+    "verwechselt_mit": "Stellaria media",
+    "verwechselt_anzahl": 1
+   },
+   {
+    "taxon_key": 3189747,
+    "name": "Plantago media",
+    "anzahl": 12,
+    "top1": 0.0,
+    "top5": 0.6667,
+    "verwechselt_mit": "Plantago lanceolata x media",
+    "verwechselt_anzahl": 3
+   },
+   {
+    "taxon_key": 3040249,
+    "name": "Populus tremula",
+    "anzahl": 8,
+    "top1": 0.0,
+    "top5": 0.0,
+    "verwechselt_mit": "Populus tremuloides",
+    "verwechselt_anzahl": 2
+   },
+   {
+    "taxon_key": 5365576,
+    "name": "Potentilla erecta",
+    "anzahl": 9,
+    "top1": 0.0,
+    "top5": 0.0,
+    "verwechselt_mit": "Potentilla thuringiaca",
+    "verwechselt_anzahl": 2
+   },
+   {
+    "taxon_key": 5364245,
+    "name": "Poterium sanguisorba",
+    "anzahl": 12,
+    "top1": 0.0,
+    "top5": 0.0833,
+    "verwechselt_mit": "Fragaria moschata x vesca",
+    "verwechselt_anzahl": 1
+   },
+   {
+    "taxon_key": 5414326,
+    "name": "Primula elatior",
+    "anzahl": 12,
+    "top1": 0.0,
+    "top5": 0.1667,
+    "verwechselt_mit": "Primula veris",
+    "verwechselt_anzahl": 9
+   },
+   {
+    "taxon_key": 8377689,
+    "name": "Primula veris",
+    "anzahl": 12,
+    "top1": 0.4167,
+    "top5": 0.75,
+    "verwechselt_mit": "Primula matthioli",
+    "verwechselt_anzahl": 2
+   },
+   {
+    "taxon_key": 5341297,
+    "name": "Prunella vulgaris",
+    "anzahl": 12,
+    "top1": 0.0,
+    "top5": 0.0833,
+    "verwechselt_mit": "Prunella grandiflora",
+    "verwechselt_anzahl": 3
+   },
+   {
+    "taxon_key": 3020791,
+    "name": "Prunus avium",
+    "anzahl": 6,
+    "top1": 0.0,
+    "top5": 0.0,
+    "verwechselt_mit": "Amelanchier ovalis",
+    "verwechselt_anzahl": 1
+   },
+   {
+    "taxon_key": 3021496,
+    "name": "Prunus laurocerasus",
+    "anzahl": 11,
+    "top1": 0.0909,
+    "top5": 0.2727,
+    "verwechselt_mit": "Phytolacca americana",
+    "verwechselt_anzahl": 2
+   },
+   {
+    "taxon_key": 3021037,
+    "name": "Prunus padus",
+    "anzahl": 12,
+    "top1": 0.0,
+    "top5": 0.1667,
+    "verwechselt_mit": "Deutzia crenata",
+    "verwechselt_anzahl": 4
+   },
+   {
+    "taxon_key": 3023221,
+    "name": "Prunus spinosa",
+    "anzahl": 12,
+    "top1": 0.3333,
+    "top5": 0.5,
+    "verwechselt_mit": "Vaccinium myrtillus",
+    "verwechselt_anzahl": 3
+   },
+   {
+    "taxon_key": 2878688,
+    "name": "Quercus robur",
+    "anzahl": 12,
+    "top1": 0.0,
+    "top5": 0.1667,
+    "verwechselt_mit": "Quercus pubescens",
+    "verwechselt_anzahl": 3
+   },
+   {
+    "taxon_key": 11071158,
+    "name": "Rabelera holostea",
+    "anzahl": 12,
+    "top1": 0.0,
+    "top5": 0.0,
+    "verwechselt_mit": "Cerastium uniflorum",
+    "verwechselt_anzahl": 3
+   },
+   {
+    "taxon_key": 3033363,
+    "name": "Ranunculus acris",
+    "anzahl": 12,
+    "top1": 0.0,
+    "top5": 0.0833,
+    "verwechselt_mit": "Ranunculus repens",
+    "verwechselt_anzahl": 2
+   },
+   {
+    "taxon_key": 3033339,
+    "name": "Ranunculus repens",
+    "anzahl": 11,
+    "top1": 0.2727,
+    "top5": 0.5455,
+    "verwechselt_mit": "Ranunculus sceleratus",
+    "verwechselt_anzahl": 2
+   },
+   {
+    "taxon_key": 3002461,
+    "name": "Rosa canina",
+    "anzahl": 4,
+    "top1": 0.0,
+    "top5": 0.5,
+    "verwechselt_mit": "Rubus elegantispinosus",
+    "verwechselt_anzahl": 1
+   },
+   {
+    "taxon_key": 3003979,
+    "name": "Rosa rugosa",
+    "anzahl": 11,
+    "top1": 0.0,
+    "top5": 0.3636,
+    "verwechselt_mit": "Rosa rugosa",
+    "verwechselt_anzahl": 3
+   },
+   {
+    "taxon_key": 2993094,
+    "name": "Rubus idaeus",
+    "anzahl": 7,
+    "top1": 0.1429,
+    "top5": 0.2857,
+    "verwechselt_mit": "Rubus adspersus",
+    "verwechselt_anzahl": 4
+   },
+   {
+    "taxon_key": 2888951,
+    "name": "Rumex acetosa",
+    "anzahl": 8,
+    "top1": 0.0,
+    "top5": 0.0,
+    "verwechselt_mit": "Rumex acetosella",
+    "verwechselt_anzahl": 2
+   },
+   {
+    "taxon_key": 2889011,
+    "name": "Rumex obtusifolius",
+    "anzahl": 11,
+    "top1": 0.0,
+    "top5": 0.1818,
+    "verwechselt_mit": "Rumex alpinus",
+    "verwechselt_anzahl": 2
+   },
+   {
+    "taxon_key": 5372952,
+    "name": "Salix caprea",
+    "anzahl": 7,
+    "top1": 0.0,
+    "top5": 0.0,
+    "verwechselt_mit": "Symphoricarpos microphyllus x orbiculatus",
+    "verwechselt_anzahl": 1
+   },
+   {
+    "taxon_key": 2927007,
+    "name": "Salvia pratensis",
+    "anzahl": 12,
+    "top1": 0.25,
+    "top5": 0.5,
+    "verwechselt_mit": "Salvia glutinosa",
+    "verwechselt_anzahl": 1
+   },
+   {
+    "taxon_key": 2888728,
+    "name": "Sambucus nigra",
+    "anzahl": 12,
+    "top1": 0.0833,
+    "top5": 0.25,
+    "verwechselt_mit": "Sambucus racemosa",
+    "verwechselt_anzahl": 2
+   },
+   {
+    "taxon_key": 3029627,
+    "name": "Sanguisorba officinalis",
+    "anzahl": 12,
+    "top1": 0.5833,
+    "top5": 0.6667,
+    "verwechselt_mit": "Gymnadenia nigra",
+    "verwechselt_anzahl": 3
+   },
+   {
+    "taxon_key": 3085360,
+    "name": "Saponaria officinalis",
+    "anzahl": 12,
+    "top1": 0.4167,
+    "top5": 0.75,
+    "verwechselt_mit": "Gentiana brachyphylla",
+    "verwechselt_anzahl": 1
+   },
+   {
+    "taxon_key": 2720080,
+    "name": "Scirpus sylvaticus",
+    "anzahl": 12,
+    "top1": 0.0,
+    "top5": 0.0,
+    "verwechselt_mit": "Sagittaria sagittifolia",
+    "verwechselt_anzahl": 3
+   },
+   {
+    "taxon_key": 3109086,
+    "name": "Senecio inaequidens",
+    "anzahl": 12,
+    "top1": 0.25,
+    "top5": 0.4167,
+    "verwechselt_mit": "Epilobium obscurum",
+    "verwechselt_anzahl": 1
+   },
+   {
+    "taxon_key": 5384795,
+    "name": "Silene dioica",
+    "anzahl": 12,
+    "top1": 0.0,
+    "top5": 0.0833,
+    "verwechselt_mit": "Silene flos-cuculi",
+    "verwechselt_anzahl": 3
+   },
+   {
+    "taxon_key": 5384738,
+    "name": "Silene flos-cuculi",
+    "anzahl": 12,
+    "top1": 0.1667,
+    "top5": 0.5833,
+    "verwechselt_mit": "Jasione laevis",
+    "verwechselt_anzahl": 3
+   },
+   {
+    "taxon_key": 5384805,
+    "name": "Silene latifolia",
+    "anzahl": 12,
+    "top1": 0.0833,
+    "top5": 0.4167,
+    "verwechselt_mit": "Cerastium lucorum",
+    "verwechselt_anzahl": 4
+   },
+   {
+    "taxon_key": 9172281,
+    "name": "Silene vulgaris",
+    "anzahl": 12,
+    "top1": 0.0,
+    "top5": 0.0833,
+    "verwechselt_mit": "Butomus umbellatus",
+    "verwechselt_anzahl": 1
+   },
+   {
+    "taxon_key": 3012167,
+    "name": "Sorbus aucuparia",
+    "anzahl": 12,
+    "top1": 0.0833,
+    "top5": 0.4167,
+    "verwechselt_mit": "Rhus typhina",
+    "verwechselt_anzahl": 4
+   },
+   {
+    "taxon_key": 2927282,
+    "name": "Stachys sylvatica",
+    "anzahl": 12,
+    "top1": 0.0833,
+    "top5": 0.1667,
+    "verwechselt_mit": "Agastache rugosa",
+    "verwechselt_anzahl": 5
+   },
+   {
+    "taxon_key": 7558421,
+    "name": "Symphytum officinale",
+    "anzahl": 12,
+    "top1": 0.4167,
+    "top5": 0.6667,
+    "verwechselt_mit": "Galeopsis angustifolia",
+    "verwechselt_anzahl": 2
+   },
+   {
+    "taxon_key": 3118274,
+    "name": "Tanacetum vulgare",
+    "anzahl": 12,
+    "top1": 0.1667,
+    "top5": 0.3333,
+    "verwechselt_mit": "Osmunda regalis",
+    "verwechselt_anzahl": 3
+   },
+   {
+    "taxon_key": 5394163,
+    "name": "Taraxacum officinale",
+    "anzahl": 12,
+    "top1": 0.0,
+    "top5": 0.0,
+    "verwechselt_mit": "Taraxacum obtusifrons",
+    "verwechselt_anzahl": 5
+   },
+   {
+    "taxon_key": 8324121,
+    "name": "Trifolium pratense",
+    "anzahl": 12,
+    "top1": 0.0,
+    "top5": 0.25,
+    "verwechselt_mit": "Trifolium alexandrinum",
+    "verwechselt_anzahl": 2
+   },
+   {
+    "taxon_key": 5358748,
+    "name": "Trifolium repens",
+    "anzahl": 12,
+    "top1": 0.6667,
+    "top5": 0.75,
+    "verwechselt_mit": "Trifolium subterraneum",
+    "verwechselt_anzahl": 2
+   },
+   {
+    "taxon_key": 7795888,
+    "name": "Triticum aestivum",
+    "anzahl": 2,
+    "top1": 0.0,
+    "top5": 0.5,
+    "verwechselt_mit": "Alisma plantago-aquatica",
+    "verwechselt_anzahl": 1
+   },
+   {
+    "taxon_key": 3149879,
+    "name": "Tussilago farfara",
+    "anzahl": 12,
+    "top1": 0.9167,
+    "top5": 0.9167,
+    "verwechselt_mit": "Taraxacum subxanthostigma",
+    "verwechselt_anzahl": 1
+   },
+   {
+    "taxon_key": 7960979,
+    "name": "Urtica dioica",
+    "anzahl": 12,
+    "top1": 0.0,
+    "top5": 0.0833,
+    "verwechselt_mit": "Lamium confertum",
+    "verwechselt_anzahl": 4
+   },
+   {
+    "taxon_key": 2882833,
+    "name": "Vaccinium myrtillus",
+    "anzahl": 12,
+    "top1": 0.1667,
+    "top5": 0.25,
+    "verwechselt_mit": "Salicornia procumbens",
+    "verwechselt_anzahl": 1
+   },
+   {
+    "taxon_key": 7874883,
+    "name": "Veronica chamaedrys",
+    "anzahl": 12,
+    "top1": 0.0833,
+    "top5": 0.8333,
+    "verwechselt_mit": "Veronica dillenii",
+    "verwechselt_anzahl": 8
+   },
+   {
+    "taxon_key": 3172077,
+    "name": "Veronica persica",
+    "anzahl": 12,
+    "top1": 0.0,
+    "top5": 0.3333,
+    "verwechselt_mit": "Veronica dillenii",
+    "verwechselt_anzahl": 9
+   },
+   {
+    "taxon_key": 2888615,
+    "name": "Viburnum lantana",
+    "anzahl": 10,
+    "top1": 0.0,
+    "top5": 0.0,
+    "verwechselt_mit": "Viburnum carlcephalum",
+    "verwechselt_anzahl": 4
+   },
+   {
+    "taxon_key": 2888605,
+    "name": "Viburnum opulus",
+    "anzahl": 12,
+    "top1": 0.3333,
+    "top5": 0.5,
+    "verwechselt_mit": "Ribes rubrum",
+    "verwechselt_anzahl": 2
+   },
+   {
+    "taxon_key": 2975287,
+    "name": "Vicia cracca",
+    "anzahl": 11,
+    "top1": 0.0,
+    "top5": 0.0,
+    "verwechselt_mit": "Vicia villosa",
+    "verwechselt_anzahl": 3
+   },
+   {
+    "taxon_key": 2974786,
+    "name": "Vicia sepium",
+    "anzahl": 12,
+    "top1": 0.0833,
+    "top5": 0.1667,
+    "verwechselt_mit": "Vicia tetrasperma",
+    "verwechselt_anzahl": 2
+   },
+   {
+    "taxon_key": 3169707,
+    "name": "Vinca minor",
+    "anzahl": 12,
+    "top1": 0.6667,
+    "top5": 0.75,
+    "verwechselt_mit": "Phlox douglasii",
+    "verwechselt_anzahl": 1
+   }
+  ],
+  "fehler": [
+   {
+    "eintrag": "gbif-6130300521",
+    "erwartet": "Hedera helix",
+    "vorhergesagt": "Cymbalaria muralis",
+    "wahrscheinlichkeit": 0.8728,
+    "in_menge": true
+   },
+   {
+    "eintrag": "gbif-6234341768",
+    "erwartet": "Lamium galeobdolon",
+    "vorhergesagt": "Adenostyles alliariae",
+    "wahrscheinlichkeit": 0.7573,
+    "in_menge": false
+   },
+   {
+    "eintrag": "gbif-6163360852",
+    "erwartet": "Corylus avellana",
+    "vorhergesagt": "Corylopsis pauciflora",
+    "wahrscheinlichkeit": 0.7197,
+    "in_menge": true
+   },
+   {
+    "eintrag": "gbif-6178710980",
+    "erwartet": "Lamium purpureum",
+    "vorhergesagt": "Lamium amplexicaule",
+    "wahrscheinlichkeit": 0.7153,
+    "in_menge": true
+   },
+   {
+    "eintrag": "gbif-6252909968",
+    "erwartet": "Heracleum sphondylium",
+    "vorhergesagt": "Adenostyles alliariae",
+    "wahrscheinlichkeit": 0.7025,
+    "in_menge": false
+   },
+   {
+    "eintrag": "gbif-6251739584",
+    "erwartet": "Lapsana communis",
+    "vorhergesagt": "Adenostyles alliariae",
+    "wahrscheinlichkeit": 0.665,
+    "in_menge": false
+   },
+   {
+    "eintrag": "gbif-6159302312",
+    "erwartet": "Ficaria verna",
+    "vorhergesagt": "Cymbalaria muralis",
+    "wahrscheinlichkeit": 0.6282,
+    "in_menge": false
+   },
+   {
+    "eintrag": "gbif-6400250601",
+    "erwartet": "Stachys sylvatica",
+    "vorhergesagt": "Agastache rugosa",
+    "wahrscheinlichkeit": 0.6231,
+    "in_menge": true
+   },
+   {
+    "eintrag": "gbif-6234394774",
+    "erwartet": "Acer platanoides",
+    "vorhergesagt": "Acer pseudoplatanus",
+    "wahrscheinlichkeit": 0.6187,
+    "in_menge": true
+   },
+   {
+    "eintrag": "gbif-6179332271",
+    "erwartet": "Lamium galeobdolon",
+    "vorhergesagt": "Adenostyles alliariae",
+    "wahrscheinlichkeit": 0.6122,
+    "in_menge": true
+   },
+   {
+    "eintrag": "gbif-6235568778",
+    "erwartet": "Lamium album",
+    "vorhergesagt": "Lamium album x maculatum",
+    "wahrscheinlichkeit": 0.6106,
+    "in_menge": true
+   },
+   {
+    "eintrag": "gbif-6334098871",
+    "erwartet": "Silene latifolia",
+    "vorhergesagt": "Saponaria officinalis",
+    "wahrscheinlichkeit": 0.6088,
+    "in_menge": true
+   },
+   {
+    "eintrag": "gbif-6185086472",
+    "erwartet": "Geum urbanum",
+    "vorhergesagt": "Adenostyles alliariae",
+    "wahrscheinlichkeit": 0.6085,
+    "in_menge": false
+   },
+   {
+    "eintrag": "gbif-6195562630",
+    "erwartet": "Alliaria petiolata",
+    "vorhergesagt": "Adenostyles alliariae",
+    "wahrscheinlichkeit": 0.6052,
+    "in_menge": true
+   },
+   {
+    "eintrag": "gbif-6178413280",
+    "erwartet": "Lamium purpureum",
+    "vorhergesagt": "Lamium amplexicaule",
+    "wahrscheinlichkeit": 0.5984,
+    "in_menge": true
+   },
+   {
+    "eintrag": "gbif-6195669905",
+    "erwartet": "Acer pseudoplatanus",
+    "vorhergesagt": "Levisticum officinale",
+    "wahrscheinlichkeit": 0.5957,
+    "in_menge": true
+   },
+   {
+    "eintrag": "gbif-6273814899",
+    "erwartet": "Argentina anserina",
+    "vorhergesagt": "Potentilla anserina",
+    "wahrscheinlichkeit": 0.5888,
+    "in_menge": true
+   },
+   {
+    "eintrag": "gbif-6252149067",
+    "erwartet": "Acer platanoides",
+    "vorhergesagt": "Hydrangea quercifolia",
+    "wahrscheinlichkeit": 0.5883,
+    "in_menge": true
+   },
+   {
+    "eintrag": "gbif-6171402962",
+    "erwartet": "Anemone nemorosa",
+    "vorhergesagt": "Anemone sylvestris",
+    "wahrscheinlichkeit": 0.5841,
+    "in_menge": true
+   },
+   {
+    "eintrag": "gbif-6163180516",
+    "erwartet": "Lamium purpureum",
+    "vorhergesagt": "Lamium amplexicaule",
+    "wahrscheinlichkeit": 0.5804,
+    "in_menge": true
+   },
+   {
+    "eintrag": "gbif-6451516161",
+    "erwartet": "Epilobium hirsutum",
+    "vorhergesagt": "Lythrum salicaria",
+    "wahrscheinlichkeit": 0.5803,
+    "in_menge": false
+   },
+   {
+    "eintrag": "gbif-6195868955",
+    "erwartet": "Poterium sanguisorba",
+    "vorhergesagt": "Potentilla anserina",
+    "wahrscheinlichkeit": 0.5727,
+    "in_menge": false
+   },
+   {
+    "eintrag": "gbif-6353265994",
+    "erwartet": "Stachys sylvatica",
+    "vorhergesagt": "Melissa officinalis",
+    "wahrscheinlichkeit": 0.5582,
+    "in_menge": false
+   },
+   {
+    "eintrag": "gbif-6273859860",
+    "erwartet": "Dactylis glomerata",
+    "vorhergesagt": "Alopecurus pratensis",
+    "wahrscheinlichkeit": 0.5541,
+    "in_menge": true
+   }
+  ],
+  "vorwissen": {
+   "status": "gemessen",
+   "gewicht": 1.0,
+   "nll_je_gewicht": {
+    "0.0": 2.45505,
+    "0.25": 1.27485,
+    "0.5": 0.95964,
+    "0.75": 0.82119,
+    "1.0": 0.75131
+   },
+   "eintraege_kalibrierteil": 1116,
+   "eintraege_pruefteil": 1674,
+   "ohne": {
+    "top1": 0.1577,
+    "top1_ki": {
+     "unten": 0.141,
+     "oben": 0.1759
+    },
+    "top5": 0.3507,
+    "mengen": {
+     "80": {
+      "niveau": 0.8,
+      "schwelle": null,
+      "abdeckung": 0.5944,
+      "abdeckung_ki": {
+       "unten": 0.5707,
+       "oben": 0.6177
+      },
+      "mittlere_groesse": 20.0
+     },
+     "90": {
+      "niveau": 0.9,
+      "schwelle": null,
+      "abdeckung": 0.5944,
+      "abdeckung_ki": {
+       "unten": 0.5707,
+       "oben": 0.6177
+      },
+      "mittlere_groesse": 20.0
+     },
+     "95": {
+      "niveau": 0.95,
+      "schwelle": null,
+      "abdeckung": 0.5944,
+      "abdeckung_ki": {
+       "unten": 0.5707,
+       "oben": 0.6177
+      },
+      "mittlere_groesse": 20.0
+     }
+    }
+   },
+   "mit": {
+    "top1": 0.4343,
+    "top1_ki": {
+     "unten": 0.4107,
+     "oben": 0.4582
+    },
+    "top5": 0.5932,
+    "mengen": {
+     "80": {
+      "niveau": 0.8,
+      "schwelle": null,
+      "abdeckung": 0.5944,
+      "abdeckung_ki": {
+       "unten": 0.5707,
+       "oben": 0.6177
+      },
+      "mittlere_groesse": 20.0
+     },
+     "90": {
+      "niveau": 0.9,
+      "schwelle": null,
+      "abdeckung": 0.5944,
+      "abdeckung_ki": {
+       "unten": 0.5707,
+       "oben": 0.6177
+      },
+      "mittlere_groesse": 20.0
+     },
+     "95": {
+      "niveau": 0.95,
+      "schwelle": null,
+      "abdeckung": 0.5944,
+      "abdeckung_ki": {
+       "unten": 0.5707,
+       "oben": 0.6177
+      },
+      "mittlere_groesse": 20.0
+     }
+    }
+   }
+  }
+ },
+ "laufzeit": {
+  "je_geraet": {
+   "cpu Intel(R) Xeon(R) Processor @ 2.30GHz (4 Threads, 16 GB)": {
+    "auftraege": 2790,
+    "median_ms": 362.9,
+    "p90_ms": 435.0,
+    "durchsatz_je_stunde": 1077.8
+   }
+  },
+  "kosten_je_100_eur": null,
+  "kosten_hinweis": "Kosten nur für Läufe auf der GPU mit eingestelltem Preis"
+ }
+}

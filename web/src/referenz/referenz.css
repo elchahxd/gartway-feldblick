@@ -1,0 +1,61 @@
+/* Seite der Referenz: schmaler Kopf im Stil der Anwendung, darunter RapiDoc über die volle Höhe. */
+html,
+body.referenz {
+  height: 100%;
+  margin: 0;
+}
+
+body.referenz {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  background: var(--grund);
+  color: var(--text);
+  font-family: var(--schrift);
+  font-size: var(--text-m);
+}
+
+.referenz-kopf {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--r2) var(--r6);
+  padding: var(--r3) var(--r6);
+  border-bottom: var(--linie);
+  background: var(--flaeche);
+}
+
+.referenz-marke {
+  color: var(--text);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.referenz-titel {
+  color: var(--text-zwei);
+}
+
+.referenz-kopf nav {
+  display: flex;
+  gap: var(--r5);
+  margin-left: auto;
+}
+
+.referenz-kopf a {
+  color: var(--akzent-auf-hell);
+}
+
+.referenz-kopf a:focus-visible {
+  outline: none;
+  border-radius: var(--radius-s);
+  box-shadow: var(--fokus);
+}
+
+.referenz-inhalt {
+  min-height: 0;
+}
+
+rapi-doc {
+  display: block;
+  width: 100%;
+  height: 100%;
+}

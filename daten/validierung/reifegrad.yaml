@@ -1,0 +1,274 @@
+# Reifegrad je Arbeitsablauf nach der TRL-Skala, Regeln in docs/validierung/reifegrad.md.
+#
+# Jeder Nachweis zeigt auf einen Test (Datei::Testname), ein Dokument oder einen abgelegten
+# Lauf unter docs/validierung/laeufe/. `feldblick reifegrad pruefen` prüft die Verweise und die
+# Obergrenze aus den Nachweisen, `feldblick reifegrad laden` schreibt geänderte Einstufungen als
+# neue Fassung in die Datenbank, `feldblick reifegrad dokument` erneuert den Abschnitt im Dokument.
+version: 1
+stand: 2026-12-05
+ablaeufe:
+  - ablauf: bildzuordnung
+    stufe: 4
+    begruendung: >-
+      SigLIP 2 ordnete auf dem Prüfteil von „Aufnahmearten“ 68,1 Prozent der Bilder der richtigen
+      Aufnahmeart zu (95-%-Intervall 60,2 bis 74,7 Prozent), Luftbilder, Draufsichten und
+      Schrägaufnahmen meist richtig, Landschaften und Nahaufnahmen oft nicht. Der Lauf ist mit
+      echtem Modell auf der CPU gemessen und abgelegt. Die Labels des Prüfsatzes stammen aus einer
+      Sichtprüfung ohne Fachperson und gelten als vorläufig.
+    nachweise:
+      - art: test
+        ziel: app/tests/test_bildzuordnung.py::test_jede_klasse_legt_ihren_analyseweg_an
+        beschreibung: Jede der fünf Klassen legt mit dem Simulator ihren Analyseweg an.
+      - art: test
+        ziel: analyse/tests/test_analysearten.py::test_bildzuordnung_liefert_verteilung_mit_herkunft
+        beschreibung: Die Analyseart liefert eine Verteilung über die Klassen mit Modell und Revision.
+      - art: dokument
+        ziel: docs/validierung/pruefsaetze/aufnahmearten.md
+        beschreibung: Datenblatt mit Herkunft, Lizenzen und Sichtprüfung der Labels.
+      - art: lauf
+        ziel: docs/validierung/laeufe/bildzuordnung-aufnahmearten-cpu-1
+        beschreibung: Lauf mit SigLIP 2 auf dem Prüfteil von „Aufnahmearten“, Genauigkeit 0,681.
+        pruefung: mit echtem Modell auf CPU gemessen
+        pruefsatz_art: CAPTURE_KIND
+    fehlend:
+      - Fotos aus echten Erhebungen des Einsatzgebiets, deren Aufnahmeart Fachleute in der Begutachtung bestätigt haben (Prüfsatz 6).
+      - Ein Lauf auf diesen Fotos im betriebenen System mit Ablage des Berichts.
+    risiken:
+      - Die Labels des Prüfsatzes sind vorläufig, eine Fachperson hat sie nicht bestätigt.
+      - Die Fotos stammen aus Wikimedia Commons und können im Trainingsmaterial von SigLIP 2 vorkommen.
+      - Die Verteilung der Aufnahmearten im Betrieb weicht vom ausgeglichenen Prüfsatz ab, Kennzahlen je Klasse sind daher aussagekräftiger als die Gesamtgenauigkeit.
+
+  - ablauf: artbestimmung
+    stufe: 4
+    begruendung: >-
+      BioCLIP 2 bestimmte auf dem Prüfteil von „Pflanzen Deutschland 2026“ mit 1674 Fotos 92,0
+      Prozent richtig als erste Art (95-%-Intervall 90,7 bis 93,3 Prozent), mit Vorwissen aus
+      Fundmeldungen der Vorjahre am Fundort 96,8 Prozent. Die Temperaturskalierung senkte den
+      Kalibrierungsfehler von 0,075 auf 0,026. Die Vorhersagemengen nach LAC decken bei 90 Prozent
+      Niveau 92,0 Prozent ab, mit einer Art je Menge, bei 95 Prozent ohne Vorwissen nur 93,7 Prozent. Der
+      Lauf mit der bereinigten Kandidatenliste ist mit echtem Modell auf der CPU gemessen und
+      abgelegt.
+    nachweise:
+      - art: test
+        ziel: app/tests/test_artbestimmung.py::test_konforme_mengen_halten_die_sollabdeckung
+        beschreibung: Konforme Mengen halten auf künstlichen Daten die Sollabdeckung.
+      - art: test
+        ziel: app/tests/test_artbestimmung.py::test_unsichere_bestimmung_landet_auf_der_pruefliste
+        beschreibung: Eine unsichere Bestimmung geht in die Prüfliste.
+      - art: test
+        ziel: app/tests/test_vorwissen.py::test_vorwissen_verschiebt_den_vorschlag_und_zeigt_beide_ergebnisse
+        beschreibung: Das Vorwissen verschiebt den Vorschlag, beide Ergebnisse bleiben sichtbar.
+      - art: test
+        ziel: app/tests/test_kennzahlen.py::test_kalibrierung_nur_aus_dem_kalibrierteil
+        beschreibung: Temperatur und Schwellen hängen nur vom Kalibrierteil ab.
+      - art: test
+        ziel: app/tests/test_artbestimmung.py::test_jedes_modell_rechnet_mit_seiner_eigenen_temperatur
+        beschreibung: BioCLIP 2 und BioCLIP 2.5 rechnen mit ihrer eigenen mitgelieferten Temperatur.
+      - art: dokument
+        ziel: docs/unsicherheit.md
+        beschreibung: Verfahren der Kalibrierung und der Vorhersagemengen.
+      - art: test
+        ziel: app/tests/test_vorhersagemengen.py::test_abdeckung_liegt_im_zugesicherten_bereich
+        beschreibung: Jedes Verfahren der Vorhersagemengen hält auf künstlichen Daten das erwartete Band.
+      - art: dokument
+        ziel: docs/validierung/vorhersagemengen.md
+        beschreibung: Ursache der zu großen Mengen und Vergleich von LAC, APS und RAPS für beide Modelle.
+      - art: dokument
+        ziel: docs/validierung/datenueberschneidung.md
+        beschreibung: Kein Foto des Prüfsatzes kommt in den Trainingsdaten von BioCLIP 2 oder BioCLIP 2.5 vor.
+      - art: dokument
+        ziel: docs/validierung/kalibrierung.md
+        beschreibung: Mitgelieferte Kalibrierung je Modell mit ECE vor und nach der Kalibrierung samt Intervall.
+      - art: lauf
+        ziel: docs/validierung/laeufe/artbestimmung-pflanzen-de-2026-cpu-3
+        beschreibung: Lauf mit BioCLIP 2 auf dem ganzen Prüfteil mit der bereinigten Kandidatenliste, ohne und mit Vorwissen aus den Vorjahren, Top-1 0,920 und 0,968.
+        pruefung: mit echtem Modell auf CPU gemessen
+        pruefsatz_art: SPECIES
+      - art: lauf
+        ziel: docs/validierung/laeufe/artbestimmung-pflanzen-de-2026-bioclip25-cpu-1
+        beschreibung: Lauf mit BioCLIP 2.5 auf demselben Prüfteil, Top-1 0,960 und 0,976, ECE 0,021 vor und 0,013 nach der Kalibrierung.
+        pruefung: mit echtem Modell auf CPU gemessen
+        pruefsatz_art: SPECIES
+    fehlend:
+      - Fotos aus Erhebungen in Wiesen, Säumen und Äckern des Einsatzgebiets mit Bestimmung durch Fachleute (Prüfsatz 6 aus der Begutachtung).
+      - Ein Lauf auf diesen Fotos im betriebenen System, Kalibrierung auf diesen Daten mit `feldblick validierung uebernehmen`.
+    risiken:
+      - Prüfsatz 1 besteht aus Fotos der Bürgerwissenschaft mit Forschungsqualität, meist Nahaufnahmen einzelner Pflanzen. Fotos aus Erhebungen zeigen oft mehrere Arten und kleinere Pflanzen.
+      - Arten außerhalb der Kandidatenliste mit 3.942 Arten werden nie vorgeschlagen.
+      - Eine Kalibrierung gilt für die Verteilung, an der sie bestimmt wurde. Andere Aufnahmebedingungen brauchen eine neue Kalibrierung.
+
+  - ablauf: bluetenzaehlung
+    stufe: 3
+    begruendung: >-
+      Die Blütenzählung mit OWLv2 und Textanfragen ist auf dem Prüfteil von „Blüten zählen“ mit
+      echtem Modell auf der CPU gemessen. Sie erreichte eine F1 von 0,385 bei IoU 0,4 und wich im
+      Mittel um 33,5 von 37,9 Blüten ab. Formal trägt der Lauf Stufe 4. Die Einstufung bleibt bei
+      Stufe 3, weil die Messung zeigt, dass die Zählung ohne Beispiele des Projekts nur ein grober
+      Hinweis ist und kein Messwert.
+    nachweise:
+      - art: test
+        ziel: app/tests/test_zaehlung.py::test_zaehlung_mit_intervall_und_anzeigeschwelle
+        beschreibung: Zählung mit Intervall und Anzeigeschwelle mit dem Simulator.
+      - art: test
+        ziel: analyse/tests/test_erkennung.py::test_kachelung_ohne_doppelzaehlung
+        beschreibung: Rahmen an Kachelgrenzen werden nicht doppelt gezählt.
+      - art: dokument
+        ziel: docs/zaehlung.md
+        beschreibung: Verfahren der Zählung mit Intervall und Kalibrierung.
+      - art: lauf
+        ziel: docs/validierung/laeufe/blueten-blueten-ewd-cpu-1
+        beschreibung: Lauf mit OWLv2 auf dem Prüfteil von „Blüten zählen“, F1 0,385 bei IoU 0,4.
+        pruefung: mit echtem Modell auf CPU gemessen
+        pruefsatz_art: FLOWERS
+    fehlend:
+      - Eine Zählung, die auf dem Prüfteil eine F1 von mindestens 0,7 erreicht, etwa mit Vorlagen nach Beispielen des Projekts oder einem trainierten Modell.
+      - Draufsichten von Probeflächen des Einsatzgebiets mit Blütenzählung durch Fachleute.
+      - Vergleich der Zählung im Bild mit einer Zählung im Feld auf denselben Flächen.
+    risiken:
+      - Der Prüfsatz stammt aus einem einzigen Gebiet in den Niederlanden mit wenigen Arten.
+      - Die Erkennung mit offenen Textanfragen hängt stark von der Formulierung der Anfragen ab.
+      - Dicht stehende oder verdeckte Blüten werden unterschätzt.
+
+  - ablauf: kronenerkennung
+    stufe: 4
+    begruendung: >-
+      DeepForest erkannte auf dem Prüfteil von „Baumkronen NeonTreeEvaluation“ Kronen mit einer F1
+      von 0,691 bei IoU 0,4 (Präzision 0,773, Trefferquote 0,625). Der Lauf ist mit echtem Modell
+      auf der CPU gemessen und abgelegt.
+    nachweise:
+      - art: test
+        ziel: app/tests/test_kronen.py::test_kronen_im_georeferenzierten_orthofoto
+        beschreibung: Kronen im georeferenzierten Orthofoto mit Rahmen in WGS84.
+      - art: test
+        ziel: analyse/tests/test_kronen.py::test_kachelung_ohne_doppelzaehlung
+        beschreibung: Kronen auf Kachelgrenzen werden nicht doppelt gezählt.
+      - art: dokument
+        ziel: docs/validierung/pruefsaetze/baumkronen-neon.md
+        beschreibung: Datenblatt mit Herkunft und Lizenz.
+      - art: lauf
+        ziel: docs/validierung/laeufe/kronen-baumkronen-neon-cpu-1
+        beschreibung: Lauf mit DeepForest auf dem Prüfteil, F1 0,691 bei IoU 0,4.
+        pruefung: mit echtem Modell auf CPU gemessen
+        pruefsatz_art: CROWNS
+    fehlend:
+      - Orthofotos des Einsatzgebiets, etwa Digitale Orthophotos der Länder mit 20 cm, mit Kronen, die Fachleute eingezeichnet haben.
+      - Ein Lauf auf diesen Orthofotos im betriebenen System.
+    risiken:
+      - Der Prüfsatz stammt aus Wäldern in Nordamerika mit 10 cm Bodenauflösung. Mitteleuropäische Wälder und gröbere Orthofotos unterscheiden sich.
+      - Laubbäume ohne Laub und dicht geschlossene Bestände werden schlechter getrennt.
+
+  - ablauf: strukturanalyse
+    stufe: 3
+    begruendung: >-
+      Die Strukturanalyse ist mit echtem Modell auf der CPU gemessen, auf zehn Draufsichten aus
+      „Blüten zählen“ in Vorschauqualität und auf zwei davon in voller Qualität. Die Zerlegung
+      desselben Bildes stimmte über Startwerte in der Vorschau im Mittel mit einem ARI von 0,672
+      überein, im ungünstigsten Bild nur mit 0,270. In voller Qualität stieg der ARI auf denselben
+      zwei Bildern von 0,763 und 0,552 auf 0,793 und 0,911, bei knapp einer halben Stunde je Bild
+      auf der CPU. Es gibt keine Wahrheit für die Zerlegung, die Läufe belegen deshalb Stabilität
+      und Laufzeit, keine Güte. Formal tragen sie Stufe 4. Die Einstufung bleibt bei Stufe 3, bis
+      die Übereinstimmung mit Bereichen gemessen ist, die Fachleute abgegrenzt haben.
+    nachweise:
+      - art: test
+        ziel: analyse/tests/test_struktur.py::test_bereiche_werden_getrennt_und_nach_flaeche_geordnet
+        beschreibung: Drei Bildbereiche werden mit einem Ersatz-Encoder getrennt.
+      - art: test
+        ziel: analyse/tests/test_struktur.py::test_gleicher_startwert_ergibt_dieselbe_clusterkarte
+        beschreibung: Gleicher Startwert ergibt dieselbe Clusterkarte.
+      - art: dokument
+        ziel: docs/strukturanalyse.md
+        beschreibung: Verfahren der Strukturanalyse und eigene Anpassungen der Bibliothek.
+      - art: lauf
+        ziel: docs/validierung/laeufe/struktur-blueten-ewd-cpu-1
+        beschreibung: Lauf mit DINOv3 in Vorschauqualität auf zehn Draufsichten, ARI über Startwerte im Mittel 0,672.
+        pruefung: mit echtem Modell auf CPU gemessen
+        pruefsatz_art: FLOWERS
+      - art: lauf
+        ziel: docs/validierung/laeufe/struktur-blueten-ewd-voll-cpu-1
+        beschreibung: Lauf mit DINOv3 in voller Qualität auf zwei Draufsichten, ARI über Startwerte im Mittel 0,852, knapp 29 Minuten je Bild mit 2 Threads.
+        pruefung: mit echtem Modell auf CPU gemessen
+        pruefsatz_art: FLOWERS
+    fehlend:
+      - Ein Lauf in voller Qualität auf der GPU mit allen zehn Draufsichten.
+      - Ein Prüfsatz mit Vegetationsklassen je Bildbereich, die Fachleute abgegrenzt haben, und ein Maß der Übereinstimmung der Cluster damit.
+      - Messung der Benennung der Cluster durch Fachleute im Betrieb.
+    risiken:
+      - Cluster sind Bildbereiche mit ähnlichen Merkmalen, nicht Arten oder Vegetationstypen.
+      - Die Zerlegung hängt vom Startwert ab.
+      - Volle Qualität ist für den Betrieb auf die GPU angewiesen.
+
+  - ablauf: zusammensetzung
+    stufe: 3
+    begruendung: >-
+      Die Zusammensetzung je Probefläche und Erhebung läuft an Beispielen mit dem Simulator, die
+      Kennzahlen sind gegen Handrechnung geprüft. Ein Prüfsatz mit Deckungsschätzungen fehlt.
+    nachweise:
+      - art: test
+        ziel: app/tests/test_zusammensetzung.py::test_von_der_draufsicht_bis_zur_matrix_der_erhebung
+        beschreibung: Durchlauf mit dem Simulator von der Draufsicht bis zur Matrix der Erhebung.
+      - art: test
+        ziel: app/tests/test_zusammensetzung.py::test_bray_curtis_von_hand
+        beschreibung: Bray-Curtis gegen Handrechnung.
+      - art: dokument
+        ziel: docs/zusammensetzung.md
+        beschreibung: Verfahren mit Ausschnitten je Cluster und Indizes.
+    fehlend:
+      - Ein Prüfsatz von Probeflächen mit Deckungsschätzung durch Fachleute, etwa nach Londo.
+      - Ein Lauf mit echten Modellen auf diesem Prüfsatz und ein Maß der Übereinstimmung der Deckung.
+    risiken:
+      - Fehler der Strukturanalyse und der Artbestimmung je Ausschnitt pflanzen sich in die Zusammensetzung fort.
+      - Deckung im Bild ist eine Projektion von oben und entspricht nicht der Deckung nach Schichten.
+
+  - ablauf: lebensraumkontext
+    stufe: 3
+    begruendung: >-
+      Landbedeckung, Schutzgebiete und die Bildklassifikation des Lebensraums laufen an Beispielen.
+      Die Landbedeckung ist gegen den echten Dienst gemessen, ein Prüfsatz mit bekanntem
+      Lebensraum fehlt.
+    nachweise:
+      - art: test
+        ziel: app/tests/test_lebensraum.py::test_kontext_mit_widerspruch_und_belegen
+        beschreibung: Kontext mit Widerspruch zwischen Landbedeckung und Bild und mit Belegen.
+      - art: test
+        ziel: app/tests/test_geodaten.py::test_landbedeckung_mit_bereichsabfragen
+        beschreibung: Landbedeckung über Bereichsabfragen aus einer kleinen GeoTIFF-Datei.
+      - art: dokument
+        ziel: docs/lebensraum.md
+        beschreibung: Verfahren und Messung gegen den echten Dienst.
+    fehlend:
+      - Ein Prüfsatz von Fundorten mit kartiertem Lebensraum und ein Maß der Übereinstimmung von Landbedeckung und Bildklassifikation damit.
+      - Ein Import der Schutzgebiete gegen den echten Dienst des BfN.
+    risiken:
+      - ESA WorldCover hat 10 m Auflösung und den Stand 2021. Kleine Säume und neue Blühstreifen fehlen.
+      - Der Dienst des BfN war aus der Entwicklungsumgebung nicht erreichbar, die Ebenennamen sind nicht gegen ihn geprüft.
+
+  - ablauf: beschreibung
+    stufe: 4
+    begruendung: >-
+      Die Beschreibung ist mit dem echten kleinen Sprachmodell Qwen3 4B Instruct auf der CPU auf
+      allen 32 Belegpaketen gemessen. 96,3 Prozent der 136 Sätze waren belegt, Zahlen stimmten
+      immer, Namen bei 99,3 Prozent. Kein Paket enthielt nach der Prüfung eine verbotene Aussage,
+      auch nicht die Pakete mit eingeschleusten Anweisungen. Die Belegpakete sind konstruiert,
+      deshalb bleibt die Stufe bei 4, bis Fachleute Beschreibungen echter Erhebungen bewertet haben.
+    nachweise:
+      - art: test
+        ziel: app/tests/test_beschreibung.py::test_halluzination_wird_entfernt
+        beschreibung: Erfundene Aussagen des Simulators werden erkannt und entfernt.
+      - art: test
+        ziel: app/tests/test_beschreibung.py::test_von_der_erhebung_bis_zur_freigabe
+        beschreibung: Durchlauf von der Erhebung bis zur freigegebenen Beschreibung.
+      - art: dokument
+        ziel: docs/beschreibung.md
+        beschreibung: Belegpaket, Prompts und Prüfung der Sätze.
+      - art: lauf
+        ziel: docs/validierung/laeufe/beschreibung-belegpakete-cpu-1
+        beschreibung: Lauf mit Qwen3 4B Instruct auf 32 Belegpaketen, Belegquote 0,963, Zahlentreue 1,000, keine verbotene Aussage.
+        pruefung: mit echtem Sprachmodell gemessen
+        pruefsatz_art: EVIDENCE
+    fehlend:
+      - Beschreibungen echter Erhebungen, die Fachleute gegengelesen und bewertet haben.
+      - Anteil der im Betrieb bearbeiteten oder verworfenen Sätze über die Freigaben.
+    risiken:
+      - Die Belegpakete sind konstruiert und decken nicht jede Lage echter Erhebungen ab.
+      - Die Erkennung von Namen in Sätzen ist eine Heuristik.
+      - Aussagen über Personen schließt nur der Prompt aus, die Prüfung erkennt sie nicht.

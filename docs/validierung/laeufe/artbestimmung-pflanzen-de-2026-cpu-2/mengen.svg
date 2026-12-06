@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="360" viewBox="0 0 480 360" role="img" aria-label="Abdeckung gegen mittlere Größe der Vorhersagemengen" font-family="sans-serif" font-size="12">
+<rect width="480" height="360" fill="#ffffff"/>
+<text x="56" y="20" fill="#1f1f1f" font-size="14">Abdeckung gegen mittlere Größe der Vorhersagemengen</text>
+<line x1="56" y1="308.0" x2="460" y2="308.0" stroke="#e3e3e3" stroke-width="1"/>
+<text x="48" y="312.0" fill="#595959" text-anchor="end">0,5</text>
+<text x="56.0" y="326" fill="#595959" text-anchor="middle">0,0</text>
+<line x1="56" y1="255.2" x2="460" y2="255.2" stroke="#e3e3e3" stroke-width="1"/>
+<text x="48" y="259.2" fill="#595959" text-anchor="end">0,6</text>
+<text x="136.8" y="326" fill="#595959" text-anchor="middle">1,6</text>
+<line x1="56" y1="202.4" x2="460" y2="202.4" stroke="#e3e3e3" stroke-width="1"/>
+<text x="48" y="206.4" fill="#595959" text-anchor="end">0,7</text>
+<text x="217.6" y="326" fill="#595959" text-anchor="middle">3,2</text>
+<line x1="56" y1="149.6" x2="460" y2="149.6" stroke="#e3e3e3" stroke-width="1"/>
+<text x="48" y="153.6" fill="#595959" text-anchor="end">0,8</text>
+<text x="298.4" y="326" fill="#595959" text-anchor="middle">4,8</text>
+<line x1="56" y1="96.8" x2="460" y2="96.8" stroke="#e3e3e3" stroke-width="1"/>
+<text x="48" y="100.8" fill="#595959" text-anchor="end">0,9</text>
+<text x="379.2" y="326" fill="#595959" text-anchor="middle">6,4</text>
+<line x1="56" y1="44.0" x2="460" y2="44.0" stroke="#e3e3e3" stroke-width="1"/>
+<text x="48" y="48.0" fill="#595959" text-anchor="end">1,0</text>
+<text x="460.0" y="326" fill="#595959" text-anchor="middle">8,0</text>
+<text x="258.0" y="348" fill="#595959" text-anchor="middle">mittlere Zahl der Arten in der Menge</text>
+<text x="14" y="176.0" fill="#595959" text-anchor="middle" transform="rotate(-90 14 176.0)">Anteil mit richtiger Art in der Menge</text>
+<polyline points="282.4,48.8 371.4,47.2 459.9,47.2" fill="none" stroke="#0072B2" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="282.4" cy="48.8" r="4" fill="#0072B2" stroke="#ffffff" stroke-width="2"><title>ohne Vorwissen, 4,484 / 0,991</title></circle>
+<text x="290.4" y="40.8" fill="#1f1f1f">80 %</text>
+<circle cx="371.4" cy="47.2" r="4" fill="#0072B2" stroke="#ffffff" stroke-width="2"><title>ohne Vorwissen, 6,245 / 0,994</title></circle>
+<text x="379.4" y="39.2" fill="#1f1f1f">90 %</text>
+<circle cx="459.9" cy="47.2" r="4" fill="#0072B2" stroke="#ffffff" stroke-width="2"><title>ohne Vorwissen, 7,998 / 0,994</title></circle>
+<text x="467.9" y="39.2" fill="#1f1f1f">95 %</text>
+<polyline points="207.7,46.5 249.9,46.5 287.3,46.2" fill="none" stroke="#009E73" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="207.7" cy="46.5" r="4" fill="#009E73" stroke="#ffffff" stroke-width="2"><title>mit Vorwissen, 3,004 / 0,995</title></circle>
+<text x="215.7" y="38.5" fill="#1f1f1f">80 %</text>
+<circle cx="249.9" cy="46.5" r="4" fill="#009E73" stroke="#ffffff" stroke-width="2"><title>mit Vorwissen, 3,840 / 0,995</title></circle>
+<text x="257.9" y="38.5" fill="#1f1f1f">90 %</text>
+<circle cx="287.3" cy="46.2" r="4" fill="#009E73" stroke="#ffffff" stroke-width="2"><title>mit Vorwissen, 4,581 / 0,996</title></circle>
+<text x="295.3" y="38.2" fill="#1f1f1f">95 %</text>
+<rect x="56" y="28" width="12" height="4" rx="2" fill="#0072B2"/>
+<text x="74" y="34" fill="#1f1f1f">ohne Vorwissen</text>
+<rect x="210" y="28" width="12" height="4" rx="2" fill="#009E73"/>
+<text x="228" y="34" fill="#1f1f1f">mit Vorwissen</text>
+</svg>

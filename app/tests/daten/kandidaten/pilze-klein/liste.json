@@ -1,0 +1,239 @@
+{
+ "id": "pilze-klein",
+ "taxa": [
+  {
+   "canonical_name": "Amanita muscaria",
+   "class": "Agaricomycetes",
+   "family": "Amanitaceae",
+   "genus": "Amanita",
+   "kingdom": "Fungi",
+   "name_de": "Fliegenpilz",
+   "name_en": "Fly Agaric",
+   "name_sources": {
+    "de": "Catalogue of Life",
+    "en": "Martha's Vineyard species checklist"
+   },
+   "occurrences": 31902,
+   "order": "Agaricales",
+   "phylum": "Basidiomycota",
+   "rank": "SPECIES",
+   "scientific_name": "Amanita muscaria (L.) Lam.",
+   "taxon_key": 8168319
+  },
+  {
+   "canonical_name": "Fomitopsis pinicola",
+   "class": "Agaricomycetes",
+   "family": "Fomitopsidaceae",
+   "genus": "Fomitopsis",
+   "kingdom": "Fungi",
+   "name_de": "Rotrandiger Baumschwamm",
+   "name_en": "Red-Belted Bracket",
+   "name_sources": {
+    "de": "Taxon list of fungi and fungal-like organisms from Germany compiled by the DGfM",
+    "en": "United Kingdom Species Inventory (UKSI)"
+   },
+   "occurrences": 18165,
+   "order": "Polyporales",
+   "phylum": "Basidiomycota",
+   "rank": "SPECIES",
+   "scientific_name": "Fomitopsis pinicola (Sw.) P.Karst.",
+   "taxon_key": 2542395
+  },
+  {
+   "canonical_name": "Fomes fomentarius",
+   "class": "Agaricomycetes",
+   "family": "Polyporaceae",
+   "genus": "Fomes",
+   "kingdom": "Fungi",
+   "merged_keys": [
+    2549323
+   ],
+   "name_de": "Zunderschwamm",
+   "name_en": "Hoof Fungus",
+   "name_sources": {
+    "de": "Taxon list of fungi and fungal-like organisms from Germany compiled by the DGfM",
+    "en": "Checklist of the Fungi (Kingdom Fungi, monophyletic sense) of Vermont"
+   },
+   "occurrences": 16495,
+   "order": "Polyporales",
+   "phylum": "Basidiomycota",
+   "rank": "SPECIES",
+   "scientific_name": "Fomes fomentarius (L.) Fr.",
+   "taxon_key": 8068867
+  },
+  {
+   "canonical_name": "Coprinus comatus",
+   "class": "Agaricomycetes",
+   "family": "Agaricaceae",
+   "genus": "Coprinus",
+   "kingdom": "Fungi",
+   "name_de": "Schopftintling",
+   "name_en": "Shaggy Ink Cap",
+   "name_sources": {
+    "de": "Catalogue of Life",
+    "en": "Checklist of the Fungi (Kingdom Fungi, monophyletic sense) of Vermont"
+   },
+   "occurrences": 16045,
+   "order": "Agaricales",
+   "phylum": "Basidiomycota",
+   "rank": "SPECIES",
+   "scientific_name": "Coprinus comatus (O.F.Müll.) Pers.",
+   "taxon_key": 7987658
+  },
+  {
+   "canonical_name": "Trametes versicolor",
+   "class": "Agaricomycetes",
+   "family": "Polyporaceae",
+   "genus": "Trametes",
+   "kingdom": "Fungi",
+   "merged_keys": [
+    7652320
+   ],
+   "name_de": "Schmetterlingstramete",
+   "name_en": "Turkey-tail",
+   "name_sources": {
+    "de": "Taxon list of fungi and fungal-like organisms from Germany compiled by the DGfM",
+    "en": "Martha's Vineyard species checklist"
+   },
+   "occurrences": 13516,
+   "order": "Polyporales",
+   "phylum": "Basidiomycota",
+   "rank": "SPECIES",
+   "scientific_name": "Trametes versicolor (L.) Lloyd",
+   "taxon_key": 2548311
+  },
+  {
+   "canonical_name": "Laetiporus sulphureus",
+   "class": "Agaricomycetes",
+   "family": "Laetiporaceae",
+   "genus": "Laetiporus",
+   "kingdom": "Fungi",
+   "name_de": "Schwefelporling",
+   "name_en": "Chicken Of The Woods",
+   "name_sources": {
+    "de": "Catalogue of Life",
+    "en": "United Kingdom Species Inventory (UKSI)"
+   },
+   "occurrences": 12187,
+   "order": "Polyporales",
+   "phylum": "Basidiomycota",
+   "rank": "SPECIES",
+   "scientific_name": "Laetiporus sulphureus (Bull.) Murrill",
+   "taxon_key": 9072021
+  },
+  {
+   "canonical_name": "Fomitopsis betulina",
+   "class": "Agaricomycetes",
+   "family": "Fomitopsidaceae",
+   "genus": "Fomitopsis",
+   "kingdom": "Fungi",
+   "name_de": "Birkenporling",
+   "name_en": "Birch Polypore",
+   "name_sources": {
+    "de": "Catalogue of Life",
+    "en": "Checklist of the Fungi (Kingdom Fungi, monophyletic sense) of Vermont"
+   },
+   "occurrences": 9855,
+   "order": "Polyporales",
+   "phylum": "Basidiomycota",
+   "rank": "SPECIES",
+   "scientific_name": "Fomitopsis betulina (Bull.) B.K.Cui, M.L.Han & Y.C.Dai",
+   "taxon_key": 9819973
+  },
+  {
+   "canonical_name": "Hypholoma fasciculare",
+   "class": "Agaricomycetes",
+   "family": "Strophariaceae",
+   "genus": "Hypholoma",
+   "kingdom": "Fungi",
+   "name_de": "Grünblättriger Schwefelkopf",
+   "name_en": "Sulphur Tuft",
+   "name_sources": {
+    "de": "Catalogue of Life",
+    "en": "TAXREF"
+   },
+   "occurrences": 8975,
+   "order": "Agaricales",
+   "phylum": "Basidiomycota",
+   "rank": "SPECIES",
+   "scientific_name": "Hypholoma fasciculare (Huds.) P.Kumm.",
+   "taxon_key": 3293632
+  },
+  {
+   "canonical_name": "Schizophyllum commune",
+   "class": "Agaricomycetes",
+   "family": "Schizophyllaceae",
+   "genus": "Schizophyllum",
+   "kingdom": "Fungi",
+   "name_de": "Spaltblättling",
+   "name_en": "Splitgill",
+   "name_sources": {
+    "de": "Catalogue of Life",
+    "en": "United Kingdom Species Inventory (UKSI)"
+   },
+   "occurrences": 8791,
+   "order": "Agaricales",
+   "phylum": "Basidiomycota",
+   "rank": "SPECIES",
+   "scientific_name": "Schizophyllum commune Fr.",
+   "taxon_key": 5241128
+  },
+  {
+   "canonical_name": "Auricularia auricula-judae",
+   "class": "Agaricomycetes",
+   "family": "Auriculariaceae",
+   "genus": "Auricularia",
+   "kingdom": "Fungi",
+   "name_de": null,
+   "name_en": "Jelly Ear",
+   "name_sources": {
+    "de": null,
+    "en": "United Kingdom Species Inventory (UKSI)"
+   },
+   "occurrences": 8704,
+   "order": "Auriculariales",
+   "phylum": "Basidiomycota",
+   "rank": "SPECIES",
+   "scientific_name": "Auricularia auricula-judae (Bull.) Quél.",
+   "taxon_key": 5249271
+  },
+  {
+   "canonical_name": "Amanita rubescens",
+   "class": "Agaricomycetes",
+   "family": "Amanitaceae",
+   "genus": "Amanita",
+   "kingdom": "Fungi",
+   "name_de": "Perlpilz",
+   "name_en": "Blusher",
+   "name_sources": {
+    "de": "Catalogue of Life",
+    "en": "Martha's Vineyard species checklist"
+   },
+   "occurrences": 7842,
+   "order": "Agaricales",
+   "phylum": "Basidiomycota",
+   "rank": "SPECIES",
+   "scientific_name": "Amanita rubescens Pers.",
+   "taxon_key": 7496350
+  },
+  {
+   "canonical_name": "Calocera viscosa",
+   "class": "Dacrymycetes",
+   "family": "Dacrymycetaceae",
+   "genus": "Calocera",
+   "kingdom": "Fungi",
+   "name_de": "Klebriger Hörnling",
+   "name_en": "Jelly-antler",
+   "name_sources": {
+    "de": "Catalogue of Life",
+    "en": "Checklist of the Fungi (Kingdom Fungi, monophyletic sense) of Vermont"
+   },
+   "occurrences": 7364,
+   "order": "Dacrymycetales",
+   "phylum": "Basidiomycota",
+   "rank": "SPECIES",
+   "scientific_name": "Calocera viscosa (Pers.) Fr.",
+   "taxon_key": 9134585
+  }
+ ]
+}

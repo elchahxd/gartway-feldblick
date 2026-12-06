@@ -1,0 +1,12 @@
+# yaml-language-server: $schema=../validierungslauf.schema.json
+#
+# Strukturanalyse in voller Qualität auf der CPU, um die Rechenzeit ohne GPU zu kennen.
+name: cpu-struktur-voll
+version: 1
+reason: Volle Qualität auf zwei Bildern auf der CPU, nur zur Messung der Laufzeit.
+seed: 20261201
+structure:
+  seeds: [1, 2]
+  quality: voll
+  limit: 2
+  queue: CPU

@@ -1,0 +1,20 @@
+{
+ "lauf": "becaea4e-c7da-453e-92dd-609fea88ad42",
+ "ablauf": "bildzuordnung",
+ "art_der_pruefung": "mit echtem Modell auf CPU gemessen",
+ "simulator": false,
+ "pruefsatz": "aufnahmearten",
+ "pruefsatz_version": "20261201",
+ "pruefsatz_art": "CAPTURE_KIND",
+ "konfiguration": "cpu@1",
+ "startwert": 20261201,
+ "modelle": [
+  "siglip2-base-patch16-224@75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2"
+ ],
+ "geraete": [
+  "cpu Intel(R) Xeon(R) Processor @ 2.30GHz (4 Threads, 16 GB)"
+ ],
+ "codeversion": "0.1.0",
+ "begonnen": "2026-12-01T22:37:55.673208+00:00",
+ "abgeschlossen": "2026-12-02T05:48:10.751719+00:00"
+}

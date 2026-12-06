@@ -1,0 +1,535 @@
+{
+  "$defs": {
+    "Analysis": {
+      "additionalProperties": false,
+      "properties": {
+        "description": {
+          "maxLength": 300,
+          "minLength": 3,
+          "title": "Description",
+          "type": "string"
+        },
+        "kind": {
+          "maxLength": 40,
+          "minLength": 1,
+          "title": "Kind",
+          "type": "string"
+        },
+        "params": {
+          "additionalProperties": true,
+          "title": "Params",
+          "type": "object"
+        },
+        "priority": {
+          "default": 100,
+          "maximum": 1000,
+          "minimum": 1,
+          "title": "Priority",
+          "type": "integer"
+        },
+        "queue": {
+          "enum": [
+            "CPU",
+            "GPU",
+            "APP"
+          ],
+          "title": "Queue",
+          "type": "string"
+        },
+        "then": {
+          "items": {
+            "pattern": "^[a-z][a-z0-9_]{1,40}$",
+            "type": "string"
+          },
+          "title": "Then",
+          "type": "array"
+        }
+      },
+      "required": [
+        "description",
+        "kind",
+        "queue"
+      ],
+      "title": "Analysis",
+      "type": "object"
+    },
+    "CaptureKindRules": {
+      "additionalProperties": false,
+      "properties": {
+        "hints": {
+          "items": {
+            "$ref": "#/$defs/Hint"
+          },
+          "title": "Hints",
+          "type": "array"
+        },
+        "min_confidence": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Min Confidence",
+          "type": "number"
+        },
+        "prompt_set": {
+          "maxLength": 80,
+          "minLength": 1,
+          "title": "Prompt Set",
+          "type": "string"
+        },
+        "prompts": {
+          "additionalProperties": {
+            "items": {
+              "maxLength": 200,
+              "minLength": 3,
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "propertyNames": {
+            "enum": [
+              "CLOSEUP",
+              "TOPDOWN",
+              "OBLIQUE",
+              "LANDSCAPE",
+              "AERIAL"
+            ]
+          },
+          "title": "Prompts",
+          "type": "object"
+        }
+      },
+      "required": [
+        "prompt_set",
+        "min_confidence",
+        "prompts"
+      ],
+      "title": "CaptureKindRules",
+      "type": "object"
+    },
+    "HabitatRules": {
+      "additionalProperties": false,
+      "description": "Lebensraumvorschlag per Zero-Shot und Abgleich mit der Landbedeckung am Ort.",
+      "properties": {
+        "landcover": {
+          "additionalProperties": {
+            "items": {
+              "enum": [
+                "gruenland",
+                "acker",
+                "bluehstreifen",
+                "saum_hecke",
+                "wald",
+                "feuchtgebiet",
+                "siedlung"
+              ],
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "description": "Lebensraumtypen, die zu einer Klasse der Landbedeckung passen",
+          "title": "Landcover",
+          "type": "object"
+        },
+        "min_confidence": {
+          "description": "Darunter wird der Vorschlag nicht mit der Landbedeckung abgeglichen",
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Min Confidence",
+          "type": "number"
+        },
+        "min_share": {
+          "description": "Anteil einer Landbedeckungsklasse im Umkreis, ab dem sie im Abgleich zählt",
+          "exclusiveMinimum": 0,
+          "maximum": 1,
+          "title": "Min Share",
+          "type": "number"
+        },
+        "prompt_set": {
+          "maxLength": 80,
+          "minLength": 1,
+          "title": "Prompt Set",
+          "type": "string"
+        },
+        "prompts": {
+          "additionalProperties": {
+            "items": {
+              "maxLength": 200,
+              "minLength": 3,
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "propertyNames": {
+            "enum": [
+              "gruenland",
+              "acker",
+              "bluehstreifen",
+              "saum_hecke",
+              "wald",
+              "feuchtgebiet",
+              "siedlung"
+            ]
+          },
+          "title": "Prompts",
+          "type": "object"
+        }
+      },
+      "required": [
+        "prompt_set",
+        "min_confidence",
+        "min_share",
+        "prompts",
+        "landcover"
+      ],
+      "title": "HabitatRules",
+      "type": "object"
+    },
+    "Hint": {
+      "additionalProperties": false,
+      "description": "Faktoren, mit denen die Wahrscheinlichkeiten der Klassen bei zutreffender Bedingung\nmultipliziert werden.",
+      "properties": {
+        "description": {
+          "maxLength": 300,
+          "minLength": 3,
+          "title": "Description",
+          "type": "string"
+        },
+        "factors": {
+          "additionalProperties": {
+            "exclusiveMinimum": 0,
+            "maximum": 1000,
+            "type": "number"
+          },
+          "minProperties": 1,
+          "propertyNames": {
+            "enum": [
+              "CLOSEUP",
+              "TOPDOWN",
+              "OBLIQUE",
+              "LANDSCAPE",
+              "AERIAL"
+            ]
+          },
+          "title": "Factors",
+          "type": "object"
+        },
+        "id": {
+          "pattern": "^[a-z][a-z0-9_]{1,40}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "when": {
+          "$ref": "#/$defs/HintCondition"
+        }
+      },
+      "required": [
+        "id",
+        "description",
+        "when",
+        "factors"
+      ],
+      "title": "Hint",
+      "type": "object"
+    },
+    "HintCondition": {
+      "additionalProperties": false,
+      "description": "Bedingung über Metadaten. Alle gesetzten Angaben müssen zutreffen.",
+      "properties": {
+        "camera_pitch_max": {
+          "anyOf": [
+            {
+              "maximum": 90,
+              "minimum": -90,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Camera Pitch Max"
+        },
+        "camera_pitch_min": {
+          "anyOf": [
+            {
+              "maximum": 90,
+              "minimum": -90,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Camera Pitch Min"
+        },
+        "flight_height_max": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Flight Height Max"
+        },
+        "flight_height_min": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Flight Height Min"
+        },
+        "focal_35mm_max": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Focal 35Mm Max"
+        },
+        "focal_35mm_min": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Focal 35Mm Min"
+        },
+        "geotiff": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Bild ist ein GeoTIFF mit Bezugssystem",
+          "title": "Geotiff"
+        }
+      },
+      "title": "HintCondition",
+      "type": "object"
+    },
+    "QualityRules": {
+      "additionalProperties": false,
+      "properties": {
+        "analysis_max_side_px": {
+          "default": 1024,
+          "maximum": 4096,
+          "minimum": 128,
+          "title": "Analysis Max Side Px",
+          "type": "integer"
+        },
+        "blur_laplace_min": {
+          "default": 60.0,
+          "exclusiveMinimum": 0,
+          "title": "Blur Laplace Min",
+          "type": "number"
+        },
+        "bright_level": {
+          "default": 250,
+          "maximum": 255,
+          "minimum": 128,
+          "title": "Bright Level",
+          "type": "integer"
+        },
+        "dark_level": {
+          "default": 12,
+          "maximum": 127,
+          "minimum": 0,
+          "title": "Dark Level",
+          "type": "integer"
+        },
+        "min_side_px": {
+          "default": 800,
+          "maximum": 20000,
+          "minimum": 1,
+          "title": "Min Side Px",
+          "type": "integer"
+        },
+        "overexposed_share_max": {
+          "default": 0.25,
+          "exclusiveMinimum": 0,
+          "maximum": 1,
+          "title": "Overexposed Share Max",
+          "type": "number"
+        },
+        "underexposed_share_max": {
+          "default": 0.5,
+          "exclusiveMinimum": 0,
+          "maximum": 1,
+          "title": "Underexposed Share Max",
+          "type": "number"
+        }
+      },
+      "title": "QualityRules",
+      "type": "object"
+    },
+    "SpeciesLists": {
+      "additionalProperties": false,
+      "description": "Wahl der Kandidatenliste je Artbestimmung (E-250).\n\nVorrang haben die Gruppe einer Markierung, aus der ein Ausschnitt stammt, dann die Liste\ndes Projekts, dann das Motiv der Bildzuordnung für die Aufnahmearten in `capture_kinds`,\nzuletzt `default`.",
+      "properties": {
+        "capture_kinds": {
+          "description": "Aufnahmearten, bei denen das Motiv die Liste wählt",
+          "items": {
+            "enum": [
+              "CLOSEUP",
+              "TOPDOWN",
+              "OBLIQUE",
+              "LANDSCAPE",
+              "AERIAL"
+            ],
+            "type": "string"
+          },
+          "title": "Capture Kinds",
+          "type": "array"
+        },
+        "default": {
+          "default": "gefaesspflanzen-de",
+          "pattern": "^[a-z0-9][a-z0-9_-]{0,79}$",
+          "title": "Default",
+          "type": "string"
+        },
+        "detection_groups": {
+          "description": "Liste je Gruppe einer Markierung aus der Erkennung",
+          "patternProperties": {
+            "^[a-z][a-z0-9_]{1,40}$": {
+              "pattern": "^[a-z0-9][a-z0-9_-]{0,79}$",
+              "type": "string"
+            }
+          },
+          "title": "Detection Groups",
+          "type": "object"
+        },
+        "min_confidence": {
+          "default": 0.6,
+          "description": "Unter dieser Wahrscheinlichkeit des Motivs gilt die Standardliste",
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Min Confidence",
+          "type": "number"
+        },
+        "subjects": {
+          "patternProperties": {
+            "^[a-z][a-z0-9_]{1,40}$": {
+              "$ref": "#/$defs/Subject"
+            }
+          },
+          "title": "Subjects",
+          "type": "object"
+        }
+      },
+      "title": "SpeciesLists",
+      "type": "object"
+    },
+    "Subject": {
+      "additionalProperties": false,
+      "description": "Motiv der Bildzuordnung mit der Kandidatenliste, die es für die Artbestimmung wählt.",
+      "properties": {
+        "candidate_list": {
+          "pattern": "^[a-z0-9][a-z0-9_-]{0,79}$",
+          "title": "Candidate List",
+          "type": "string"
+        },
+        "prompts": {
+          "items": {
+            "maxLength": 200,
+            "minLength": 3,
+            "type": "string"
+          },
+          "maxItems": 20,
+          "minItems": 2,
+          "title": "Prompts",
+          "type": "array"
+        }
+      },
+      "required": [
+        "candidate_list",
+        "prompts"
+      ],
+      "title": "Subject",
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Inhalt von `config/analysewege.yaml`.",
+  "properties": {
+    "analyses": {
+      "patternProperties": {
+        "^[a-z][a-z0-9_]{1,40}$": {
+          "$ref": "#/$defs/Analysis"
+        }
+      },
+      "title": "Analyses",
+      "type": "object"
+    },
+    "capture_kind": {
+      "$ref": "#/$defs/CaptureKindRules"
+    },
+    "habitat": {
+      "$ref": "#/$defs/HabitatRules"
+    },
+    "pathways": {
+      "additionalProperties": {
+        "items": {
+          "pattern": "^[a-z][a-z0-9_]{1,40}$",
+          "type": "string"
+        },
+        "type": "array"
+      },
+      "propertyNames": {
+        "enum": [
+          "CLOSEUP",
+          "TOPDOWN",
+          "OBLIQUE",
+          "LANDSCAPE",
+          "AERIAL"
+        ]
+      },
+      "title": "Pathways",
+      "type": "object"
+    },
+    "quality": {
+      "$ref": "#/$defs/QualityRules"
+    },
+    "species_lists": {
+      "$ref": "#/$defs/SpeciesLists"
+    },
+    "version": {
+      "const": 1,
+      "title": "Version",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "version",
+    "capture_kind",
+    "habitat",
+    "analyses",
+    "pathways"
+  ],
+  "title": "Analysewege von Feldblick",
+  "type": "object"
+}

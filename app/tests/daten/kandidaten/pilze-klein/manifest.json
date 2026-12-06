@@ -1,0 +1,67 @@
+{
+ "group": "pilze",
+ "id": "pilze-klein",
+ "list_sha256": "622c83a83fe5201f8ce130571dc8dc68ce5b2c802d4bf63fb138f3f924d0e4dd",
+ "name": "Kleine Testliste Großpilze",
+ "note": "Die 12 Arten mit den meisten Nachweisen der Liste grosspilze-de für Tests.",
+ "postprocessing": "Gleichnamige Arten unter mehreren GBIF-Schlüsseln sind zu einem Eintrag zusammengeführt, die übrigen Schlüssel stehen in merged_keys.",
+ "query": {
+  "endpoint": "https://api.gbif.org/v1/occurrence/search",
+  "facet": "speciesKey",
+  "params": {
+   "basis_of_record": "HUMAN_OBSERVATION",
+   "country": "DE",
+   "occurrence_status": "PRESENT",
+   "taxon_key": [
+    186,
+    273,
+    149,
+    316
+   ],
+   "year": "2000,2026"
+  },
+  "sort": "Zahl der Nachweise, absteigend"
+ },
+ "requested_size": 12,
+ "retrieved_at": "2026-12-03T18:22:16+00:00",
+ "roots": [
+  {
+   "name": "Agaricomycetes",
+   "rank": "CLASS",
+   "taxon_key": 186
+  },
+  {
+   "name": "Dacrymycetes",
+   "rank": "CLASS",
+   "taxon_key": 273
+  },
+  {
+   "name": "Tremellomycetes",
+   "rank": "CLASS",
+   "taxon_key": 149
+  },
+  {
+   "name": "Pezizomycetes",
+   "rank": "CLASS",
+   "taxon_key": 316
+  }
+ ],
+ "scope": "Großpilze als Ständerpilze der Klassen Agaricomycetes, Dacrymycetes und Tremellomycetes und Schlauchpilze der Klasse Pezizomycetes, ohne Flechten",
+ "size": 12,
+ "sources": [
+  {
+   "citation": "GBIF.org (03.12.2026) GBIF Occurrence Search, https://www.gbif.org",
+   "name": "GBIF Occurrence Search, Facette speciesKey",
+   "note": "Gezählt werden Nachweise, nicht Individuen."
+  },
+  {
+   "citation": "GBIF Secretariat: GBIF Backbone Taxonomy. https://doi.org/10.15468/39omei",
+   "license": "CC-BY-4.0",
+   "name": "GBIF Backbone Taxonomy"
+  },
+  {
+   "name": "Volksnamen aus den Checklisten im GBIF-Artenindex",
+   "note": "Quelle je Name in name_sources."
+  }
+ ]
+}
