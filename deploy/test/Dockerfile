@@ -7,7 +7,7 @@
 #
 # Hinter einem Proxy mit eigener Zertifizierungsstelle wird deren Zertifikat als
 # Build-Geheimnis übergeben: --secret id=ca_bundle,src=/pfad/zur/ca.crt
-FROM mcr.microsoft.com/playwright:v1.65.1-noble
+FROM mcr.microsoft.com/playwright:v1.65.2-noble
 COPY --from=ghcr.io/astral-sh/uv:0.11.32 /uv /usr/local/bin/uv
 ENV UV_LINK_MODE=copy \
     UV_COMPILE_BYTECODE=1 \
