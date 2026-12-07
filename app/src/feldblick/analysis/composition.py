@@ -22,7 +22,7 @@ from typing import Any
 
 import numpy as np
 from PIL import Image
-from sqlalchemy import select
+from sqlalchemy import select, update
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from feldblick.config import Settings
@@ -240,6 +240,17 @@ async def run(db: AsyncSession, settings: Settings, job: Job) -> dict[str, Any]:
     result = await current_structure(db, job.photo_id)
     if photo is None or result is None:
         return {"ausschnitte": 0, "grund": "keine_strukturanalyse"}
+    # Ausschnitte früherer Strukturergebnisse gehören zu Clustern, die nicht mehr gelten.
+    await db.execute(
+        update(SpeciesPrediction)
+        .where(
+            SpeciesPrediction.photo_id == photo.id,
+            SpeciesPrediction.current,
+            SpeciesPrediction.params.has_key("cluster"),
+            SpeciesPrediction.params["cluster"]["result_id"].astext != str(result.id),
+        )
+        .values(current=False)
+    )
     path = cluster_map_path(settings, result)
     if path is None:
         return {"ausschnitte": 0, "grund": "keine_clusterkarte"}

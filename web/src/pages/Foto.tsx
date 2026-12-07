@@ -61,6 +61,13 @@ const REITER = ["uebersicht", "arten", "zaehlung", "struktur", "kontext", "beleg
 const SIMULATOR = "feldblick-simulator";
 type ReiterId = (typeof REITER)[number];
 
+interface Nachbarn {
+  position: number;
+  total: number;
+  previous: { id: string; file_name: string } | null;
+  next: { id: string; file_name: string } | null;
+}
+
 interface Pruefung {
   id: string;
   target: string;
@@ -213,10 +220,10 @@ export function Foto() {
     () => new Set((listen.data ?? []).flatMap((l) => (l.default ? [] : l.detection_groups))),
     [listen.data],
   );
-  const geschwister = useQuery({
-    queryKey: ["erhebung", foto?.survey_id, "fotos"],
-    queryFn: () => api<FotoDaten[]>(`/api/v1/projects/${foto?.project_id}/photos?survey_id=${foto?.survey_id}&limit=500`),
-    enabled: Boolean(foto?.survey_id && foto?.project_id),
+  const nachbarn = useQuery({
+    queryKey: ["foto", fotoId, "nachbarn"],
+    queryFn: () => api<Nachbarn>(`/api/v1/photos/${fotoId}/neighbors`),
+    enabled: Boolean(foto?.survey_id),
   });
   useBrotkrumen([
     ...(projekt.data ? [{ text: projekt.data.name, ziel: `/projekte/${projekt.data.id}` }] : []),
@@ -332,10 +339,8 @@ export function Foto() {
   }
 
   const auftraege = daten.auftraege.data;
-  const liste = geschwister.data ?? [];
-  const index = liste.findIndex((f) => f.id === foto.id);
-  const voriges = index > 0 ? liste[index - 1] : undefined;
-  const naechstes = index >= 0 && index < liste.length - 1 ? liste[index + 1] : undefined;
+  const voriges = nachbarn.data?.previous ?? undefined;
+  const naechstes = nachbarn.data?.next ?? undefined;
   const ganzes = daten.arten.data?.find((e) => !e.region);
   const bildAllein =
     ganzes?.prior.used && ganzes.top && ganzes.without_prior?.top && ganzes.without_prior.top.taxon_key !== ganzes.top.taxon_key
@@ -554,7 +559,9 @@ export function Foto() {
               {t("foto.vorigesKurz")}
             </Knopf>
           )}
-          {index >= 0 && <span className="foto-position">{t("foto.position", { nummer: zahl(index + 1), anzahl: zahl(liste.length) })}</span>}
+          {nachbarn.data && (
+            <span className="foto-position">{t("foto.position", { nummer: zahl(nachbarn.data.position), anzahl: zahl(nachbarn.data.total) })}</span>
+          )}
           {naechstes ? (
             <Link className="knopf" data-art="leise" data-groesse="klein" to={`/fotos/${naechstes.id}`} aria-label={t("foto.naechstes", { datei: naechstes.file_name })}>
               {t("foto.naechstesKurz")}

@@ -3,6 +3,7 @@ import { useState } from "react";
 import { describe, expect, it, vi } from "vitest";
 import { ApiFehler } from "../api/client";
 import { Artname } from "../components/Artname";
+import { Intervall } from "../components/Daten";
 import { Kartenrahmen } from "../components/Rahmen";
 import { Reiter, Tabelle, type Spalte } from "../components/Struktur";
 import { FehlerZustand, LeerZustand } from "../components/Zustaende";
@@ -197,5 +198,25 @@ describe("Kartenrahmen", () => {
     expect(screen.getByText(/Grundkarte nicht erreichbar/)).toBeTruthy();
     expect(screen.queryByText(/abgeschaltet/)).toBeNull();
     cleanup();
+  });
+});
+
+describe("Intervall", () => {
+  it("beschriftet die Enden der Achse mit den Stellen des Schritts", () => {
+    const { container } = mitSprache(
+      <>
+        <Intervall wert={1.2} unten={1.05} oben={1.35} beschriftung="Dichte" />
+        <Intervall wert={0.12} unten={0.105} oben={0.135} stellen={3} beschriftung="Dichte klein" />
+        <Intervall wert={12} unten={4} oben={20} beschriftung="Anzahl" />
+      </>,
+    );
+    const skalen = [...container.querySelectorAll(".intervall-skala")].map((skala) =>
+      [...skala.querySelectorAll("span")].map((teil) => teil.textContent),
+    );
+    expect(skalen).toEqual([
+      ["0,75", "1,75"],
+      ["0,050", "0,175"],
+      ["0", "40"],
+    ]);
   });
 });

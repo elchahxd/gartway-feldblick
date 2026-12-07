@@ -37,6 +37,12 @@ function Aenderung({ eintrag }: { eintrag: Protokolleintrag }) {
   );
 }
 
+/* Mitternacht nach einem Tag in Ortszeit, auch an Tagen mit 23 oder 25 Stunden. */
+export function folgetag(tag: string): Date {
+  const [jahr = 0, monat = 1, wert = 1] = tag.split("-").map(Number);
+  return new Date(jahr, monat - 1, wert + 1);
+}
+
 export function ProtokollBereich() {
   const { t, datumZeit } = useSprache();
   const [aktion, setzeAktion] = useState("");
@@ -49,7 +55,7 @@ export function ProtokollBereich() {
   if (objektart) filter.set("object_type", objektart);
   if (person.trim()) filter.set("actor", person.trim());
   if (von) filter.set("since", new Date(`${von}T00:00:00`).toISOString());
-  if (bis) filter.set("until", new Date(new Date(`${bis}T00:00:00`).getTime() + 86_400_000).toISOString());
+  if (bis) filter.set("until", folgetag(bis).toISOString());
   const abfrage = useInfiniteQuery({
     queryKey: ["betrieb", "protokoll", filter.toString()],
     queryFn: ({ pageParam }) => {

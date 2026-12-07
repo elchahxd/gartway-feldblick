@@ -1,9 +1,11 @@
 """App-Aufgabe `export`: baut das ZIP-Archiv, prüft es mit SHA-256 und trägt es ins Audit ein.
 
 Archive liegen unter `DATA_DIR/exporte/<auftrag>.zip` und werden nach der Frist
-`retention.exports_days` gelöscht. Alle Einträge tragen den Zeitpunkt der Anforderung statt
-der Bauzeit. Ein wiederholter Bau desselben Auftrags mit unveränderten Daten ergibt so dieselbe
-Prüfsumme.
+`retention.exports_days` gelöscht. Während des Schreibens heißt die Datei `<auftrag>.teil`,
+bricht das Schreiben ab, wird sie entfernt. Alle Einträge tragen den Zeitpunkt der Anforderung
+statt der Bauzeit. Ein wiederholter Bau desselben Auftrags mit unveränderten Daten ergibt so
+dieselbe Prüfsumme. Fotos mit derselben abgelegten Datei teilen sich einen Eintrag unter
+`fotos/`.
 """
 
 from __future__ import annotations
@@ -32,6 +34,7 @@ from feldblick.worker import app_task
 
 KIND = "export"
 PHOTO_VARIANT = "gross.webp"
+PARTIAL = ".teil"
 
 
 def directory(settings: Settings) -> Path:
@@ -89,10 +92,8 @@ def _manifest(
         {"pfad": name, "sha256": hashlib.sha256(body).hexdigest(), "bytes": len(body)}
         for name, body in entries
     ]
-    for photo_id, path in sorted(photo_files.items(), key=lambda kv: names[kv[0]]):
-        listing.append(
-            {"pfad": names[photo_id], "sha256": sha256_file(path), "bytes": path.stat().st_size}
-        )
+    for name, path in _archive_photos(photo_files, names):
+        listing.append({"pfad": name, "sha256": sha256_file(path), "bytes": path.stat().st_size})
     body = {
         "export_id": str(job.id),
         "angefordert": job.created_at.astimezone(UTC).isoformat(),
@@ -110,21 +111,33 @@ def _manifest(
     return (json.dumps(body, ensure_ascii=False, indent=1) + "\n").encode()
 
 
+def _archive_photos(
+    photo_files: dict[uuid.UUID, Path], names: dict[uuid.UUID, str]
+) -> list[tuple[str, Path]]:
+    """Jede Fotodatei einmal, nach Namen sortiert."""
+    unique = {names[photo_id]: path for photo_id, path in photo_files.items()}
+    return sorted(unique.items())
+
+
 def write_archive(
     target: Path,
     stamp: datetime,
     entries: list[tuple[str, bytes]],
     photos: list[tuple[str, Path]],
 ) -> None:
-    partial = target.with_suffix(".teil")
-    with zipfile.ZipFile(partial, "w") as archive:
-        for name, body in entries:
-            archive.writestr(_entry(name, stamp), body)
-        for name, path in photos:
-            with path.open("rb") as source, archive.open(_entry(name, stamp, True), "w") as out:
-                while chunk := source.read(1024 * 1024):
-                    out.write(chunk)
-    os.replace(partial, target)
+    partial = target.with_suffix(PARTIAL)
+    try:
+        with zipfile.ZipFile(partial, "w") as archive:
+            for name, body in entries:
+                archive.writestr(_entry(name, stamp), body)
+            for name, path in photos:
+                with path.open("rb") as source, archive.open(_entry(name, stamp, True), "w") as out:
+                    while chunk := source.read(1024 * 1024):
+                        out.write(chunk)
+        os.replace(partial, target)
+    except BaseException:
+        partial.unlink(missing_ok=True)
+        raise
 
 
 @app_task(KIND)
@@ -146,8 +159,9 @@ async def run(db: AsyncSession, settings: Settings, job: Job) -> dict[str, Any]:
     if options.format == "dwca":
         entries, counts = dwca.build(data, names, job.created_at, job.id)
     elif options.format == "csv":
-        entries = tables.csv_files(data, names)
-        counts = {name: body.count(b"\n") - 1 for name, body in entries}
+        written = tables.csv_files(data, names)
+        entries = [(name, table.body) for name, table in written]
+        counts = {name: table.rows for name, table in written}
     else:
         entries = tables.geojson_files(data)
         counts = {name: len(json.loads(body)["features"]) for name, body in entries}
@@ -159,12 +173,7 @@ async def run(db: AsyncSession, settings: Settings, job: Job) -> dict[str, Any]:
         )
     )
     target = archive_path(settings, job.id)
-    write_archive(
-        target,
-        job.created_at,
-        entries,
-        sorted(((names[i], p) for i, p in photo_paths.items()), key=lambda kv: kv[0]),
-    )
+    write_archive(target, job.created_at, entries, _archive_photos(photo_paths, names))
     digest = sha256_file(target)
     size = target.stat().st_size
     job.result_digest = digest
@@ -195,10 +204,11 @@ async def run(db: AsyncSession, settings: Settings, job: Job) -> dict[str, Any]:
 
 
 def prune(settings: Settings, days: int, now: float | None = None) -> list[str]:
-    """Löscht Archive, die älter als die Aufbewahrungsfrist sind."""
+    """Löscht Archive und Reste abgebrochener Archive, die älter als die Frist sind."""
     limit = (now if now is not None else time.time()) - timedelta(days=days).total_seconds()
     removed: list[str] = []
-    for path in sorted(directory(settings).glob("*.zip")):
+    folder = directory(settings)
+    for path in sorted([*folder.glob("*.zip"), *folder.glob("*" + PARTIAL)]):
         if path.stat().st_mtime < limit:
             path.unlink(missing_ok=True)
             removed.append(path.stem)

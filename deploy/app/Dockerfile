@@ -81,7 +81,7 @@ COPY --from=dateien /app/daten daten
 # Der Code ändert sich von Version zu Version am häufigsten und kommt deshalb zuletzt, Version
 # und Commit danach. So teilen Abbilder verschiedener Versionen alle Schichten davor.
 COPY --from=bau /app/app app
-ARG VERSION=0.1.0
+ARG VERSION=0.1.1
 ARG COMMIT=unbekannt
 LABEL org.opencontainers.image.title="feldblick-app" \
       org.opencontainers.image.description="Feldblick, Auswertung von Fotos aus Biodiversitätserhebungen" \

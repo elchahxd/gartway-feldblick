@@ -107,19 +107,39 @@ export function formular(auftrag: Auftrag): FormData {
   return form;
 }
 
-/* Lädt eine Aufnahme hoch. Wirft nie, eine fehlende Antwort kommt als Status 0 zurück. */
-export function senden(auftrag: Auftrag, csrf: string | null, fortschritt: (anteil: number) => void): Promise<Antwort> {
+/*
+ * Lädt eine Aufnahme hoch. Wirft nie, eine fehlende Antwort kommt als Status 0 zurück. Das Signal
+ * bricht die Übertragung ab. Der Anteil erreicht 1, sobald die Datei vollständig übertragen ist,
+ * danach entscheidet der Server.
+ */
+export function senden(
+  auftrag: Auftrag,
+  csrf: string | null,
+  fortschritt: (anteil: number) => void,
+  signal?: AbortSignal,
+): Promise<Antwort> {
   return new Promise((fertig) => {
+    const ohne: Antwort = { status: 0, code: "netz", meldung: null, ergebnisse: [], wiederholt: false };
+    if (signal?.aborted) {
+      fertig(ohne);
+      return;
+    }
     const anfrage = new XMLHttpRequest();
     let zuletzt = Date.now();
     const wache = window.setInterval(() => {
       if (Date.now() - zuletzt > STILLSTAND_MS) anfrage.abort();
     }, 5_000);
+    const abbrechen = () => anfrage.abort();
+    signal?.addEventListener("abort", abbrechen, { once: true });
+    let beendet = false;
     const ende = (antwort: Antwort) => {
+      if (beendet) return;
+      beendet = true;
       window.clearInterval(wache);
+      signal?.removeEventListener("abort", abbrechen);
       fertig(antwort);
     };
-    const ohneAntwort = () => ende({ status: 0, code: "netz", meldung: null, ergebnisse: [], wiederholt: false });
+    const ohneAntwort = () => ende(ohne);
     anfrage.open("POST", `/api/v1/projects/${auftrag.projektId}/photos`);
     anfrage.withCredentials = true;
     anfrage.responseType = "json";
@@ -129,6 +149,10 @@ export function senden(auftrag: Auftrag, csrf: string | null, fortschritt: (ante
     anfrage.upload.onprogress = (e) => {
       zuletzt = Date.now();
       if (e.lengthComputable) fortschritt(e.loaded / e.total);
+    };
+    anfrage.upload.onload = () => {
+      zuletzt = Date.now();
+      fortschritt(1);
     };
     anfrage.onprogress = () => {
       zuletzt = Date.now();

@@ -43,6 +43,9 @@ TASK = "species"
 SHIPPED_CALIBRATION = Path("config/kalibrierung/artbestimmung.json")
 SHOWN_LEVELS = (0.8, 0.9, 0.95)
 PRIOR_TASK = "species_prior"
+# Zustand des Vorwissens für Ausschnitte eines Clusters. Ihre Bestimmungen dienen nur den
+# Vorschlägen für die Benennung und bleiben ohne Vorwissen.
+CLUSTER_CROP_PRIOR: dict[str, str] = {"status": "aus", "grund": "clusterausschnitt"}
 PROTECTED_IUCN = frozenset({"CR", "EN", "VU"})
 PRIOR_HINT_PRIORITY = 0.25
 
@@ -345,6 +348,16 @@ async def take_species(
     }
     detection = job.params.get("markierung")
     region = payload.region.model_dump() if payload.region else None
+    cluster = job.params.get("cluster")
+    # Eine Bestimmung löst nur die frühere Bestimmung desselben Ausschnitts ab. Ausschnitte
+    # verschiedener Cluster bleiben nebeneinander bestehen, auch wenn ihr Quadrat gleich ist.
+    same_crop = (
+        SpeciesPrediction.params.contains(
+            {"cluster": {"result_id": str(cluster["result_id"]), "index": int(cluster["index"])}}
+        )
+        if cluster
+        else ~SpeciesPrediction.params.has_key("cluster")
+    )
     await db.execute(
         update(SpeciesPrediction)
         .where(
@@ -353,16 +366,14 @@ async def take_species(
             SpeciesPrediction.region.is_(None)
             if region is None
             else SpeciesPrediction.region == region,
+            same_crop,
         )
         .values(current=False)
     )
     top = found[result.top]
     photo = await db.get(Photo, job.photo_id)
     project = await db.get(Project, photo.project_id) if photo else None
-    prior_state = prior_status(photo, project)
-    cluster = job.params.get("cluster")
-    if cluster:
-        prior_state = {"status": "aus", "grund": "clusterausschnitt"}
+    prior_state = dict(CLUSTER_CROP_PRIOR) if cluster else prior_status(photo, project)
     prediction = SpeciesPrediction(
         photo_id=job.photo_id,
         job_id=job.id,

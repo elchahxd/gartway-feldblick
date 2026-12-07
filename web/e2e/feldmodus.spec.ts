@@ -1,4 +1,4 @@
-import { devices, expect, test } from "@playwright/test";
+import { devices, expect, test, type Browser } from "@playwright/test";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { anmelden, barrierefrei, fremdeAnfragen, konsolenfehler, schnittstelle } from "./hilfen";
@@ -24,25 +24,16 @@ interface Foto {
   location_accuracy_m: number | null;
 }
 
-test("Feldmodus: aufnehmen, ohne Verbindung in die Warteschlange, nach Wiederverbindung hochladen", async ({
-  page,
-  context,
-  browser,
-  baseURL,
-}) => {
-  test.setTimeout(180_000);
-  const fremd = fremdeAnfragen(page, baseURL ?? "");
-  const fehler = konsolenfehler(page);
-
-  // Vorbereitung am Arbeitsplatz: Projekt, Mitglied mit Erfassung, Erhebung mit Raster.
+/* Vorbereitung am Arbeitsplatz: Projekt, Mitglied mit Erfassung, Erhebung mit Raster. */
+async function erhebungAnlegen(browser: Browser, baseURL: string | undefined, projektName: string, erhebungName: string) {
   const verwaltungKontext = await browser.newContext({ baseURL });
   const verwaltung = await verwaltungKontext.newPage();
   await anmelden(verwaltung, "administration");
   const gebiet = JSON.parse(readFileSync(join(DATEN, "gebiet.geojson"), "utf-8")) as { geometry: unknown };
-  const projekt = await schnittstelle<{ id: string }>(verwaltung, "POST", "/api/v1/projects", { name: "Feldtage 2026" });
+  const projekt = await schnittstelle<{ id: string }>(verwaltung, "POST", "/api/v1/projects", { name: projektName });
   await schnittstelle(verwaltung, "POST", `/api/v1/projects/${projekt.id}/members`, { email: "erfassung@feldblick.test" });
   const erhebung = await schnittstelle<{ id: string }>(verwaltung, "POST", `/api/v1/projects/${projekt.id}/surveys`, {
-    name: "Feldtag Juni",
+    name: erhebungName,
     area: gebiet.geometry,
     method: "QUADRAT",
     sampling_design: "SYSTEMATIC",
@@ -55,6 +46,19 @@ test("Feldmodus: aufnehmen, ohne Verbindung in die Warteschlange, nach Wiederver
   });
   const flaechen = await schnittstelle<{ features: Flaeche[] }>(verwaltung, "GET", `/api/v1/surveys/${erhebung.id}/plots`);
   await verwaltungKontext.close();
+  return { projekt, erhebung, flaechen };
+}
+
+test("Feldmodus: aufnehmen, ohne Verbindung in die Warteschlange, nach Wiederverbindung hochladen", async ({
+  page,
+  context,
+  browser,
+  baseURL,
+}) => {
+  test.setTimeout(180_000);
+  const fremd = fremdeAnfragen(page, baseURL ?? "");
+  const fehler = konsolenfehler(page);
+  const { projekt, erhebung, flaechen } = await erhebungAnlegen(browser, baseURL, "Feldtage 2026", "Feldtag Juni");
   const ziel = flaechen.features[0];
   if (!ziel) throw new Error("Raster ohne Probefläche");
   const ecken = (ziel.geometry.coordinates[0] ?? []).slice(0, 4);
@@ -82,7 +86,7 @@ test("Feldmodus: aufnehmen, ohne Verbindung in die Warteschlange, nach Wiederver
 
   // Mit Verbindung geht die Aufnahme sofort zum Server.
   await ausloeser.setInputFiles(join(DATEN, "feld-1.jpg"));
-  await expect(page.getByText("Alle Aufnahmen sind hochgeladen.")).toBeVisible({ timeout: 30_000 });
+  await expect(page.getByText("Keine Aufnahme wartet auf das Hochladen.")).toBeVisible({ timeout: 30_000 });
   await expect(page.locator(".feldmodus-erledigt-zeile", { hasText: "feld-1.jpg" })).toContainText(
     `hochgeladen, Probefläche ${ziel.properties.code}`,
   );
@@ -128,7 +132,7 @@ test("Feldmodus: aufnehmen, ohne Verbindung in die Warteschlange, nach Wiederver
   const antwort = await wiederholung;
   expect(antwort.status()).toBe(201);
   expect(abgerissen).toBe(1);
-  await expect(page.getByText("Alle Aufnahmen sind hochgeladen.")).toBeVisible({ timeout: 30_000 });
+  await expect(page.getByText("Keine Aufnahme wartet auf das Hochladen.")).toBeVisible({ timeout: 30_000 });
   await expect(page.locator(".feldmodus-erledigt-zeile", { hasText: "feld-2.jpg" })).toContainText(
     `hochgeladen, Probefläche ${ziel.properties.code}`,
   );
@@ -149,4 +153,59 @@ test("Feldmodus: aufnehmen, ohne Verbindung in die Warteschlange, nach Wiederver
   expect(fremd).toEqual([]);
   // Ohne Verbindung meldet der Browser fehlgeschlagene Anfragen, Verstöße gegen die CSP nie.
   expect(fehler.filter((f) => /Content Security Policy|Refused to/i.test(f))).toEqual([]);
+});
+
+test("Feldmodus: eine während des Sendens verworfene Aufnahme kommt nie beim Server an", async ({ page, context, browser, baseURL }) => {
+  test.setTimeout(120_000);
+  const { projekt, erhebung } = await erhebungAnlegen(browser, baseURL, "Feldtage 2026 Verwerfen", "Feldtag Juli");
+  await anmelden(page, "erfassung");
+  await page.goto(`/feld/${erhebung.id}`);
+  await expect(page.getByRole("heading", { level: 1, name: "Feldtag Juli" })).toBeVisible();
+
+  // Langsame Leitung beim Hochladen: rund 100 KB brauchen etwa sechs Sekunden.
+  const cdp = await context.newCDPSession(page);
+  await cdp.send("Network.enable");
+  await cdp.send("Network.emulateNetworkConditions", { offline: false, latency: 20, downloadThroughput: -1, uploadThroughput: 16 * 1024 });
+  const uploads: string[] = [];
+  const abgebrochen: string[] = [];
+  page.on("request", (anfrage) => {
+    if (anfrage.method() === "POST" && anfrage.url().endsWith("/photos")) uploads.push(anfrage.url());
+  });
+  page.on("requestfailed", (anfrage) => {
+    if (anfrage.method() === "POST" && anfrage.url().endsWith("/photos")) abgebrochen.push(anfrage.failure()?.errorText ?? "");
+  });
+
+  const ausloeser = page.locator(".feldmodus-ausloeser-leiste input[type=file]");
+  await ausloeser.setInputFiles(join(DATEN, "feld-1.jpg"));
+  const zeile = page.locator(".feldmodus-auftrag", { hasText: "feld-1.jpg" });
+  await expect(zeile).toContainText(/wird hochgeladen, [1-9]\d?\s%/, { timeout: 15_000 });
+  await zeile.getByRole("button", { name: "Verwerfen" }).click();
+  await zeile.getByRole("button", { name: "Wirklich verwerfen" }).click();
+  await expect(zeile).toHaveCount(0);
+  await expect(page.getByText("Keine Aufnahme wartet auf das Hochladen.")).toBeVisible();
+  await expect.poll(() => abgebrochen.length).toBe(1);
+
+  // Auch nach der Wartezeit eines Fehlversuchs folgt kein weiterer Upload, und im Gerät liegt nichts mehr.
+  await page.waitForTimeout(4_000);
+  expect(uploads).toHaveLength(1);
+  const imGeraet = await page.evaluate(
+    () =>
+      new Promise<number>((fertig, fehler) => {
+        const anfrage = indexedDB.open("feldblick-feld");
+        anfrage.onerror = () => fehler(anfrage.error);
+        anfrage.onsuccess = () => {
+          const zaehlen = anfrage.result.transaction("auftraege").objectStore("auftraege").count();
+          zaehlen.onsuccess = () => fertig(zaehlen.result);
+          zaehlen.onerror = () => fehler(zaehlen.error);
+        };
+      }),
+  );
+  expect(imGeraet).toBe(0);
+
+  // Die Warteschlange arbeitet danach normal weiter. Beim Server liegt nur die zweite Aufnahme.
+  await cdp.send("Network.emulateNetworkConditions", { offline: false, latency: 0, downloadThroughput: -1, uploadThroughput: -1 });
+  await ausloeser.setInputFiles(join(DATEN, "feld-2.jpg"));
+  await expect(page.locator(".feldmodus-erledigt-zeile", { hasText: "feld-2.jpg" })).toBeVisible({ timeout: 30_000 });
+  const fotos = await schnittstelle<Foto[]>(page, "GET", `/api/v1/projects/${projekt.id}/photos?survey_id=${erhebung.id}`);
+  expect(fotos.map((f) => f.file_name)).toEqual(["feld-2.jpg"]);
 });

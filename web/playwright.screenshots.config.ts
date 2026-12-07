@@ -3,7 +3,7 @@ import { join } from "node:path";
 import { defineConfig } from "@playwright/test";
 
 /*
- * Bildschirmfotos für die Dokumentation und die Durchsicht der Oberfläche.
+ * Bildschirmfotos der Oberfläche für die Dokumentation.
  *
  * Mit FELDBLICK_URL laufen sie gegen eine beliebige Instanz. Anmeldung über FELDBLICK_EMAIL und
  * FELDBLICK_PASSWORT, das Konto braucht die Rolle Administration. Ohne FELDBLICK_URL startet ein

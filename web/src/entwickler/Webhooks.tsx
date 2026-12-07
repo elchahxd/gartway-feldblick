@@ -22,7 +22,7 @@ interface Webhook {
   created_at: string;
 }
 
-interface Zustellung {
+export interface Zustellung {
   id: string;
   event: string;
   attempts: number;
@@ -31,6 +31,27 @@ interface Zustellung {
   duration_ms: number | null;
   delivered_at: string | null;
   created_at: string;
+}
+
+/* Solange der Dienst Webhooks abgeschaltet ist, wartet eine Zustellung bis zu sieben Tage und
+ * wird danach verworfen. Beides ist kein Fehler des Empfängers. */
+const WARTET = "dienst_abgeschaltet";
+const VERWORFEN = "verworfen_dienst_abgeschaltet";
+
+export type ZustellungsZustand = "zugestellt" | "wartet" | "verworfen" | "fehler";
+
+export function zustellungsZustand(z: Pick<Zustellung, "delivered_at" | "error">): ZustellungsZustand {
+  if (z.delivered_at) return "zugestellt";
+  if (z.error === VERWORFEN) return "verworfen";
+  if (z.error && z.error !== WARTET) return "fehler";
+  return "wartet";
+}
+
+/* Text zum Grund einer offenen oder verworfenen Zustellung, sonst der gemeldete Code. */
+export function zustellungsGrund(t: (s: Schluessel) => string, fehler: string | null): string {
+  if (fehler === WARTET) return t("entwickler.grund_dienst_abgeschaltet");
+  if (fehler === VERWORFEN) return t("entwickler.grund_verworfen_dienst_abgeschaltet");
+  return fehler ?? "";
 }
 
 function ereignisText(t: (s: Schluessel) => string, ereignis: string): string {
@@ -130,7 +151,8 @@ function Zustellungen({ webhook }: { webhook: Webhook }) {
   const abfrage = useQuery({
     queryKey: ["entwickler", "zustellungen", webhook.id],
     queryFn: () => api<Zustellung[]>(`/api/v1/webhooks/${webhook.id}/deliveries?limit=20`),
-    refetchInterval: (q) => ((q.state.data ?? []).some((z) => !z.delivered_at && z.attempts < 5) ? 3000 : false),
+    refetchInterval: (q) =>
+      (q.state.data ?? []).some((z) => !z.delivered_at && z.attempts < 5 && z.error !== WARTET && z.error !== VERWORFEN) ? 3000 : false,
   });
   if (abfrage.isPending) return <Skelett zeilen={2} hoehe={20} />;
   if (abfrage.isError) return <FehlerZustand fehler={abfrage.error} erneut={() => void abfrage.refetch()} />;
@@ -146,17 +168,16 @@ function Zustellungen({ webhook }: { webhook: Webhook }) {
         {
           id: "zustand",
           titel: t("entwickler.spalte_zustand"),
-          wert: (z) => (z.delivered_at ? 2 : z.error ? 0 : 1),
-          anzeige: (z) =>
-            z.delivered_at ? (
-              <Abzeichen art="erfolg">{t("entwickler.zustellung_zugestellt")}</Abzeichen>
-            ) : z.error ? (
-              <Abzeichen art="fehler">{t("entwickler.zustellung_fehler")}</Abzeichen>
-            ) : (
-              <Abzeichen art="neutral">{t("entwickler.zustellung_offen")}</Abzeichen>
-            ),
+          wert: (z) => ({ zugestellt: 3, wartet: 2, verworfen: 1, fehler: 0 })[zustellungsZustand(z)],
+          anzeige: (z) => {
+            const zustand = zustellungsZustand(z);
+            if (zustand === "zugestellt") return <Abzeichen art="erfolg">{t("entwickler.zustellung_zugestellt")}</Abzeichen>;
+            if (zustand === "fehler") return <Abzeichen art="fehler">{t("entwickler.zustellung_fehler")}</Abzeichen>;
+            if (zustand === "verworfen") return <Abzeichen art="warnung">{t("entwickler.zustellung_verworfen")}</Abzeichen>;
+            return <Abzeichen art="neutral">{t("entwickler.zustellung_offen")}</Abzeichen>;
+          },
         },
-        { id: "status", titel: t("entwickler.spalte_status"), wert: (z) => z.status_code, anzeige: (z) => (z.status_code ? <code>{z.status_code}</code> : (z.error ?? "")), zahl: true },
+        { id: "status", titel: t("entwickler.spalte_status"), wert: (z) => z.status_code, anzeige: (z) => (z.status_code ? <code>{z.status_code}</code> : zustellungsGrund(t, z.error)), zahl: true },
         { id: "versuche", titel: t("entwickler.spalte_versuche"), wert: (z) => z.attempts, zahl: true },
         { id: "dauer", titel: t("entwickler.spalte_dauer"), wert: (z) => z.duration_ms, anzeige: (z) => (z.duration_ms === null ? "" : t("entwickler.millisekunden", { anzahl: zahl(z.duration_ms) })), zahl: true },
       ]}

@@ -10,6 +10,8 @@ Fehlt die lokale Kopie eines offenen Modells, nimmt `--aus-quelle` Prüfsumme un
 Gewichte aus den LFS-Angaben von Hugging Face und lädt nur die kleinen Dateien (Einstellungen,
 Tokenizer) zum Prüfen. Beim ersten Laden mit `feldblick-analyse modelle` werden alle Dateien
 gegen diese Sperre geprüft.
+
+Weicht beim Abgleich eine Datei ab, bleibt die Sperre unverändert und das Skript endet mit 1.
 """
 
 from __future__ import annotations
@@ -261,9 +263,15 @@ def main(argv: list[str]) -> int:
                 modell.zugang,
             ]
             zeilen.append("\t".join(felder))
+    if abweichungen:
+        print(
+            f"{abweichungen} Dateien weichen ab, {SPERRE.relative_to(WURZEL)} bleibt unverändert",
+            file=sys.stderr,
+        )
+        return 1
     SPERRE.write_text(KOPF + "\n".join(zeilen) + "\n", encoding="utf-8")
     print(f"{len(zeilen)} Dateien in {SPERRE.relative_to(WURZEL)}")
-    return 1 if abweichungen else 0
+    return 0
 
 
 if __name__ == "__main__":

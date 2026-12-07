@@ -3,10 +3,12 @@
 from __future__ import annotations
 
 import hashlib
+import importlib.util
 import os
 import re
 import shutil
 import subprocess
+import sys
 from pathlib import Path
 
 import httpx
@@ -48,10 +50,10 @@ def anordnung(tmp_path: Path) -> dict[str, Path]:
 
 
 def laden(
-    anordnung: dict[str, Path], *argumente: str, token: str = ""
+    anordnung: dict[str, Path], *argumente: str, token: str = "", pfad: str | None = None
 ) -> subprocess.CompletedProcess[str]:
     umgebung = {
-        "PATH": os.environ["PATH"],
+        "PATH": pfad or os.environ["PATH"],
         "HOME": str(anordnung["ziel"].parent),
         "MODELLE_VERZEICHNIS": str(anordnung["ziel"]),
         "MODELLE_SPERRE": str(anordnung["sperre"]),
@@ -98,6 +100,66 @@ def test_geschuetztes_modell_nur_mit_token(anordnung: dict[str, Path]) -> None:
     ergebnis = laden(anordnung, "--nur", "geschuetzt", token="hf_test")
     assert ergebnis.returncode == 0, ergebnis.stderr
     assert (anordnung["ziel"] / "org--geschuetzt" / "model.safetensors").exists()
+
+
+def test_zugang_steht_nie_in_der_befehlszeile(anordnung: dict[str, Path], tmp_path: Path) -> None:
+    """curl erhält den Zugang zu geschützten Modellen über die Standardeingabe."""
+    zugang = "hf_nur_fuer_tests_1234"
+    ordner = tmp_path / "bin"
+    ordner.mkdir()
+    mitschnitt = tmp_path / "curl"
+    attrappe = ordner / "curl"
+    attrappe.write_text(
+        "#!/usr/bin/env bash\n"
+        f'printf "%s\\n" "$@" > "{mitschnitt}.argumente"\n'
+        f'cat > "{mitschnitt}.eingabe"\n'
+        "exit 22\n"
+    )
+    attrappe.chmod(0o755)
+    pfad = f"{ordner}:{os.environ['PATH']}"
+
+    geschuetzt = laden(anordnung, "--nur", "geschuetzt", token=zugang, pfad=pfad)
+    argumente = Path(f"{mitschnitt}.argumente").read_text().splitlines()
+    assert not any(zugang in a for a in argumente)
+    assert zugang not in geschuetzt.stdout + geschuetzt.stderr
+    assert "@-" in argumente
+    assert Path(f"{mitschnitt}.eingabe").read_text() == f"Authorization: Bearer {zugang}\n"
+
+    offen = laden(anordnung, "--nur", "modell", token=zugang, pfad=pfad)
+    argumente = Path(f"{mitschnitt}.argumente").read_text().splitlines()
+    assert not any("uthorization" in a or a == "@-" for a in argumente)
+    assert Path(f"{mitschnitt}.eingabe").read_text() == ""
+    assert offen.returncode == 1
+
+
+def test_abgleich_schreibt_bei_abweichung_keine_sperre(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    spec = importlib.util.spec_from_file_location(
+        "sperre_schreiben", WURZEL / "tools" / "modelle" / "sperre_schreiben.py"
+    )
+    assert spec is not None
+    assert spec.loader is not None
+    werkzeug = importlib.util.module_from_spec(spec)
+    monkeypatch.setitem(sys.modules, "sperre_schreiben", werkzeug)
+    spec.loader.exec_module(werkzeug)
+    (tmp_path / "modelle" / "org--m").mkdir(parents=True)
+    (tmp_path / "modelle" / "org--m" / "model.safetensors").write_bytes(INHALT)
+    sperre = tmp_path / "modelle.lock"
+    sperre.write_text("bisherige Sperre\n")
+    modell = werkzeug.Modell("m", "test", "org/m", "abc123", ["model.safetensors"], "MIT")
+    monkeypatch.setattr(werkzeug, "SPERRE", sperre)
+    monkeypatch.setattr(werkzeug, "WURZEL", tmp_path)
+    monkeypatch.setattr(werkzeug, "MODELLE", [modell])
+    monkeypatch.setattr(werkzeug, "lfs_pruefsummen", lambda *_: {"model.safetensors": "0" * 64})
+
+    assert werkzeug.main([str(tmp_path / "modelle"), "--abgleich"]) == 1
+    assert sperre.read_text() == "bisherige Sperre\n"
+
+    echt = hashlib.sha256(INHALT).hexdigest()
+    monkeypatch.setattr(werkzeug, "lfs_pruefsummen", lambda *_: {"model.safetensors": echt})
+    assert werkzeug.main([str(tmp_path / "modelle"), "--abgleich"]) == 0
+    assert echt in sperre.read_text()
 
 
 def test_sperre_lesen_und_pruefen(anordnung: dict[str, Path]) -> None:

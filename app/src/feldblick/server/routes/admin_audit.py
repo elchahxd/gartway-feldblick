@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import csv
 import io
-import json
 from collections.abc import AsyncIterator
 from datetime import datetime
 from typing import Any
@@ -16,13 +15,14 @@ from sqlalchemy import Select, or_, select
 
 from feldblick.db.models import Account, AuditEvent
 from feldblick.server.deps import Access, DbSession, access
+from feldblick.server.inputs import MAX_ID
+from feldblick.spreadsheet import cell
 
 router = APIRouter(prefix="/api/v1/admin", tags=["Verwaltung"])
 
 PAGE = 100
 CSV_LIMIT = 50_000
 # Tabellenprogramme werten Zellen mit diesen Anfangszeichen als Formel.
-FORMULA = ("=", "+", "-", "@", "\t", "\r")
 
 
 class AuditRow(BaseModel):
@@ -98,7 +98,7 @@ async def audit_log(
     actor: str | None = Query(default=None, max_length=120),
     since: datetime | None = None,
     until: datetime | None = None,
-    before: int | None = Query(default=None, ge=1),
+    before: int | None = Query(default=None, ge=1, le=MAX_ID),
 ) -> AuditPage:
     """Neueste Einträge zuerst, seitenweise über die Kennung des letzten Eintrags."""
     statement = _filtered(action, object_type, actor, since, until)
@@ -118,18 +118,6 @@ async def audit_log(
         actions=list(actions),
         object_types=list(types),
     )
-
-
-def _cell(value: object) -> str:
-    if value is None:
-        return ""
-    if isinstance(value, dict | list):
-        text = json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
-    elif isinstance(value, datetime):
-        text = value.isoformat()
-    else:
-        text = str(value)
-    return "'" + text if text.startswith(FORMULA) else text
 
 
 @router.get("/audit.csv", dependencies=[access(Access.ADMIN)])
@@ -158,7 +146,7 @@ async def audit_csv(
             buffer.truncate()
             writer.writerow(
                 [
-                    _cell(v)
+                    cell(v)
                     for v in (
                         event.id,
                         event.at,

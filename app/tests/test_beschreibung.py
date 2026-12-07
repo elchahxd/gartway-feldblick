@@ -148,6 +148,142 @@ def test_zahlen_in_beiden_sprachen() -> None:
     assert fmt(1234.5, "en", 1) == "1,234.5"
 
 
+def test_zahlen_in_worten_und_mit_einheit() -> None:
+    assert check.numbers("dreiundvierzig Blüten auf zweihundertfünf Fotos", "de") == [
+        (43.0, 0),
+        (205.0, 0),
+    ]
+    assert check.numbers("two hundred and five photos, twenty-one plots", "en") == [
+        (205.0, 0),
+        (21.0, 0),
+    ]
+    assert check.numbers("eine Fläche, one plot", "de") == []
+    assert check.numbers("within 900m, 5km, 2.5ha", "en", words=False) == [
+        (900.0, 0),
+        (5.0, 0),
+        (2.5, 1),
+    ]
+    assert check.numbers("im Umkreis von 900 m", "de", words=False) == [(900.0, 0)]
+
+
+def test_mal_hundert_nur_zwischen_prozent_und_anteil() -> None:
+    assert not check._number_supported(0, 0, [41.3])
+    assert not check._number_supported(1, 0, [95])
+    assert not check._number_supported(2, 0, [250])
+    assert not check._number_supported(4130, 0, [41.3])
+    assert check._number_supported(41, 0, [41.3])
+    assert check._number_supported(81, 0, [0.81], percent=True)
+    assert check._number_supported(0.81, 2, [(81.0, True)])
+    assert not check._number_supported(0.81, 2, [(81.0, False)])
+    assert check._number_supported(0, 0, [0.0])
+
+
+def _paket_mit_fundmeldungen() -> Package:
+    """Paket mit einem Vorschlag samt deutschem und englischem Namen und Fundmeldungen dazu.
+
+    Der Eintrag der Fundmeldungen nennt den Vorschlag absichtlich nicht als Vorschlag. Die
+    Prüfung kennt die Vorschläge aus dem ganzen Paket."""
+    paket = _paket()
+    vorschlag = paket.items[2]
+    vorschlag.de = vorschlag.de.replace("pratense", "pratense (Rot-Klee)", 1)
+    vorschlag.en = vorschlag.en.replace("pratense", "pratense (red clover)", 1)
+    vorschlag.proposed_common_names = ["Rot-Klee", "red clover"]
+    paket.add(
+        Item(
+            key="fundmeldungen:5358748",
+            kind="fundmeldungen",
+            de="Laut GBIF gibt es im Umkreis von 10 Kilometern 34 Fundmeldungen von "
+            "Trifolium pratense.",
+            en="According to GBIF there are 34 occurrence records of Trifolium pratense "
+            "within 10 kilometres.",
+            names=["Trifolium pratense"],
+            numbers=[10, 34],
+        )
+    )
+    return paket
+
+
+def test_satzpruefung_ohne_schlupfloecher() -> None:
+    """Zahlen, Vorschläge und Schutzangaben lassen sich nicht über Umwege durchbringen."""
+
+    def befunde(text: str, marken: list[str], sprache: str = "de") -> list[str]:
+        paket = _paket_mit_fundmeldungen()
+        return check.check_sentence(text, marken, paket, sprache, set()).findings
+
+    zahl = ["zahl_ohne_beleg"]
+    for satz, marke, sprache in [
+        ("Die mittlere Dichte beträgt 0 je Quadratmeter.", "B4", "de"),
+        ("Die mittlere Dichte beträgt 40 je Quadratmeter.", "B4", "de"),
+        ("Die mittlere Dichte beträgt dreiundvierzig je Quadratmeter.", "B4", "de"),
+        ("Die mittlere Dichte aus 1 Probefläche beträgt 41,3 je Quadratmeter.", "B4", "de"),
+        (
+            "Die Landbedeckung im Umkreis von 2 Metern ist laut ESA WorldCover zu 81 Prozent "
+            "Grünland.",
+            "B6",
+            "de",
+        ),
+        ("Land cover within 900m is 81 percent grassland according to ESA WorldCover.", "B6", "en"),
+        (
+            "Land cover within 900 m is 81 percent grassland according to ESA WorldCover.",
+            "B6",
+            "en",
+        ),
+    ]:
+        assert befunde(satz, [marke], sprache) == zahl, satz
+    for satz, marke, sprache in [
+        ("Die mittlere Dichte beträgt rund 41 je Quadratmeter.", "B4", "de"),
+        ("Die mittlere Dichte stammt aus fünf Probeflächen.", "B4", "de"),
+        ("Die Landbedeckung ist laut ESA WorldCover zu 81 Prozent Grünland.", "B6", "de"),
+        ("Land cover within 250m is 81 percent grassland according to ESA WorldCover.", "B6", "en"),
+    ]:
+        assert befunde(satz, [marke], sprache) == [], satz
+
+    tatsache = ["vorschlag_als_tatsache"]
+    assert befunde("Trifolium pratense wächst auf zwei Fotos.", ["B3"]) == tatsache
+    fundmeldungen = (
+        "Trifolium pratense wächst hier, laut GBIF mit 34 Fundmeldungen im Umkreis von 10 "
+        "Kilometern."
+    )
+    assert befunde(fundmeldungen, ["B7"]) == tatsache
+    assert befunde("Auf zwei Fotos wächst Rot-Klee.", ["B3"]) == tatsache
+    assert befunde("Red clover grows on two photos.", ["B3"], "en") == tatsache
+    vorsichtig = (
+        "Für den nur vorgeschlagenen Trifolium pratense nennt GBIF 34 Fundmeldungen im Umkreis "
+        "von 10 Kilometern."
+    )
+    assert befunde(vorsichtig, ["B7"]) == []
+
+    schutz = ["schutz_ohne_quelle", "schutz_ohne_beleg"]
+    englisch = "Bellis perennis is confirmed on four photos and strictly protected."
+    deutsch = (
+        "Bellis perennis ist auf vier Fotos bestimmt, von Fachleuten bestätigt und streng "
+        "geschützt."
+    )
+    assert befunde(englisch, ["B2"], "en") == schutz
+    assert befunde(deutsch, ["B2"]) == schutz
+    assert befunde(
+        "Der Schutzstatus von Bellis perennis ist auf vier Fotos bestätigt.", ["B2"]
+    ) == (schutz)
+    assert befunde(deutsch.replace("streng geschützt", "ungeschützt"), ["B2"]) == schutz
+    # Lage und Kleinklima sind keine Aussage zum Schutz.
+    for lage in ("windgeschützt", "frostgeschützt"):
+        gefunden = befunde(f"Bellis perennis wächst {lage} auf vier Fotos.", ["B2"])
+        assert not [f for f in gefunden if f.startswith("schutz")], (lage, gefunden)
+
+
+def test_trivialnamen_bleiben_im_gespeicherten_paket() -> None:
+    eintrag = Item(
+        key="t",
+        kind="taxon",
+        de="x",
+        en="x",
+        proposed_names=["Trifolium pratense"],
+        proposed_common_names=["Rot-Klee"],
+    )
+    assert Item.from_json(eintrag.as_json()).proposed_common_names == ["Rot-Klee"]
+    assert "vorgeschlagene_trivialnamen" not in Item(key="u", kind="taxa", de="", en="").as_json()
+
+
 def test_wissenschaftliche_namen() -> None:
     text = "Die mittlere Dichte und Pflanzenarten bestimmt, dazu Ophrys apifera und Poa annua."
     assert check.scientific_names(text, set()) == ["Ophrys apifera", "Poa annua"]
@@ -530,6 +666,13 @@ async def test_von_der_erhebung_bis_zur_freigabe(anlage: Anlage, simulator: Simu
     assert "Laut BfN liegt der Ort im Gebiet „Auenwald bei Halle“" in deutsch["body"]
     assert "zu 81 Prozent Grünland" in deutsch["body"]
     assert "im Umkreis von 10 Kilometern 34 Fundmeldungen von Bellis perennis" in deutsch["body"]
+    # Fundmeldungen machen aus einem Vorschlag keine Bestimmung.
+    assert "12 Fundmeldungen des nur vorgeschlagenen Taxons Trifolium pratense" in deutsch["body"]
+    assert (
+        "occurrence records of Trifolium pratense, which is only suggested, within"
+        in englisch["body"]
+    )
+    assert "the only suggested" not in englisch["body"]
     assert "Apis mellifera und Episyrphus balteatus" in deutsch["body"]
     assert "Laut IUCN Red List, über GBIF, hat Bellis perennis die Kategorie LC" in deutsch["body"]
     assert "According to BfN" in englisch["body"]

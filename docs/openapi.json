@@ -3,12 +3,12 @@
   "info": {
     "title": "Feldblick",
     "summary": "Auswertung von Fotos aus Biodiversitätserhebungen",
-    "description": "Feldblick wertet Fotos aus Biodiversitätserhebungen aus. Die Schnittstelle bietet alles, was die\nOberfläche nutzt. Für Programme gedacht sind vor allem Projekte und Erhebungen, Fotos,\nAnalysen, Aufträge, Ergebnisse, Belege, Exporte und Webhooks.\n\nAlle Ergebnisse der Analysen sind automatisch erstellte Vorschläge. Wahrscheinlichkeiten sind\nkalibriert, Vorhersagemengen und Intervalle nennen die Unsicherheit, und jedes Ergebnis nennt\nModell, Revision und Codeversion.\n\n## Anmeldung\n\nProgramme melden sich mit einem API-Schlüssel an, entweder in der Kopfzeile `X-API-Key` oder als\n`Authorization: Bearer fbk_…`. Einen Schlüssel legt jede angemeldete Person auf der\nEntwicklerseite der Anwendung an. Er gilt für ausgewählte Projekte und trägt die Rechte `lesen`\nund `auftraege`. Operationen ohne Schlüsselrecht stehen nur der Oberfläche mit Sitzung offen.\n\n## Grenzen\n\nJeder Schlüssel hat eine Grenze an Anfragen je Minute. Wer sie überschreitet, erhält 429 mit\n`Retry-After` in Sekunden. Zusätzlich gilt eine Grenze je Adresse für alle Anfragen.\n\n## Seitenweise Ausgabe\n\nListen nehmen `limit` und `offset`. Die Antwort nennt die Gesamtzahl in `X-Total-Count` und die\nnächste Seite in `Link` mit `rel=\"next\"`.\n\n## Bedingte Abfragen\n\nJede GET-Antwort mit JSON trägt ein `ETag`. Mit demselben Wert in `If-None-Match` antwortet der\nServer mit 304 ohne Inhalt, solange sich nichts geändert hat.\n\n## Idempotenz\n\nSchreibende Anfragen nehmen die Kopfzeile `Idempotency-Key` mit bis zu 200 Zeichen. Eine\nWiederholung mit gleichem Schlüssel und gleichem Inhalt liefert die erste Antwort erneut, mit\n`Idempotent-Replayed: true`. Ein anderer Inhalt ergibt 422, eine noch laufende Bearbeitung 409.\nBei `multipart/form-data` zählen nur Methode und Pfad. Schlüssel gelten 24 Stunden.\n\n## Aufträge\n\nAnalysen laufen als Aufträge. Eine Anforderung antwortet sofort mit dem Auftrag, sein Status\nsteht unter `GET /api/v1/jobs/{job_id}`. Webhooks melden fertige Aufträge, ohne dass ein\nProgramm fragen muss.\n\n## Fehler\n\nFehler antworten immer mit `{\"error\": {\"code\", \"message\": {\"de\", \"en\"}, \"request_id\", \"fields\"}}`.\n`code` ist stabil und für Programme gedacht, `message` für Menschen. `fields` nennt bei 422 die\nbetroffenen Felder.\n\n## Webhooks\n\nEin Webhook meldet fertige, gescheiterte und abgebrochene Aufträge eines Projekts per POST an\neine HTTPS-Adresse auf einem freigegebenen Host. Die Kopfzeile `Feldblick-Signature` trägt\n`t=<Unixzeit>,v1=<HMAC-SHA256>` über `<t>.<Inhalt>` mit dem Geheimnis des Webhooks. Empfänger\nprüfen die Signatur und weisen Nachrichten ab, die älter als fünf Minuten sind. Der Inhalt\nnennt nur Kennungen, Art und Status, nie Orte oder Fotos.",
+    "description": "Feldblick wertet Fotos aus Biodiversitätserhebungen aus. Die Schnittstelle bietet alles, was die\nOberfläche nutzt. Für Programme gedacht sind vor allem Projekte und Erhebungen, Fotos,\nAnalysen, Aufträge, Ergebnisse, Belege, Exporte und Webhooks.\n\nAlle Ergebnisse der Analysen sind automatisch erstellte Vorschläge. Wahrscheinlichkeiten sind\nkalibriert, Vorhersagemengen und Intervalle nennen die Unsicherheit, und jedes Ergebnis nennt\nModell, Revision und Codeversion.\n\n## Anmeldung\n\nProgramme melden sich mit einem API-Schlüssel an, entweder in der Kopfzeile `X-API-Key` oder als\n`Authorization: Bearer fbk_…`. Einen Schlüssel legt jede angemeldete Person auf der\nEntwicklerseite der Anwendung an. Er gilt für ausgewählte Projekte und trägt die Rechte `lesen`\nund `auftraege`. Operationen ohne Schlüsselrecht stehen nur der Oberfläche mit Sitzung offen.\n\n## Grenzen\n\nJeder Schlüssel hat eine Grenze an Anfragen je Minute. Wer sie überschreitet, erhält 429 mit\n`Retry-After` in Sekunden. Zusätzlich gilt eine Grenze je Adresse für alle Anfragen.\n\n## Seitenweise Ausgabe\n\nListen nehmen `limit` und `offset`. Die Antwort nennt die Gesamtzahl in `X-Total-Count` und die\nnächste Seite in `Link` mit `rel=\"next\"`.\n\n## Bedingte Abfragen\n\nJede GET-Antwort mit JSON trägt ein `ETag`. Mit demselben Wert in `If-None-Match` antwortet der\nServer mit 304 ohne Inhalt, solange sich nichts geändert hat.\n\n## Idempotenz\n\nSchreibende Anfragen nehmen die Kopfzeile `Idempotency-Key` mit bis zu 200 Zeichen. Eine\nWiederholung mit gleichem Schlüssel und gleichem Inhalt liefert die erste Antwort erneut, mit\n`Idempotent-Replayed: true`, sofern Anmeldung und Rechte weiter gelten. Ein anderer Inhalt ergibt\n422, eine noch laufende Bearbeitung 409 mit `idempotenz_laeuft`. Enthielt die erste Antwort ein\nGeheimnis, das nur einmal erscheint, ergibt die Wiederholung 409 mit `idempotenz_geheimnis` und\nder angelegten Ressource ohne Geheimnis unter `resource`. Bei `multipart/form-data` und bei\nRouten, die keinen Inhalt lesen, zählen nur Methode und Pfad. Schlüssel gelten 24 Stunden.\n\n## Aufträge\n\nAnalysen laufen als Aufträge. Eine Anforderung antwortet sofort mit dem Auftrag, sein Status\nsteht unter `GET /api/v1/jobs/{job_id}`. Webhooks melden fertige Aufträge, ohne dass ein\nProgramm fragen muss.\n\n## Fehler\n\nFehler antworten immer mit `{\"error\": {\"code\", \"message\": {\"de\", \"en\"}, \"request_id\", \"fields\"}}`.\n`code` ist stabil und für Programme gedacht, `message` für Menschen. `fields` nennt bei 422 die\nbetroffenen Felder.\n\n## Webhooks\n\nEin Webhook meldet fertige, gescheiterte und abgebrochene Aufträge eines Projekts per POST an\neine HTTPS-Adresse auf einem freigegebenen Host. Die Kopfzeile `Feldblick-Signature` trägt\n`t=<Unixzeit>,v1=<HMAC-SHA256>` über `<t>.<Inhalt>` mit dem Geheimnis des Webhooks. Empfänger\nprüfen die Signatur und weisen Nachrichten ab, die älter als fünf Minuten sind. Der Inhalt\nnennt nur Kennungen, Art und Status, nie Orte oder Fotos.",
     "license": {
       "name": "Apache-2.0",
       "identifier": "Apache-2.0"
     },
-    "version": "0.1.0"
+    "version": "0.1.1"
   },
   "servers": [
     {
@@ -2593,6 +2593,136 @@
           }
         ],
         "x-feldblick-recht": "auftraege",
+        "x-feldblick-rolle": "contributor"
+      }
+    },
+    "/api/v1/photos/{photo_id}/neighbors": {
+      "get": {
+        "tags": [
+          "Fotos"
+        ],
+        "summary": "Stelle des Fotos und die Fotos davor und danach in seiner Erhebung",
+        "description": "Stelle des Fotos und die Fotos davor und danach in seiner Erhebung.\n\nDie Reihenfolge ist die der Fotoliste, also die des Hochladens. Ein Foto ohne Erhebung\nsteht allein.",
+        "operationId": "photo_neighbors_api_v1_photos__photo_id__neighbors_get",
+        "parameters": [
+          {
+            "name": "photo_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Photo Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Neighbors"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Eingabe ungültig, `fields` nennt die Felder",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Fehler"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Anfrage nicht lesbar",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Fehler"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Nicht gefunden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Fehler"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Datei zu groß",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Fehler"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Zu viele Anfragen, `Retry-After` nennt die Wartezeit",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Fehler"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Abhängiger Dienst nicht verfügbar",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Fehler"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Nicht angemeldet oder Schlüssel ungültig",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Fehler"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Rolle, Projekt oder Recht des Schlüssels fehlt",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Fehler"
+                }
+              }
+            }
+          },
+          "304": {
+            "description": "Unverändert seit dem ETag in If-None-Match"
+          }
+        },
+        "security": [
+          {
+            "schluessel": []
+          },
+          {
+            "traeger": []
+          },
+          {
+            "sitzung": []
+          }
+        ],
+        "x-feldblick-recht": "lesen",
         "x-feldblick-rolle": "contributor"
       }
     },
@@ -8025,6 +8155,8 @@
             "required": true,
             "schema": {
               "type": "integer",
+              "maximum": 2147483647,
+              "minimum": 0,
               "title": "Index"
             }
           },
@@ -15770,6 +15902,7 @@
               "anyOf": [
                 {
                   "type": "integer",
+                  "maximum": 9007199254740991,
                   "minimum": 1
                 },
                 {
@@ -21401,7 +21534,7 @@
             "required": true,
             "schema": {
               "type": "integer",
-              "maximum": 4611686018427387904,
+              "maximum": 9007199254740991,
               "minimum": 1,
               "title": "Taxon Id"
             }
@@ -21530,7 +21663,7 @@
             "required": true,
             "schema": {
               "type": "integer",
-              "maximum": 4611686018427387904,
+              "maximum": 9007199254740991,
               "minimum": 1,
               "title": "Taxon Id"
             }
@@ -25127,7 +25260,9 @@
           "taxon_id": {
             "anyOf": [
               {
-                "type": "integer"
+                "type": "integer",
+                "maximum": 9007199254740991.0,
+                "minimum": 1.0
               },
               {
                 "type": "null"
@@ -26689,7 +26824,9 @@
           },
           "box": {
             "items": {
-              "type": "number"
+              "type": "number",
+              "maximum": 2147483647.0,
+              "minimum": -2147483647.0
             },
             "type": "array",
             "maxItems": 4,
@@ -28636,7 +28773,9 @@
             "anyOf": [
               {
                 "items": {
-                  "type": "number"
+                  "type": "number",
+                  "maximum": 2147483647.0,
+                  "minimum": -2147483647.0
                 },
                 "type": "array",
                 "maxItems": 4,
@@ -28790,7 +28929,9 @@
             "anyOf": [
               {
                 "items": {
-                  "type": "number"
+                  "type": "number",
+                  "maximum": 2147483647.0,
+                  "minimum": -2147483647.0
                 },
                 "type": "array",
                 "maxItems": 4,
@@ -29160,6 +29301,66 @@
           "hours"
         ],
         "title": "MonthCost"
+      },
+      "Neighbor": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "file_name": {
+            "type": "string",
+            "title": "File Name"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "file_name"
+        ],
+        "title": "Neighbor"
+      },
+      "Neighbors": {
+        "properties": {
+          "position": {
+            "type": "integer",
+            "title": "Position",
+            "description": "Stelle des Fotos in der Erhebung, ab 1"
+          },
+          "total": {
+            "type": "integer",
+            "title": "Total",
+            "description": "Zahl der Fotos der Erhebung"
+          },
+          "previous": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Neighbor"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "next": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Neighbor"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "position",
+          "total",
+          "previous",
+          "next"
+        ],
+        "title": "Neighbors"
       },
       "NewAccount": {
         "properties": {
@@ -30676,21 +30877,25 @@
         "properties": {
           "x0": {
             "type": "number",
+            "maximum": 2147483647.0,
             "minimum": 0.0,
             "title": "X0"
           },
           "y0": {
             "type": "number",
+            "maximum": 2147483647.0,
             "minimum": 0.0,
             "title": "Y0"
           },
           "x1": {
             "type": "number",
+            "maximum": 2147483647.0,
             "minimum": 0.0,
             "title": "X1"
           },
           "y1": {
             "type": "number",
+            "maximum": 2147483647.0,
             "minimum": 0.0,
             "title": "Y1"
           }
@@ -31754,7 +31959,9 @@
               {
                 "items": {
                   "items": {
-                    "type": "number"
+                    "type": "number",
+                    "maximum": 2147483647.0,
+                    "minimum": -2147483647.0
                   },
                   "type": "array",
                   "maxItems": 2,
@@ -31920,6 +32127,7 @@
             "anyOf": [
               {
                 "type": "integer",
+                "maximum": 9007199254740991.0,
                 "minimum": 1.0
               },
               {
@@ -32607,6 +32815,7 @@
             "anyOf": [
               {
                 "type": "integer",
+                "maximum": 9007199254740991.0,
                 "minimum": 1.0
               },
               {
@@ -32618,7 +32827,9 @@
           "taxon_key": {
             "anyOf": [
               {
-                "type": "integer"
+                "type": "integer",
+                "maximum": 9007199254740991.0,
+                "minimum": 1.0
               },
               {
                 "type": "null"
@@ -33070,6 +33281,8 @@
         "properties": {
           "patch_fraction": {
             "type": "number",
+            "maximum": 1.0,
+            "exclusiveMinimum": 0.0,
             "title": "Patch Fraction",
             "default": 0.1
           },
@@ -33650,6 +33863,7 @@
             "anyOf": [
               {
                 "type": "number",
+                "maximum": 1000000000000.0,
                 "exclusiveMinimum": 0.0
               },
               {
@@ -33853,6 +34067,7 @@
             "anyOf": [
               {
                 "type": "number",
+                "maximum": 1000000000000.0,
                 "exclusiveMinimum": 0.0
               },
               {
@@ -34068,6 +34283,40 @@
             "type": "integer",
             "title": "Photos"
           },
+          "captured_from": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Captured From",
+            "description": "Frühester Aufnahmezeitpunkt aller Fotos der Erhebung"
+          },
+          "captured_to": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Captured To",
+            "description": "Spätester Aufnahmezeitpunkt aller Fotos der Erhebung"
+          },
+          "cameras": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Cameras",
+            "description": "Kameramodelle aller Fotos der Erhebung, sortiert"
+          },
           "created_at": {
             "type": "string",
             "format": "date-time",
@@ -34093,6 +34342,9 @@
           "status",
           "plots",
           "photos",
+          "captured_from",
+          "captured_to",
+          "cameras",
           "created_at"
         ],
         "title": "SurveyView"
@@ -34840,6 +35092,10 @@
                 "items": {
                   "type": "string"
                 }
+              },
+              "resource": {
+                "type": "object",
+                "description": "Angelegte Ressource ohne Geheimnis (`idempotenz_geheimnis`)"
               }
             }
           }

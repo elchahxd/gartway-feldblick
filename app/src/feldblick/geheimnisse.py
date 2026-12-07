@@ -1,8 +1,11 @@
 """Legt die Geheimnisse für den Betrieb in Containern an.
 
 Jedes Geheimnis steht in einer eigenen Datei, die Dienste lesen sie über `NAME_FILE`. Eine
-vorhandene Datei bleibt unverändert, ein zweiter Lauf ändert also nichts. Dateien und Ordner
-sind nur für den Eigentümer und seine Gruppe lesbar. Die Werte erscheinen nie auf der Konsole.
+vorhandene Datei bleibt unverändert, ein zweiter Lauf ändert also nichts. Neue Dateien und ein
+neuer Ordner sind nur für den Eigentümer und seine Gruppe lesbar, unabhängig von der umask des
+Prozesses. Die Gruppe braucht etwa die Datenbank, die ihr Passwort aus der Datei liest. Einen
+vorhandenen Ordner und vorhandene Dateien verwaltet der Betrieb, ihre Rechte bleiben, wie sie
+sind. Die Werte erscheinen nie auf der Konsole.
 """
 
 from __future__ import annotations
@@ -21,6 +24,8 @@ def _write(target: Path, name: str, value: str) -> bool:
         handle = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o640)
     except FileExistsError:
         return False
+    # Die umask kann beim Anlegen Rechte der Gruppe wegnehmen, fchmod setzt sie danach genau.
+    os.fchmod(handle, 0o640)
     with os.fdopen(handle, "w", encoding="utf-8") as stream:
         stream.write(value + "\n")
     return True
@@ -32,7 +37,10 @@ def _read(target: Path, name: str) -> str:
 
 def create(target: Path, *, host: str = "db", database: str = "feldblick") -> list[str]:
     """Legt fehlende Geheimnisse an und liefert die Namen der neuen Dateien."""
+    new_directory = not target.exists()
     target.mkdir(mode=0o750, parents=True, exist_ok=True)
+    if new_directory:
+        target.chmod(0o750)
     created = []
     if _write(target, "postgres_passwort", secrets.token_urlsafe(32)):
         created.append("postgres_passwort")

@@ -9,6 +9,7 @@ trägt danach nur noch diese Auswahl.
 
 from __future__ import annotations
 
+import io
 import re
 import struct
 import zlib
@@ -18,7 +19,7 @@ from fractions import Fraction
 from pathlib import Path
 from typing import Any
 
-from PIL import Image
+from PIL import ExifTags, Image
 
 from feldblick.config import TIMEZONE
 
@@ -116,6 +117,10 @@ def _text(value: Any, limit: int = 80) -> str | None:
     return text[:limit] or None
 
 
+_EARLIEST_YEAR = 1800
+_LATEST_YEAR = 2999
+
+
 def _datetime(value: Any, offset: Any) -> datetime | None:
     text = _text(value, 40)
     if not text:
@@ -124,13 +129,19 @@ def _datetime(value: Any, offset: Any) -> datetime | None:
         naive = datetime.strptime(text[:19], "%Y:%m:%d %H:%M:%S")
     except ValueError:
         return None
+    # Eine Aufnahmezeit außerhalb von 1800 bis 2999 gilt als fehlend, das Foto bleibt. So
+    # lässt sich jede gespeicherte Zeit in jede Zeitzone umrechnen.
+    if not _EARLIEST_YEAR <= naive.year <= _LATEST_YEAR:
+        return None
     off = _text(offset, 10)
     match = re.match(r"^([+-])(\d{2}):(\d{2})$", off or "")
-    if match:
+    # Zeitzonen der Erde liegen zwischen -12:00 und +14:00. Ein Versatz außerhalb davon gilt
+    # als fehlend, das Foto bleibt.
+    if match and int(match.group(2)) <= 14 and int(match.group(3)) < 60:
         sign = 1 if match.group(1) == "+" else -1
         delta = timedelta(hours=int(match.group(2)), minutes=int(match.group(3)))
         return naive.replace(tzinfo=timezone(sign * delta))
-    # Ohne Zeitzone gilt die Ortszeit der Instanz.
+    # Ohne gültige Zeitzone gilt die Ortszeit der Instanz.
     return naive.replace(tzinfo=TIMEZONE)
 
 
@@ -237,49 +248,148 @@ def _allowed_exif(meta: PhotoMetadata, source: Image.Exif) -> bytes:
     return data
 
 
-def _clean_jpeg(data: bytes, exif_bytes: bytes) -> bytes:
-    """Entfernt APP1 (EXIF, XMP), APP13, Kommentare und Herstellersegmente verlustfrei."""
+# Segmente, die zum Dekodieren gehören: Bildrahmen (SOFn), Huffman-Tabellen, arithmetische
+# Kodierung, Quantisierungstabellen, Zeilenzahl und Neustartabstand.
+_JPEG_DECODING = frozenset(range(0xC0, 0xD0)) | {0xDB, 0xDC, 0xDD}
+_JPEG_SOS = 0xDA
+_JPEG_EOI = 0xD9
+_JFIF = b"JFIF\x00"
+_JFIF_HEADER = 12  # Kennung, Version, Einheit und Dichte, ohne Vorschaubild
+_ICC = b"ICC_PROFILE\x00"
+_ADOBE = b"Adobe"
+_ADOBE_HEADER = 12  # Kennung, Version, zwei Kennzeichen und Farbumwandlung
+
+
+@dataclass
+class _JpegSegment:
+    marker: int
+    payload: bytes
+    scan: bytes = b""  # entropiekodierte Daten hinter einem Start of Scan
+
+
+def _scan_end(data: bytes, pos: int) -> int:
+    """Position des ersten Markers hinter den entropiekodierten Daten ab `pos`.
+
+    In den Daten folgt auf FF immer 00 oder ein Neustartmarker. Weitere FF davor sind Füllbytes.
+    """
+    while True:
+        index = data.find(b"\xff", pos)
+        if index < 0 or index + 1 >= len(data):
+            return len(data)
+        following = data[index + 1]
+        if following == 0x00 or 0xD0 <= following <= 0xD7:
+            pos = index + 2
+        elif following == 0xFF:
+            pos = index + 1
+        else:
+            return index
+
+
+def _jpeg_segments(data: bytes) -> tuple[list[_JpegSegment], int | None]:
+    """Zerlegt ein JPEG bis zum ersten Bildende.
+
+    Liefert die Segmente und die Position hinter dem ersten Bildende, ohne Bildende `None`.
+    """
     if not data.startswith(b"\xff\xd8"):
         raise ValueError("kein JPEG")
-    out = bytearray(b"\xff\xd8")
-    keep_markers = {0xE0, 0xE2, 0xEE}  # JFIF, ICC-Profil, Adobe
-    inserted = False
+    segments: list[_JpegSegment] = []
     pos = 2
     while pos < len(data):
-        if data[pos] != 0xFF:
+        if data[pos] != 0xFF or pos + 1 >= len(data):
             raise ValueError("JPEG-Struktur")
         marker = data[pos + 1]
         if marker == 0xFF:
             pos += 1
             continue
-        if marker == 0xDA:  # Start of Scan: Rest unverändert übernehmen
-            if not inserted and exif_bytes:
-                out += _app1(exif_bytes)
-            out += data[pos:]
-            return bytes(out)
+        if marker == _JPEG_EOI:
+            return segments, pos + 2
         if 0xD0 <= marker <= 0xD7 or marker == 0x01:
-            out += data[pos : pos + 2]
-            pos += 2
+            pos += 2  # Marker ohne Länge außerhalb eines Scans tragen nichts zum Bild bei
             continue
+        if marker == 0xD8 or pos + 4 > len(data):
+            raise ValueError("JPEG-Struktur")
         (length,) = struct.unpack(">H", data[pos + 2 : pos + 4])
-        segment = data[pos : pos + 2 + length]
-        is_app = 0xE0 <= marker <= 0xEF
-        if marker == 0xFE or (is_app and marker not in keep_markers):
-            pass
-        else:
-            out += segment
-            if marker == 0xE0 and not inserted and exif_bytes:
-                out += _app1(exif_bytes)
-                inserted = True
+        if length < 2 or pos + 2 + length > len(data):
+            raise ValueError("JPEG-Struktur")
+        segment = _JpegSegment(marker, data[pos + 4 : pos + 2 + length])
         pos += 2 + length
-    raise ValueError("JPEG ohne Bilddaten")
+        if marker == _JPEG_SOS:
+            end = _scan_end(data, pos)
+            segment.scan = data[pos:end]
+            pos = end
+        segments.append(segment)
+    return segments, None
+
+
+def _jpeg_segment(marker: int, payload: bytes) -> bytes:
+    if len(payload) + 2 > 0xFFFF:
+        raise ValueError("JPEG-Segment zu lang")
+    return bytes((0xFF, marker)) + struct.pack(">H", len(payload) + 2) + payload
 
 
 def _app1(exif_bytes: bytes) -> bytes:
     payload = exif_bytes if exif_bytes.startswith(b"Exif\x00\x00") else b"Exif\x00\x00" + exif_bytes
-    return b"\xff\xe1" + struct.pack(">H", len(payload) + 2) + payload
+    return _jpeg_segment(0xE1, payload)
 
 
+def _clean_jpeg(data: bytes, exif_bytes: bytes) -> bytes:
+    """Schreibt das JPEG bis zum ersten Bildende neu, nur mit den Segmenten zum Dekodieren.
+
+    Erhalten bleiben Tabellen, Bildrahmen und Scans, der Kopf von JFIF ohne Vorschaubild, das
+    Farbprofil und die Farbangabe von Adobe. Die erlaubte EXIF-Auswahl kommt neu dazu. Alles
+    andere entfällt, auch alles hinter dem ersten Bildende wie Zweitbilder und Videos.
+    """
+    segments, _ = _jpeg_segments(data)
+    if not any(s.marker == _JPEG_SOS for s in segments):
+        raise ValueError("JPEG ohne Bilddaten")
+    out = bytearray(b"\xff\xd8")
+    jfif = next(
+        (
+            s
+            for s in segments
+            if s.marker == 0xE0 and s.payload.startswith(_JFIF) and len(s.payload) >= 14
+        ),
+        None,
+    )
+    if jfif is not None:
+        out += _jpeg_segment(0xE0, jfif.payload[:_JFIF_HEADER] + b"\x00\x00")
+    if exif_bytes:
+        out += _app1(exif_bytes)
+    for s in segments:
+        if s.marker in _JPEG_DECODING or s.marker == _JPEG_SOS:
+            out += _jpeg_segment(s.marker, s.payload) + s.scan
+        elif s.marker == 0xE2 and s.payload.startswith(_ICC):
+            out += _jpeg_segment(s.marker, s.payload)
+        elif s.marker == 0xEE and s.payload.startswith(_ADOBE):
+            out += _jpeg_segment(s.marker, s.payload[:_ADOBE_HEADER])
+    out += b"\xff\xd9"
+    return bytes(out)
+
+
+def _verify_jpeg(data: bytes, exif_bytes: bytes) -> None:
+    """Prüft ein bereinigtes JPEG gegen die erlaubten Segmente."""
+    segments, end = _jpeg_segments(data)
+    if end != len(data):
+        raise ValueError("Daten hinter dem Bildende")
+    exif_segment = _app1(exif_bytes) if exif_bytes else None
+    for s in segments:
+        allowed = (
+            s.marker in _JPEG_DECODING
+            or s.marker == _JPEG_SOS
+            or (
+                s.marker == 0xE0
+                and s.payload.startswith(_JFIF)
+                and s.payload[_JFIF_HEADER:] == b"\x00\x00"
+            )
+            or (s.marker == 0xE1 and _jpeg_segment(s.marker, s.payload) == exif_segment)
+            or (s.marker == 0xE2 and s.payload.startswith(_ICC))
+            or (s.marker == 0xEE and s.payload.startswith(_ADOBE) and len(s.payload) <= 12)
+        )
+        if not allowed:
+            raise ValueError(f"JPEG-Segment {s.marker:#04x} nicht erlaubt")
+
+
+_PNG_SIGNATURE = b"\x89PNG\r\n\x1a\n"
 _PNG_KEEP = {
     b"IHDR",
     b"PLTE",
@@ -295,70 +405,165 @@ _PNG_KEEP = {
 }
 
 
-def _clean_png(data: bytes, exif_bytes: bytes) -> bytes:
-    if not data.startswith(b"\x89PNG\r\n\x1a\n"):
+def _png_chunks(data: bytes) -> tuple[list[tuple[bytes, bytes]], int | None]:
+    """Zerlegt ein PNG bis IEND. Liefert die Abschnitte samt Kopf und Prüfsumme und das Ende."""
+    if not data.startswith(_PNG_SIGNATURE):
         raise ValueError("kein PNG")
-    out = bytearray(data[:8])
-    pos = 8
-    while pos < len(data):
+    chunks: list[tuple[bytes, bytes]] = []
+    pos = len(_PNG_SIGNATURE)
+    while pos + 12 <= len(data):
         (length,) = struct.unpack(">I", data[pos : pos + 4])
         kind = data[pos + 4 : pos + 8]
-        chunk = data[pos : pos + 12 + length]
-        if kind == b"IEND" and exif_bytes:
-            body = exif_bytes[6:] if exif_bytes.startswith(b"Exif\x00\x00") else exif_bytes
-            crc = zlib.crc32(b"eXIf" + body) & 0xFFFFFFFF
-            out += struct.pack(">I", len(body)) + b"eXIf" + body + struct.pack(">I", crc)
-        if kind in _PNG_KEEP:
-            out += chunk
+        if pos + 12 + length > len(data):
+            raise ValueError("PNG-Struktur")
+        chunks.append((kind, data[pos : pos + 12 + length]))
         pos += 12 + length
         if kind == b"IEND":
-            break
+            return chunks, pos
+    return chunks, None
+
+
+def _png_exif(exif_bytes: bytes) -> bytes:
+    body = exif_bytes[6:] if exif_bytes.startswith(b"Exif\x00\x00") else exif_bytes
+    crc = zlib.crc32(b"eXIf" + body) & 0xFFFFFFFF
+    return struct.pack(">I", len(body)) + b"eXIf" + body + struct.pack(">I", crc)
+
+
+def _clean_png(data: bytes, exif_bytes: bytes) -> bytes:
+    chunks, end = _png_chunks(data)
+    if end is None:
+        raise ValueError("PNG ohne Ende")
+    out = bytearray(_PNG_SIGNATURE)
+    pending = _png_exif(exif_bytes) if exif_bytes else b""
+    for kind, chunk in chunks:
+        if kind in (b"IDAT", b"IEND") and pending:
+            # Vor den Bilddaten, damit Leser die Auswahl schon beim Öffnen finden
+            out += pending
+            pending = b""
+        if kind in _PNG_KEEP:
+            out += chunk
     return bytes(out)
 
 
-def _clean_webp(data: bytes, exif_bytes: bytes) -> bytes:
+def _verify_png(data: bytes, exif_bytes: bytes) -> None:
+    chunks, end = _png_chunks(data)
+    if end != len(data):
+        raise ValueError("Daten hinter dem Bildende")
+    exif_chunk = _png_exif(exif_bytes) if exif_bytes else None
+    for kind, chunk in chunks:
+        if kind not in _PNG_KEEP and not (kind == b"eXIf" and chunk == exif_chunk):
+            raise ValueError(f"PNG-Abschnitt {kind!r} nicht erlaubt")
+
+
+_WEBP_KEEP = {b"VP8 ", b"VP8L", b"VP8X", b"ALPH", b"ANIM", b"ANMF", b"ICCP"}
+_WEBP_FLAG_EXIF, _WEBP_FLAG_XMP = 0x08, 0x04
+
+
+def _webp_chunks(data: bytes) -> tuple[list[tuple[bytes, bytes]], int]:
+    """Zerlegt ein WebP im Rahmen der angegebenen RIFF-Länge. Liefert Abschnitte und Ende."""
     if data[:4] != b"RIFF" or data[8:12] != b"WEBP":
         raise ValueError("kein WebP")
-    chunks: list[bytes] = []
+    (riff_size,) = struct.unpack("<I", data[4:8])
+    end = 8 + riff_size
+    if riff_size < 4 or end > len(data):
+        raise ValueError("WebP-Struktur")
+    chunks: list[tuple[bytes, bytes]] = []
     pos = 12
-    while pos + 8 <= len(data):
+    while pos < end:
+        if pos + 8 > end:
+            raise ValueError("WebP-Struktur")
         kind = data[pos : pos + 4]
         (size,) = struct.unpack("<I", data[pos + 4 : pos + 8])
-        padded = size + (size & 1)
-        chunk = bytearray(data[pos : pos + 8 + padded])
-        if kind == b"VP8X":
-            chunk[8] &= ~0x0C & 0xFF  # Kennzeichen für EXIF und XMP löschen
+        if pos + 8 + size > end:
+            raise ValueError("WebP-Struktur")
+        chunks.append((kind, data[pos + 8 : pos + 8 + size]))
+        pos += 8 + size + (size & 1)
+    return chunks, end
+
+
+def _webp_chunk(kind: bytes, body: bytes) -> bytes:
+    return kind + struct.pack("<I", len(body)) + body + (b"\x00" if len(body) & 1 else b"")
+
+
+def _webp_exif_body(exif_bytes: bytes) -> bytes:
+    return exif_bytes[6:] if exif_bytes.startswith(b"Exif\x00\x00") else exif_bytes
+
+
+def _clean_webp(data: bytes, exif_bytes: bytes) -> bytes:
+    chunks, _ = _webp_chunks(data)
+    kept: list[bytes] = []
+    has_vp8x = any(kind == b"VP8X" for kind, _ in chunks)
+    for kind, body in chunks:
+        if kind not in _WEBP_KEEP:
+            continue
+        if kind == b"VP8X" and body:
+            flags = body[0] & ~(_WEBP_FLAG_EXIF | _WEBP_FLAG_XMP) & 0xFF
             if exif_bytes:
-                chunk[8] |= 0x08
-        if kind not in (b"EXIF", b"XMP "):
-            chunks.append(bytes(chunk))
-        pos += 8 + padded
-    has_vp8x = any(c[:4] == b"VP8X" for c in chunks)
+                flags |= _WEBP_FLAG_EXIF
+            body = bytes((flags,)) + body[1:]
+        kept.append(_webp_chunk(kind, body))
     if exif_bytes and has_vp8x:
-        body = exif_bytes[6:] if exif_bytes.startswith(b"Exif\x00\x00") else exif_bytes
-        pad = b"\x00" if len(body) & 1 else b""
-        chunks.append(b"EXIF" + struct.pack("<I", len(body)) + body + pad)
-    payload = b"WEBP" + b"".join(chunks)
+        kept.append(_webp_chunk(b"EXIF", _webp_exif_body(exif_bytes)))
+    payload = b"WEBP" + b"".join(kept)
     return b"RIFF" + struct.pack("<I", len(payload)) + payload
 
 
+def _verify_webp(data: bytes, exif_bytes: bytes) -> None:
+    chunks, end = _webp_chunks(data)
+    if end != len(data):
+        raise ValueError("Daten hinter dem Bildende")
+    exif_body = _webp_exif_body(exif_bytes) if exif_bytes else None
+    for kind, body in chunks:
+        if kind == b"VP8X" and body and body[0] & _WEBP_FLAG_XMP:
+            raise ValueError("WebP kündigt XMP an")
+        if kind not in _WEBP_KEEP and not (kind == b"EXIF" and body == exif_body):
+            raise ValueError(f"WebP-Abschnitt {kind!r} nicht erlaubt")
+
+
+_CLEANERS = {
+    "image/jpeg": (_clean_jpeg, _verify_jpeg),
+    "image/png": (_clean_png, _verify_png),
+    "image/webp": (_clean_webp, _verify_webp),
+}
+_ALLOWED_TOP = {TAG_MAKE, TAG_MODEL, TAG_ORIENTATION, TAG_EXIF_IFD, TAG_GPS_IFD}
+_TEXT_INFO = ("xmp", "XML:com.adobe.xmp", "comment", "photoshop", "mp", "mpinfo")
+
+
+def _verify_decoded(data: bytes) -> None:
+    """Prüft das bereinigte Bild so, wie Pillow es liest: ein Bild, nur die erlaubte Auswahl."""
+    with Image.open(io.BytesIO(data)) as image:
+        if image.format == "MPO":
+            raise ValueError("Zweitbilder vorhanden")
+        if any(key in image.info for key in _TEXT_INFO):
+            raise ValueError("Metadaten außerhalb der Auswahl")
+        exif = image.getexif()
+        if (
+            set(exif) - _ALLOWED_TOP
+            or set(exif.get_ifd(TAG_EXIF_IFD)) - set(KEEP_EXIF_SUB)
+            or set(exif.get_ifd(TAG_GPS_IFD)) - set(KEEP_GPS)
+            or exif.get_ifd(ExifTags.IFD.IFD1)
+        ):
+            raise ValueError("EXIF außerhalb der Auswahl")
+
+
 def sanitize_file(path: Path, media_type: str, meta_source: Image.Image) -> None:
-    """Schreibt die Datei ohne nicht erlaubte Metadaten neu. Bilddaten bleiben unverändert."""
+    """Schreibt die Datei ohne nicht erlaubte Metadaten neu. Bilddaten bleiben unverändert.
+
+    Das Ergebnis wird vor dem Schreiben geprüft: Es enthält nur erlaubte Abschnitte, endet mit
+    dem ersten Bild und trägt nur die erlaubte EXIF-Auswahl. Sonst wird die Datei abgelehnt.
+    """
+    if media_type not in _CLEANERS:
+        raise ValueError("Bereinigung nur für JPEG, PNG und WebP")
+    clean, verify = _CLEANERS[media_type]
     try:
         source_exif = meta_source.getexif()
     except Exception:
         source_exif = Image.Exif()
     meta = read_metadata(meta_source)
     exif_bytes = _allowed_exif(meta, source_exif)
-    data = path.read_bytes()
-    if media_type == "image/jpeg":
-        cleaned = _clean_jpeg(data, exif_bytes)
-    elif media_type == "image/png":
-        cleaned = _clean_png(data, exif_bytes)
-    elif media_type == "image/webp":
-        cleaned = _clean_webp(data, exif_bytes)
-    else:
-        raise ValueError("Bereinigung nur für JPEG, PNG und WebP")
+    cleaned = clean(path.read_bytes(), exif_bytes)
+    verify(cleaned, exif_bytes)
+    _verify_decoded(cleaned)
     path.write_bytes(cleaned)
 
 

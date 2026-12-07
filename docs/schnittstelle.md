@@ -34,11 +34,13 @@ Alle Antworten unter `/api/` tragen `Cache-Control: no-store`, damit Browser kei
 POST, PUT, PATCH und DELETE nehmen die Kopfzeile `Idempotency-Key` mit 1 bis 200 druckbaren ASCII-Zeichen ohne Leerzeichen. Der Server bearbeitet eine Anfrage je Absender und Schlüssel genau einmal.
 
 - Eine Wiederholung mit gleichem Schlüssel, gleicher Methode, gleichem Pfad und gleichem Inhalt erhält die gespeicherte Antwort mit `Idempotent-Replayed: true`.
+- Vor jeder Wiederholung prüft der Server Anmeldung, Rolle, Recht des Schlüssels, Herkunft und CSRF genau wie für die Route selbst und dazu den Zugang zu den Projekten, die die erste Anfrage betraf. Ist ein Schlüssel widerrufen, eine Sitzung beendet, eine Rolle oder Mitgliedschaft entzogen, antwortet er mit 401 oder 403 und liefert die gespeicherte Antwort nicht aus.
+- Antworten mit einem Geheimnis, das nur einmal erscheint, speichert der Server nie. Das sind neue API-Schlüssel, Geheimnisse neuer Webhooks und Adressen neuer Freigaben. Eine Wiederholung erhält 409 mit dem Code `idempotenz_geheimnis`, `Idempotent-Replayed: true` und unter `error.resource` die Angaben zur angelegten Ressource ohne Geheimnis. Wer das Geheimnis nicht erhalten hat, widerruft die Ressource und legt eine neue an.
 - Ein anderer Inhalt, eine andere Methode oder ein anderer Pfad unter demselben Schlüssel ergibt 422 mit dem Code `idempotenz_konflikt`.
-- Läuft die erste Anfrage noch, antwortet der Server mit 409, Code `idempotenz_laeuft` und `Retry-After: 1`.
-- Bei `multipart/form-data` vergleicht der Server nur Methode und Pfad, weil Programme das Trennzeichen zwischen den Teilen bei jedem Versand neu wählen. Für Uploads eignet sich daher ein Schlüssel aus dem Inhalt der Datei, wie ihn das Beispielskript bildet.
-- Antworten ab 500 und abgewiesene Anfragen mit 401, 403 oder 429 werden nicht gespeichert. Die Anfrage lässt sich dann mit demselben Schlüssel erneut senden.
-- Der Absender ist der SHA-256 seines API-Schlüssels oder Sitzungscookies. Gespeichert werden Status, `Content-Type`, `Location`, `ETag` und der Inhalt der Antwort bis 1 MB, nie die Anfrage. Der Löschjob entfernt Einträge nach 24 Stunden.
+- Läuft die erste Anfrage noch, antwortet der Server mit 409, Code `idempotenz_laeuft` und `Retry-After: 1`. Bleibt eine Bearbeitung länger als 15 Minuten offen, etwa weil der Server neu gestartet wurde, übernimmt die nächste Anfrage mit demselben Schlüssel.
+- Bei `multipart/form-data` vergleicht der Server nur Methode und Pfad, weil Programme das Trennzeichen zwischen den Teilen bei jedem Versand neu wählen. Für Uploads eignet sich daher ein Schlüssel aus dem Inhalt der Datei, wie ihn das Beispielskript bildet. Bei Routen, die keinen Inhalt lesen, zählen ebenfalls nur Methode und Pfad, denn ihre Antwort hängt nicht vom Inhalt ab.
+- Antworten ab 500 und abgewiesene Anfragen mit 401, 403 oder 429 werden nicht gespeichert. Bricht die Verbindung ab, bevor der Inhalt vollständig angekommen ist, gibt der Server den Schlüssel sofort wieder frei. Die Anfrage lässt sich in beiden Fällen mit demselben Schlüssel erneut senden.
+- Der Absender ist der SHA-256 seines API-Schlüssels oder Sitzungscookies. Gespeichert werden Status, `Content-Type`, `Location`, `ETag`, die Kennungen der betroffenen Projekte und der Inhalt der Antwort bis 1 MB, nie die Anfrage. Der Löschjob entfernt Einträge nach 24 Stunden.
 
 ## Aufträge und Ergebnisse
 
@@ -53,6 +55,7 @@ Analysen laufen als Aufträge. Eine Anforderung antwortet sofort mit 202 und `jo
 | Zählung nach Beispielen | `POST /api/v1/projects/{project_id}/templates`, `POST /api/v1/templates/{template_id}/apply` |
 | Strukturkarten | `POST /api/v1/photos/{photo_id}/structure`, Karten als Adressen in der Antwort |
 | Kontext und Belege | `GET /api/v1/photos/{photo_id}/context`, `GET /api/v1/evidence/{evidence_id}` |
+| Stelle in der Erhebung, Fotos davor und danach | `GET /api/v1/photos/{photo_id}/neighbors` |
 | Berichte als Quelle | `POST` und `GET /api/v1/projects/{project_id}/reports`, `GET /api/v1/projects/{project_id}/reports/search?q=…` |
 | Export | `POST /api/v1/projects/{project_id}/exports`, `GET /api/v1/exports/{export_id}/file` |
 | Öffentliche Freigabe | `POST /api/v1/surveys/{survey_id}/shares`, Leseansicht ohne Anmeldung unter `GET /api/v1/public/{token}` |
@@ -61,7 +64,7 @@ Die vollständige Liste steht in der Referenz.
 
 ## Fehler
 
-Fehler antworten immer mit `{"error": {"code", "message": {"de", "en"}, "request_id", "fields"}}`. `code` ist stabil und für Programme gedacht, `message` für Menschen. `fields` nennt bei 422 die betroffenen Felder. `request_id` steht auch im Protokoll des Servers. Eine Antwort mit 405 nennt die erlaubten Methoden in `Allow`.
+Fehler antworten immer mit `{"error": {"code", "message": {"de", "en"}, "request_id", "fields"}}`. `code` ist stabil und für Programme gedacht, `message` für Menschen. `fields` nennt bei 422 die betroffenen Felder, bei verschachtelten Angaben mit Punkt wie `protocol.temperatur`. Zahlen in JSON müssen endlich sein, `1e309`, `NaN` und `Infinity` ergeben 422. Jede Zahl einer Anfrage hat in der OpenAPI-Beschreibung eine Unter- und eine Obergrenze. Kennungen reichen bis 2^53 − 1, die größte Ganzzahl, die JSON in jedem Programm genau darstellt, Nummern wie der Index eines Clusters bis 2^31 − 1. Nur die freien Angaben im Protokoll einer Erhebung haben keinen festen Bereich. `request_id` steht auch im Protokoll des Servers. Eine Antwort mit 405 nennt die erlaubten Methoden in `Allow`.
 
 ## Webhooks
 
@@ -86,7 +89,7 @@ Ein Webhook meldet fertige, gescheiterte und abgebrochene Aufträge eines Projek
 
 Die Nachricht nennt nur Kennungen, Art und Status, nie Orte, Namen oder Fotos. Ein Programm holt die Ergebnisse danach mit seinem Schlüssel.
 
-**Ziele.** Erlaubt sind nur Hosts aus `WEBHOOK_HOSTS` und nur HTTPS. HTTP gilt allein für den eigenen Rechner. Adressen mit Zugangsdaten oder Fragment lehnt der Server ab. Webhooks sind ein externer Dienst wie GBIF. Er erscheint im Systemstatus und lässt sich unter Betrieb und Dienste abschalten. Im Offline-Betrieb geht keine Nachricht hinaus, die Zustellungen warten.
+**Ziele.** Erlaubt sind nur Hosts aus `WEBHOOK_HOSTS` und nur HTTPS. HTTP gilt allein für den eigenen Rechner. Adressen mit Zugangsdaten oder Fragment lehnt der Server ab. Webhooks sind ein externer Dienst wie GBIF. Er erscheint im Systemstatus und lässt sich unter Betrieb und Dienste abschalten. Im Offline-Betrieb und bei abgeschaltetem Dienst geht keine Nachricht hinaus. Die Zustellungen warten ohne gezählten Versuch, tragen solange den Fehler `dienst_abgeschaltet` und werden alle 15 Minuten neu geprüft. Ist der Dienst wieder erlaubt, gehen sie hinaus. Nach sieben Tagen ohne Freigabe wird eine Zustellung mit dem Fehler `verworfen_dienst_abgeschaltet` festgehalten und nicht mehr gesendet (E-322).
 
 **Signatur.** Jede Nachricht trägt `Feldblick-Signature: t=<Unixzeit>,v1=<HMAC-SHA256>`. Der HMAC entsteht mit dem Geheimnis des Webhooks über `<t>.<Inhalt>`. Empfänger berechnen ihn nach, vergleichen in konstanter Zeit und weisen Nachrichten ab, die älter als fünf Minuten sind. `Feldblick-Event` nennt das Ereignis, `Feldblick-Delivery` die Kennung der Zustellung.
 

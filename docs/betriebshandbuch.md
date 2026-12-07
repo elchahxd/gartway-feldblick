@@ -235,7 +235,7 @@ Danach in `.env` die Zeile `SCALEWAY_SECRET_KEY_FILE=/geheim/scaleway_secret_key
 
 ### Geheimnisse nicht ausgeben
 
-Einige Befehle zeigen Passwörter und Schlüssel im Klartext, in der Konsole, im Protokoll einer CI oder in einem Fehlerbericht. `docker compose config` setzt alle Werte aus `.env` ein, deshalb immer mit `--no-interpolate` aufrufen. `env`, `printenv`, `export -p` und `set -x` geben alle Umgebungsvariablen oder jeden eingesetzten Wert aus. Für die Fehlersuche genügen die Namen, etwa `grep -o '^[A-Z_]*' .env`. Die Prüfung `tools/sicherheit/ausgaben.py` läuft in `make lint` und in der CI und scheitert, wenn ein Skript, eine Compose-Datei, ein Workflow oder ein Codeblock der Anleitungen einen solchen Befehl enthält.
+Einige Befehle zeigen Passwörter und Schlüssel im Klartext, in der Konsole, im Protokoll einer CI oder in einem Fehlerbericht. `docker compose config` setzt alle Werte aus `.env` ein, deshalb immer mit `--no-interpolate` aufrufen. `env`, `printenv`, `export -p` und `set -x` geben alle Umgebungsvariablen oder jeden eingesetzten Wert aus. Für die Fehlersuche genügen die Namen, etwa `grep -o '^[A-Z_]*' .env`. Ein Schlüssel in der Befehlszeile, etwa `curl -H "Authorization: Bearer …"` mit eingesetztem Wert, steht für die Dauer des Aufrufs in der Prozessliste. Kopfzeilen mit Schlüssel gehen deshalb über die Standardeingabe (`-H @-`) oder eine Datei mit engen Rechten. Die Prüfung `tools/sicherheit/ausgaben.py` läuft in `make lint` und in der CI und scheitert, wenn ein Skript, eine Compose-Datei, ein Workflow oder ein Codeblock der Anleitungen einen solchen Befehl oder eine Kopfzeile mit Schlüssel aus einer Variable enthält.
 
 ### Variablen für Docker Compose
 
@@ -244,7 +244,7 @@ Diese Variablen wertet nur Compose aus, die Anwendung sieht sie nicht.
 | Variable | Voreinstellung | Bedeutung |
 |---|---|---|
 | `FELDBLICK_PORT` | `8000` | Port auf `127.0.0.1`, an den die Anwendung gebunden ist |
-| `FELDBLICK_VERSION` | `0.1.0` | Version im Namen und Label der Abbilder, Grundlage für Update und Rückfall. Die Seite Betrieb und `/metrics` zeigen diesen Wert |
+| `FELDBLICK_VERSION` | `0.1.1` | Version im Namen und Label der Abbilder, Grundlage für Update und Rückfall. Die Seite Betrieb und `/metrics` zeigen diesen Wert |
 | `FELDBLICK_COMMIT` | `unbekannt` | Commit als Label der Abbilder, angezeigt auf der Seite Betrieb. `deploy/update.sh` und `deploy/rollback.sh` setzen ihn selbst. Bei der ersten Installation `git rev-parse --short HEAD` eintragen |
 | `ANALYSE_THREADS` | `4` | Kerne für den Analyse-Worker auf der CPU |
 | `ANALYSE_QUEUES` | `CPU,GPU` | Warteschlangen des Workers auf der CPU, mit GPU nach Bedarf oder eigenem GPU-Worker `CPU` |
@@ -366,9 +366,9 @@ Die Anwendung ist nur an `127.0.0.1` gebunden. Ein Proxy auf demselben Rechner n
 | Datei | Proxy | Zertifikat |
 |---|---|---|
 | `deploy/proxy/Caddyfile` | Caddy 2 | holt und erneuert Caddy selbst über ACME |
-| `deploy/proxy/nginx.conf` | nginx | von außen, etwa mit certbot |
+| `deploy/proxy/nginx.conf` | nginx, geprüft mit 1.22 aus Debian 12, 1.24 aus Ubuntu 24.04 und 1.27 | von außen, etwa mit certbot |
 
-Beide Beispiele leiten HTTP auf HTTPS um, setzen HSTS, erlauben Uploads bis 200 MB, lassen lange Antwortzeiten für Exporte zu und setzen `X-Forwarded-For` selbst, ohne einen Wert des Browsers zu übernehmen. In beiden Dateien `feldblick.example.org` durch den eigenen Namen ersetzen und den Port anpassen, wenn `FELDBLICK_PORT` nicht 8000 ist. `APP_URL` muss genau die Adresse mit `https://` sein, unter der der Proxy erreichbar ist. Sonst weist die Anwendung schreibende Anfragen der Oberfläche als fremde Herkunft ab.
+Beide Beispiele leiten HTTP auf HTTPS um, setzen HSTS, erlauben Uploads bis `UPLOAD_MAX_BYTES` (Voreinstellung 200 MiB) und 1 MiB für die übrigen Felder des Formulars, lassen lange Antwortzeiten für Exporte zu und setzen `X-Forwarded-For` selbst, ohne einen Wert des Browsers zu übernehmen. In beiden Dateien `feldblick.example.org` durch den eigenen Namen ersetzen und den Port anpassen, wenn `FELDBLICK_PORT` nicht 8000 ist. `APP_URL` muss genau die Adresse mit `https://` sein, unter der der Proxy erreichbar ist. Sonst weist die Anwendung schreibende Anfragen der Oberfläche als fremde Herkunft ab.
 
 Der Proxy läuft auf dem Rechner selbst und nicht als Container im Netz von Compose, weil die Anwendung nur an `127.0.0.1` gebunden ist. Vorher muss der DNS-Eintrag des Namens auf den Rechner zeigen, und die Ports 80 und 443 müssen von außen erreichbar sein. Über beide holt der Proxy das Zertifikat.
 
@@ -411,6 +411,18 @@ Für nginx gilt derselbe Ablauf mit `deploy/proxy/nginx.conf` unter `/etc/nginx/
 HSTS legt den Namen in jedem Browser, der ihn einmal aufgerufen hat, für ein Jahr auf HTTPS fest. Den Namen deshalb erst eintragen, wenn er dauerhaft für Feldblick bestimmt ist. Ohne öffentlichen Namen, etwa nur im lokalen Netz, kann Caddy kein Zertifikat über ACME holen. Dann im Caddyfile innerhalb des Blocks die Zeile `tls internal` ergänzen und das Stammzertifikat von Caddy in den Browsern einrichten, oder ein Zertifikat der eigenen Zertifizierungsstelle mit `tls <Zertifikat> <Schlüssel>` angeben. Für einen Versuch nur auf diesem Rechner entfällt der Proxy ganz, mit `APP_URL=http://localhost:<Port>` gelingt die Anmeldung unter `localhost` auch ohne HTTPS.
 
 Die Anwendung setzt selbst eine Content Security Policy, `X-Content-Type-Options`, `Referrer-Policy` und `Permissions-Policy`. Sitzungscookies sind `Secure`, `HttpOnly` und `SameSite=Strict`, deshalb funktioniert die Anmeldung im Browser nur über HTTPS oder unter `localhost`.
+
+### Zugänge von Freigaben in Protokollen
+
+Die Adresse einer öffentlichen Freigabe enthält ihren Zugang. Das Protokoll von `app` nennt für diese Adressen nur die Vorlagen `/oeffentlich/{zugang}` und `/api/v1/public/{token}`, auch für fehlgeschlagene Aufrufe. `deploy/proxy/nginx.conf` nimmt beide Pfade aus dem Zugriffsprotokoll von nginx. Caddy schreibt mit `deploy/proxy/Caddyfile` kein Zugriffsprotokoll. Wer eines einschaltet, nimmt die Pfade wie im Kommentar des Caddyfile aus. Das Fehlerprotokoll von nginx nennt die Anfragezeile, wenn die Anwendung nicht antwortet. Es gehört deshalb nur in die Hände des Betriebs.
+
+Mit der Vorlage aus Version 0.1.1 oder neuer enthält das Zugriffsprotokoll von nginx keine Zugänge. Ob Protokolle aus der Zeit davor Zugänge gültiger Freigaben enthalten, zeigt `feldblick freigaben im-protokoll`. Der Befehl liest beliebigen Text von der Standardeingabe, sucht darin Pfade von Freigaben und nennt jede Freigabe dieser Instanz, deren Zugang vorkommt, mit Kennung, Stand, Tag der Anlage und Erhebung. Den Zugang selbst gibt er nicht aus.
+
+```bash
+sudo zcat -f /var/log/nginx/access.log* /var/log/nginx/error.log* | docker compose exec -T app feldblick freigaben im-protokoll
+```
+
+`zcat -f` liest auch die Dateien, die `logrotate` mit gzip verdichtet hat. Protokolle einer Protokollsammlung, eines anderen Proxys oder einer Sicherung lassen sich auf demselben Weg prüfen. Nennt der Befehl gültige Freigaben und konnten andere Personen oder Dienste diese Protokolle lesen, widerruft die Projektleitung die Freigaben in der Erhebung und legt neue an. Die neue Adresse geht an die bisherigen Empfänger. Danach die alten Protokolle löschen oder auf den Betrieb beschränken.
 
 ## GPU-Steuerung und Budget
 
@@ -607,7 +619,7 @@ deploy/update.sh v<neue Version>
 6. Bereit ist die Instanz, wenn alle Dienste innerhalb von `FELDBLICK_WARTEZEIT` Sekunden gesund sind, Voreinstellung 600, und `feldblick pruefen` keine Lücke meldet, die vor dem Update nicht bestand.
 7. Scheitert Schritt 4, 5 oder 6, zeigt das Skript die letzten Zeilen des Protokolls von `app`, fällt von selbst auf den vorigen Stand zurück, spielt die Sicherung aus Schritt 2 zurück und endet mit Code 1.
 
-Alle Abbilder tragen die Version im Namen, die der vorigen Version bleiben für den Rückfall erhalten. Nach einem gelungenen Update gibt `docker builder prune -f` den Bau-Zwischenspeicher frei. Bauen auf dem Rechner noch andere Projekte, trifft das auch deren Zwischenspeicher.
+Alle Abbilder tragen die Version im Namen, die der vorigen Version bleiben für den Rückfall erhalten. Deshalb lehnt das Skript einen neuen Commit unter der Version ab, die gerade läuft, und verlangt eine eigene Version, etwa `deploy/update.sh main 0.1.1-1`. Nach einem gelungenen Update gibt `docker builder prune -f` den Bau-Zwischenspeicher frei. Bauen auf dem Rechner noch andere Projekte, trifft das auch deren Zwischenspeicher.
 
 Die Abbilder setzen die Leserechte ihrer Dateien selbst. Ein Quellstand, der unter `umask 077` ausgecheckt oder ausgepackt wurde, ergibt deshalb kein Abbild mehr, in dem die Anwendung ihren Code nicht lesen kann.
 
@@ -627,15 +639,25 @@ deploy/rollback.sh --mit-sicherung
 
 zusätzlich die Sicherung vor dem Update zurück. Was seit dem Update gespeichert wurde, geht dann verloren. Von Hand entspricht der Rückfall `git checkout` des vorigen Stands, `FELDBLICK_VERSION` in `.env` auf die vorige Version und `docker compose --profile analyse --profile sprachmodell up -d --wait`.
 
+### Originale nach einem Update nachbereinigen
+
+Ändert ein Release die Bereinigung der Fotos, nennt der Changelog diesen Befehl.
+
+```bash
+docker compose exec app feldblick originale bereinigen
+```
+
+Er schreibt jedes abgelegte Original von JPEG, PNG und WebP nach den Regeln der laufenden Version neu, wenn sich dabei etwas ändert. Ein geändertes Original erhält einen neuen Schlüssel für alle Fotos, die es nutzen, Vorschaubilder und Kacheln ziehen mit, und die alte Fassung wird gelöscht. Ein zweiter Lauf ändert nichts mehr. Ein Original, das die Prüfung der Bereinigung nicht besteht, bleibt unverändert und wird genannt, der Befehl endet dann mit Code 1. Am besten läuft der Befehl, während kein Auftrag läuft. Sicherungen aus der Zeit vor dem Lauf enthalten die alten Fassungen weiter.
+
 ### Probe von Sicherung und Rückfall
 
 ```bash
 deploy/probe.sh
 ```
 
-prüft Sicherung, Update, Rückfall und Wiederherstellung mit einer eigenen Instanz. Die Probe kopiert den Quellstand in ein leeres Verzeichnis mit eigenem git und legt drei Commits an. A ist der aktuelle Stand, B fügt eine Migration mit einer neuen Tabelle hinzu, C eine Migration, die scheitert. A läuft als Compose-Projekt `feldblick-probe` auf Port 8590, Testfotos kommen über die Schnittstelle, der Analyse-Simulator wertet sie aus, und eine Artbestimmung wird begutachtet. Danach folgen das Update auf B mit einer weiteren Begutachtung, der Rückfall auf A ohne Sicherung, das Update auf C, das scheitert und von selbst mit der Sicherung zurückfällt, und eine Wiederherstellung auf leeren Volumes. Vor und nach jedem Schritt vergleicht die Probe Zahl und Prüfsumme der Zeilen von Fotos, Ergebnissen, Aufträgen und Begutachtungen sowie SHA-256 jeder Datei im Volume `daten`, die abgeleiteten Dateien eingeschlossen. Die Abbilder von B und C entfernt sie direkt nach ihrem Schritt, zum Schluss Container, Volumes, Abbilder und Verzeichnis der Probe. Andere Projekte auf dem Rechner bleiben unberührt. Den Bau-Zwischenspeicher lässt sie stehen, `docker builder prune` gibt ihn frei.
+prüft Sicherung, Update, Rückfall und Wiederherstellung mit einer eigenen Instanz. Die Probe kopiert den Quellstand in ein leeres Verzeichnis mit eigenem git und legt drei Commits an. A ist der aktuelle Stand, B fügt eine Migration mit einer neuen Tabelle hinzu, C eine Migration, die scheitert. A läuft als Compose-Projekt `feldblick-probe` auf Port 8590. Diesen Namen übergibt die Probe jedem Compose-Befehl, auch den Skripten, die sie aufruft. Ein `COMPOSE_PROJECT_NAME` der laufenden Instanz in Shell oder `.env` lenkt sie deshalb nie auf die Instanz um. Testfotos kommen über die Schnittstelle, der Analyse-Simulator wertet sie aus, und eine Artbestimmung wird begutachtet. Danach folgen das Update auf B mit einer weiteren Begutachtung, der Rückfall auf A ohne Sicherung, das Update auf C, das scheitert und von selbst mit der Sicherung zurückfällt, und eine Wiederherstellung auf leeren Volumes. Vor und nach jedem Schritt vergleicht die Probe Zahl und Prüfsumme der Zeilen von Fotos, Ergebnissen, Aufträgen und Begutachtungen sowie SHA-256 jeder Datei im Volume `daten`, die abgeleiteten Dateien eingeschlossen. Die Abbilder von B und C entfernt sie direkt nach ihrem Schritt, zum Schluss Container, Volumes, Abbilder und Verzeichnis der Probe. Andere Projekte auf dem Rechner bleiben unberührt. Den Bau-Zwischenspeicher lässt sie stehen, `docker builder prune` gibt ihn frei.
 
-Die Probe braucht `docker` mit Compose, `git`, `curl`, `jq` und `uv` nach `uv sync --all-packages` im Repository, für den Bau Netz und freien Platz. Unter 2 GB baut sie nicht, `PROBE_MIN_FREI_MB` ändert die Grenze. `PROBE_PORT` wählt einen anderen Port, `PROBE_BEHALTEN=1` lässt alles für eine Fehlersuche stehen, `CA_BUNDLE` gilt wie in Schritt 3 der Variante ohne GPU. Sie endet mit Code 0, wenn alle Vergleiche gleich ausgehen.
+Die Probe braucht `docker` mit Compose, `git`, `curl`, `jq` und `uv` nach `uv sync --all-packages` im Repository, für den Bau Netz und freien Platz. Unter 2 GB baut sie nicht, `PROBE_MIN_FREI_MB` ändert die Grenze. `PROBE_PORT` wählt einen anderen Port, `PROBE_ORDNER` ein Arbeitsverzeichnis, das leer sein oder noch nicht bestehen muss, `PROBE_BEHALTEN=1` lässt alles für eine Fehlersuche stehen, `CA_BUNDLE` gilt wie in Schritt 3 der Variante ohne GPU. Sie endet mit Code 0, wenn alle Vergleiche gleich ausgehen.
 
 ## Aufbewahrung
 
@@ -661,7 +683,7 @@ Jeder Lauf steht mit den gelöschten Mengen im Protokoll. Das Protokoll selbst i
 | `feldblick pruefen` | Bausteine mit nächstem Schritt, Code 1 bei Lücken | `docker compose exec -T app feldblick pruefen` |
 | Seite Betrieb, System | Version, Commit, Datenbank, freier Platz mit Warnung unter 10 Prozent, Worker, offene und gescheiterte Aufträge | Browser oder `GET /api/v1/operations/system` mit Sitzung |
 | Seite Betrieb, GPU | Zustand, Budget mit Warnung ab 80 Prozent, Kosten | Browser |
-| Protokolle der Container | `app` und `app-worker` schreiben eine JSON-Zeile je Ereignis mit Zeit, Stufe, Kennung der Anfrage oder des Auftrags, Geheimnisse geschwärzt, Koordinaten verallgemeinert. `analyse` schreibt eine Textzeile mit Zeit, Quelle und Ereignis, etwa `worker_bereit` oder `textmerkmale`. `app` meldet im ruhigen Betrieb nur wenig, etwa den Stand der Datenbank beim Start | `docker compose logs --since 1h app app-worker analyse` |
+| Protokolle der Container | `app` und `app-worker` schreiben eine JSON-Zeile je Ereignis mit Zeit, Stufe, Kennung der Anfrage oder des Auftrags, Geheimnisse geschwärzt, Koordinaten verallgemeinert. `analyse` schreibt eine Textzeile mit Zeit, Quelle und Ereignis, etwa `worker_bereit` oder `textmerkmale`. `app` schreibt je Anfrage eine Zeile `http_request` mit Methode, Vorlage des Pfads, Status und Dauer. Dieselbe Kennung steht in der Antwort im Kopf `X-Request-Id` | `docker compose logs --since 1h app app-worker analyse` |
 
 Ein externer Prüfdienst fragt `/health/ready` über den Proxy ab und ruft `feldblick pruefen` regelmäßig auf, etwa stündlich über cron. Compose startet Dienste mit `restart: unless-stopped` nach einem Absturz selbst neu.
 
@@ -729,7 +751,7 @@ Eine Sicherung zählt für die Regel `sicherung`, wenn sie im Protokoll vermerkt
 | Beschreibung bricht mit Zeitüberschreitung ab | Sprachmodell auf der CPU zu langsam | `LLM_TIMEOUT_SECONDS` erhöhen, `LLM_THREADS` erhöhen |
 | `feldblick pruefen` meldet „Sprachmodell nicht erreichbar“ | Profil `sprachmodell` nicht gestartet oder Modell noch nicht geladen, das dauert nach dem Start etwa eine Minute | eine Minute warten, sonst mit `--profile sprachmodell` starten und `docker compose logs sprachmodell` prüfen |
 | Anmeldung im Browser schlägt ohne Meldung fehl, schreibende Aktionen werden abgewiesen | `APP_URL` stimmt nicht mit der Adresse im Browser überein, oder Aufruf über HTTP statt HTTPS | `APP_URL` exakt auf die Adresse des Proxys mit `https://` setzen |
-| Upload bricht bei großen Dateien ab | Grenze des Proxys oder `UPLOAD_MAX_BYTES` | Grenze im Proxy und `UPLOAD_MAX_BYTES` gemeinsam anheben |
+| Upload bricht bei großen Dateien ab | Grenze des Proxys oder `UPLOAD_MAX_BYTES` | `UPLOAD_MAX_BYTES` anheben und die Grenze im Proxy auf mindestens denselben Wert plus 1 MiB setzen |
 | Karte zeigt „Grundkarte abgeschaltet“ | Dienst `basemap` abgeschaltet oder Offline-Betrieb | Dienst einschalten oder lokale Grundkarte über `BASEMAP_URL` |
 | Karte zeigt „Grundkarte nicht erreichbar“ | Der Browser erreicht die Adresse aus `BASEMAP_URL` nicht, etwa weil ein Proxy sie sperrt oder der Browser dessen Zertifizierungsstelle nicht kennt | Adresse im Browser aufrufen, Freigabe im Proxy oder lokale Grundkarte über `BASEMAP_URL` |
 | Lebensraumkontext zeigt „Dienst abgeschaltet“ | Offline-Betrieb ohne Eintrag im Zwischenspeicher | Dienst einschalten und auf der Fotoseite „Neu erheben“ wählen |

@@ -8,10 +8,13 @@ der Analyse-Simulator, der Flächen in den Markierungsfarben als Personen und Ke
 
 from __future__ import annotations
 
+import asyncio
 import csv
 import io
 import json
+import secrets
 import uuid
+from datetime import UTC, datetime
 from io import BytesIO
 from pathlib import Path
 from typing import Any
@@ -20,12 +23,28 @@ import httpx
 import numpy as np
 import pytest
 from PIL import Image, ImageDraw
-from sqlalchemy import select
+from sqlalchemy import func, select
+from typer.testing import CliRunner
 
 from analyse_simulator.worker import Simulator
-from feldblick.config import hash_token
+from feldblick import audit
+from feldblick.cli import app as kommandozeile
+from feldblick.config import hash_token, override_settings
 from feldblick.db import session as db_session
-from feldblick.db.models import AuditEvent, Role, SensitiveTaxon, SurveyShare, Taxon
+from feldblick.db.models import (
+    AuditEvent,
+    CaptureKind,
+    Job,
+    Role,
+    SamplingDesign,
+    SensitiveTaxon,
+    StructureCluster,
+    StructureResult,
+    Survey,
+    SurveyMethod,
+    SurveyShare,
+    Taxon,
+)
 from feldblick.taxa import sensitive
 from feldblick_protokoll import Capabilities
 from feldblick_protokoll.client import WorkerClient
@@ -34,7 +53,7 @@ from feldblick_protokoll.loop import run
 from .bilder import jpeg_mit_exif
 from .hilfen import baue_app, client_fuer, einstellungen, konto, projekt, sitzung
 from .test_erhebungen import GEBIET
-from .test_export import EMAIL, _bestand, _exportieren, _zip
+from .test_export import EMAIL, _bestand, _exportieren, _foto, _zip
 from .worker_hilfen import TOKEN, Anlage
 
 # Flächen im Testfoto als x0, y0, x1, y1 in Pixeln. Jede trägt feine Streifen in zwei Tönen.
@@ -92,6 +111,11 @@ def test_liste_aus_json_und_csv() -> None:
         (b"art\nBellis\n", "l.csv", "spalte_fehlt"),
         (b"name\n", "l.csv", "datei_leer"),
         (b"gbif_key\nabc\n", "l.csv", "gbif_key_ungueltig"),
+        ("name,gbif_key\nCypripedium calceolus,²\n".encode(), "l.csv", "gbif_key_ungueltig"),
+        ("gbif_key\n٣\n".encode(), "l.csv", "gbif_key_ungueltig"),
+        (f"gbif_key\n{2**63}\n".encode(), "l.csv", "gbif_key_ungueltig"),
+        (b"gbif_key\n0\n", "l.csv", "gbif_key_ungueltig"),
+        (json.dumps({"taxa": [{"gbif_key": "³"}]}).encode(), "l.json", "gbif_key_ungueltig"),
         (b"{kein json", "l.json", "datei_unlesbar"),
         (b"\xff\xfe\x00", "l.csv", "datei_unlesbar"),
         (b"x" * (sensitive.MAX_BYTES + 1), "l.csv", "datei_zu_gross"),
@@ -167,6 +191,10 @@ async def test_liste_freigabe_und_export(anlage: Anlage) -> None:
         anlage, "POST", "/admin/sensitive-taxa", 422, verwaltung, json={"name": "Nichtda art"}
     )
     assert unbekannt["error"]["fields"] == ["name"]
+    zu_gross = await _anfrage(
+        anlage, "POST", "/admin/sensitive-taxa", 422, verwaltung, json={"gbif_key": 2**63}
+    )
+    assert zu_gross["error"]["fields"] == ["gbif_key"]
 
     # Leseansicht und Export verallgemeinern nun alle Orte auf die Mitte der Rasterzelle.
     ansicht = await _anfrage(anlage, "GET", f"/public/{zugang}", 200)
@@ -260,12 +288,16 @@ def _streifen(zeichnen: ImageDraw.ImageDraw, flaeche: tuple[int, ...], toene: An
         zeichnen.rectangle((x, y0, min(x + 3, x1 - 1), y1 - 1), fill=toene[(x - x0) // 4 % 2])
 
 
-def _testfoto() -> bytes:
-    """Wiese mit einer Person, einem Kennzeichen und einer Vergleichsfläche, samt EXIF mit Ort."""
+def _testfoto(kennung: str = "") -> bytes:
+    """Wiese mit einer Person, einem Kennzeichen und einer Vergleichsfläche, samt EXIF mit Ort.
+
+    Eine Kennung ändert ein Pixel in der Ecke, damit mehrere Fotos keine Dubletten sind."""
     bild = Image.new("RGB", (960, 720), (70, 125, 55))
     zeichnen = ImageDraw.Draw(bild)
     for flaeche, toene in ((PERSON, MAGENTA), (KENNZEICHEN, CYAN), (VERGLEICH, GRUEN)):
         _streifen(zeichnen, flaeche, toene)
+    if kennung:
+        zeichnen.rectangle((0, 0, 7, 7), fill=(sum(kennung.encode()) % 256, 0, 0))
     exif = Image.open(BytesIO(jpeg_mit_exif())).getexif()
     puffer = BytesIO()
     bild.save(puffer, "JPEG", quality=95, exif=exif.tobytes())
@@ -354,3 +386,264 @@ async def test_personen_und_kennzeichen_unkenntlich(anlage: Anlage, tmp_path: Pa
     assert intern.status_code == 200
     assert _kanten(Image.open(BytesIO(intern.content)).convert("RGB"), PERSON) > 8
     assert anonym.status_code == 401
+
+
+@pytest.mark.parametrize(
+    "probeflaeche", [True, False], ids=["mit_probeflaeche", "ohne_probeflaeche"]
+)
+@pytest.mark.db
+async def test_sensibles_clustertaxon_schuetzt_freigabe_und_export(
+    anlage: Anlage, probeflaeche: bool
+) -> None:
+    bestand = await _bestand(anlage)
+    async with db_session.session_scope() as db:
+        sensibel = Taxon(
+            scientific_name="Testorchis sensibilis Test.",
+            canonical_name="Testorchis sensibilis",
+            rank="SPECIES",
+            kingdom="Plantae",
+            family="Orchidaceae",
+            genus="Testorchis",
+            gbif_key=990000001,
+            sensitive=True,
+        )
+        db.add(sensibel)
+        await db.flush()
+        taxon_id = sensibel.id
+        if probeflaeche:
+            ergebnis_id = await db.scalar(
+                select(StructureResult.id).where(StructureResult.photo_id == bestand.fotos["F1"].id)
+            )
+        else:
+            erhebung = await db.get(Survey, bestand.erhebung_id)
+            assert erhebung is not None
+            frei = _foto(
+                anlage.projekt_id, erhebung, None, CaptureKind.TOPDOWN, (11.9655, 51.4755), 14
+            )
+            db.add(frei)
+            await db.flush()
+            struktur = StructureResult(
+                photo_id=frei.id,
+                encoder="dinov3-test",
+                encoder_revision="r",
+                code_version="test",
+                quality="schnell",
+                device="cpu",
+                runtime_seconds=1.0,
+            )
+            db.add(struktur)
+            await db.flush()
+            db.add(
+                StructureCluster(result_id=struktur.id, index=1, color="#aa66aa", area_fraction=0.2)
+            )
+            ergebnis_id = struktur.id
+    assert ergebnis_id is not None
+    freigabe = await _anfrage(
+        anlage, "POST", f"/surveys/{bestand.erhebung_id}/shares", 201, anlage.kopf
+    )
+    zugang = _zugang(freigabe)
+    vorher = await _anfrage(anlage, "GET", f"/public/{zugang}", 200)
+    assert vorher["generalized"] is False
+    assert vorher["area"] is not None
+
+    # Fachleute ordnen einem Cluster das sensible Taxon zu, sonst nennt keine Bestimmung es.
+    await _anfrage(
+        anlage,
+        "PUT",
+        f"/structure/{ergebnis_id}/clusters/1",
+        200,
+        anlage.kopf,
+        json={"taxon_id": taxon_id},
+    )
+    ansicht = await _anfrage(anlage, "GET", f"/public/{zugang}", 200)
+    assert ansicht["generalized"] is True
+    assert ansicht["area"] is None
+    assert {(p["place"]["lon"], p["place"]["lat"]) for p in ansicht["photos"]} == {(11.95, 51.45)}
+    assert all(p["place"]["generalized"] for p in ansicht["photos"])
+    assert all(p["place"]["uncertainty_m"] > 6_000 for p in ansicht["photos"])
+
+    pfad = f"/api/v1/surveys/{bestand.erhebung_id}/exports"
+    geojson = await _exportieren(anlage, pfad, format="geojson", generalize=False)
+    assert "verallgemeinert_wegen_sensibler_taxa" in geojson["hints"]
+    archiv = _zip(geojson["inhalt"])
+    fotos = json.loads(archiv.read("fotos.geojson"))["features"]
+    assert {tuple(f["geometry"]["coordinates"]) for f in fotos} == {(11.95, 51.45)}
+    assert all(f["properties"]["verallgemeinert"] for f in fotos)
+    assert all(f["properties"]["unsicherheit_m"] > 6_000 for f in fotos)
+    flaechen = json.loads(archiv.read("probeflaechen.geojson"))["features"]
+    assert {f["geometry"]["type"] for f in flaechen} == {"Point"}
+    dwca = _zip((await _exportieren(anlage, pfad, format="dwca", confirmed_only=True))["inhalt"])
+    ereignisse = dwca.read("event.txt").decode()
+    assert "POLYGON" not in ereignisse
+
+
+async def _privatsphaere_auftraege(foto_id: str) -> int:
+    async with db_session.session_scope() as db:
+        anzahl = await db.scalar(
+            select(func.count())
+            .select_from(Job)
+            .where(
+                Job.photo_id == uuid.UUID(foto_id),
+                Job.kind == "detection",
+                Job.params["object_set"].astext == "privatsphaere",
+            )
+        )
+    return int(anzahl or 0)
+
+
+async def _hochladen(anlage: Anlage, erhebung_id: str, name: str, lizenz: str) -> str:
+    async with client_fuer(anlage.app) as client:
+        antwort = await client.post(
+            f"/api/v1/projects/{anlage.projekt_id}/photos",
+            files=[("files", (name, _testfoto(name)))],
+            data={"survey_id": erhebung_id, "license": lizenz},
+            headers=anlage.kopf,
+        )
+    assert antwort.status_code in (200, 201, 207), antwort.text
+    return str(antwort.json()["results"][0]["photo_id"])
+
+
+@pytest.mark.db
+async def test_foto_nach_der_freigabe_erscheint_im_bestehenden_link(
+    anlage: Anlage, tmp_path: Path
+) -> None:
+    erhebung = await _anfrage(
+        anlage,
+        "POST",
+        f"/projects/{anlage.projekt_id}/surveys",
+        201,
+        anlage.kopf,
+        json={"name": "Saum am Bahndamm", "method": "FREE", "area": GEBIET},
+    )
+    freigabe = await _anfrage(anlage, "POST", f"/surveys/{erhebung['id']}/shares", 201, anlage.kopf)
+    assert freigabe["privacy_jobs"] == 0
+    zugang = _zugang(freigabe)
+    offen = await _hochladen(anlage, erhebung["id"], "offen.jpg", "CC0-1.0")
+    intern = await _hochladen(anlage, erhebung["id"], "intern.jpg", "intern")
+    assert await _privatsphaere_auftraege(offen) == 1
+    assert await _privatsphaere_auftraege(intern) == 0
+    ansicht = await _anfrage(anlage, "GET", f"/public/{zugang}", 200)
+    assert {p["id"]: p["image"] for p in ansicht["photos"]} == {offen: "wartet", intern: "intern"}
+
+    # Mit offener Lizenz wird das interne Foto freigabefähig.
+    await _anfrage(
+        anlage, "PATCH", f"/photos/{intern}", 200, anlage.kopf, json={"license": "CC-BY-4.0"}
+    )
+    assert await _privatsphaere_auftraege(intern) == 1
+    faehigkeiten = Capabilities(
+        worker_id="sim-nachtrag",
+        queues=["GPU"],
+        kinds=["detection"],
+        device="cpu",
+        code_version="t",
+    )
+    client = WorkerClient("https://test", TOKEN, faehigkeiten, transport=anlage.transport)
+    simulator = Simulator("sim-nachtrag", tmp_path, scenario="normal")
+    assert await run(client, simulator.analyse, tmp_path, wait_seconds=0, idle_exit_seconds=0) == 2
+    ansicht = await _anfrage(anlage, "GET", f"/public/{zugang}", 200)
+    assert {p["image"] for p in ansicht["photos"]} == {"bereit"}
+    async with client_fuer(anlage.app) as http:
+        for foto in (offen, intern):
+            bild = await http.get(f"/api/v1/public/{zugang}/photos/{foto}/image")
+            assert bild.status_code == 200
+            assert bild.headers["content-type"] == "image/webp"
+    # Zurück auf intern sperrt das Bild wieder, ohne neuen Auftrag.
+    await _anfrage(
+        anlage, "PATCH", f"/photos/{intern}", 200, anlage.kopf, json={"license": "intern"}
+    )
+    assert await _privatsphaere_auftraege(intern) == 1
+    await _anfrage(anlage, "GET", f"/public/{zugang}/photos/{intern}/image", 404)
+
+
+@pytest.mark.db
+async def test_gleichzeitige_freigaben_teilen_den_auftrag(
+    anlage: Anlage, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    erhebung = await _anfrage(
+        anlage,
+        "POST",
+        f"/projects/{anlage.projekt_id}/surveys",
+        201,
+        anlage.kopf,
+        json={"name": "Saum am Feldweg", "method": "FREE", "area": GEBIET},
+    )
+    foto = await _hochladen(anlage, erhebung["id"], "feldweg.jpg", "CC0-1.0")
+    assert await _privatsphaere_auftraege(foto) == 0
+    # Jede Freigabe hält nach dem Einreihen kurz inne, bevor sie ihre Transaktion abschließt.
+    # So überschneiden sich die drei Anfragen sicher.
+    vermerken = audit.record
+
+    async def langsam(*args: Any, **kwargs: Any) -> Any:
+        await asyncio.sleep(0.3)
+        return await vermerken(*args, **kwargs)
+
+    monkeypatch.setattr(audit, "record", langsam)
+    pfad = f"/surveys/{erhebung['id']}/shares"
+    freigaben = await asyncio.gather(
+        *(_anfrage(anlage, "POST", pfad, 201, anlage.kopf) for _ in range(3))
+    )
+    assert sorted(f["privacy_jobs"] for f in freigaben) == [0, 0, 1]
+    assert await _privatsphaere_auftraege(foto) == 1
+
+
+@pytest.mark.db
+async def test_pruefung_alter_protokolle_nennt_freigaben_ohne_zugang(
+    anlage: Anlage, database_url: str, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    gueltig, widerrufen, unbekannt = (secrets.token_urlsafe(24) for _ in range(3))
+    async with db_session.session_scope() as db:
+        erhebung = Survey(
+            project_id=anlage.projekt_id,
+            name="Saum am Graben",
+            method=SurveyMethod.QUADRAT,
+            sampling_design=SamplingDesign.SYSTEMATIC,
+        )
+        db.add(erhebung)
+        await db.flush()
+        offen = SurveyShare(survey_id=erhebung.id, token_hash=hash_token(gueltig))
+        zu = SurveyShare(
+            survey_id=erhebung.id, token_hash=hash_token(widerrufen), revoked_at=datetime.now(UTC)
+        )
+        db.add_all([offen, zu])
+        await db.flush()
+        kennungen = (str(offen.id), str(zu.id))
+    zeit = "127.0.0.1 - - [01/Dec/2026:10:00:00 +0000]"
+    protokoll = "\n".join(
+        [
+            f'{zeit} "GET /oeffentlich/{gueltig} HTTP/2.0" 200',
+            f'{zeit} "GET /api/v1/public/{gueltig} HTTP/2.0" 200',
+            f'{zeit} "GET /api/v1/public/{widerrufen}/photos/1/image HTTP/2.0" 410',
+            f'{{"path": "/oeffentlich/{unbekannt}", "status": 404}}',
+            f'{zeit} "GET /health/live HTTP/1.1" 200',
+        ]
+    )
+    werte = {
+        "APP_URL": "http://localhost:8000",
+        "DATABASE_URL": database_url,
+        "SESSION_SECRET": "s" * 40,
+        "DATA_DIR": str(anlage.settings.data_dir),
+        "LLM_BASE_URL": "http://127.0.0.1:9/v1",
+        "LLM_MODEL": "simulator",
+        "LLM_CONTEXT_TOKENS": "8192",
+    }
+    for name, wert in werte.items():
+        monkeypatch.setenv(name, wert)
+    override_settings(None)
+    try:
+        ergebnis = await asyncio.to_thread(
+            CliRunner().invoke,
+            kommandozeile,
+            ["freigaben", "im-protokoll"],
+            input=protokoll.encode() + b"\n\xff kaputte Zeile\n",
+        )
+    finally:
+        override_settings(None)
+    assert ergebnis.exit_code == 0, ergebnis.output
+    zeilen = ergebnis.output.splitlines()
+    assert any(kennungen[0] in z and "gültig" in z and "Saum am Graben" in z for z in zeilen)
+    assert any(kennungen[1] in z and "widerrufen" in z for z in zeilen)
+    assert zeilen[-1] == (
+        "3 Zugänge im Text, 2 davon gehören zu Freigaben dieser Instanz, 1 davon sind gültig."
+    )
+    for zugang in (gueltig, widerrufen, unbekannt):
+        assert zugang not in ergebnis.output

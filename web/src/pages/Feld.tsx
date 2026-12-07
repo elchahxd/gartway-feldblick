@@ -25,9 +25,10 @@ import { FehlerZustand, LeerZustand, Skelett } from "../components/Zustaende";
 import { LIZENZEN, type Lizenz } from "../erhebung/Upload";
 import { abstaende, zuordnung, type Abstand, type Flaechen, type Zuordnung } from "../feld/geo";
 import { BEREICH, useFeldInstallation } from "../feld/installation";
+import { kontoMerken, letztesKonto } from "../feld/konto";
 import { vorratAblegen, vorratLesen } from "../feld/speicher";
 import { useOrtung, type Ortung } from "../feld/useOrtung";
-import { useWarteschlange, type Erledigt, type Schlange } from "../feld/useWarteschlange";
+import { useWarteschlange, verwerfbar, type Erledigt, type Schlange } from "../feld/useWarteschlange";
 import { ortFuerAufnahme, type Auftrag } from "../feld/warteschlange";
 import { useSprache, type Schluessel } from "../i18n";
 import { Signet } from "../shell/Rahmen";
@@ -56,7 +57,6 @@ interface ErhebungKurz {
 
 type MitStand<T> = T & { stand: string; ausVorrat: boolean };
 
-const KONTO = "feldblick.feld.konto";
 const ANGABEN = "feldblick.feld.angaben";
 
 function gespeichert(schluessel: string): string | null {
@@ -64,16 +64,6 @@ function gespeichert(schluessel: string): string | null {
     return window.localStorage.getItem(schluessel);
   } catch {
     return null;
-  }
-}
-
-/* Das zuletzt angemeldete Konto gilt ohne Verbindung für neue Aufnahmen. */
-function letztesKonto(): { id: string | null; name: string } {
-  try {
-    const wert = JSON.parse(gespeichert(KONTO) ?? "null") as { id?: string; name?: string } | null;
-    return { id: wert?.id ?? null, name: wert?.name ?? "" };
-  } catch {
-    return { id: null, name: "" };
   }
 }
 
@@ -171,7 +161,7 @@ export function FeldZugang({ children }: { children: ReactNode }) {
   const ort = useLocation();
   useFeldInstallation();
   useEffect(() => {
-    if (konto) speichern(KONTO, JSON.stringify({ id: konto.id, name: konto.display_name }));
+    if (konto) kontoMerken(konto.id, konto.display_name);
   }, [konto]);
   // Kommt die Verbindung zurück, gelten Sitzung und Angaben neu.
   useEffect(() => {
@@ -343,16 +333,16 @@ function AuftragsZeile({
   auftrag,
   schlange,
   flaechenCode,
-  kontoId,
 }: {
   auftrag: Auftrag;
   schlange: Schlange;
   flaechenCode: (id: string | null) => string | null;
-  kontoId: string | null;
 }) {
   const { t, sprache, zeit, zahl, prozent } = useSprache();
   const [sicher, setzeSicher] = useState(false);
-  const aktiv = schlange.aktiv?.id === auftrag.id ? schlange.aktiv : null;
+  // Läuft die Übertragung, auch in einem anderen Fenster, steht hier ihr Anteil.
+  const anteil = schlange.uebertragungen.get(auftrag.id);
+  const aktiv = anteil === undefined ? null : { anteil };
   const code = flaechenCode(auftrag.flaecheId);
   const angaben = [
     zeit(auftrag.aufgenommen),
@@ -376,13 +366,6 @@ function AuftragsZeile({
       <>
         <CircleAlert aria-hidden="true" />
         {auftrag.meldung?.[sprache] ?? t("feld.abgelehnt")}
-      </>
-    );
-  } else if (auftrag.kontoId !== kontoId) {
-    status = (
-      <>
-        <Clock aria-hidden="true" />
-        {t("feld.anderesKonto")}
       </>
     );
   } else if (!schlange.online) {
@@ -422,9 +405,9 @@ function AuftragsZeile({
             aria-label={t("upload.fortschritt", { datei: auftrag.name })}
           />
         )}
-        {!aktiv && (
+        {verwerfbar(anteil) && (
           <div className="feldmodus-auftrag-aktionen">
-            {auftrag.zustand === "fehler" && (
+            {!aktiv && auftrag.zustand === "fehler" && (
               <Knopf symbol={<RotateCw aria-hidden="true" />} onClick={() => void schlange.erneut(auftrag.id)}>
                 {t("zustand.erneut")}
               </Knopf>
@@ -488,9 +471,11 @@ export function FeldErhebung() {
     retry: false,
   });
   const gesendet = useCallback(() => void client.invalidateQueries({ queryKey: ["feld", "erhebung", erhebungId] }), [client, erhebungId]);
-  const schlange = useWarteschlange(konto?.id ?? null, gesendet);
+  // Ohne Antwort zur Sitzung gilt das zuletzt angemeldete Konto. Ob seine Sitzung noch gilt, prüft
+  // die Warteschlange vor jedem Lauf.
   const zuletzt = letztesKonto();
   const kontoId = konto?.id ?? zuletzt.id;
+  const schlange = useWarteschlange(kontoId, gesendet);
   const [angaben, setzeAngaben] = useState<{ lizenz: Lizenz | null; urheber: string | null }>(() => {
     try {
       return JSON.parse(gespeichert(ANGABEN) ?? "null") ?? { lizenz: null, urheber: null };
@@ -550,7 +535,8 @@ export function FeldErhebung() {
   const hier = schlange.auftraege.filter((a) => a.erhebungId === erhebungId);
   const anderswo = schlange.auftraege.length - hier.length;
   const wartend = hier.filter((a) => a.zustand === "wartet").length;
-  const erledigtHier = schlange.erledigt.filter((e) => hier.every((a) => a.id !== e.id));
+  const erledigtHier = schlange.erledigt.filter((e) => e.erhebungId === erhebungId);
+  const ohneKonto = kontoId === null;
 
   const angabenAendern = (neu: Partial<typeof angaben>) => {
     const gesamt = { lizenz, urheber, ...neu };
@@ -560,6 +546,7 @@ export function FeldErhebung() {
 
   const aufnehmen = async (dateien: File[]) => {
     setzeSpeicherFehler(false);
+    if (!kontoId) return;
     for (const datei of dateien) {
       const jetzt = Date.now();
       try {
@@ -597,7 +584,7 @@ export function FeldErhebung() {
   reihenfolge.sort((a, b) => (a.meter ?? 0) - (b.meter ?? 0) || a.code.localeCompare(b.code, undefined, { numeric: true }));
 
   let schlangeText: string;
-  if (schlange.aktiv && hier.some((a) => a.id === schlange.aktiv?.id)) schlangeText = t("feld.schlangeLaedt");
+  if (hier.some((a) => schlange.uebertragungen.has(a.id))) schlangeText = t("feld.schlangeLaedt");
   else if (wartend === 0) schlangeText = hier.length ? t("feld.schlangeFehler") : t("feld.schlangeLeer");
   else if (!schlange.online) schlangeText = wartend === 1 ? t("feld.schlangeOfflineEins") : t("feld.schlangeOffline", { anzahl: zahl(wartend) });
   else schlangeText = wartend === 1 ? t("feld.schlangeWartetEins") : t("feld.schlangeWartet", { anzahl: zahl(wartend) });
@@ -630,7 +617,7 @@ export function FeldErhebung() {
       <section className="feldmodus-tafel feldmodus-schlange" aria-labelledby={schlangeId}>
         <div className="feldmodus-tafel-kopf">
           <h2 id={schlangeId}>{t("feld.schlange")}</h2>
-          {schlange.online && wartend > 0 && !schlange.aktiv && (
+          {schlange.online && wartend > 0 && schlange.uebertragungen.size === 0 && (
             <Knopf symbol={<RotateCw aria-hidden="true" />} onClick={schlange.jetztSenden}>
               {t("feld.jetztSenden")}
             </Knopf>
@@ -643,7 +630,7 @@ export function FeldErhebung() {
         {hier.length > 0 && (
           <ul className="feldmodus-auftraege">
             {hier.map((a) => (
-              <AuftragsZeile key={a.id} auftrag={a} schlange={schlange} flaechenCode={codeVon} kontoId={kontoId} />
+              <AuftragsZeile key={a.id} auftrag={a} schlange={schlange} flaechenCode={codeVon} />
             ))}
           </ul>
         )}
@@ -752,7 +739,7 @@ export function FeldErhebung() {
           type="file"
           accept="image/jpeg,image/png,image/webp"
           capture="environment"
-          disabled={urheberFehlt || geschlossen}
+          disabled={urheberFehlt || geschlossen || ohneKonto}
           onChange={(e) => {
             const dateien = Array.from(e.target.files ?? []);
             e.target.value = "";
@@ -763,12 +750,16 @@ export function FeldErhebung() {
           className="knopf feldmodus-ausloeser"
           data-art="haupt"
           htmlFor={dateiId}
-          aria-disabled={urheberFehlt || geschlossen || undefined}
+          aria-disabled={urheberFehlt || geschlossen || ohneKonto || undefined}
         >
           <Camera aria-hidden="true" />
           {t("feld.aufnehmen")}
         </label>
-        {urheberFehlt && <p className="feldmodus-ausloeser-hinweis">{t("feld.urheberFehlt")}</p>}
+        {ohneKonto ? (
+          <p className="feldmodus-ausloeser-hinweis">{t("feld.ohneKonto")}</p>
+        ) : (
+          urheberFehlt && <p className="feldmodus-ausloeser-hinweis">{t("feld.urheberFehlt")}</p>
+        )}
       </div>
     </FeldRahmen>
   );

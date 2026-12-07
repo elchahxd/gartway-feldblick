@@ -31,6 +31,9 @@ export interface Erhebung {
   status: "PLANNED" | "RUNNING" | "CLOSED";
   plots: number;
   photos: number;
+  captured_from: string | null;
+  captured_to: string | null;
+  cameras: string[];
   created_at: string;
 }
 

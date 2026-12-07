@@ -7,6 +7,7 @@ Ergebnisse, Erhebung, Probeflächen und Zuordnungen bleiben, wie sie sind.
 from __future__ import annotations
 
 import json
+import math
 import uuid
 from collections import Counter
 from datetime import date, datetime
@@ -75,20 +76,40 @@ def _from_geojson(geojson: dict[str, Any]) -> Any:
 async def checked_geometry(
     db: AsyncSession, value: Any, field: str, kinds: tuple[str, ...]
 ) -> dict[str, Any]:
-    """Prüft Aufbau in Python und Gültigkeit in PostGIS. Gibt das GeoJSON zurück."""
+    """Prüft Aufbau in Python und Gültigkeit in PostGIS.
+
+    Gibt das GeoJSON mit Länge und Breite je Position zurück. Eine Höhe oder weitere Werte
+    fallen weg, damit Prüfung, Fläche und Speicherung dieselbe Fläche sehen.
+    """
     if not isinstance(value, dict) or value.get("type") not in kinds:
         raise ValidationFailedError(fields=[field])
     try:
         Area.from_geojson(value)
+        flat: dict[str, Any] = {"type": value["type"], "coordinates": _flat(value["coordinates"])}
     except (ValueError, TypeError, IndexError, KeyError):
         raise ValidationFailedError(fields=[field]) from None
-    lons = [p[0] for p in _positions(value["coordinates"])]
-    lats = [p[1] for p in _positions(value["coordinates"])]
+    lons = [p[0] for p in _positions(flat["coordinates"])]
+    lats = [p[1] for p in _positions(flat["coordinates"])]
     if min(lons) < -180 or max(lons) > 180 or min(lats) < -90 or max(lats) > 90:
         raise ValidationFailedError(fields=[field])
-    if not await db.scalar(select(func.ST_IsValid(_from_geojson(value)))):
+    if not await db.scalar(select(func.ST_IsValid(_from_geojson(flat)))):
         raise ValidationFailedError(fields=[field])
-    return value
+    return flat
+
+
+def _flat(coordinates: Any) -> Any:
+    """Koordinaten mit zwei Werten je Position, Länge und Breite als endliche Zahlen."""
+    if not isinstance(coordinates, list) or not coordinates:
+        raise ValueError("Koordinaten fehlen.")
+    if isinstance(coordinates[0], int | float):
+        x, y = coordinates[0], coordinates[1]
+        for number in (x, y):
+            if isinstance(number, bool) or not isinstance(number, int | float):
+                raise TypeError("Eine Koordinate ist keine Zahl.")
+            if not math.isfinite(number):
+                raise ValueError("Eine Koordinate ist nicht endlich.")
+        return [float(x), float(y)]
+    return [_flat(part) for part in coordinates]
 
 
 def _positions(coordinates: Any) -> list[list[float]]:
@@ -261,7 +282,7 @@ class SurveyFields(BaseModel):
     end_date: date | None = None
     area: dict[str, Any] | None = None
     plot_size_m2: float | None = Field(default=None, gt=0, le=1_000_000)
-    total_area_m2: float | None = Field(default=None, gt=0)
+    total_area_m2: float | None = Field(default=None, gt=0, le=1e12)
     observers: list[Annotated[str, Field(max_length=200)]] | None = Field(
         default=None, max_length=50
     )
@@ -305,12 +326,32 @@ class SurveyView(BaseModel):
     status: str
     plots: int
     photos: int
+    captured_from: datetime | None = Field(
+        description="Frühester Aufnahmezeitpunkt aller Fotos der Erhebung"
+    )
+    captured_to: datetime | None = Field(
+        description="Spätester Aufnahmezeitpunkt aller Fotos der Erhebung"
+    )
+    cameras: list[str] = Field(description="Kameramodelle aller Fotos der Erhebung, sortiert")
     created_at: datetime
 
 
 async def survey_view(db: AsyncSession, survey: Survey) -> SurveyView:
     plots = await db.scalar(select(func.count()).where(Plot.survey_id == survey.id))
-    photos = await db.scalar(select(func.count()).where(Photo.survey_id == survey.id))
+    photos, captured_from, captured_to = (
+        await db.execute(
+            select(func.count(), func.min(Photo.captured_at), func.max(Photo.captured_at)).where(
+                Photo.survey_id == survey.id
+            )
+        )
+    ).one()
+    camera = Photo.exif["kameramodell"].astext
+    cameras = await db.scalars(
+        select(camera)
+        .where(Photo.survey_id == survey.id, camera.is_not(None), camera != "")
+        .distinct()
+        .order_by(camera)
+    )
     return SurveyView(
         id=str(survey.id),
         project_id=str(survey.project_id),
@@ -329,6 +370,9 @@ async def survey_view(db: AsyncSession, survey: Survey) -> SurveyView:
         status=survey.status.value,
         plots=int(plots or 0),
         photos=int(photos or 0),
+        captured_from=captured_from,
+        captured_to=captured_to,
+        cameras=list(cameras),
         created_at=survey.created_at,
     )
 

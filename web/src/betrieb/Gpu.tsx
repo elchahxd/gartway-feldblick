@@ -9,6 +9,7 @@ import { FehlerZustand, fehlerText, LeerZustand, Skelett } from "../components/Z
 import { achse, Diagramm, diagrammFarben, DiagrammTafel, tippZeilen, tooltip, type Option } from "../diagramme/Diagramm";
 import { useSprache, type Schluessel } from "../i18n";
 import { dauerText, euro, type GpuKosten, type GpuSitzung, type GpuZustand } from "./typen";
+import { tagesreihe } from "./gpuTage";
 
 /* Eine laufende Sitzung kostet immer etwas. Sie zeigt deshalb nie „0,00 €“, sondern „unter 0,01 €“. */
 const LAUFEND_MINDESTENS = 0.001;
@@ -122,24 +123,7 @@ function Budgetanzeige({ zustand }: { zustand: GpuZustand }) {
 function Verlauf({ kosten }: { kosten: GpuKosten }) {
   const { t, sprache, zahl, datumZeit, datum } = useSprache();
   const f = diagrammFarben();
-  const tage = new Map<string, { stunden: number; kosten: number; sitzungen: number }>();
-  const jetzt = Date.parse(kosten.now);
-  const heute = new Date(jetzt);
-  for (let i = 89; i >= 0; i -= 1) {
-    const tag = new Date(heute.getFullYear(), heute.getMonth(), heute.getDate() - i);
-    tage.set(tag.toISOString().slice(0, 10), { stunden: 0, kosten: 0, sitzungen: 0 });
-  }
-  for (const s of kosten.history) {
-    const beginn = new Date(s.requested_at);
-    const schluessel = new Date(beginn.getFullYear(), beginn.getMonth(), beginn.getDate()).toISOString().slice(0, 10);
-    const eintrag = tage.get(schluessel);
-    if (!eintrag) continue;
-    const ende = s.stopped_at ? Date.parse(s.stopped_at) : jetzt;
-    eintrag.stunden += Math.max(0, ende - beginn.getTime()) / 3_600_000;
-    eintrag.kosten += s.cost_eur;
-    eintrag.sitzungen += 1;
-  }
-  const reihen = [...tage.entries()];
+  const reihen = tagesreihe(kosten.history, kosten.now);
   const option: Option = {
     grid: { left: 48, right: 16, top: 16, bottom: 32 },
     xAxis: { ...achse(f), type: "category", data: reihen.map(([d]) => d), axisLabel: { ...achse(f).axisLabel, formatter: (d: string) => datum(d).slice(0, 6), interval: 13 } },

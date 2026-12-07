@@ -1,7 +1,8 @@
 """Strukturierte Protokolle im JSON-Format mit Schwärzung.
 
 Protokolle enthalten nie Passwörter, Sitzungskennungen, API-Schlüssel,
-Worker-Token, Cloud-Zugangsdaten oder CSRF-Token. Koordinaten stehen nur auf
+Worker-Token, Cloud-Zugangsdaten, CSRF-Token oder Zugänge öffentlicher Freigaben.
+Pfade von Freigaben stehen dort nur als Vorlage. Koordinaten stehen nur auf
 eine Rasterzelle verallgemeinert im Protokoll. Ausnahmen werden nur mit Typ
 und Ort protokolliert, nicht mit ihrer Meldung, weil Meldungen fremder
 Bibliotheken Eingabewerte enthalten können.
@@ -33,7 +34,9 @@ _SENSITIVE_KEY = re.compile(
     re.IGNORECASE,
 )
 # Zahlen von Tokens sind keine Geheimnisse, obwohl ihr Name „token“ enthält.
-_TOKEN_COUNT = re.compile(r"^(prompt|completion|total|context|max|eingabe|ausgabe)_tokens$", re.I)
+_TOKEN_COUNT = re.compile(
+    r"^((prompt|completion|total|context|max|max_new|eingabe|ausgabe)_)?tokens$", re.I
+)
 # Inhalte, die nie protokolliert werden, auch nicht geschwärzt mit Länge.
 _CONTENT_KEY = re.compile(r"^(text|body|content|prompt|comment|kommentar)$", re.I)
 
@@ -75,8 +78,13 @@ def generalize_coordinates_in_text(value: str) -> str:
 _URL_USERINFO = re.compile(r"(?P<scheme>[a-z][a-z0-9+.-]*://)[^/\s:@]+:[^/\s@]+@", re.I)
 _QUERY_SECRET = re.compile(
     r"(?P<key>[?&;](?:password|passwort|token|api[_-]?key|apikey|secret|csrf[_-]?token|"
-    r"session|sid|access_token|code)=)[^&#\s]*",
+    r"session|sid|access_token|code|zugang|sig|signature)=)[^&#\s]*",
     re.I,
+)
+# Der Zugang einer öffentlichen Freigabe steht im Pfad der Leseansicht und ihrer Daten.
+_SHARE_PATHS = (
+    (re.compile(r"(?P<prefix>/oeffentlich/)/*[^/?#\s\"'<>]+", re.I), "{zugang}"),
+    (re.compile(r"(?P<prefix>/api/v1/public/)/*[^/?#\s\"'<>]+", re.I), "{token}"),
 )
 _BEARER = re.compile(r"(?P<key>\b(?:bearer|basic|token)\s+)[A-Za-z0-9._~+/=-]{6,}", re.I)
 _HEADER = re.compile(
@@ -85,9 +93,16 @@ _HEADER = re.compile(
 )
 
 
+def redact_path(value: str) -> str:
+    """Ersetzt Zugänge öffentlicher Freigaben in Pfaden durch die Vorlage der Route."""
+    for pattern, template in _SHARE_PATHS:
+        value = pattern.sub(r"\g<prefix>" + template, value)
+    return value
+
+
 def redact_text(value: str) -> str:
-    """Schwärzt Zugangsdaten in Adressen, Kopfzeilen und Token-Angaben."""
-    value = generalize_coordinates_in_text(value)
+    """Schwärzt Zugangsdaten in Adressen, Pfaden, Kopfzeilen und Token-Angaben."""
+    value = redact_path(generalize_coordinates_in_text(value))
     value = _URL_USERINFO.sub(lambda m: f"{m.group('scheme')}{REDACTED}@", value)
     value = _QUERY_SECRET.sub(lambda m: f"{m.group('key')}{REDACTED}", value)
     value = _HEADER.sub(lambda m: f"{m.group('key')}{REDACTED}", value)

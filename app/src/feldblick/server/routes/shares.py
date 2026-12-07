@@ -26,7 +26,7 @@ from sqlalchemy import func, select
 
 from feldblick import audit
 from feldblick.analysis.species import instance_settings
-from feldblick.config import hash_token
+from feldblick.config import hash_token, to_local
 from feldblick.db.models import Photo, Project, Survey, SurveyShare, Taxon
 from feldblick.errors import NotFoundError
 from feldblick.export.collect import Place
@@ -39,10 +39,12 @@ from feldblick.server.deps import (
     CurrentPrincipal,
     DbSession,
     access,
+    one_time_secret,
 )
 from feldblick.server.routes.composition import load_survey
 from feldblick.server.routes.photos import storage_for
 from feldblick.summary.package import tally_taxa
+from feldblick.taxa import sensitive
 
 router = APIRouter(prefix="/api/v1", tags=["Freigabe"])
 
@@ -126,6 +128,7 @@ async def create_share(
 
     Für jedes Foto ohne Erkennung von Personen und Kennzeichen reiht sie einen Auftrag ein."""
     survey = await load_survey(db, principal, survey_id)
+    await privacy.lock_survey(db, survey.id)
     token = secrets.token_urlsafe(24)
     row = SurveyShare(
         survey_id=survey.id, token_hash=hash_token(token), created_by=principal.account_id
@@ -147,6 +150,7 @@ async def create_share(
         object_id=survey.id,
         after={"freigabe": str(row.id), "auftraege": len(jobs)},
     )
+    one_time_secret(share_info(row))
     return ShareCreated(
         id=str(row.id),
         survey_id=str(survey.id),
@@ -226,7 +230,9 @@ async def load_public_survey(db: DbSession, share: SurveyShare) -> PublicSurvey:
     confirmed, proposed = await tally_taxa(db, photos)
     ids = set(confirmed) | set(proposed)
     taxa = {t.id: t for t in await db.scalars(select(Taxon).where(Taxon.id.in_(ids)))}
-    generalized = any(t.sensitive for t in taxa.values())
+    generalized = await sensitive.protection_required(
+        db, select(Photo.id).where(Photo.survey_id == survey.id)
+    )
     grid = (await instance_settings(db)).sensitive_grid_degrees
     area = None
     if not generalized and survey.area is not None:
@@ -248,7 +254,9 @@ async def load_public_survey(db: DbSession, share: SurveyShare) -> PublicSurvey:
             PublicPhoto(
                 id=str(photo.id),
                 number=number,
-                captured_on=photo.captured_at.date().isoformat() if photo.captured_at else None,
+                captured_on=to_local(photo.captured_at).date().isoformat()
+                if photo.captured_at
+                else None,
                 license=photo.license,
                 creator=photo.creator,
                 place=place,

@@ -28,6 +28,14 @@ function ersetze(text: string, werte?: Werte): string {
   );
 }
 
+/* Ein reines Datum wie „2026-06-01“ ist ein Kalendertag und gilt in jeder Zeitzone für diesen Tag.
+   Zeitpunkte mit Uhrzeit bleiben Zeitpunkte. */
+export function datumAus(wert: string): Date {
+  const tag = /^(\d{4})-(\d{2})-(\d{2})$/.exec(wert);
+  if (!tag) return new Date(wert);
+  return new Date(Number(tag[1]), Number(tag[2]) - 1, Number(tag[3]));
+}
+
 function gespeicherteSprache(): Sprache {
   try {
     const wert = window.localStorage.getItem(SPEICHER);
@@ -39,7 +47,8 @@ function gespeicherteSprache(): Sprache {
 }
 
 export function uebersetzungFuer(sprache: Sprache, setzeSprache: (s: Sprache) => void): Uebersetzung {
-  const katalog = KATALOGE[sprache];
+  const katalog: Record<string, string | undefined> = KATALOGE[sprache];
+  const andere: Record<string, string | undefined> = KATALOGE[sprache === "de" ? "en" : "de"];
   const gebiet = sprache === "de" ? "de-DE" : "en-GB";
   const zahlen = new Map<number, Intl.NumberFormat>();
   const zahlFormat = (stellen: number) => {
@@ -56,11 +65,12 @@ export function uebersetzungFuer(sprache: Sprache, setzeSprache: (s: Sprache) =>
   const datumFormat = new Intl.DateTimeFormat(gebiet, { dateStyle: "medium" });
   const zeitFormat = new Intl.DateTimeFormat(gebiet, { timeStyle: "short" });
   const beidesFormat = new Intl.DateTimeFormat(gebiet, { dateStyle: "medium", timeStyle: "short" });
-  const alsDatum = (wert: string | Date) => (typeof wert === "string" ? new Date(wert) : wert);
+  const alsDatum = (wert: string | Date) => (typeof wert === "string" ? datumAus(wert) : wert);
   return {
     sprache,
     setzeSprache,
-    t: (schluessel, werte) => ersetze(katalog[schluessel], werte),
+    // Fehlt ein Text, gilt die andere Sprache und zuletzt der Schlüssel selbst.
+    t: (schluessel, werte) => ersetze(katalog[schluessel] ?? andere[schluessel] ?? schluessel, werte),
     zahl: (wert, stellen = 0) => zahlFormat(stellen).format(wert),
     prozent: (wert, stellen = 0) => {
       const format = new Intl.NumberFormat(gebiet, {

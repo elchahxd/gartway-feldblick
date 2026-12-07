@@ -2,10 +2,11 @@
 
 Eine Freigabe reiht für jedes Foto der Erhebung eine Erkennung mit dem Objektsatz
 `privatsphaere` ein (Open-Vocabulary-Erkennung mit Beschreibungen für Personen, Gesichter und
-Kennzeichen). Erst wenn sie für ein Foto abgeschlossen ist, liefert die öffentliche Ansicht das
-Foto aus, und zwar als neu geschriebenes WebP ohne Metadaten, in dem jeder erkannte Rahmen
-großzügig verwischt und vergröbert ist. Das Original und die internen Vorschaubilder bleiben
-unverändert.
+Kennzeichen). Kommt ein Foto später in eine aktiv freigegebene Erhebung oder verliert es die
+interne Lizenz, folgt sein Auftrag sofort. Erst wenn die Erkennung für ein Foto abgeschlossen
+ist, liefert die öffentliche Ansicht das Foto aus, und zwar als neu geschriebenes WebP ohne
+Metadaten, in dem jeder erkannte Rahmen großzügig verwischt und vergröbert ist. Das Original
+und die internen Vorschaubilder bleiben unverändert.
 
 Die Schwelle liegt bewusst niedrig. Ein verwischter Grashalm stört weniger als eine erkennbare
 Person.
@@ -18,11 +19,12 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from PIL import Image, ImageFilter
-from sqlalchemy import select
+from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from feldblick.analysis import objects
-from feldblick.db.models import Detection, Job, JobStatus, Photo, Queue
+from feldblick.db.models import Detection, Job, JobStatus, Photo, Queue, SurveyShare
+from feldblick.export.texts import INTERNAL
 from feldblick.jobs import queue
 
 PRIVACY_SET = objects.PRIVACY_SET
@@ -85,6 +87,39 @@ async def ensure_jobs(
                 created_by=created_by,
             )
         )
+    return jobs
+
+
+async def lock_survey(db: AsyncSession, survey_id: uuid.UUID) -> None:
+    """Hält Freigaben und neue Fotos einer Erhebung bis zum Ende der Transaktion an.
+
+    Freigabe, Upload und Lizenzänderung prüfen danach Freigaben und Aufträge. Wer zuerst sperrt,
+    schreibt zuerst, der andere sieht danach dessen Freigabe, Foto oder Auftrag. So bekommt jedes
+    freigabefähige Foto genau einen Auftrag, auch wenn zwei Freigaben gleichzeitig entstehen."""
+    await db.execute(
+        select(func.pg_advisory_xact_lock(func.hashtextextended(f"freigabe:{survey_id}", 0)))
+    )
+
+
+async def ensure_for_shared(
+    db: AsyncSession, photos: list[Photo], created_by: uuid.UUID | None
+) -> list[Job]:
+    """Reiht die Erkennung für Fotos ein, die in einer aktiv freigegebenen Erhebung
+    freigabefähig sind, also nicht intern lizenziert."""
+    by_survey: dict[uuid.UUID, list[Photo]] = {}
+    for photo in photos:
+        if photo.survey_id is not None and photo.license != INTERNAL:
+            by_survey.setdefault(photo.survey_id, []).append(photo)
+    jobs: list[Job] = []
+    for survey_id in sorted(by_survey):
+        await lock_survey(db, survey_id)
+        shared = await db.scalar(
+            select(SurveyShare.id)
+            .where(SurveyShare.survey_id == survey_id, SurveyShare.revoked_at.is_(None))
+            .limit(1)
+        )
+        if shared is not None:
+            jobs += await ensure_jobs(db, by_survey[survey_id], created_by)
     return jobs
 
 

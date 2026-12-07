@@ -19,6 +19,8 @@ from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from feldblick.analysis import density
+from feldblick.analysis.detections import in_current_analysis
+from feldblick.config import to_local
 from feldblick.db.models import (
     CountResult,
     Detection,
@@ -34,6 +36,7 @@ from feldblick.db.models import (
     Taxon,
 )
 from feldblick.external.gbif import Cell
+from feldblick.taxa import sensitive as sensitive_taxa
 
 Format = Literal["csv", "geojson", "dwca"]
 FORMATS: tuple[Format, ...] = ("csv", "geojson", "dwca")
@@ -149,13 +152,15 @@ class Data:
     cover: list[dict[str, Any]] = field(default_factory=list)
     hints: list[str] = field(default_factory=list)
     generalized: bool = False
+    # Schutzbedarf wegen sensibler Taxa, bestimmt vor jedem Filter der Optionen.
+    protected: bool = False
 
     def photo(self, photo_id: uuid.UUID) -> PhotoItem | None:
         return next((p for p in self.photos if p.photo.id == photo_id), None)
 
     def period(self) -> tuple[date | None, date | None]:
         """Zeitraum aus den Erhebungen, ergänzt um die Aufnahmezeiten der Fotos."""
-        days = [p.photo.captured_at.date() for p in self.photos if p.photo.captured_at]
+        days = [local_day(p.photo.captured_at) for p in self.photos if p.photo.captured_at]
         days += [s.survey.start_date for s in self.surveys if s.survey.start_date]
         days += [s.survey.end_date for s in self.surveys if s.survey.end_date]
         return (min(days), max(days)) if days else (None, None)
@@ -261,6 +266,10 @@ async def collect(
     for photo, x, y in (await db.execute(photos.order_by(Photo.created_at, Photo.id))).all():
         data.photos.append(PhotoItem(photo, _place(x, y, photo.location_accuracy_m)))
     photo_ids = [p.photo.id for p in data.photos]
+    in_scope = select(Photo.id).where(
+        Photo.survey_id == scope_id if scope == "survey" else Photo.project_id == project.id
+    )
+    data.protected = await sensitive_taxa.protection_required(db, in_scope)
 
     if photo_ids:
         await _identifications(db, data, photo_ids)
@@ -276,6 +285,7 @@ async def collect(
             .where(
                 Detection.photo_id.in_(photo_ids),
                 Detection.status != ResultStatus.REJECTED,
+                in_current_analysis(),
             )
             .order_by(Detection.photo_id, Detection.created_at, Detection.id)
         )
@@ -429,13 +439,11 @@ async def _cover(db: AsyncSession, data: Data) -> None:
             entry["taxon"] = taxa.get(entry["taxon_id"]) if entry["taxon_id"] else None
 
 
-def sensitive(data: Data) -> bool:
-    taxa = [i.taxon for i in data.identifications] + [c.get("taxon") for c in data.cover]
-    return any(t is not None and t.sensitive for t in taxa)
-
-
 def _generalize(data: Data) -> None:
-    forced = sensitive(data)
+    """Verallgemeinert alle Orte, auf Wunsch oder zwingend bei Schutzbedarf.
+
+    Keine Option des Exports hebt die zwingende Verallgemeinerung auf."""
+    forced = data.protected
     if not (data.options.generalize or forced):
         return
     data.generalized = True
@@ -454,4 +462,14 @@ def _generalize(data: Data) -> None:
 
 
 def iso(value: datetime | date | None) -> str:
-    return value.isoformat() if value is not None else ""
+    """Datum oder Zeitpunkt nach ISO 8601. Zeitpunkte stehen in Ortszeit mit Versatz."""
+    if value is None:
+        return ""
+    if isinstance(value, datetime):
+        return to_local(value).isoformat()
+    return value.isoformat()
+
+
+def local_day(value: datetime) -> date:
+    """Kalendertag eines Zeitpunkts in der Zeitzone der Instanz."""
+    return to_local(value).date()

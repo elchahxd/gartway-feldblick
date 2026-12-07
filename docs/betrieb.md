@@ -70,7 +70,7 @@ Darunter steht die Überwachung mit den eingerichteten Wegen der Benachrichtigun
 Jeder Abschnitt speichert nur die geänderten Werte mit `PATCH /api/v1/admin/settings`. Ungültige Werte meldet der Server je Feld, die Seite zeigt die Meldung am Feld.
 
 - **Akzentfarbe.** Eine neue Farbe muss auf den hellen Flächen (`#ffffff` und `#f7f8f7`) einen Kontrast von mindestens 4,5 zu 1 erreichen, ebenso die Schrift auf dem Akzent in Weiß oder fast Schwarz. Die Seite rechnet den Kontrast schon bei der Eingabe vor. `GET /api/v1/admin/contrast?color=` liefert dieselbe Rechnung vom Server. Eine schon gespeicherte Farbe bleibt gültig, auch wenn sie die Regel nicht erfüllt.
-- **Logo.** `PUT /api/v1/admin/settings/logo` nimmt ein SVG bis 100 KB an und bereinigt es mit einer Positivliste von Elementen, Attributen und Stileigenschaften. Skripte, Ereignisse, eingebettete Inhalte, `foreignObject` und Verweise außerhalb des Dokuments fallen weg. DOCTYPE und Entitäten, mehr als 2000 Elemente und ein SVG ohne `viewBox` oder feste Größe lehnt der Server ab. Die Seite zeigt, was entfernt wurde. Das Protokoll hält nur fest, ob ein Logo gesetzt ist und was entfernt wurde, nicht das SVG selbst.
+- **Logo.** `PUT /api/v1/admin/settings/logo` nimmt ein SVG bis 100 KB an und bereinigt es mit einer Positivliste von Elementen, Attributen und Stileigenschaften. Skripte, Ereignisse, eingebettete Inhalte, `foreignObject` und Verweise außerhalb des Dokuments fallen weg. DOCTYPE und Entitäten, mehr als 2000 Elemente, mehr als 100 Ebenen der Verschachtelung und ein SVG ohne `viewBox` oder feste Größe lehnt der Server ab. Breite und Höhe dürfen dafür Nachkommastellen haben. Die Seite zeigt, was entfernt wurde. Das Protokoll hält nur fest, ob ein Logo gesetzt ist und was entfernt wurde, nicht das SVG selbst.
 - **Aufbewahrung.** Die Fristen gelten für den Löschjob im nächsten Abschnitt.
 
 ## Löschjob
@@ -84,10 +84,11 @@ Der App-Worker prüft alle zehn Minuten, ob der letzte Lauf mehr als 24 Stunden 
 | Worker ohne Herzschlag | `retention.logs_days` | 90 Tage |
 | Einträge und Dateien des Zwischenspeichers | `retention.external_cache_days` | 180 Tage |
 | Exportarchive | `retention.exports_days` | 30 Tage |
-| Fotos mit allen Ergebnissen | `retention.photos_days` | 0, also unbegrenzt |
+| Fotos mit allen Ergebnissen, Aufträgen und Ergebnisdateien wie Karten der Struktur und Kacheln | `retention.photos_days` | 0, also unbegrenzt |
 | Dateien der Ablage ohne Foto, etwa nach einem abgebrochenen Upload | fest | 1 Tag |
+| Ergebnisordner ohne Auftrag | fest | 1 Tag |
 
-Eine Bilddatei bleibt liegen, solange ein anderes Foto sie nutzt. Jeder Lauf steht als `aufbewahrung.loeschen` mit den gelöschten Mengen und den Fristen im Protokoll. Das Protokoll selbst löscht der Job nicht. Ein Auslöser in der Datenbank verhindert jede Änderung und Löschung von Einträgen.
+Eine Bilddatei bleibt liegen, solange ein anderes Foto sie nutzt. Die Datei einer gemeinsamen Projektion der Erhebung bleibt, bis die Projektion gelöscht ist. Dateien werden erst gelöscht, wenn das Löschen der Datensätze festgeschrieben ist. Bleibt dabei etwas liegen, räumt die Suche nach verwaisten Dateien es im nächsten Lauf ab (E-321). Jeder Lauf steht als `aufbewahrung.loeschen` mit den gelöschten Mengen und den Fristen im Protokoll. Das Protokoll selbst löscht der Job nicht. Ein Auslöser in der Datenbank verhindert jede Änderung und Löschung von Einträgen.
 
 ## Konten und Schlüssel
 

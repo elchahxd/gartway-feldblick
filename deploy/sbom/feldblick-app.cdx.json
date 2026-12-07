@@ -1,7 +1,7 @@
 {
   "bomFormat": "CycloneDX",
   "specVersion": "1.6",
-  "serialNumber": "urn:uuid:1a8c1bb0-c4b1-592a-80ca-a5662776a2e0",
+  "serialNumber": "urn:uuid:54d127ba-19f9-57b2-90e6-7980bc9bc774",
   "version": 1,
   "metadata": {
     "component": {
@@ -331,10 +331,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/lucide-react@1.85.0",
+      "bom-ref": "pkg:npm/lucide-react@1.88.0",
       "name": "lucide-react",
-      "version": "1.85.0",
-      "purl": "pkg:npm/lucide-react@1.85.0",
+      "version": "1.88.0",
+      "purl": "pkg:npm/lucide-react@1.88.0",
       "licenses": [
         {
           "expression": "ISC"
@@ -691,10 +691,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:pypi/cryptography@50.0.2",
+      "bom-ref": "pkg:pypi/cryptography@51.0.1",
       "name": "cryptography",
-      "version": "50.0.2",
-      "purl": "pkg:pypi/cryptography@50.0.2",
+      "version": "51.0.1",
+      "purl": "pkg:pypi/cryptography@51.0.1",
       "licenses": [
         {
           "expression": "Apache-2.0 OR BSD-3-Clause"

@@ -21,7 +21,8 @@
 #      vorigen Stand zurück und endet mit Code 1.
 #
 # Die Abbilder der vorigen Version bleiben erhalten. deploy/rollback.sh kehrt später zu ihr
-# zurück.
+# zurück. Ein neuer Commit unter der Version, die schon läuft, würde ihre Abbilder überschreiben.
+# Das Skript lehnt ihn deshalb ab und verlangt eine eigene Version.
 # shellcheck source=gemeinsam.sh
 source "$(dirname "${BASH_SOURCE[0]}")/gemeinsam.sh"
 
@@ -64,8 +65,12 @@ main() {
     voriger_commit="$(git rev-parse HEAD)"
     voriger_ref="$(git symbolic-ref --quiet --short HEAD || echo "$voriger_commit")"
     vorige_version="$(aktuelle_version)"
-    if [[ "$ziel_commit" == "$voriger_commit" && "$version" == "$vorige_version" ]]; then
-        abbruch "Die Instanz steht schon auf $ref mit Version $version."
+    if [[ "$version" == "$vorige_version" ]]; then
+        [[ "$ziel_commit" != "$voriger_commit" ]] ||
+            abbruch "Die Instanz steht schon auf $ref mit Version $version."
+        # Compose baute sonst neue Abbilder unter dem Namen der laufenden Version, und der
+        # Rückfall fände nur noch den neuen Code.
+        abbruch "Version $version läuft schon mit einem anderen Commit. Für den Rückfall bleiben die Abbilder jeder Version erhalten, der neue Stand braucht deshalb eine eigene Version, etwa deploy/update.sh $ref $version-1."
     fi
 
     local laufend profile laufende_auftraege pruefen_vorher=0

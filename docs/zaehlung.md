@@ -75,12 +75,14 @@ In beiden Fällen gilt zusätzlich, dass verdeckte und nicht erkannte Objekte fe
 
 Baumkronen erkennt die Analyseart `crowns` mit dem RetinaNet von DeepForest (Weinstein und andere, MIT-Lizenz, Gewichte `weecology/deepforest-tree`). Das Modell wurde an RGB-Orthofotos mit etwa 10 cm Bodenauflösung trainiert.
 
-1. **Bodenauflösung.** Sie kommt aus der Georeferenz eines GeoTIFF. Bei Bildern ohne Georeferenz geben Fachleute sie mit `PUT /api/v1/photos/{id}/ground-resolution` an. Ein Auftrag kann sie mit `ground_resolution_m` vorgeben.
+1. **Bodenauflösung.** Sie kommt aus der Georeferenz eines GeoTIFF, als geometrisches Mittel der beiden Pixelkanten am Boden in der Bildmitte. Bei Bildern ohne Georeferenz geben Fachleute sie mit `PUT /api/v1/photos/{id}/ground-resolution` an. Ein Auftrag kann sie mit `ground_resolution_m` vorgeben.
 2. **Arbeitsgröße.** Weicht die Bodenauflösung um mehr als den Faktor 1,3 von 10 cm ab, bringt der Worker das Bild vorab auf 10 cm. Ein Bild mit 20 cm je Pixel geht also doppelt so groß an das Modell. Die lange Seite bleibt höchstens 16.384 Pixel. Ohne Bodenauflösung rechnet der Worker in Originalgröße.
 3. **Kacheln.** Kacheln von 400 Pixeln mit einem Viertel Überlappung, Rahmen ab dem Wert 0,1. Zusammengeführt wird wie oben, mit einer IoU von 0,15, weil sich Kronen in Draufsicht kaum überdecken.
 4. **Rückrechnung.** Die Rahmen gehen in Pixeln des Originals an die Anwendung. Bei georeferenzierten Bildern rechnet die Anwendung jeden Rahmen über die affine Transformation des GeoTIFF in das Bezugssystem des Bildes und mit pyproj nach WGS84 um. Gespeichert werden Rahmen in Pixeln, Polygon im Bezugssystem des Bildes und Geometrie in WGS84.
 
-**Kronenfläche.** DeepForest liefert achsparallele Rahmen, keine Umrisse. Als Kronenfläche gilt die Ellipse im Rahmen, also π/4 · Breite · Höhe in Metern. Die Fläche des Rahmens selbst wäre für runde Kronen um etwa 27 Prozent zu groß.
+**Flächen.** Die Bodenfläche eines Pixels kommt bei projizierten Bezugssystemen aus der Determinante der affinen Transformation und der Einheit des Bezugssystems. Weicht der Flächenmaßstab der Projektion in der Bildmitte um mehr als ein Prozent von 1 ab, etwa bei Web Mercator, wird er herausgerechnet. Bei geografischen Bezugssystemen wie EPSG:4326 ist die Bildfläche die Fläche des Bildumrisses auf dem Ellipsoid WGS84. Rechteckige und gedrehte Pixel zählen mit ihrer echten Fläche. Bei einer Angabe durch Fachleute ist die Pixelfläche das Quadrat der Angabe (E-313).
+
+**Kronenfläche.** DeepForest liefert achsparallele Rahmen, keine Umrisse. Als Kronenfläche gilt die Ellipse im Rahmen, also π/4 · Breite · Höhe in Pixeln mal der Bodenfläche eines Pixels. Die Fläche des Rahmens selbst wäre für runde Kronen um etwa 27 Prozent zu groß.
 
 **Ausgaben.** `GET /api/v1/photos/{id}/crowns` liefert:
 
@@ -91,7 +93,7 @@ Baumkronen erkennt die Analyseart `crowns` mit dem RetinaNet von DeepForest (Wei
 
 Ohne Bodenauflösung gibt es Zahl und Intervall, aber keine Flächen, keine Dichte und kein Histogramm. Eine nachträglich angegebene Bodenauflösung wirkt sofort auf Flächen und Dichte. Die Erkennung selbst rechnet erst nach einer neuen Anforderung (`POST /api/v1/photos/{id}/crowns`) mit der passenden Arbeitsgröße.
 
-**Export.** `GET /api/v1/photos/{id}/crowns.geojson` liefert die Kronen als GeoJSON nach RFC 7946 in WGS84, ohne verworfene Kronen, mit Status, Herkunft, Wahrscheinlichkeit, Fläche, Rahmen in Pixeln und Modell. Ohne Georeferenz antwortet die Route mit `409 keine_georeferenz`. Fachleute korrigieren Kronen mit denselben Routen wie Blüten, mit `object_set` `kronen` und `label` `krone`. Polygon, Geometrie und Fläche folgen jeder Korrektur.
+**Export.** `GET /api/v1/photos/{id}/crowns.geojson` liefert die Kronen als GeoJSON nach RFC 7946 in WGS84, ohne verworfene Kronen, mit Status, Herkunft, Wahrscheinlichkeit, Fläche, Rahmen in Pixeln und Modell. Ohne Georeferenz antwortet die Route mit `409 keine_georeferenz`. Fachleute korrigieren Kronen mit denselben Routen wie Blüten, mit `object_set` `kronen` und `label` `krone`. Polygon, Geometrie und Fläche folgen jeder Korrektur. Die Karte der Erhebung und `kronen.geojson` im Erhebungsexport zeigen dieselben Kronen wie das Foto, also die der aktuellen Analyse und die ergänzten, ohne verworfene (E-316).
 
 ## Grenzen
 
@@ -100,5 +102,6 @@ Ohne Bodenauflösung gibt es Zahl und Intervall, aber keine Flächen, keine Dich
 - Die Annahme unabhängiger Markierungen trifft bei dicht stehenden Blüten nicht ganz zu. Das Intervall ist dann eher zu schmal.
 - Kronen, die sich überlappen oder unter höheren Bäumen liegen, fehlen. In dichten Beständen ist die Kronenzahl deshalb eine Untergrenze. Ränder ohne Bilddaten zählen zur Fläche und verringern die Dichte.
 - Bei Bildern mit Neigung oder ohne Orthorektifizierung ist die Bodenauflösung nicht im ganzen Bild gleich. Flächen und Dichte gelten dann nur näherungsweise.
-- 16-Bit- und Mehrkanal-TIFF liest der Worker über Pillow. Bilder, die Pillow nicht lesen kann, enden mit einem Eingabefehler.
+- Beim Hochladen liest Feldblick TIFF mit tifffile und schreibt es neu. Ein TIFF, das sich nicht lesen lässt, wird mit `datei_abgelehnt` abgelehnt. TIFFs mit mehr als 8 Bit je Kanal oder mit Gleitkommazahlen werden dabei zu RGB mit 8 Bit umgerechnet, gestreckt zwischen dem 1. und 99. Perzentil. Der Analyse-Worker liest die neu geschriebene Datei über Pillow, Vorschau und Analyse sehen dieselben Werte (E-332).
+- Bei geografischen Rastern erhält jede Krone die mittlere Pixelfläche des Bildes. Über wenige Kilometer bleibt die Abweichung für einzelne Kronen unter einem Promille.
 - Die Güte der Zählung auf echten Fotos ist nicht geprüft. Die Messung folgt mit den Prüfsätzen der Blütenzählung und der Kronen in der Validierung.

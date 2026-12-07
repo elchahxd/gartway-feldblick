@@ -15,7 +15,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Any, cast
 
-from sqlalchemy import select, update
+from sqlalchemy import ColumnElement, or_, select, update
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from feldblick.analysis import counting, objects
@@ -152,6 +152,27 @@ async def take_detection(
             )
         )
     await db.flush()
+
+
+def in_current_analysis() -> ColumnElement[bool]:
+    """Bedingung für Markierungen, die zum aktuellen Stand ihres Fotos gehören.
+
+    Dazu zählen Markierungen aus dem Auftrag der aktuellen Zählung ihres Objektsatzes, von
+    Fachleuten ergänzte und ohne Auftrag angelegte. Markierungen ersetzter Analysen und
+    Erkennungen ohne Zählung, etwa von Personen für die Leseansicht, gehören nicht dazu.
+    Fotoansicht, Karte und Export verwenden dieselbe Bedingung.
+    """
+    current = (
+        select(CountResult.id)
+        .where(
+            CountResult.photo_id == Detection.photo_id,
+            CountResult.object_set == Detection.object_set,
+            CountResult.job_id == Detection.job_id,
+            CountResult.current,
+        )
+        .exists()
+    )
+    return or_(Detection.origin == Provenance.REVIEW, Detection.job_id.is_(None), current)
 
 
 def corrected(rows: list[Detection]) -> dict[str, Any] | None:

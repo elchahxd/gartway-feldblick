@@ -2,9 +2,11 @@
 
 from __future__ import annotations
 
+import importlib.util
 import itertools
 import math
 import uuid
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from typing import Any
 
@@ -13,6 +15,7 @@ import pytest
 from geoalchemy2 import WKTElement
 from pyproj import Transformer
 
+import feldblick
 from feldblick.config import hash_token
 from feldblick.db import session as db_session
 from feldblick.db.models import (
@@ -24,6 +27,7 @@ from feldblick.db.models import (
     ResultStatus,
     Role,
     SpeciesPrediction,
+    Survey,
 )
 from feldblick.surveys import geometry, sampling
 
@@ -646,3 +650,247 @@ async def test_karte_der_erhebung(anlage: Anlage) -> None:
             f"/api/v1/surveys/{erhebung['id']}/map", headers=await sitzung(anlage.app, fremd)
         )
     assert antwort.status_code == 403
+
+
+# --- Geometrien mit Höhe, überlappende Flächen, große Erhebungen ----------------------------
+
+
+def _mit_hoehe(geojson: dict[str, Any], hoehe: float = 100.0) -> dict[str, Any]:
+    def tiefer(teil: Any) -> Any:
+        if teil and isinstance(teil[0], int | float):
+            return [*teil, hoehe]
+        return [tiefer(t) for t in teil]
+
+    return {"type": geojson["type"], "coordinates": tiefer(geojson["coordinates"])}
+
+
+@pytest.mark.db
+async def test_geometrien_mit_hoehe_ergeben_dieselbe_flaeche(anlage: Anlage) -> None:
+    erhebung = await _erhebung(anlage)
+    eben = _wgs84(_box(705_010, 5_706_010, 705_030, 5_706_025))
+    pfad = f"/surveys/{erhebung['id']}/plots"
+    await _anfrage(
+        anlage,
+        "POST",
+        pfad,
+        201,
+        json={"type": "Feature", "geometry": eben, "properties": {"code": "XY"}},
+    )
+    await _anfrage(
+        anlage,
+        "POST",
+        pfad,
+        201,
+        json={
+            "type": "Feature",
+            "geometry": _mit_hoehe(eben),
+            "properties": {"code": "XYZ"},
+        },
+    )
+    sammlung = await _anfrage(
+        anlage,
+        "POST",
+        pfad,
+        201,
+        json={
+            "type": "FeatureCollection",
+            "features": [
+                {"geometry": _mit_hoehe(eben, 87.5), "properties": {"code": "Import"}},
+            ],
+        },
+    )
+    flaechen = {f["properties"]["code"]: f for f in sammlung["features"]}
+    assert set(flaechen) == {"XY", "XYZ", "Import"}
+    for code in ("XYZ", "Import"):
+        assert flaechen[code]["geometry"] == flaechen["XY"]["geometry"]
+        assert flaechen[code]["properties"]["area_m2"] == flaechen["XY"]["properties"]["area_m2"]
+    assert flaechen["XY"]["properties"]["area_m2"] == pytest.approx(300, rel=0.01)
+
+    vorher = await _anfrage(anlage, "GET", f"/surveys/{erhebung['id']}", 200)
+    geaendert = await _anfrage(
+        anlage,
+        "PATCH",
+        f"/surveys/{erhebung['id']}",
+        200,
+        json={"area": _mit_hoehe(GEBIET)},
+    )
+    assert geaendert["area"] == vorher["area"]
+    multi = {"type": "MultiPolygon", "coordinates": [_mit_hoehe(GEBIET)["coordinates"]]}
+    geaendert = await _anfrage(
+        anlage, "PATCH", f"/surveys/{erhebung['id']}", 200, json={"area": multi}
+    )
+    assert geaendert["area"] == vorher["area"]
+
+    # Positionen ohne zwei endliche Zahlen bleiben ungültig.
+    for kaputt in (
+        [[[12.0, 51.0], [12.1, 51.0], [12.1, "51.1"], [12.0, 51.0]]],
+        [[[12.0, 51.0], [12.1, 51.0], [12.1], [12.0, 51.0]]],
+        [[[12.0, 51.0], [12.1, 51.0], [True, 51.1], [12.0, 51.0]]],
+    ):
+        antwort = await _anfrage(
+            anlage,
+            "POST",
+            pfad,
+            422,
+            json={"type": "Feature", "geometry": {"type": "Polygon", "coordinates": kaputt}},
+        )
+        assert antwort["error"]["fields"] == ["features.0.geometry"]
+
+
+@pytest.mark.db
+async def test_handzuordnung_in_der_schnittmenge_zweier_flaechen(anlage: Anlage) -> None:
+    erhebung = await _erhebung(anlage)
+    flaechen = await _anfrage(
+        anlage,
+        "POST",
+        f"/surveys/{erhebung['id']}/plots",
+        201,
+        json={
+            "type": "FeatureCollection",
+            "features": [
+                {
+                    "geometry": _wgs84(_box(705_010, 5_706_010, 705_014, 5_706_014)),
+                    "properties": {"code": "A"},
+                },
+                {
+                    "geometry": _wgs84(_box(705_012, 5_706_011, 705_016, 5_706_015)),
+                    "properties": {"code": "B"},
+                },
+            ],
+        },
+    )
+    kennung = {f["properties"]["code"]: f["id"] for f in flaechen["features"]}
+    in_beiden = await _foto(anlage, erhebung["id"], (705_013, 5_706_012))
+    nur_in_a = await _foto(anlage, erhebung["id"], (705_010.5, 5_706_010.5))
+
+    for code in ("B", "A"):
+        ergebnis = await _anfrage(
+            anlage, "PUT", f"/photos/{in_beiden}/plot", 200, json={"plot_id": kennung[code]}
+        )
+        assert (ergebnis["status"], ergebnis["note"]) == ("von_hand", None)
+        assert ergebnis["plot_id"] == kennung[code]
+
+    ergebnis = await _anfrage(
+        anlage, "PUT", f"/photos/{nur_in_a}/plot", 200, json={"plot_id": kennung["B"]}
+    )
+    assert ergebnis["status"] == "abweichung"
+    assert ergebnis["note"] == "Der Aufnahmeort liegt in Probefläche A."
+
+    bericht = await _anfrage(anlage, "POST", f"/surveys/{erhebung['id']}/photos/assign", 200)
+    assert bericht["counts"] == {"abweichung": 1, "von_hand": 1}
+    assert [d["photo_id"] for d in bericht["deviations"]] == [str(nur_in_a)]
+
+
+@pytest.mark.db
+async def test_kennzahlen_und_blaettern_ueber_alle_fotos_der_erhebung(anlage: Anlage) -> None:
+    erhebung = await _erhebung(anlage)
+    beginn = datetime(2026, 6, 1, 9, 0, tzinfo=UTC)
+    async with db_session.session_scope() as db:
+        fotos = [
+            Photo(
+                project_id=anlage.projekt_id,
+                survey_id=uuid.UUID(erhebung["id"]),
+                sha256=f"{nummer:064x}",
+                storage_key=uuid.uuid4().hex,
+                file_name=f"foto-{nummer:03d}.jpg",
+                media_type="image/jpeg",
+                width=10,
+                height=10,
+                size_bytes=100,
+                license="CC0-1.0",
+                captured_at=beginn if nummer < 500 else datetime(2026, 6, 12, 15, 0, tzinfo=UTC),
+                exif={"kameramodell": "Kamera A" if nummer < 500 else "Kamera B"},
+                created_at=beginn + timedelta(seconds=nummer),
+            )
+            for nummer in range(501)
+        ]
+        db.add_all(fotos)
+        await db.flush()
+        kennungen = [str(f.id) for f in fotos]
+
+    daten = await _anfrage(anlage, "GET", f"/surveys/{erhebung['id']}", 200)
+    assert daten["photos"] == 501
+    assert daten["captured_from"].startswith("2026-06-01")
+    assert daten["captured_to"].startswith("2026-06-12")
+    assert daten["cameras"] == ["Kamera A", "Kamera B"]
+
+    letztes = await _anfrage(anlage, "GET", f"/photos/{kennungen[-1]}/neighbors", 200)
+    assert (letztes["position"], letztes["total"], letztes["next"]) == (501, 501, None)
+    assert letztes["previous"] == {"id": kennungen[499], "file_name": "foto-499.jpg"}
+    erstes = await _anfrage(anlage, "GET", f"/photos/{kennungen[0]}/neighbors", 200)
+    assert (erstes["position"], erstes["previous"]) == (1, None)
+    assert erstes["next"]["id"] == kennungen[1]
+    mitte = await _anfrage(anlage, "GET", f"/photos/{kennungen[250]}/neighbors", 200)
+    assert (mitte["position"], mitte["previous"]["id"], mitte["next"]["id"]) == (
+        251,
+        kennungen[249],
+        kennungen[251],
+    )
+    # Dieselbe Reihenfolge wie die Fotoliste.
+    seite = await _anfrage(
+        anlage,
+        "GET",
+        f"/projects/{anlage.projekt_id}/photos?survey_id={erhebung['id']}&limit=500&offset=500",
+        200,
+    )
+    assert [f["id"] for f in seite] == [kennungen[500]]
+
+
+@pytest.mark.db
+async def test_flaechen_und_protokoll_nur_mit_endlichen_zahlen(anlage: Anlage) -> None:
+    pfad = f"/api/v1/projects/{anlage.projekt_id}/surveys"
+    kopf = anlage.kopf | {"content-type": "application/json"}
+    async with client_fuer(anlage.app) as client:
+        flaeche = await client.post(
+            pfad, headers=kopf, content=b'{"name": "A", "total_area_m2": 1e309}'
+        )
+        protokoll = await client.post(
+            pfad, headers=kopf, content=b'{"name": "B", "protocol": {"temperatur": 1e309}}'
+        )
+        riesig = await client.post(pfad, headers=kopf, json={"name": "C", "total_area_m2": 2e12})
+        gueltig = await client.post(pfad, headers=kopf, json={"name": "D", "total_area_m2": 5000})
+        aendern = await client.patch(
+            f"/api/v1/surveys/{gueltig.json()['id']}",
+            headers=kopf,
+            content=b'{"protocol": {"wind": NaN}, "total_area_m2": -Infinity}',
+        )
+        liste = await client.get(pfad, headers=anlage.kopf)
+    for antwort, felder in (
+        (flaeche, ["total_area_m2"]),
+        (protokoll, ["protocol.temperatur"]),
+        (riesig, ["total_area_m2"]),
+        (aendern, ["protocol.wind", "total_area_m2"]),
+    ):
+        assert antwort.status_code == 422, antwort.text
+        assert antwort.json()["error"]["code"] == "eingabe_ungueltig"
+        assert antwort.json()["error"]["fields"] == felder
+    assert gueltig.status_code == 201
+    assert [(e["name"], e["total_area_m2"]) for e in liste.json()] == [("D", 5000.0)]
+
+
+@pytest.mark.db
+async def test_update_leert_unendliche_gesamtflaechen(anlage: Anlage) -> None:
+    erhebung = await _erhebung(anlage)
+    async with db_session.session_scope() as db:
+        zeile = await db.get(Survey, uuid.UUID(erhebung["id"]))
+        assert zeile is not None
+        zeile.total_area_m2 = math.inf
+    migration = _migration("0011_endliche_gesamtflaechen")
+    async with db_session.engine().begin() as conn:
+        assert await conn.run_sync(migration.clear) == 1
+    async with db_session.session_scope() as db:
+        zeile = await db.get(Survey, uuid.UUID(erhebung["id"]))
+        assert zeile is not None
+        assert zeile.total_area_m2 is None
+    dichte = await _anfrage(anlage, "GET", f"/surveys/{erhebung['id']}/density", 200)
+    assert dichte["total_area_m2"] is None
+
+
+def _migration(name: str) -> Any:
+    pfad = Path(feldblick.__file__).parent / "migrations" / "versions" / f"{name}.py"
+    spec = importlib.util.spec_from_file_location(f"migration_{name}", pfad)
+    assert spec is not None
+    assert spec.loader is not None
+    modul = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(modul)
+    return modul

@@ -247,6 +247,28 @@ async def fail(
     return job
 
 
+async def postpone(
+    db: AsyncSession, job_id: uuid.UUID, worker_id: str, *, seconds: float, reason: str
+) -> Job:
+    """Stellt einen Auftrag zurück, ohne dass der Versuch zählt.
+
+    Für Aufgaben, die gerade nicht laufen dürfen, etwa bei abgeschaltetem Dienst."""
+    job = await lock(db, job_id)
+    if job.status is JobStatus.CANCELLED:
+        return job
+    _owned(job, worker_id)
+    job.status = JobStatus.QUEUED
+    job.worker_id = None
+    job.lease_until = None
+    job.progress = None
+    job.attempts = max(job.attempts - 1, 0)
+    job.run_after = await db_now(db) + timedelta(seconds=seconds)
+    job.error_class = "externer_dienst"
+    job.error_message = reason[:500]
+    await db.flush()
+    return job
+
+
 async def cancel(db: AsyncSession, job_id: uuid.UUID) -> Job:
     """Bricht einen wartenden oder laufenden Auftrag ab. Der Worker erfährt es beim Herzschlag."""
     job = await lock(db, job_id)

@@ -5,6 +5,7 @@ from __future__ import annotations
 import asyncio
 import os
 import secrets
+import sys
 from collections.abc import Awaitable, Callable
 from typing import Annotated
 
@@ -30,6 +31,8 @@ reifegrad_app = typer.Typer(help="Reifegrad je Arbeitsablauf", no_args_is_help=T
 demo_app = typer.Typer(help="Demo mit Fotos aus offenen Quellen", no_args_is_help=True)
 sicherung_app = typer.Typer(help="Sicherungen vermerken", no_args_is_help=True)
 ableitungen_app = typer.Typer(help="Abgeleitete Dateien der Fotos", no_args_is_help=True)
+originale_app = typer.Typer(help="Abgelegte Originale der Fotos", no_args_is_help=True)
+freigaben_app = typer.Typer(help="Öffentliche Freigaben", no_args_is_help=True)
 demo_paket_app = typer.Typer(
     help="Demo-Pakete mit vorberechneten Ergebnissen", no_args_is_help=True
 )
@@ -46,6 +49,8 @@ app.add_typer(db_app, name="db")
 app.add_typer(demo_app, name="demo")
 app.add_typer(sicherung_app, name="sicherung")
 app.add_typer(ableitungen_app, name="ableitungen")
+app.add_typer(originale_app, name="originale")
+app.add_typer(freigaben_app, name="freigaben")
 app.add_typer(demo_paket_app, name="demo-paket")
 
 
@@ -112,10 +117,12 @@ def server(
     """Startet Oberfläche und Schnittstelle."""
     import uvicorn
 
+    from feldblick.logs import configure_logging
     from feldblick.server.app import create_app
     from feldblick.server.proxy import trusted_proxies
 
     settings = load_or_exit()
+    configure_logging(settings.log_level)
     uvicorn.run(
         create_app(settings),
         host=host,
@@ -137,10 +144,12 @@ def start(
 
     from feldblick.db import migrate
     from feldblick.db import session as db_session
+    from feldblick.logs import configure_logging
     from feldblick.server.app import create_app
     from feldblick.server.proxy import trusted_proxies
 
     settings = load_or_exit()
+    configure_logging(settings.log_level)
     url = settings.database_url.get_secret_value()
 
     async def erreichbar() -> tuple[bool, str | None]:
@@ -958,6 +967,66 @@ def ableitungen_erneuern() -> None:
             err=True,
         )
         raise typer.Exit(1)
+
+
+@originale_app.command("bereinigen")
+def originale_bereinigen() -> None:
+    """Bereinigt abgelegte Originale erneut nach den Regeln dieser Version."""
+    from feldblick.db import session as db_session
+    from feldblick.photos import ingest
+    from feldblick.photos.storage import Storage
+
+    settings = load_or_exit()
+
+    async def bereinigen() -> ingest.ResanitizeResult:
+        async with db_session.session_scope() as db:
+            return await ingest.resanitize_originals(
+                db, Storage(settings.data_dir), settings.upload_max_pixels
+            )
+
+    result = _run(bereinigen)
+    typer.echo(f"{result.rewritten} von {result.checked} Originalen neu geschrieben.")
+    if result.missing:
+        typer.echo(
+            f"Das Original fehlt für {len(result.missing)} Dateien, etwa {result.missing[0]}.",
+            err=True,
+        )
+    if result.rejected:
+        typer.echo(
+            f"{len(result.rejected)} Originale bestehen die Prüfung nicht und sind unverändert, "
+            f"etwa {result.rejected[0]}. Die zugehörigen Fotos am besten löschen und neu "
+            "hochladen.",
+            err=True,
+        )
+    if result.missing or result.rejected:
+        raise typer.Exit(1)
+
+
+@freigaben_app.command("im-protokoll")
+def freigaben_im_protokoll() -> None:
+    """Nennt Freigaben, deren Zugang im Text der Standardeingabe steht, ohne den Zugang."""
+    from feldblick.db import session as db_session
+    from feldblick.share_tokens import FoundShare, shares_with_hashes, token_hashes
+
+    zeilen = (zeile.decode("utf-8", "replace") for zeile in sys.stdin.buffer)
+    hashes = token_hashes(zeilen)
+
+    async def suchen() -> list[FoundShare]:
+        async with db_session.session_scope() as db:
+            return await shares_with_hashes(db, hashes)
+
+    gefunden = _run(suchen)
+    for freigabe in gefunden:
+        stand = "widerrufen" if freigabe.revoked else "gültig"
+        typer.echo(
+            f"{freigabe.share_id}  {stand}  angelegt {freigabe.created_at:%Y-%m-%d}  "
+            f"Erhebung {freigabe.survey_name}"
+        )
+    gueltig = sum(1 for freigabe in gefunden if not freigabe.revoked)
+    typer.echo(
+        f"{len(hashes)} Zugänge im Text, {len(gefunden)} davon gehören zu Freigaben dieser "
+        f"Instanz, {gueltig} davon sind gültig."
+    )
 
 
 def main() -> None:

@@ -15,7 +15,7 @@ from datetime import UTC, date, datetime
 from typing import Any
 
 from feldblick.export import texts
-from feldblick.export.collect import Data, Identification, PhotoItem, iso
+from feldblick.export.collect import Data, Identification, PhotoItem, iso, local_day
 from feldblick.export.texts import clean, text
 
 DWC = "http://rs.tdwg.org/dwc/terms/"
@@ -213,7 +213,7 @@ class Archive:
             plots = [p for p in self.data.plots if p.plot.survey_id == survey.id]
             start, end = survey.start_date, survey.end_date
             if start is None:
-                days = [p.photo.captured_at.date() for p in photos if p.photo.captured_at]
+                days = [local_day(p.photo.captured_at) for p in photos if p.photo.captured_at]
                 start, end = (min(days), max(days)) if days else (None, None)
             place = item.place
             effort = (
@@ -246,7 +246,7 @@ class Archive:
             plot = item.plot
             survey = surveys[plot.survey_id]
             photos = [p for p in self.data.photos if p.photo.plot_id == plot.id]
-            days = [p.photo.captured_at.date() for p in photos if p.photo.captured_at]
+            days = [local_day(p.photo.captured_at) for p in photos if p.photo.captured_at]
             start, end = (min(days), max(days)) if days else (survey.start_date, survey.end_date)
             self.events.add(
                 eventID=urn(plot.id),
@@ -376,8 +376,8 @@ class Archive:
 
     def _identified_on(self, entry: Identification) -> str:
         if entry.confirmed and entry.review is not None:
-            return iso((entry.review.second_at or entry.review.created_at).date())
-        return iso(entry.row.created_at.date())
+            return iso(local_day(entry.review.second_at or entry.review.created_at))
+        return iso(local_day(entry.row.created_at))
 
     def _remarks(self, entry: Identification) -> str:
         row = entry.row
@@ -442,7 +442,7 @@ class Archive:
                 measurementAccuracy=text("interval", language, low=low, high=high),
                 measurementUnit="individuals",
                 measurementDeterminedBy=f"{row.model} {row.model_revision}",
-                measurementDeterminedDate=iso(row.created_at.date()),
+                measurementDeterminedDate=iso(local_day(row.created_at)),
                 measurementMethod=text(
                     "count_method",
                     language,
@@ -588,7 +588,7 @@ def eml_xml(archive: Archive) -> bytes:
     party = project.default_creator or project.name
     for tag in ("creator", "metadataProvider"):
         ET.SubElement(ET.SubElement(dataset, tag), "organizationName").text = party
-    ET.SubElement(dataset, "pubDate").text = archive.created.date().isoformat()
+    ET.SubElement(dataset, "pubDate").text = local_day(archive.created).isoformat()
     ET.SubElement(dataset, "language").text = language
     abstract = ET.SubElement(dataset, "abstract")
     descriptions = [project.description] + [s.survey.description for s in data.surveys]

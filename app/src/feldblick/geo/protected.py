@@ -225,7 +225,9 @@ async def _store(
         shape = func.ST_Multi(
             func.ST_CollectionExtract(
                 func.ST_MakeValid(
-                    func.ST_SetSRID(func.ST_GeomFromGeoJSON(json.dumps(geometry)), 4326)
+                    func.ST_SetSRID(
+                        func.ST_Force2D(func.ST_GeomFromGeoJSON(json.dumps(geometry))), 4326
+                    )
                 ),
                 3,
             )

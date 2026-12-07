@@ -76,7 +76,7 @@ async def crown_summary(
     }
     if row is None:
         return CrownSummary(**base)
-    rows = await crowns.markings(db, photo.id, row.job_id)
+    rows = await crowns.markings(db, photo.id)
     return CrownSummary(
         **base
         | crowns.summarize(photo, row, rows)
@@ -103,7 +103,7 @@ async def crown_geojson(photo_id: uuid.UUID, principal: CurrentPrincipal, db: Db
     if crowns.georeference(photo) is None:
         raise NoGeoreferenceError()
     row = await crowns.current_count(db, photo.id)
-    rows = await crowns.markings(db, photo.id, row.job_id) if row else []
+    rows = await crowns.markings(db, photo.id) if row else []
     data = crowns.feature_collection(photo, rows, bool(row and row.calibrated))
     return JSONResponse(
         data,

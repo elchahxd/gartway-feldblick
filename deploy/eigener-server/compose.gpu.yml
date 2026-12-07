@@ -18,13 +18,13 @@ services:
       MODELLE_AUSWAHL: ${ANALYSE_BEVORZUGT_GPU:-bioclip-2.5-vith14}
 
   analyse-gpu:
-    image: feldblick-analyse:${FELDBLICK_VERSION:-0.1.0}-gpu
+    image: feldblick-analyse:${FELDBLICK_VERSION:-0.1.1}-gpu
     build:
       context: .
       dockerfile: deploy/analyse/Dockerfile
       args:
         VARIANTE: cu128
-        VERSION: ${FELDBLICK_VERSION:-0.1.0}
+        VERSION: ${FELDBLICK_VERSION:-0.1.1}
         COMMIT: ${FELDBLICK_COMMIT:-unbekannt}
     profiles: [analyse]
     read_only: true

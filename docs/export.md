@@ -16,9 +16,11 @@ Der Rumpf der Anforderung enthält `format` (`csv`, `geojson` oder `dwca`) und d
 
 ## Formate
 
-**CSV.** `fotos.csv`, `bestimmungen.csv`, `zaehlungen.csv`, `dichten.csv` und `deckung.csv`, mit Komma getrennt, UTF-8, Kopfzeile, Anführungszeichen nach RFC 4180. Spaltennamen sind deutsch. Jede Zeile eines automatischen Ergebnisses trägt Modell, Revision, Codeversion und Startwert.
+**CSV.** `fotos.csv`, `bestimmungen.csv`, `zaehlungen.csv`, `dichten.csv` und `deckung.csv`, mit Komma getrennt, UTF-8, Kopfzeile, Anführungszeichen nach RFC 4180. Spaltennamen sind deutsch. Jede Zeile eines automatischen Ergebnisses trägt Modell, Revision, Codeversion und Startwert. Ein Text, der mit `=`, `+`, `-`, `@`, Tabulator oder Wagenrücklauf beginnt, steht mit einem Apostroph davor in der Zelle, damit Tabellenprogramme ihn als Text zeigen. Zahlen wie Koordinaten und Messwerte bleiben Zahlen, auch negative. Dieselbe Regel gilt für die CSV-Dateien des Protokolls und der schwierigen Fälle (E-317). Die Zeilenzahl in Manifest und Schnittstelle ist die Zahl der Datensätze, ein Umbruch in einer Zelle zählt nicht mit.
 
-**GeoJSON.** `probeflaechen.geojson`, `fotos.geojson`, `erkennungen.geojson` und `kronen.geojson` als FeatureCollection in WGS84. Erkennungen ohne Geometrie im Gelände stehen mit `geometry: null` und ihrem Bildrahmen in den Eigenschaften.
+**Zeitangaben.** Zeitpunkte stehen in allen Formaten nach ISO 8601 in der Ortszeit der Instanz mit Versatz, etwa `2026-06-11T00:30:00+02:00`. Tage und Zeiträume im Darwin Core Archive gelten in derselben Ortszeit, eine Aufnahme kurz nach Mitternacht gehört zum neuen Tag (E-318).
+
+**GeoJSON.** `probeflaechen.geojson`, `fotos.geojson`, `erkennungen.geojson` und `kronen.geojson` als FeatureCollection in WGS84. Erkennungen ohne Geometrie im Gelände stehen mit `geometry: null` und ihrem Bildrahmen in den Eigenschaften. Erkennungen und Kronen stammen aus der aktuellen Analyse jedes Fotos, dazu kommen ergänzte, verworfene fehlen. Erkennungen von Personen und Kennzeichen für die Leseansicht gehören nicht zum Export (E-316).
 
 **Darwin Core Archive.** Ereignis-Kern mit drei Ebenen und drei Erweiterungen, dazu `meta.xml` und `eml.xml` (EML 2.1.1).
 
@@ -53,16 +55,16 @@ Anzahl, Dichte und Hochrechnung tragen das 95-Prozent-Intervall in `measurementA
 ## Optionen
 
 - **Nur bestätigte Bestimmungen.** Unbestätigte Artbestimmungen entfallen. Deckung benannter Cluster bleibt, weil die Benennung von Fachleuten stammt.
-- **Verallgemeinerte Koordinaten.** Alle Orte werden auf die Mitte einer Rasterzelle der Instanzeinstellung `sensitive_grid_degrees` (Standard 0,1 Grad) gesetzt. Die Unsicherheit wächst um die halbe Zellendiagonale. Umrisse von Gebiet, Probeflächen und Erkennungen entfallen. Kommt ein sensibles Taxon im Export vor, gilt das immer (Hinweis `verallgemeinert_wegen_sensibler_taxa`).
+- **Verallgemeinerte Koordinaten.** Alle Orte werden auf die Mitte einer Rasterzelle der Instanzeinstellung `sensitive_grid_degrees` (Standard 0,1 Grad) gesetzt. Die Unsicherheit wächst um die halbe Zellendiagonale. Umrisse von Gebiet, Probeflächen und Erkennungen entfallen. Kommt ein sensibles Taxon in den Fotos des Exports vor, gilt das immer, unabhängig von allen Optionen (Hinweis `verallgemeinert_wegen_sensibler_taxa`). Was als Vorkommen zählt, steht in `docs/datenschutz.md` unter Öffentliche Freigabe und sensible Taxa. Auch eine Art, die nur unbestätigt vorgeschlagen ist und mit „Nur bestätigte Bestimmungen“ entfällt, schützt die Orte.
 - **Ohne Fotos.** Keine Bilddateien und keine Multimedia-Erweiterung. Prüfsumme, Lizenz und Urheber stehen weiter in `fotos.csv`.
 
 ## Fotos
 
-Ins Archiv kommt die Anzeigefassung `gross.webp` mit höchstens 2560 Pixeln Kantenlänge, gedreht nach EXIF und ohne Metadaten (E-102). Originale bleiben im System, ihre Prüfsumme steht in `fotos.csv`. Fotos mit der Lizenz `intern` kommen nicht ins Archiv (Hinweis `fotos_intern_nicht_exportiert`).
+Ins Archiv kommt die Anzeigefassung `gross.webp` mit höchstens 2560 Pixeln Kantenlänge, gedreht nach EXIF und ohne Metadaten (E-102). Originale bleiben im System, ihre Prüfsumme steht in `fotos.csv`. Fotos mit der Lizenz `intern` kommen nicht ins Archiv (Hinweis `fotos_intern_nicht_exportiert`). Die Datei heißt nach der Prüfsumme der abgelegten Datei. Haben zwei Fotos dieselbe abgelegte Datei, steht sie einmal im Archiv, und beide Zeilen verweisen auf sie.
 
 ## Prüfsumme und Aufbewahrung
 
-Alle Einträge im Archiv tragen den Zeitpunkt der Anforderung. Ein wiederholter Bau desselben Auftrags mit unveränderten Daten ergibt dieselbe Prüfsumme. `manifest.json` nennt Optionen, Codeversion, Zeilenzahlen, Hinweise und die Prüfsumme jeder Datei. Archive liegen unter `DATA_DIR/exporte/` und werden nach `retention.exports_days` (Standard 30 Tage) vom App-Worker gelöscht, mit Eintrag `aufbewahrung.loeschen` im Audit.
+Alle Einträge im Archiv tragen den Zeitpunkt der Anforderung. Ein wiederholter Bau desselben Auftrags mit unveränderten Daten ergibt dieselbe Prüfsumme. `manifest.json` nennt Optionen, Codeversion, Zeilenzahlen, Hinweise und die Prüfsumme jeder Datei. Archive liegen unter `DATA_DIR/exporte/` und werden nach `retention.exports_days` (Standard 30 Tage) vom App-Worker gelöscht, mit Eintrag `aufbewahrung.loeschen` im Audit. Während des Baus heißt das Archiv `<auftrag>.teil`. Bricht der Bau ab, wird diese Datei entfernt, ältere Reste räumt dieselbe Frist ab.
 
 ## Prüfung
 

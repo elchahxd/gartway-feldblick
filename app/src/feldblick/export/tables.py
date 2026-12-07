@@ -1,7 +1,9 @@
 """CSV-Tabellen und GeoJSON-Ebenen eines Exports.
 
 CSV-Dateien sind mit Komma getrennt, in UTF-8, mit Kopfzeile und Anführungszeichen nach
-RFC 4180. GeoJSON-Dateien sind FeatureCollections in WGS84. Bei verallgemeinerten
+RFC 4180. Texte schreibt `feldblick.spreadsheet.cell`, Zahlen bleiben Zahlen. Die Zahl der
+Datensätze einer Tabelle ist die Zahl der geschriebenen Zeilen, Umbrüche in einer Zelle zählen
+nicht mit. GeoJSON-Dateien sind FeatureCollections in WGS84. Bei verallgemeinerten
 Koordinaten stehen Probeflächen als Punkt in der Rasterzelle, Erkennungen und Kronen ohne
 Geometrie.
 """
@@ -11,19 +13,25 @@ from __future__ import annotations
 import csv
 import io
 import json
-from typing import Any
+from typing import Any, NamedTuple
 
+from feldblick import spreadsheet
 from feldblick.db.models import DetectionKind
 from feldblick.export.collect import Data, iso
 
 
-def _csv(header: list[str], rows: list[list[Any]]) -> bytes:
+class CsvTable(NamedTuple):
+    body: bytes
+    rows: int
+
+
+def _csv(header: list[str], rows: list[list[Any]]) -> CsvTable:
     buffer = io.StringIO()
     writer = csv.writer(buffer, lineterminator="\n")
     writer.writerow(header)
     for row in rows:
-        writer.writerow(["" if v is None else v for v in row])
-    return buffer.getvalue().encode("utf-8")
+        writer.writerow(spreadsheet.row(row))
+    return CsvTable(buffer.getvalue().encode("utf-8"), len(rows))
 
 
 def _place(place: Any) -> list[Any]:
@@ -37,7 +45,7 @@ def _place(place: Any) -> list[Any]:
     ]
 
 
-def photos_csv(data: Data, photo_files: dict[Any, str]) -> bytes:
+def photos_csv(data: Data, photo_files: dict[Any, str]) -> CsvTable:
     codes = {p.plot.id: p.plot.code for p in data.plots}
     rows = []
     for item in data.photos:
@@ -84,7 +92,7 @@ def photos_csv(data: Data, photo_files: dict[Any, str]) -> bytes:
     )
 
 
-def identifications_csv(data: Data) -> bytes:
+def identifications_csv(data: Data) -> CsvTable:
     rows = []
     for entry in data.identifications:
         row, taxon = entry.row, entry.taxon
@@ -140,7 +148,7 @@ def identifications_csv(data: Data) -> bytes:
     )
 
 
-def counts_csv(data: Data) -> bytes:
+def counts_csv(data: Data) -> CsvTable:
     from feldblick.server.routes.counts import group_texts
 
     rows = [
@@ -191,7 +199,7 @@ def counts_csv(data: Data) -> bytes:
     )
 
 
-def densities_csv(data: Data) -> bytes:
+def densities_csv(data: Data) -> CsvTable:
     codes = {p.plot.id: p.plot.code for p in data.plots}
     rows = []
     for entry in data.densities:
@@ -266,7 +274,7 @@ def densities_csv(data: Data) -> bytes:
     )
 
 
-def cover_csv(data: Data) -> bytes:
+def cover_csv(data: Data) -> CsvTable:
     codes = {p.plot.id: p.plot.code for p in data.plots}
     rows = [
         [
@@ -285,7 +293,7 @@ def cover_csv(data: Data) -> bytes:
     )
 
 
-def csv_files(data: Data, photo_files: dict[Any, str]) -> list[tuple[str, bytes]]:
+def csv_files(data: Data, photo_files: dict[Any, str]) -> list[tuple[str, CsvTable]]:
     return [
         ("fotos.csv", photos_csv(data, photo_files)),
         ("bestimmungen.csv", identifications_csv(data)),

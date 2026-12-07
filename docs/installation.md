@@ -82,7 +82,7 @@ Die Volumes überstehen `docker compose down` und jeden Neustart. Eine Sicherung
 make demo
 ```
 
-startet die Demo aus einem frischen Klon mit einem Befehl. Sie nutzt `compose.yml` mit der Ergänzung `compose.demo.yml` unter dem Projektnamen `feldblick-demo`, mit eigenen Volumes und mit Analyse und Sprachmodell auf der CPU. Der Dienst `demo` lädt etwa 30 Fotos aus offenen Quellen nach `daten/demo/manifest.json` mit Prüfsumme, übernimmt die Kandidatenliste und legt ein Projekt mit drei Erhebungen an. Das Manifest stellt `tools/demo/manifest_bauen.py` aus den Manifesten der Prüfsätze zusammen, die Auswahl ist fest.
+startet die Demo aus einem frischen Klon mit einem Befehl. Sie nutzt `compose.yml` mit der Ergänzung `compose.demo.yml` unter dem festen Projektnamen `feldblick-demo`, mit eigenen Volumes und mit Analyse und Sprachmodell auf der CPU. Die Ziele der Demo übergeben den Namen mit `docker compose -p`, ein `COMPOSE_PROJECT_NAME` in Umgebung oder `.env` ändert daran nichts. `make demo-loeschen` trifft deshalb nie die Volumes einer Instanz. Der Dienst `demo` lädt etwa 30 Fotos aus offenen Quellen nach `daten/demo/manifest.json` mit Prüfsumme, übernimmt die Kandidatenliste und legt ein Projekt mit drei Erhebungen an. Das Manifest stellt `tools/demo/manifest_bauen.py` aus den Manifesten der Prüfsätze zusammen, die Auswahl ist fest.
 
 | Erhebung | Fotos | Quelle |
 |---|---|---|
@@ -100,7 +100,7 @@ Es gibt drei Demokonten mit zufälligen Passwörtern.
 | `projektleitung@example.org` | Projektleitung |
 | `administration@example.org` | Administration |
 
-Die Passwörter erscheinen nur einmal am Ende von `make demo` auf der Konsole. Im Protokoll eines Containers stehen sie nicht, die Einrichtung schreibt sie in eine Datei im Volume `geheim`. Neue Passwörter gibt `docker compose -f compose.yml -f compose.demo.yml exec app feldblick demo zugaenge`.
+Die Passwörter erscheinen nur einmal am Ende von `make demo` auf der Konsole. Im Protokoll eines Containers stehen sie nicht, die Einrichtung schreibt sie in eine Datei im Volume `geheim`. Neue Passwörter gibt `docker compose -p feldblick-demo -f compose.yml -f compose.demo.yml exec app feldblick demo zugaenge`.
 
 Liegt in `daten/demo/paket` ein Demo-Paket mit vorberechneten Ergebnissen, übernimmt die Einrichtung dessen Ergebnisse über dieselbe Übernahme wie die Lieferung eines Workers, mit Modell, Revision, Parametern, Startwert und Codeversion des Laufs, der sie erzeugt hat. Sonst rechnet der Analyse-Worker die Fotos im Hintergrund. Den Fortschritt zeigt die Ansicht Betrieb unter Warteschlange, jedes Foto zeigt seinen Stand. `make demo-paket` schreibt die Ergebnisse einer laufenden Demo als Paket.
 

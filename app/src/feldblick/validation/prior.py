@@ -41,7 +41,7 @@ async def priors_for(
     instance = await species.instance_settings(db)
     list_id = await db.scalar(select(CandidateList.id).where(CandidateList.slug == candidate_list))
     national, n_taxa = await _national(db, list_id)
-    states: dict[str, Counts | None] = {}
+    states: dict[tuple[str, tuple[int, int]], Counts] = {}
     local: dict[tuple[str, tuple[int, int]], Counts | None] = {}
     result: dict[str, list[float]] = {}
     # Derselbe Client wie im Betrieb, damit Schalter, Offline-Betrieb und Attrappen gelten.
@@ -60,11 +60,12 @@ async def priors_for(
                 region = await gbif.region_of(cell)
                 gid, _ = state_gid(region.content)
                 if gid:
-                    if gid not in states:
+                    # Wie bei den Zellen gilt eine Antwort nur für ihren Zeitraum.
+                    state_key = (gid, years)
+                    if state_key not in states:
                         answer = await gbif.species_in_region(gid, years)
-                        states[gid] = Counts.from_facet(answer.content)
-                    if states[gid] is not None:
-                        finer.append(states[gid])  # type: ignore[arg-type]
+                        states[state_key] = Counts.from_facet(answer.content)
+                    finer.append(states[state_key])
             except ExternalServiceError:
                 pass
             key = (cell.label(), years)

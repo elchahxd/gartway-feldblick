@@ -25,6 +25,7 @@ from fastapi.responses import StreamingResponse
 from pydantic import BaseModel, Field
 from sqlalchemy import Integer, func, select
 
+from feldblick import spreadsheet
 from feldblick.auth.sessions import Principal
 from feldblick.db.models import (
     CaptureKind,
@@ -57,7 +58,6 @@ from feldblick.validation import retest
 router = APIRouter(prefix="/api/v1/quality", tags=["Qualität"])
 
 CSV_LIMIT = 5000
-FORMULA = ("=", "+", "-", "@", "\t", "\r")
 # Warnschwellen der Beobachtung.
 MEDIAN_DROP = 0.10
 SET_GROWTH = 1.5
@@ -371,11 +371,6 @@ async def error_cases(
     )
 
 
-def _cell(value: object) -> str:
-    text = "" if value is None else str(value)
-    return "'" + text if text.startswith(FORMULA) else text
-
-
 @router.get(
     "/errors.csv",
     dependencies=[access(Access.CONTRIBUTOR, ApiScope.READ)],
@@ -408,13 +403,13 @@ async def error_cases_csv(
         "aktion", "zeit", "urheber", "lizenz",
     ]  # fmt: skip
 
-    def row(c: ErrorCase) -> list[str]:
+    def row(c: ErrorCase) -> list[object]:
         zeit = c.created_at.isoformat() if c.created_at else None
         values: list[object] = [c.source, c.id, c.run_id, c.project_id, c.photo_id]
         values += [c.expected, c.predicted]
         values += [c.probability, c.in_set, c.set_size, c.capture_kind, " ".join(c.quality)]
         values += [c.action, zeit, c.creator, c.license]
-        return [_cell(v) for v in values]
+        return spreadsheet.row(values)
 
     async def lines() -> AsyncIterator[str]:
         buffer = io.StringIO()

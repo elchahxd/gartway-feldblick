@@ -189,6 +189,73 @@ def test_vorwissen_ohne_das_jahr_der_beobachtung() -> None:
     assert prior_years("", 25) == (2001, 2025)
 
 
+async def test_vorwissen_je_bundesland_gilt_nur_fuer_seinen_zeitraum(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """Zwei Beobachtungen aus verschiedenen Jahren im selben Bundesland fragen zwei Zeiträume ab.
+
+    Das Vorwissen eines Eintrags hängt nicht davon ab, welche Einträge vor ihm stehen."""
+    from types import SimpleNamespace
+    from typing import Any
+
+    from feldblick.analysis import species
+    from feldblick.analysis.prior import Counts
+    from feldblick.instance import InstanceSettings
+    from feldblick.validation import prior as vprior
+
+    abfragen: list[tuple[str, tuple[int, int]]] = []
+
+    def facette(werte: dict[int, int]) -> SimpleNamespace:
+        counts = [{"name": str(k), "count": v} for k, v in werte.items()]
+        return SimpleNamespace(content={"facets": [{"counts": counts}]})
+
+    class Gbif:
+        def __init__(self, *_a: Any, **_k: Any) -> None:
+            pass
+
+        async def region_of(self, _cell: Any) -> SimpleNamespace:
+            return SimpleNamespace(content=[{"type": "GADM1", "id": "DEU.3_1", "title": "Berlin"}])
+
+        async def species_in_region(self, gid: str, years: tuple[int, int]) -> SimpleNamespace:
+            abfragen.append((gid, years))
+            # Art 111 hat je Jahr von 2010 bis 2024 eine Meldung im Bundesland.
+            treffer = sum(1 for jahr in range(years[0], years[1] + 1) if 2010 <= jahr <= 2024)
+            return facette({111: treffer, 222: 50})
+
+        async def species_near(self, _cell: Any, _radius: float, _years: Any) -> SimpleNamespace:
+            return facette({222: 5})
+
+    async def einstellungen(_db: Any) -> InstanceSettings:
+        return InstanceSettings()
+
+    async def deutschland(_db: Any, _list_id: Any) -> tuple[Counts, int]:
+        return Counts({111: 1000, 222: 1000}, 2000), 100
+
+    class Datenbank:
+        async def scalar(self, *_a: Any, **_k: Any) -> None:
+            return None
+
+    monkeypatch.setattr(species, "instance_settings", einstellungen)
+    monkeypatch.setattr(vprior, "_national", deutschland)
+    monkeypatch.setattr(vprior, "Gbif", Gbif)
+
+    def eintrag(nummer: int, jahr: int, breite: float) -> Row:
+        return Row(
+            f"e{nummer}",
+            "test",
+            {"zelle": {"lat": breite, "lon": 13.4}, "beobachtet": f"{jahr}-06-01"},
+            {"keys": [111, 222]},
+        )
+
+    eintraege = [eintrag(1, 2025, 52.52), eintrag(2, 2015, 52.45)]
+    gemeinsam = await vprior.priors_for(Datenbank(), None, eintraege, "liste")  # type: ignore[arg-type]
+    assert abfragen == [("DEU.3_1", (2000, 2024)), ("DEU.3_1", (1990, 2014))]
+    abfragen.clear()
+    allein = await vprior.priors_for(Datenbank(), None, eintraege[1:], "liste")  # type: ignore[arg-type]
+    assert abfragen == [("DEU.3_1", (1990, 2014))]
+    assert gemeinsam["e2"] == pytest.approx(allein["e2"])
+
+
 def test_bericht_nennt_den_zeitraum_des_vorwissens() -> None:
     """Nur eine Auswertung mit Vorwissen aus den Vorjahren trägt den Satz im Bericht."""
     from feldblick.validation.report import _prior_text

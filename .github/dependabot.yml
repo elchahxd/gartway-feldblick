@@ -35,3 +35,7 @@ updates:
     schedule:
       interval: weekly
       day: monday
+    ignore:
+      # Die Datenbank bleibt bei PostgreSQL 16, wie die Technik festlegt.
+      - dependency-name: postgis/postgis
+        update-types: [version-update:semver-major]

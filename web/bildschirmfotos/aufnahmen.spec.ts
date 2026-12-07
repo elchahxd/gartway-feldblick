@@ -6,7 +6,7 @@ import { fotoHochladen, schnittstelle, type Herkunft } from "../e2e/hilfen";
 import { ZUGANG } from "../playwright.screenshots.config";
 
 /*
- * Nimmt die Zustände für Dokumentation und Durchsicht der Oberfläche auf. Die Daten legt der Lauf selbst
+ * Nimmt die Zustände der Oberfläche für die Dokumentation auf. Die Daten legt der Lauf selbst
  * über die Schnittstelle an und findet sie bei einem zweiten Lauf gegen dieselbe Instanz wieder.
  */
 
@@ -190,7 +190,7 @@ async function pruefschwelle(seite: Page): Promise<void> {
 
 /*
  * Übernimmt den Lauf über die Oberfläche als Kalibrierung, wie es eine Administratorin nach
- * Durchsicht des Berichts tut. Danach tragen die Vorhersagemengen der Fotos die Zusicherung.
+ * dem Lesen des Berichts tut. Danach tragen die Vorhersagemengen der Fotos die Zusicherung.
  */
 async function kalibrierungUebernehmen(seite: Page, laufId: string): Promise<void> {
   await seite.goto(`/qualitaet/laeufe/${laufId}`);

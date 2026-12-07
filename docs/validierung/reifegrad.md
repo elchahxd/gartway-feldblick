@@ -47,7 +47,7 @@ feldblick reifegrad laden
 
 <!-- reifegrad:anfang -->
 
-Stand 05.12.2026, Fassung 1 der Einstufung.
+Stand 07.12.2026, Fassung 1 der Einstufung.
 
 | Arbeitsablauf | Stufe | höchstens nach den Nachweisen |
 |---|---|---|
@@ -229,7 +229,7 @@ Nachweise
 - Test `app/tests/test_beschreibung.py::test_halluzination_wird_entfernt`. Erfundene Aussagen des Simulators werden erkannt und entfernt.
 - Test `app/tests/test_beschreibung.py::test_von_der_erhebung_bis_zur_freigabe`. Durchlauf von der Erhebung bis zur freigegebenen Beschreibung.
 - Dokument `docs/beschreibung.md`. Belegpaket, Prompts und Prüfung der Sätze.
-- Lauf `docs/validierung/laeufe/beschreibung-belegpakete-cpu-1`, mit echtem Sprachmodell gemessen. Lauf mit Qwen3 4B Instruct auf 32 Belegpaketen, Belegquote 0,963, Zahlentreue 1,000, keine verbotene Aussage.
+- Lauf `docs/validierung/laeufe/beschreibung-belegpakete-cpu-3`, mit echtem Sprachmodell gemessen. Lauf mit Version 0.1.1, Qwen3 4B Instruct auf 32 Belegpaketen und der Satzprüfung in Fassung 2, Belegquote 0,963, Zahlentreue 1,000, keine verbotene Aussage. Der Lauf beschreibung-belegpakete-cpu-1 mit Version 0.1.0 und der Prüfung in Fassung 1 ergab dieselben Kennzahlen.
 
 Für die nächste Stufe fehlt nach den Regeln eine Messung auf Daten aus dem Einsatzumfeld im betriebenen System. Im Einzelnen
 

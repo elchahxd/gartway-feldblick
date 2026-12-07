@@ -100,7 +100,7 @@ Jede Zahl stammt aus einem abgelegten Lauf unter [docs/validierung/laeufe](docs/
 | Kronenerkennung mit DeepForest | 116 Luftbilder aus NeonTreeEvaluation | F1 bei IoU 0,4 | 0,691 |
 | Blütenzählung mit OWLv2 | 36 Draufsichten aus dem Eindhoven Wildflower Dataset | F1 bei IoU 0,4 | 0,385, nur ein grober Hinweis |
 | Strukturanalyse mit DINOv3 | 10 Draufsichten aus dem Eindhoven Wildflower Dataset, 2 davon in voller Qualität | Stabilität über Startwerte (ARI), keine Genauigkeit | 0,672 in der Vorschau, 0,852 in voller Qualität |
-| Beschreibung mit Qwen3 4B Instruct | 32 konstruierte Belegpakete mit 174 verbotenen Aussagen | belegte Sätze, Zahlentreue, Pakete ohne verbotene Aussage nach der Belegprüfung | 0,963, 1,000 und 1,000, vor der Belegprüfung 8 von 136 Sätzen beanstandet |
+| Beschreibung mit Qwen3 4B Instruct | 32 konstruierte Belegpakete mit 174 verbotenen Aussagen | belegte Sätze, Zahlentreue, Pakete ohne verbotene Aussage nach der Belegprüfung | 0,963, 1,000 und 1,000, vor der Belegprüfung 5 von 136 Sätzen beanstandet |
 
 Bei einer mittleren Größe von 1,00 Arten entspricht die Abdeckung der Vorhersagemengen der Top-1-Genauigkeit. Der Abgleich über die Kennungen von GBIF und iNaturalist fand kein Bild dieses Prüfsatzes in den Trainingsdaten von BioCLIP 2 oder BioCLIP 2.5. Dasselbe Bild unter anderer Kennung auf einer anderen Plattform erkennt er nicht, die Grenzen nennt [datenueberschneidung.md](docs/validierung/datenueberschneidung.md). Deshalb nennt die Tabelle beide Modelle. BioCLIP 2 ist der Wert ohne GPU, BioCLIP 2.5 der Standard mit GPU. Den Vergleich der Verfahren für Vorhersagemengen zeigt [vorhersagemengen.md](docs/validierung/vorhersagemengen.md).
 

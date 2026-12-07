@@ -18,6 +18,7 @@ from feldblick.db.models import CandidateList, Detection, Queue, ResultStatus, S
 from feldblick.errors import NotFoundError, ValidationFailedError
 from feldblick.jobs import queue
 from feldblick.server.deps import Access, ApiScope, CurrentPrincipal, DbSession, access
+from feldblick.server.inputs import MAX_INT
 from feldblick.server.routes.photos import load_photo
 
 router = APIRouter(prefix="/api/v1", tags=["Artbestimmung"])
@@ -175,10 +176,10 @@ async def list_species(
 
 
 class Region(BaseModel):
-    x0: float = Field(ge=0)
-    y0: float = Field(ge=0)
-    x1: float = Field(ge=0)
-    y1: float = Field(ge=0)
+    x0: float = Field(ge=0, le=MAX_INT)
+    y0: float = Field(ge=0, le=MAX_INT)
+    x1: float = Field(ge=0, le=MAX_INT)
+    y1: float = Field(ge=0, le=MAX_INT)
 
 
 class SpeciesRequest(BaseModel):

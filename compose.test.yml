@@ -1,10 +1,10 @@
 # End-to-End-Tests in Containern mit Analyse-Simulator, Sprachmodell-Simulator und
 # Dienst-Attrappen. Nichts verlässt die Container, die externen Dienste antworten aus Attrappen.
 #
-#   docker compose -f compose.test.yml run --rm --build e2e
-#   docker compose -f compose.test.yml down --volumes
+#   docker compose -p feldblick-test -f compose.test.yml run --rm --build e2e
+#   docker compose -p feldblick-test -f compose.test.yml down --volumes
 #
-# `make e2e-container` führt beides aus. Die Zugangsdaten der Datenbank sind öffentlich und
+# `make e2e-container` führt beides aus, das Aufräumen auch nach einem gescheiterten Test. Die Zugangsdaten der Datenbank sind öffentlich und
 # gelten nur für diese Testumgebung.
 
 name: feldblick-test

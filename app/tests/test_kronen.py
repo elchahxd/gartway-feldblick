@@ -2,18 +2,25 @@
 
 from __future__ import annotations
 
+import importlib.util
+import io
+import json
 import math
 import uuid
+import zipfile
 from io import BytesIO
 from pathlib import Path
 from typing import Any
 
 import httpx
+import numpy as np
 import pytest
-from pyproj import Transformer
+from pyproj import CRS, Geod, Transformer
 from sqlalchemy import func, select
 
+import feldblick
 from analyse_simulator.worker import Simulator
+from feldblick import worker as app_worker
 from feldblick.analysis import crowns
 from feldblick.config import hash_token
 from feldblick.db import session as db_session
@@ -66,7 +73,7 @@ def test_rahmen_im_bezugssystem_und_in_wgs84() -> None:
 
 
 def test_kronenflaeche_und_histogramm() -> None:
-    assert crowns.crown_area_m2([0, 0, 40, 40], 0.5) == pytest.approx(math.pi * 100)
+    assert crowns.crown_area_m2([0, 0, 40, 40], 0.25) == pytest.approx(math.pi * 100)
     assert crowns.crown_area_m2([0, 0, 8, 4], 1.0) == pytest.approx(math.pi * 8)
 
     def markierung(breite: float, p: float, **werte: Any) -> Detection:
@@ -96,6 +103,130 @@ def test_kronenflaeche_und_histogramm() -> None:
     assert nach_grenze[80.0]["expected"] == pytest.approx(1.0)  # ergänzt, 113 m²
     assert nach_grenze[320.0]["expected"] == pytest.approx(1.0)
     assert sum(k["expected"] for k in klassen) == pytest.approx(3.6)
+
+
+# --- Flächen aus der Georeferenz --------------------------------------------------------
+
+GEOD = Geod(ellps="WGS84")
+GEOGRAFISCH = [1, 1, 0, 3, 1024, 0, 1, 2, 1025, 0, 1, 1, 2048, 0, 1, 4326]
+
+
+def _gedreht(kante: float, grad: float, x: float, y: float) -> tuple[float, ...]:
+    """Transformation eines um `grad` gedrehten Rasters mit quadratischen Pixeln."""
+    w = math.radians(grad)
+    return (
+        kante * math.cos(w),
+        kante * math.sin(w),
+        x,
+        kante * math.sin(w),
+        -kante * math.cos(w),
+        y,
+    )
+
+
+def _foto(info: GeoInfo) -> Photo:
+    return Photo(width=info.width, height=info.height, geo=info.as_json())
+
+
+def _info(epsg: int, transformation: tuple[float, ...], breite: int, hoehe: int) -> GeoInfo:
+    projiziert = CRS.from_epsg(epsg).is_projected
+    return GeoInfo(epsg, transformation, breite, hoehe, projiziert)  # type: ignore[arg-type]
+
+
+@pytest.mark.parametrize(
+    ("epsg", "transformation", "groesse", "hektar", "aufloesung"),
+    [
+        # Geografisches Raster, Nordwestecke bei 60° Nord, 0,00001° je Achse
+        (4326, (1e-5, 0.0, 10.0, 0.0, -1e-5, 60.0), (100, 100), 0.621690, 0.78847),
+        # Projiziertes Raster mit rechteckigen Pixeln von 0,5 mal 2 m
+        (25832, (0.5, 0.0, 500000.0, 0.0, -2.0, 5800000.0), (100, 100), 1.000000, 1.0),
+        # Um 30° gedrehtes Raster mit Pixeln von 0,5 m
+        (25832, _gedreht(0.5, 30, 650000.0, 5780000.0), (200, 100), 0.500000, 0.5),
+        # Dasselbe Raster um 90° gedreht, die Zeilen laufen nach Norden
+        (25832, (0.0, 0.5, 650000.0, 0.5, 0.0, 5780000.0), (200, 100), 0.500000, 0.5),
+    ],
+)
+def test_bildflaeche_aus_der_georeferenz(
+    epsg: int,
+    transformation: tuple[float, ...],
+    groesse: tuple[int, int],
+    hektar: float,
+    aufloesung: float,
+) -> None:
+    foto = _foto(_info(epsg, transformation, *groesse))
+    wert = crowns.resolution_of(foto)
+    assert wert is not None
+    assert wert.source == "georeferenz"
+    assert wert.metres == pytest.approx(aufloesung, rel=1e-4)
+    assert crowns.image_area_ha(foto, wert.pixel_area_m2) == pytest.approx(hektar, abs=1e-6)
+
+
+def test_geografisches_raster_mit_flaechen_vom_ellipsoid() -> None:
+    """Orthofoto in EPSG:4326 bei 52,5° Nord mit Pixeln von 0,000001° je Achse."""
+    info = _info(4326, (1e-6, 0.0, 13.4, 0.0, -1e-6, 52.5), 1000, 1000)
+    # Kanten des Bildes am Boden, unabhängig von der Rechnung der Anwendung
+    breite = GEOD.inv(13.4, 52.4995, 13.401, 52.4995)[2]
+    hoehe = GEOD.inv(13.4005, 52.5, 13.4005, 52.499)[2]
+    foto = _foto(info)
+    wert = crowns.resolution_of(foto)
+    assert wert is not None
+    assert wert.metres == pytest.approx(math.sqrt(breite * hoehe) / 1000, rel=1e-3)
+    assert crowns.image_area_ha(foto, wert.pixel_area_m2) == pytest.approx(
+        breite * hoehe / 10_000, rel=1e-3
+    )
+    krone = crowns.crown_area_m2([0, 0, 100, 100], wert.pixel_area_m2)
+    assert krone == pytest.approx(math.pi / 4 * breite / 10 * hoehe / 10, rel=1e-3)
+    kanten = info.pixel_edges_m()
+    assert kanten[0] == pytest.approx(breite / 1000, rel=1e-3)
+    assert kanten[1] == pytest.approx(hoehe / 1000, rel=1e-3)
+
+
+def test_web_mercator_mit_flaechen_am_boden() -> None:
+    """Orthofoto in EPSG:3857 bei 52,5° Nord mit 0,1 Kartenmetern je Pixel."""
+    x, y = Transformer.from_crs(4326, 3857, always_xy=True).transform(13.4, 52.5)
+    info = _info(3857, (0.1, 0.0, x, 0.0, -0.1, y), 1000, 1000)
+    ring = info.footprint()
+    am_boden = abs(GEOD.polygon_area_perimeter([p[0] for p in ring], [p[1] for p in ring])[0])
+    foto = _foto(info)
+    wert = crowns.resolution_of(foto)
+    assert wert is not None
+    assert wert.metres == pytest.approx(math.sqrt(am_boden) / 1000, rel=5e-3)
+    assert crowns.image_area_ha(foto, wert.pixel_area_m2) == pytest.approx(
+        am_boden / 10_000, rel=5e-3
+    )
+
+
+def test_geografisches_raster_mit_quadratischen_pixeln_am_boden() -> None:
+    """Gradgrößen je Achse verschieden, am Boden quadratische Pixel von 0,05 m."""
+    breite_grad = 52.5
+    ost = GEOD.inv(13.4, breite_grad, 13.401, breite_grad)[2] / 1e-3
+    nord = GEOD.inv(13.4, breite_grad, 13.4, breite_grad + 1e-3)[2] / 1e-3
+    info = _info(4326, (0.05 / ost, 0.0, 13.4, 0.0, -0.05 / nord, breite_grad), 1000, 1000)
+    foto = _foto(info)
+    wert = crowns.resolution_of(foto)
+    assert wert is not None
+    assert wert.metres == pytest.approx(0.05, rel=1e-3)
+    assert crowns.image_area_ha(foto, wert.pixel_area_m2) == pytest.approx(0.25, rel=2e-3)
+
+
+def test_dasselbe_orthofoto_in_drei_bezugssystemen() -> None:
+    """Orthofoto bei 52,1° Nord und 11,6° Ost mit 0,1 m Pixeln, 100 mal 100 m am Boden."""
+    lon, lat = 11.6, 52.1
+    x, y = Transformer.from_crs(4326, 25832, always_xy=True).transform(lon, lat)
+    mx, my = Transformer.from_crs(4326, 3857, always_xy=True).transform(lon, lat)
+    ost = GEOD.inv(lon, lat, lon + 1e-3, lat)[2] / 1e-3
+    nord = GEOD.inv(lon, lat, lon, lat - 1e-3)[2] / 1e-3
+    s = 0.1 / math.cos(math.radians(lat))
+    for info in (
+        _info(25832, (0.1, 0.0, x, 0.0, -0.1, y), 1000, 1000),
+        _info(4326, (0.1 / ost, 0.0, lon, 0.0, -0.1 / nord, lat), 1000, 1000),
+        _info(3857, (s, 0.0, mx, 0.0, -s, my), 1000, 1000),
+    ):
+        foto = _foto(info)
+        wert = crowns.resolution_of(foto)
+        assert wert is not None
+        assert wert.metres == pytest.approx(0.1, rel=5e-3), info.epsg
+        assert crowns.image_area_ha(foto, wert.pixel_area_m2) == pytest.approx(1.0, rel=1e-2)
 
 
 # --- Durchlauf mit Simulator --------------------------------------------------------
@@ -326,4 +457,186 @@ async def test_georeferenz_laesst_sich_nicht_ueberschreiben(anlage: Anlage, tmp_
     async with db_session.session_scope() as session:
         foto = await session.get(Photo, uuid.UUID(foto_id))
         assert foto is not None
-        assert crowns.resolution_of(foto) == crowns.Resolution(0.5, "georeferenz")
+        assert crowns.resolution_of(foto) == crowns.Resolution(0.5, "georeferenz", 0.25)
+
+
+@pytest.mark.db
+@pytest.mark.parametrize(
+    ("schluessel", "skala", "ecke", "hektar"),
+    [
+        (GEOGRAFISCH, (1e-5, 1e-5), (10.0, 60.0), 0.6217),
+        (None, (0.5, 2.0), (500000.0, 5800000.0), 1.0),
+    ],
+)
+async def test_flaeche_und_dichte_nach_bezugssystem(
+    anlage: Anlage,
+    tmp_path: Path,
+    schluessel: list[int] | None,
+    skala: tuple[float, float],
+    ecke: tuple[float, float],
+    hektar: float,
+) -> None:
+    pfad = tmp_path / "raster.tif"
+    geotiff(pfad, schluessel=schluessel, skala=skala, ecke=ecke, daten=np.asarray(_bild(100, 100)))
+    foto_id = await _hochladen(anlage, "raster.tif", pfad.read_bytes())
+    ergebnis = await _kronen(anlage, tmp_path, foto_id)
+    assert ergebnis["area_ha"] == pytest.approx(hektar, abs=1e-4)
+    automatisch = ergebnis["automatic"]
+    assert ergebnis["per_hectare"]["automatic"]["expected"] == pytest.approx(
+        automatisch["expected"] / hektar, rel=1e-3
+    )
+    pixel = hektar * 10_000 / (100 * 100)
+    async with db_session.session_scope() as session:
+        zeilen = list(
+            await session.scalars(select(Detection).where(Detection.photo_id == uuid.UUID(foto_id)))
+        )
+    assert zeilen
+    for zeile in zeilen:
+        x0, y0, x1, y1 = (float(v) for v in zeile.bbox)
+        assert zeile.area_m2 == pytest.approx(math.pi / 4 * (x1 - x0) * (y1 - y0) * pixel, rel=1e-3)
+
+
+async def _erhebung(anlage: Anlage) -> str:
+    async with client_fuer(anlage.app) as client:
+        antwort = await client.post(
+            f"/api/v1/projects/{anlage.projekt_id}/surveys",
+            json={"name": "Kronen am Hang", "method": "QUADRAT"},
+            headers=anlage.kopf,
+        )
+    assert antwort.status_code == 201, antwort.text
+    return str(antwort.json()["id"])
+
+
+async def _kronen_im_export(anlage: Anlage, erhebung_id: str) -> list[dict[str, Any]]:
+    async with client_fuer(anlage.app) as client:
+        antwort = await client.post(
+            f"/api/v1/surveys/{erhebung_id}/exports",
+            json={"format": "geojson"},
+            headers=anlage.kopf,
+        )
+        assert antwort.status_code == 202, antwort.text
+        export_id = antwort.json()["id"]
+        while await app_worker.run_one(anlage.settings, "app-test"):
+            pass
+        datei = await client.get(f"/api/v1/exports/{export_id}/file", headers=anlage.kopf)
+    assert datei.status_code == 200, datei.text
+    with zipfile.ZipFile(io.BytesIO(datei.content)) as archiv:
+        return list(json.loads(archiv.read("kronen.geojson"))["features"])
+
+
+@pytest.mark.db
+async def test_karte_export_und_foto_zeigen_dieselben_kronen(
+    anlage: Anlage, tmp_path: Path
+) -> None:
+    leitung = await konto(
+        "kronen-leitung@example.org", [Role.CONTRIBUTOR, Role.REVIEWER, Role.MANAGER]
+    )
+    eigenes = await projekt("Kronen am Hang", [leitung])
+    kopf = await sitzung(anlage.app, leitung)
+    anlage = Anlage(anlage.app, anlage.settings, kopf, eigenes.id, anlage.transport)
+    erhebung_id = await _erhebung(anlage)
+    pfad = tmp_path / "orthofoto.tif"
+    geotiff(pfad)
+    async with client_fuer(anlage.app) as client:
+        antwort = await client.post(
+            f"/api/v1/projects/{anlage.projekt_id}/photos",
+            files=[("files", ("orthofoto.tif", pfad.read_bytes()))],
+            data={"survey_id": erhebung_id},
+            headers=anlage.kopf,
+        )
+    assert antwort.status_code == 201, antwort.text
+    foto_id = str(antwort.json()["results"][0]["photo_id"])
+    erster = await _kronen(anlage, tmp_path, foto_id)
+    zweiter = await _kronen(anlage, tmp_path, foto_id)
+    assert erster["count_id"] != zweiter["count_id"]
+    anzahl = zweiter["automatic"]["detections"]
+
+    markierungen = await _get(anlage, f"/api/v1/photos/{foto_id}/detections?object_set=kronen")
+    verworfen = markierungen[0]["id"]
+    async with client_fuer(anlage.app) as client:
+        antwort = await client.patch(
+            f"/api/v1/detections/{verworfen}", json={"status": "REJECTED"}, headers=anlage.kopf
+        )
+        assert antwort.status_code == 200, antwort.text
+        neu = await client.post(
+            f"/api/v1/photos/{foto_id}/detections",
+            json={"object_set": "kronen", "label": "krone", "bbox": [20, 20, 40, 40]},
+            headers=anlage.kopf,
+        )
+        assert neu.status_code == 201, neu.text
+        einzeln = await client.get(f"/api/v1/photos/{foto_id}/crowns.geojson", headers=anlage.kopf)
+        assert einzeln.status_code == 200, einzeln.text
+    karte = await _get(anlage, f"/api/v1/surveys/{erhebung_id}/map")
+    export = await _kronen_im_export(anlage, erhebung_id)
+
+    im_foto = {f["id"] for f in einzeln.json()["features"]}
+    auf_der_karte = {f["id"] for f in karte["crowns"]["features"]}
+    im_export = {f["id"] for f in export}
+    assert len(im_foto) == anzahl
+    assert auf_der_karte == im_foto
+    assert im_export == im_foto
+    assert neu.json()["id"] in im_foto
+    assert verworfen not in im_foto
+
+
+def _migration(name: str) -> Any:
+    pfad = Path(feldblick.__file__).parent / "migrations" / "versions" / f"{name}.py"
+    spec = importlib.util.spec_from_file_location(f"migration_{name}", pfad)
+    assert spec is not None
+    assert spec.loader is not None
+    modul = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(modul)
+    return modul
+
+
+@pytest.mark.db
+async def test_gespeicherte_flaechen_werden_nachgerechnet(anlage: Anlage, tmp_path: Path) -> None:
+    """Werte früherer Versionen werden bei der Migration aus der Georeferenz neu gerechnet."""
+    fotos: list[uuid.UUID] = []
+    for nummer, ecke in enumerate([(10.0, 60.0), (11.0, 50.0)]):
+        pfad = tmp_path / f"raster-{nummer}.tif"
+        geotiff(
+            pfad,
+            schluessel=GEOGRAFISCH,
+            skala=(1e-5, 1e-5),
+            ecke=ecke,
+            daten=np.asarray(_bild(100, 100)),
+        )
+        fotos.append(uuid.UUID(await _hochladen(anlage, pfad.name, pfad.read_bytes())))
+    await _kronen(anlage, tmp_path, str(fotos[0]))
+    richtig: dict[uuid.UUID, tuple[float, float]] = {}
+    async with db_session.session_scope() as session:
+        for foto_id in fotos:
+            foto = await session.get(Photo, foto_id)
+            assert foto is not None
+            richtig[foto_id] = (foto.geo["bodenaufloesung_m"], foto.location_accuracy_m)
+            # Stand einer früheren Version mit anderen Werten
+            foto.geo = {**foto.geo, "bodenaufloesung_m": 0.5566}
+            foto.location_accuracy_m = 0.557
+        flaechen = {
+            d.id: d.area_m2
+            for d in await session.scalars(select(Detection).where(Detection.photo_id == fotos[0]))
+        }
+        assert flaechen
+        for zeile in await session.scalars(select(Detection).where(Detection.photo_id == fotos[0])):
+            zeile.area_m2 = 1.0
+    migration = _migration("0009_flaechen_aus_georeferenz")
+
+    async def pruefen() -> None:
+        async with db_session.session_scope() as session:
+            for foto_id in fotos:
+                foto = await session.get(Photo, foto_id)
+                assert foto is not None
+                assert foto.geo["bodenaufloesung_m"] == pytest.approx(richtig[foto_id][0], abs=1e-6)
+                assert foto.location_accuracy_m == pytest.approx(richtig[foto_id][1], abs=1e-3)
+            kronen = select(Detection).where(Detection.photo_id == fotos[0])
+            for zeile in await session.scalars(kronen):
+                assert zeile.area_m2 == pytest.approx(flaechen[zeile.id], abs=1e-3)
+
+    # Stapel aus einem Foto, damit der zweite Stapel nach der Kennung weiterliest. Ein zweiter
+    # Lauf ergibt dieselben Werte.
+    for _ in range(2):
+        async with db_session.engine().begin() as conn:
+            bearbeitet = await conn.run_sync(lambda verbindung: migration.recompute(verbindung, 1))
+        assert bearbeitet == 2
+        await pruefen()

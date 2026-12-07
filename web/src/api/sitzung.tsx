@@ -1,5 +1,6 @@
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { createContext, useCallback, useContext, useEffect, type ReactNode } from "react";
+import { kontoMerken, kontoVergessen } from "../feld/konto";
 import { api, ApiFehler, setzeCsrf } from "./client";
 
 export type Rolle = "CONTRIBUTOR" | "REVIEWER" | "MANAGER" | "ADMIN";
@@ -44,9 +45,12 @@ interface SitzungsWert {
 
 const Kontext = createContext<SitzungsWert | null>(null);
 
+/* Jedes bestätigte Konto wird für den Feldmodus gemerkt. Ohne Verbindung sieht er so nur die
+ * Aufnahmen des Kontos, das zuletzt angemeldet war. */
 async function ladeKonto(): Promise<Konto | null> {
   const konto = await api<Konto | null>("/api/v1/interface/session");
   setzeCsrf(konto?.csrf_token ?? null);
+  if (konto) kontoMerken(konto.id, konto.display_name);
   return konto;
 }
 
@@ -60,6 +64,7 @@ export function SitzungsAnbieter({ children }: { children: ReactNode }) {
         body: { email, password: passwort },
       });
       setzeCsrf(konto.csrf_token);
+      kontoMerken(konto.id, konto.display_name);
       client.setQueryData(["konto"], konto);
     },
     [client],
@@ -69,6 +74,8 @@ export function SitzungsAnbieter({ children }: { children: ReactNode }) {
       await api<null>("/api/v1/auth/logout", { methode: "POST" });
     } finally {
       setzeCsrf(null);
+      // Aufnahmen im Feldmodus bleiben im Gerät, sichtbar nur nach erneuter Anmeldung ihres Kontos.
+      kontoVergessen();
       client.removeQueries({ predicate: (abfrage) => abfrage.queryKey[0] !== "konto" });
       client.setQueryData(["konto"], null);
     }

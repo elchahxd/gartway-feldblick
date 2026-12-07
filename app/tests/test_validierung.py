@@ -36,6 +36,7 @@ from feldblick.db.models import (
     ValidationRun,
 )
 from feldblick.llm import client as llm_client
+from feldblick.summary import generate
 from feldblick.taxa import candidates as candidate_lists
 from feldblick.validation import build, report
 from feldblick.validation import manifest as manifest_module
@@ -310,6 +311,13 @@ async def test_simulatorlauf_haelt_die_mindestwerte(umgebung: Umgebung) -> None:
         assert lauf.report_path is not None
         text = (umgebung.settings.data_dir / lauf.report_path).read_text(encoding="utf-8")
         assert "gegen den Simulator geprüft" in text
+        # Die Rate nennt die Einheit eines Auftrags, bei der Beschreibung ein Belegpaket.
+        einheit = "Pakete" if ablauf == "beschreibung" else "Bilder"
+        assert f"{einheit} je Stunde und Worker" in text, ablauf
+        if ablauf == "beschreibung":
+            # Kennzahlen und Bericht nennen die Fassung der Satzprüfung, mit der der Lauf lief.
+            assert kennzahlen["pruefung"] == [generate.CHECK_VERSION]
+            assert f"| Fassung der Satzprüfung | {generate.CHECK_VERSION} |" in text
         assert lauf.config_version == "simulator@1"
         assert lauf.metrics["modelle"] in (["feldblick-simulator@sim-1"], ["simulator"])
 

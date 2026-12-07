@@ -9,6 +9,11 @@ Konfiguration ausgeben und dabei Passwörter, Schlüssel und Zugangstoken zeigen
 - Ablaufverfolgung der Shell mit `set -x`, `set -o xtrace`, `bash -x` oder `sh -x`,
 - in Python `print`, `pprint` oder ein Protokollaufruf mit `os.environ` als Ganzem.
 
+Dazu kommen Befehlszeilen, die ein Geheimnis aus einer Variable tragen und damit in der
+Prozessliste stehen: `-H` oder `--header` mit Authorization, Cookie, CSRF-Token oder
+API-Schlüssel und `curl -u` mit Variable. Solche Kopfzeilen gehen über eine Datei oder die
+Standardeingabe (`-H @-`).
+
 Geprüft werden Shell-Skripte, Makefiles, YAML-Dateien wie Compose und Workflows, Dockerfiles,
 Python-Dateien und Codeblöcke in Markdown. Kommentarzeilen zählen nicht. Die absichtlich
 unsichere Beispieldatei der Tests liegt unter `app/tests/daten/ausgaben/` und bleibt außen
@@ -56,6 +61,18 @@ REGELN: list[tuple[re.Pattern[str], str]] = [
     (
         re.compile(r"(?:^|[;&|(]\s*|\brun:\s*)\s*(?:bash|sh)\s+-[a-wyzA-Z]*x"),
         "Ablaufverfolgung zeigt eingesetzte Werte",
+    ),
+    (
+        re.compile(
+            r"(?:\s-H|--header)\s*[\"']?(?:proxy-)?(?:authorization|cookie|x-csrf-token|x-api-key)"
+            r"\s*:[^\"'\n]*\$",
+            re.IGNORECASE,
+        ),
+        "Geheimnis in der Befehlszeile steht in der Prozessliste",
+    ),
+    (
+        re.compile(r"\bcurl\b.*\s(?:-u|--user)\s*[\"']?[^\s\"']*\$"),
+        "Geheimnis in der Befehlszeile steht in der Prozessliste",
     ),
 ]
 PYTHON_REGEL = re.compile(

@@ -338,6 +338,33 @@ class DuplicateFileError(FileRejectedError):
     message_en = "This photo already exists in the project."
 
 
+class GeoreferenceError(FileRejectedError):
+    code = "georeferenz_ungueltig"
+    message_de = (
+        "Die Georeferenz des GeoTIFF lässt sich nicht auswerten, etwa wegen eines unbekannten "
+        "oder benutzerdefinierten Bezugssystems. Bitte mit einem EPSG-Code exportieren oder ohne "
+        "Georeferenz hochladen."
+    )
+    message_en = (
+        "The georeference of the GeoTIFF cannot be evaluated, for example because of an unknown "
+        "or user-defined reference system. Please export it with an EPSG code or upload it "
+        "without georeference."
+    )
+
+
+class ConcurrentUploadError(FileRejectedError):
+    status = 409
+    code = "gleichzeitig_hochgeladen"
+    message_de = (
+        "Dieselbe Datei wird gerade in einer anderen Anfrage aufgenommen. "
+        "Fehlt sie danach im Projekt, bitte erneut hochladen."
+    )
+    message_en = (
+        "The same file is being added by another request. "
+        "If it is missing from the project afterwards, please upload it again."
+    )
+
+
 class WorkerError(AppError):
     error_class = "worker"
     status = 409

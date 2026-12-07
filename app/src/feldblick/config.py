@@ -109,39 +109,95 @@ def is_local_address(value: str) -> bool:
     return bool(addr.is_private and not addr.is_unspecified and not addr.is_reserved)
 
 
+_IPV4_PART = re.compile(r"^(0x[0-9a-f]*|0[0-7]*|[1-9][0-9]*)$", re.ASCII)
+_HOST_LABEL = re.compile(r"^[a-z0-9_]([a-z0-9_-]{0,61}[a-z0-9_])?$", re.ASCII)
+_NUMBER_LIKE = re.compile(r"^(0x.*|[0-9]+)$", re.ASCII)
+
+
+def ipv4_any_notation(host: str) -> ipaddress.IPv4Address | None:
+    """IPv4-Adresse in jeder Schreibweise, die Programme beim Verbinden annehmen.
+
+    Ein bis vier Teile, jeder dezimal, hexadezimal mit `0x` oder oktal mit führender 0. Der
+    letzte Teil füllt die übrigen Bytes, `127.1` ist 127.0.0.1 und `134744072` ist 8.8.8.8.
+    """
+    parts = host.lower().split(".")
+    if not 1 <= len(parts) <= 4 or not all(_IPV4_PART.match(part) for part in parts):
+        return None
+    values = []
+    for part in parts:
+        if part.startswith("0x"):
+            values.append(int(part[2:] or "0", 16))
+        elif part.startswith("0") and len(part) > 1:
+            values.append(int(part, 8))
+        else:
+            values.append(int(part))
+    *head, last = values
+    if any(value > 255 for value in head) or last >= 256 ** (5 - len(values)):
+        return None
+    number = last
+    for index, value in enumerate(head):
+        number += value << (8 * (3 - index))
+    return ipaddress.IPv4Address(number)
+
+
+def _address(host: str) -> ipaddress.IPv4Address | ipaddress.IPv6Address | None:
+    try:
+        return ipaddress.ip_address(host.split("%", 1)[0])
+    except ValueError:
+        return ipv4_any_notation(host)
+
+
+def _normalized_host(host: str) -> str | None:
+    """Host in Kleinbuchstaben und ASCII, wie ihn ein Programm beim Verbinden nutzt."""
+    host = host.strip().lower().rstrip(".")
+    if host.isascii():
+        return host
+    try:
+        return host.encode("idna").decode("ascii").lower().rstrip(".")
+    except UnicodeError:
+        return None
+
+
 def classify_endpoint(url: str, resolver: Resolver = default_resolver) -> EndpointClassification:
     """Stuft einen Endpunkt als lokal oder extern ein.
 
-    Lokal sind localhost, Loopback, private Adressbereiche, Namen ohne Punkt
-    (Dienstnamen im Compose-Netz) und Namen, die ausschließlich auf private
-    Adressen auflösen. Alles andere gilt als extern.
+    Lokal sind localhost, Loopback, private Adressbereiche, Namen, die ausschließlich auf
+    private Adressen auflösen, und nicht auflösbare Dienstnamen ohne Punkt (Compose-Netz) oder
+    in lokalen Namensräumen. Adressen zählen in jeder Schreibweise. Alles andere gilt als
+    extern, auch ein Host, der sich nicht eindeutig lesen lässt.
     """
     parts = urlsplit(url)
     if parts.scheme == "pmtiles" or parts.scheme == "file":
         return EndpointClassification("", EndpointClass.LOCAL, "lokale Datei")
-    host = (parts.hostname or "").strip().lower().rstrip(".")
+    host = _normalized_host(parts.hostname or "")
+    if host is None:
+        return EndpointClassification("", EndpointClass.EXTERNAL, "Host nicht lesbar")
     if not host:
         return EndpointClassification(host, EndpointClass.EXTERNAL, "kein Host")
-    try:
-        ipaddress.ip_address(host.split("%", 1)[0])
-    except ValueError:
-        pass
-    else:
-        if is_local_address(host):
+    address = _address(host)
+    if address is not None:
+        if is_local_address(str(address)):
             return EndpointClassification(host, EndpointClass.LOCAL, "private Adresse")
         return EndpointClassification(host, EndpointClass.EXTERNAL, "öffentliche Adresse")
     if host == "localhost" or host.endswith(".localhost"):
         return EndpointClassification(host, EndpointClass.LOCAL, "localhost")
-    if "." not in host:
-        return EndpointClassification(host, EndpointClass.LOCAL, "Dienstname im lokalen Netz")
+    labels = host.split(".")
+    if len(host) > 253 or not all(_HOST_LABEL.match(label) for label in labels):
+        return EndpointClassification(host, EndpointClass.EXTERNAL, "Host nicht lesbar")
+    if _NUMBER_LIKE.match(labels[-1]):
+        return EndpointClassification(host, EndpointClass.EXTERNAL, "Zahl ohne gültige Adresse")
     addresses = resolver(host)
     if addresses and all(is_local_address(a) for a in addresses):
         return EndpointClassification(host, EndpointClass.LOCAL, "löst auf private Adressen auf")
-    if not addresses and host.endswith(_LOCAL_SUFFIXES):
+    if addresses:
+        return EndpointClassification(
+            host, EndpointClass.EXTERNAL, "löst auf öffentliche Adressen auf"
+        )
+    if "." not in host:
+        return EndpointClassification(host, EndpointClass.LOCAL, "Dienstname im lokalen Netz")
+    if host.endswith(_LOCAL_SUFFIXES):
         return EndpointClassification(host, EndpointClass.LOCAL, "lokaler Namensraum")
-    if not addresses:
-        return EndpointClassification(host, EndpointClass.EXTERNAL, "nicht auflösbar")
-    return EndpointClassification(host, EndpointClass.EXTERNAL, "löst auf öffentliche Adressen auf")
+    return EndpointClassification(host, EndpointClass.EXTERNAL, "nicht auflösbar")
 
 
 # --- Einstellungen ------------------------------------------------------------

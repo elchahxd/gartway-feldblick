@@ -4,7 +4,7 @@ Die Fotoansicht unter `/fotos/{id}` zeigt ein Foto mit allen automatischen Ergeb
 
 ## Kopf
 
-Der Kopf nennt Dateiname, Erhebung, Status, Aufnahmeart und die wahrscheinlichste Art mit Wahrscheinlichkeit. Verdrängt das Vorwissen den ersten Kandidaten des Bildes, steht das Ergebnis nach dem Bild allein gleichrangig daneben (E-215). Liegt die Artbestimmung zur Prüfung an, steht dort „unsicher, zur Prüfung“. Rechts führt die Navigation zum vorigen und nächsten Foto der Erhebung.
+Der Kopf nennt Dateiname, Erhebung, Status, Aufnahmeart und die wahrscheinlichste Art mit Wahrscheinlichkeit. Verdrängt das Vorwissen den ersten Kandidaten des Bildes, steht das Ergebnis nach dem Bild allein gleichrangig daneben (E-215). Liegt die Artbestimmung zur Prüfung an, steht dort „unsicher, zur Prüfung“. Rechts führt die Navigation zum vorigen und nächsten Foto der Erhebung in der Reihenfolge des Hochladens und nennt die Stelle des Fotos unter allen Fotos der Erhebung.
 
 ## Foto und Ebenen
 

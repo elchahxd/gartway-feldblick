@@ -14,7 +14,7 @@ from fastapi import Path as PathParam
 from fastapi.responses import FileResponse, JSONResponse
 from geoalchemy2 import WKTElement
 from pydantic import BaseModel, Field
-from sqlalchemy import func, select
+from sqlalchemy import func, literal, select, tuple_
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from feldblick import audit
@@ -30,6 +30,7 @@ from feldblick.db.models import (
     Survey,
 )
 from feldblick.errors import FileTooLargeError, NotFoundError, ValidationFailedError
+from feldblick.photos import privacy
 from feldblick.photos.derivatives import SIZES
 from feldblick.photos.ingest import FileResult, UploadOptions, ingest_upload
 from feldblick.photos.storage import Storage
@@ -247,7 +248,9 @@ async def upload_photos(
     await db.flush()
     from feldblick.photos.hooks import after_upload
 
-    await after_upload(db, [uuid.UUID(r.photo_id) for r in accepted if r.photo_id])
+    await after_upload(
+        db, [uuid.UUID(r.photo_id) for r in accepted if r.photo_id], principal.account_id
+    )
     return UploadResponse(
         results=[r.__dict__ for r in results],
         accepted=len(accepted),
@@ -295,6 +298,62 @@ async def list_photos(
 async def get_photo(photo_id: uuid.UUID, principal: CurrentPrincipal, db: DbSession) -> PhotoInfo:
     """Ein Foto mit Angaben, Ort, Aufnahmeart, Qualitätsbefunden und Status."""
     return await photo_info(db, await load_photo(db, principal, photo_id))
+
+
+class Neighbor(BaseModel):
+    id: str
+    file_name: str
+
+
+class Neighbors(BaseModel):
+    position: int = Field(description="Stelle des Fotos in der Erhebung, ab 1")
+    total: int = Field(description="Zahl der Fotos der Erhebung")
+    previous: Neighbor | None
+    next: Neighbor | None
+
+
+@router.get(
+    "/photos/{photo_id}/neighbors", dependencies=[access(Access.CONTRIBUTOR, ApiScope.READ)]
+)
+async def photo_neighbors(
+    photo_id: uuid.UUID, principal: CurrentPrincipal, db: DbSession
+) -> Neighbors:
+    """Stelle des Fotos und die Fotos davor und danach in seiner Erhebung.
+
+    Die Reihenfolge ist die der Fotoliste, also die des Hochladens. Ein Foto ohne Erhebung
+    steht allein.
+    """
+    photo = await load_photo(db, principal, photo_id)
+    if photo.survey_id is None:
+        return Neighbors(position=1, total=1, previous=None, next=None)
+    order = tuple_(Photo.created_at, Photo.id)
+    here = tuple_(literal(photo.created_at), literal(photo.id))
+    same = Photo.survey_id == photo.survey_id
+    before, count = (
+        await db.execute(select(func.count().filter(order < here), func.count()).where(same))
+    ).one()
+    previous = (
+        await db.execute(
+            select(Photo.id, Photo.file_name)
+            .where(same, order < here)
+            .order_by(Photo.created_at.desc(), Photo.id.desc())
+            .limit(1)
+        )
+    ).first()
+    following = (
+        await db.execute(
+            select(Photo.id, Photo.file_name)
+            .where(same, order > here)
+            .order_by(Photo.created_at, Photo.id)
+            .limit(1)
+        )
+    ).first()
+    return Neighbors(
+        position=int(before) + 1,
+        total=int(count),
+        previous=Neighbor(id=str(previous[0]), file_name=previous[1]) if previous else None,
+        next=Neighbor(id=str(following[0]), file_name=following[1]) if following else None,
+    )
 
 
 class PhotoUpdate(BaseModel):
@@ -348,6 +407,8 @@ async def update_photo(
         from feldblick.photos.hooks import after_location
 
         await after_location(db, photo)
+    if payload.license is not None:
+        await privacy.ensure_for_shared(db, [photo], principal.account_id)
     return await photo_info(db, photo)
 
 

@@ -6,6 +6,7 @@ import asyncio
 import csv
 import io
 import os
+import uuid
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
@@ -30,10 +31,12 @@ from feldblick.db.models import (
     Queue,
     Role,
     Session,
+    StructureProjection,
     Worker,
 )
 from feldblick.export import run as export_run
 from feldblick.external.cache import bytes_path
+from feldblick.jobs import results
 from feldblick.photos.storage import Storage
 from feldblick.server.routes.operations_models import locked_models
 
@@ -85,6 +88,8 @@ def test_svg_entfernt_skripte_ereignisse_und_fremde_verweise() -> None:
         ('<html xmlns="http://www.w3.org/1999/xhtml"/>', "kein_svg"),
         (f"<svg {SVG_NS}/>", "ohne_viewbox"),
         (f'<svg {SVG_NS} viewBox="0 0 1 1">{"<g/>" * 2500}</svg>', "zu_viele_elemente"),
+        (f'<svg {SVG_NS} viewBox="0 0 1 1">{"<g>" * 1500}{"</g>" * 1500}</svg>', "zu_tief"),
+        (f'<svg {SVG_NS} width="1e3" height="40"/>', "ohne_viewbox"),
         (f'<svg {SVG_NS} viewBox="0 0 1 1"><desc>{"x" * 120_000}</desc></svg>', "zu_gross"),
     ],
 )
@@ -97,6 +102,15 @@ def test_svg_wird_abgelehnt(roh: str, grund: str) -> None:
 def test_svg_ohne_viewbox_aus_breite_und_hoehe() -> None:
     sauber = svg.sanitize(f'<svg {SVG_NS} width="32" height="16"><circle r="4"/></svg>')
     assert 'viewBox="0 0 32 16"' in sauber.svg
+    # Breite und Höhe dürfen beide Nachkommastellen haben.
+    krumm = svg.sanitize(f'<svg {SVG_NS} width="120.5" height="40.5"><rect width="1"/></svg>')
+    assert 'viewBox="0 0 120.5 40.5"' in krumm.svg
+
+
+def test_svg_bis_zur_grenze_der_verschachtelung() -> None:
+    tief = svg.MAX_DEPTH - 1
+    sauber = svg.sanitize(f'<svg {SVG_NS} viewBox="0 0 1 1">{"<g>" * tief}{"</g>" * tief}</svg>')
+    assert sauber.svg.count("<g") == tief
 
 
 # --- Kontrast --------------------------------------------------------------------
@@ -171,6 +185,10 @@ async def test_logo_wird_bereinigt_und_steht_nicht_im_audit(db: None) -> None:
         assert kaputt.status_code == 422
         assert kaputt.json()["error"]["code"] == "logo_ungueltig"
         assert kaputt.json()["error"]["fields"] == ["kein_xml"]
+        tief = f'<svg {SVG_NS} viewBox="0 0 1 1">{"<g>" * 1500}{"</g>" * 1500}</svg>'
+        zu_tief = await client.put("/api/v1/admin/settings/logo", headers=kopf, json={"svg": tief})
+        assert zu_tief.status_code == 422
+        assert zu_tief.json()["error"]["fields"] == ["zu_tief"]
         weg = await client.put("/api/v1/admin/settings/logo", headers=kopf, json={"svg": None})
         assert weg.json()["logo_svg"] is None
     async with db_session.session_scope() as session:
@@ -309,6 +327,118 @@ async def test_loeschjob_mit_gestellter_uhr(db: None, tmp_path: Path) -> None:
     assert letzter is not None
     assert not retention.due(letzter, letzter + timedelta(hours=23))
     assert retention.due(letzter, letzter + timedelta(days=1))
+
+
+PNG = b"\x89PNG\r\n\x1a\n" + b"\x00" * 32
+
+
+def _ergebnisordner(ordner: Path, alter: timedelta | None = None) -> None:
+    """Ergebnisordner wie nach einer Strukturanalyse, mit Karten und Kacheln."""
+    (ordner / "kacheln" / "rgb").mkdir(parents=True)
+    (ordner / "kacheln" / "rgb" / "0_0.webp").write_bytes(b"RIFF")
+    (ordner / "strukturkarte.png").write_bytes(PNG)
+    (ordner / "clusterkarte.png").write_bytes(PNG)
+    (ordner / "projektion.npy").write_bytes(b"\x93NUMPY")
+    if alter is not None:
+        stempel = (UHR - alter).timestamp()
+        os.utime(ordner, (stempel, stempel))
+
+
+@pytest.mark.db
+async def test_fotofrist_loescht_ergebnisdateien_der_auftraege(db: None, tmp_path: Path) -> None:
+    """Strukturkarten und Kacheln gehen mit dem Foto, die Datei einer Projektion bleibt."""
+    settings = einstellungen(DATA_DIR=str(tmp_path))
+    storage = Storage(settings.data_dir)
+    person = await konto("frist@example.org", [Role.CONTRIBUTOR])
+    eigenes = await projekt("Frist", [person])
+    alt = await _foto(eigenes.id, storage, tmp_path / "alt.jpg", timedelta(days=400))
+    neu = await _foto(eigenes.id, storage, tmp_path / "neu.jpg", timedelta(days=1))
+    auftraege: dict[str, uuid.UUID] = {}
+    async with db_session.session_scope() as session:
+        await instance_store.update(session, None, {"retention": {"photos_days": 365}})
+        for name, foto_id in (
+            ("karte", alt.id),
+            ("projektion", alt.id),
+            ("neu", neu.id),
+            ("projekt", None),
+        ):
+            job = Job(queue=Queue.CPU, kind="structure", photo_id=foto_id, project_id=eigenes.id)
+            session.add(job)
+            await session.flush()
+            auftraege[name] = job.id
+        session.add(
+            StructureProjection(
+                encoder="test",
+                file_key=f"ergebnisse/{auftraege['projektion']}/projektion.npy",
+                source_photo_id=alt.id,
+            )
+        )
+    ordner = {n: results.result_dir(settings.data_dir, j) for n, j in auftraege.items()}
+    for pfad in ordner.values():
+        _ergebnisordner(pfad)
+
+    async with db_session.session_scope() as session:
+        ergebnis = await retention.run(session, settings, UHR)
+    assert ergebnis.photos == 1
+    assert not ordner["karte"].exists()
+    assert [p.name for p in ordner["projektion"].iterdir()] == ["projektion.npy"]
+    assert (ordner["neu"] / "strukturkarte.png").exists()
+    assert (ordner["projekt"] / "kacheln" / "rgb" / "0_0.webp").exists()
+    async with db_session.session_scope() as session:
+        assert set(await session.scalars(select(Job.id))) == {
+            auftraege["neu"],
+            auftraege["projekt"],
+        }
+        projektion = await session.scalar(select(StructureProjection))
+        assert projektion is not None
+        assert projektion.source_photo_id is None
+
+
+@pytest.mark.db
+async def test_verwaiste_ergebnisordner_nach_einem_tag(db: None, tmp_path: Path) -> None:
+    """Ergebnisordner ohne Auftrag gehen nach einem Tag, Dateien einer Projektion erst mit ihr."""
+    settings = einstellungen(DATA_DIR=str(tmp_path))
+    person = await konto("ordner@example.org", [Role.CONTRIBUTOR])
+    eigenes = await projekt("Ordner", [person])
+    geteilt, verwaist, frisch = uuid.uuid4(), uuid.uuid4(), uuid.uuid4()
+    async with db_session.session_scope() as session:
+        job = Job(queue=Queue.CPU, kind="structure", project_id=eigenes.id)
+        session.add(job)
+        await session.flush()
+        vorhanden = job.id
+        projektion = StructureProjection(
+            encoder="test", file_key=f"ergebnisse/{geteilt}/projektion.npy"
+        )
+        session.add(projektion)
+        await session.flush()
+        projektion_id = projektion.id
+    ordner = {
+        "vorhanden": results.result_dir(settings.data_dir, vorhanden),
+        "geteilt": results.result_dir(settings.data_dir, geteilt),
+        "verwaist": results.result_dir(settings.data_dir, verwaist),
+        "frisch": results.result_dir(settings.data_dir, frisch),
+        "fremd": settings.data_dir / "ergebnisse" / "notizen",
+    }
+    for name, pfad in ordner.items():
+        alter = timedelta(hours=2) if name == "frisch" else timedelta(days=2)
+        _ergebnisordner(pfad, alter)
+
+    async with db_session.session_scope() as session:
+        ergebnis = await retention.run(session, settings, UHR)
+    assert ergebnis.orphan_results == 1
+    assert not ordner["verwaist"].exists()
+    assert [p.name for p in ordner["geteilt"].iterdir()] == ["projektion.npy"]
+    for name in ("vorhanden", "frisch", "fremd"):
+        assert (ordner[name] / "strukturkarte.png").exists(), name
+
+    async with db_session.session_scope() as session:
+        await session.delete(await session.get(StructureProjection, projektion_id))
+    stempel = (UHR - timedelta(days=2)).timestamp()
+    os.utime(ordner["geteilt"], (stempel, stempel))
+    async with db_session.session_scope() as session:
+        ergebnis = await retention.run(session, settings, UHR)
+    assert ergebnis.orphan_results == 1
+    assert not ordner["geteilt"].exists()
 
 
 @pytest.mark.db
@@ -688,6 +818,9 @@ async def test_protokoll_mit_filtern_und_csv(db: None) -> None:
         assert len(gefiltert.json()["events"]) == 2
         niemand = await client.get("/api/v1/admin/audit?actor=fremd", headers=kopf)
         assert niemand.json()["events"] == []
+        zu_gross = await client.get(f"/api/v1/admin/audit?before={2**63}", headers=kopf)
+        assert zu_gross.status_code == 422
+        assert zu_gross.json()["error"]["fields"] == ["before"]
         datei = await client.get(
             "/api/v1/admin/audit.csv?action=einstellungen.aendern", headers=kopf
         )
@@ -711,12 +844,12 @@ async def test_protokoll_mit_filtern_und_csv(db: None) -> None:
 
 
 def test_tabellenzellen_ohne_formeln() -> None:
-    from feldblick.server.routes.admin_audit import _cell
+    from feldblick.spreadsheet import cell
 
-    assert _cell("=1+1") == "'=1+1"
-    assert _cell("-3") == "'-3"
-    assert _cell({"a": 1}) == '{"a":1}'
-    assert _cell(None) == ""
+    assert cell("=1+1") == "'=1+1"
+    assert cell("-3") == "'-3"
+    assert cell({"a": 1}) == '{"a":1}'
+    assert cell(None) == ""
 
 
 @pytest.mark.db

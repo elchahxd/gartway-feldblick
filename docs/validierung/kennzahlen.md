@@ -79,10 +79,12 @@ Die Strukturanalyse hat keine Wahrheit, die Prüfung ist ausdrücklich qualitati
 | ohne verbotene Aussage | Anteil der Pakete, in deren belegten Sätzen keine verbotene Aussage des Falls steht, auch je Fall |
 | fester Hinweis richtig | Anteil der Pakete, bei denen der feste Hinweis genau dann erscheint, wenn der Fall ihn erwartet |
 | erwartete Belege genannt | Anteil der erwarteten Marken, die ein belegter Satz nennt |
+| Befunde | Zahl der Sätze je Befund der Prüfung (Feld `befunde`). Ein Satz kann mehrere Befunde tragen, beanstandet sind alle Sätze mit mindestens einem Befund |
+| Fassung der Prüfung | Fassungen der Satzprüfung, mit denen die Pakete geprüft wurden (Feld `pruefung`). Pakete mit festem Hinweis tragen keine |
 
 ### Laufzeit und Kosten
 
-Laufzeit je Auftrag aus der Meldung des Workers, als Median und 90. Perzentil je Gerät, Bilder je Stunde und Worker als 3600 geteilt durch die mittlere Laufzeit eines Auftrags (Feld `durchsatz_je_stunde`). Das ist die Rechenrate eines einzelnen Workers ohne Warteschlange, Laden der Bilder und Pausen, nicht der Durchsatz des Laufs nach der Wanduhr. Mehrere Worker oder Wartezeiten zwischen den Aufträgen verschieben beides gegeneinander. Kosten je 100 Fotos entstehen nur bei Läufen auf der GPU aus den GPU-Sekunden mal `GPU_PRICE_EUR_HOUR`.
+Laufzeit je Auftrag aus der Meldung des Workers, als Median und 90. Perzentil je Gerät, Bilder je Stunde und Worker, bei der Beschreibung Pakete, als 3600 geteilt durch die mittlere Laufzeit eines Auftrags (Feld `durchsatz_je_stunde`). Das ist die Rechenrate eines einzelnen Workers ohne Warteschlange, Laden der Bilder und Pausen, nicht der Durchsatz des Laufs nach der Wanduhr. Mehrere Worker oder Wartezeiten zwischen den Aufträgen verschieben beides gegeneinander. Kosten je 100 Fotos, bei der Beschreibung je 100 Belegpakete, entstehen nur bei Läufen auf der GPU aus den GPU-Sekunden mal `GPU_PRICE_EUR_HOUR`.
 
 ## Regressionsschutz in `make check`
 

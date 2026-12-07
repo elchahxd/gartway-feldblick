@@ -32,6 +32,7 @@ from feldblick.errors import (
 )
 from feldblick.jobs import queue, results, signing
 from feldblick.jobs.results import StoredFile
+from feldblick.photos.geotiff import GeoInfo
 from feldblick.photos.storage import Storage
 from feldblick.server.deps import Access, AppSettings, DbSession, access
 from feldblick.taxa import candidates
@@ -261,7 +262,7 @@ async def describe_claim(db: AsyncSession, settings: Settings, job: Job) -> Clai
                 "width": photo.width,
                 "height": photo.height,
                 "capture_kind": photo.capture_kind.value if photo.capture_kind else None,
-                "geo": dict(photo.geo),
+                "geo": _geo_context(photo),
                 "metadata": {k: photo.exif[k] for k in CONTEXT_METADATA if k in photo.exif},
             }
     return ClaimedJob(
@@ -276,6 +277,21 @@ async def describe_claim(db: AsyncSession, settings: Settings, job: Job) -> Clai
         inputs=inputs,
         context=context,
     )
+
+
+def _geo_context(photo: Photo) -> dict[str, Any]:
+    """Georeferenz für den Worker, die Bodenauflösung neu aus der Transformation gerechnet.
+
+    So arbeiten auch Fotos, die eine frühere Version mit anderer Rechnung abgelegt hat, mit der
+    Auflösung, die Kronenflächen und Dichte verwenden."""
+    geo = dict(photo.geo)
+    try:
+        info = GeoInfo.from_json(geo, photo.width, photo.height)
+        if info is not None:
+            geo["bodenaufloesung_m"] = round(info.ground_resolution_m(), 6)
+    except Exception:
+        return geo
+    return geo
 
 
 @router.post(

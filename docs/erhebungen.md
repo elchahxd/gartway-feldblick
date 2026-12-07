@@ -6,7 +6,7 @@ Die Administration legt Projekte an (`POST /api/v1/projects`), die anlegende Per
 
 ## Erhebungen
 
-Eine Erhebung hat Name, Beschreibung, Zeitraum, Gebiet (Polygon oder Multipolygon in WGS84), Methode, Stichprobenplan, Größe der Probeflächen, Gesamtfläche, Beobachtende und freie Protokollfelder (bis zu 40 Felder mit Text, Zahl oder Wahrheitswert, etwa Wetter oder Temperatur). Ohne Angabe rechnet PostGIS die Gesamtfläche aus dem Gebiet auf dem Ellipsoid.
+Eine Erhebung hat Name, Beschreibung, Zeitraum, Gebiet (Polygon oder Multipolygon in WGS84), Methode, Stichprobenplan, Größe der Probeflächen, Gesamtfläche, Beobachtende und freie Protokollfelder (bis zu 40 Felder mit Text, Zahl oder Wahrheitswert, etwa Wetter oder Temperatur). Ohne Angabe rechnet PostGIS die Gesamtfläche aus dem Gebiet auf dem Ellipsoid. Eine angegebene Gesamtfläche liegt über 0 und höchstens bei 10^12 m², Zahlen im Protokoll müssen endlich sein. Das Update auf 0.1.1 leert Gesamtflächen, die keine endliche Zahl sind.
 
 Der Status geht nur vorwärts: geplant, laufend, abgeschlossen. Abgeschlossen ist endgültig. Eine abgeschlossene Erhebung ist schreibgeschützt. Erhebung, Probeflächen, Zuordnungen, Ort und Lizenz der Fotos und neue Uploads werden mit `erhebung_abgeschlossen` (409) abgelehnt. Die Begutachtung bleibt möglich, also Bestätigen, Korrigieren, Markierungen, Cluster und Aufnahmeart.
 
@@ -19,7 +19,7 @@ Der Status geht nur vorwärts: geplant, laufend, abgeschlossen. Abgeschlossen is
 | Raster | `POST /api/v1/surveys/{id}/plots/generate` mit `design: systematisch` |
 | Zufall | dieselbe Route mit `design: zufaellig` |
 
-Jede Fläche hat eine Kennung, die in der Erhebung eindeutig ist (`code` aus den Eigenschaften oder `P1`, `P2`, …). Geometrien prüft PostGIS auf Gültigkeit, Flächen von Hand und aus dem Import rechnet PostGIS auf dem Ellipsoid. Eine Probefläche mit Fotos lässt sich nicht entfernen und nicht durch einen neuen Plan ersetzen (`probeflaeche_mit_fotos`).
+Jede Fläche hat eine Kennung, die in der Erhebung eindeutig ist (`code` aus den Eigenschaften oder `P1`, `P2`, …). Positionen mit Höhe oder weiteren Werten nimmt Feldblick an und behält nur Länge und Breite, Prüfung, Fläche und Speicherung nutzen diese Fassung. Das gilt für Flächen von Hand, für den Import und für das Gebiet der Erhebung. Geometrien prüft PostGIS auf Gültigkeit, Flächen von Hand und aus dem Import rechnet PostGIS auf dem Ellipsoid. Eine Probefläche mit Fotos lässt sich nicht entfernen und nicht durch einen neuen Plan ersetzen (`probeflaeche_mit_fotos`).
 
 ### Stichprobenpläne
 
@@ -41,8 +41,8 @@ Ein Foto mit Ort in einer Erhebung gehört zu der Probefläche, in der sein Ort 
 | `zugeordnet` | eine Fläche, Ort darin oder im Puffer mit Abstand im Hinweis |
 | `mehrdeutig` | mehrere Flächen im Puffer, die nächste ist gewählt, die anderen stehen im Hinweis |
 | `ausserhalb` | keine Fläche im Puffer, das Foto ist keiner Fläche zugeordnet |
-| `von_hand` | Zuordnung von Hand, der Ort widerspricht ihr nicht |
-| `abweichung` | Zuordnung von Hand, der Ort liegt in einer anderen Fläche, der Hinweis nennt sie |
+| `von_hand` | Zuordnung von Hand, der Ort widerspricht ihr nicht. Liegt er in mehreren Flächen, gilt jede von ihnen |
+| `abweichung` | Zuordnung von Hand, der Ort liegt in einer anderen Fläche oder näher an ihr, der Hinweis nennt sie |
 | `ohne_ort` | kein Ort, keine Erhebung |
 
 Die Zuordnung läuft nach dem Upload und nach dem Setzen eines Ortes. `POST /api/v1/surveys/{id}/photos/assign` ordnet alle Fotos einer Erhebung neu zu und meldet Abweichungen. `PUT /api/v1/photos/{id}/plot` ordnet von Hand zu oder hebt eine Zuordnung von Hand auf. Eine Zuordnung von Hand bleibt bestehen, eine Abweichung steht als Hinweis beim Foto.
@@ -53,7 +53,7 @@ Die Zuordnung läuft nach dem Upload und nach dem Setzen eines Ortes. `POST /api
 
 **Neue Erhebung.** Ein Assistent führt in drei Schritten durch Angaben (Name, Methode, Stichprobenplan, Zeitraum, Größe der Probefläche, Beobachtende), Gebiet und Probeflächen. Das Gebiet wird auf der Karte gezeichnet (Klicks setzen Eckpunkte, „Fläche schließen“ beendet die Fläche) oder als GeoJSON geladen. Raster und Zufallsplan entstehen mit einer Vorschau auf Karte und in einer Tabelle. „Neuer Startwert“ zieht einen neuen zufälligen Start. Ohne Plan entfällt der dritte Schritt.
 
-**Erhebung.** Die Seite zeigt Kennzahlen und eine Zusammenfassung der Metadaten (Fotos mit Ort, Aufnahmezeitraum, Kameras). Der Upload nimmt Bilder und ZIP-Archive durch Ziehen und Ablegen oder über die Dateiauswahl an. Jede Datei geht einzeln an die Anwendung, Fortschritt und Ergebnis (angenommen, Dublette, abgelehnt mit Grund) erscheinen je Datei. Lizenz und Urheber gelten für den Stapel.
+**Erhebung.** Die Seite zeigt Kennzahlen und eine Zusammenfassung der Metadaten (Fotos mit Ort, Aufnahmezeitraum, Kameras). Zeitraum und Kameras rechnet der Server über alle Fotos der Erhebung (`captured_from`, `captured_to` und `cameras` in `GET /api/v1/surveys/{id}`). Der Upload nimmt Bilder und ZIP-Archive durch Ziehen und Ablegen oder über die Dateiauswahl an. Jede Datei geht einzeln an die Anwendung, Fortschritt und Ergebnis (angenommen, Dublette, abgelehnt mit Grund) erscheinen je Datei. Lizenz und Urheber gelten für den Stapel.
 
 **Feldmodus.** Auf dem Telefon nimmt der Feldmodus unter `/feld/` Fotos mit der Kamera auf, übernimmt Ort und Genauigkeit aus der Ortung des Geräts, zeigt die erwartete Probefläche und lädt über eine Warteschlange im Gerät hoch, auch nach einer Zeit ohne Verbindung. Einzelheiten stehen in `docs/feldmodus.md`.
 

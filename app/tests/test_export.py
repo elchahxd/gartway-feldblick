@@ -27,6 +27,7 @@ from dwca.read import DwCAReader
 from PIL import Image
 from sqlalchemy import select, update
 
+from feldblick import spreadsheet
 from feldblick import worker as app_worker
 from feldblick.config import hash_token
 from feldblick.db import session as db_session
@@ -112,6 +113,47 @@ def test_alte_archive_werden_geloescht(tmp_path: Path) -> None:
     assert neu.exists()
 
 
+def test_abgebrochenes_archiv_hinterlaesst_keine_reste(tmp_path: Path) -> None:
+    settings = einstellungen(DATA_DIR=str(tmp_path))
+    ziel = export_run.archive_path(settings, uuid.uuid4())
+    with pytest.raises(FileNotFoundError):
+        export_run.write_archive(
+            ziel,
+            datetime.now(UTC),
+            [("a.txt", b"x" * 10)],
+            [("fotos/fehlt.webp", tmp_path / "fehlt.webp")],
+        )
+    assert list(export_run.directory(settings).iterdir()) == []
+
+    # Reste aus der Zeit vor dieser Regel räumt die Frist ab.
+    rest = ziel.with_suffix(".teil")
+    rest.write_bytes(b"PK")
+    vor_40_tagen = time.time() - 40 * 86_400
+    os.utime(rest, (vor_40_tagen, vor_40_tagen))
+    assert export_run.prune(settings, 30) == [rest.stem]
+    assert not rest.exists()
+
+
+@pytest.mark.parametrize(
+    ("wert", "zelle"),
+    [
+        ("=1+1", "'=1+1"),
+        ("+49", "'+49"),
+        ("-3,5", "'-3,5"),
+        ("@a", "'@a"),
+        ("\tTab", "'\tTab"),
+        ("Erika Beispiel", "Erika Beispiel"),
+        (-3.5, -3.5),
+        (-12, -12),
+        (True, True),
+        (None, ""),
+        ({"a": "=b"}, '{"a":"=b"}'),
+    ],
+)
+def test_zellen_fuer_tabellenprogramme(wert: Any, zelle: Any) -> None:
+    assert spreadsheet.cell(wert) == zelle
+
+
 # --- Durchlauf mit Datenbank --------------------------------------------------------------
 
 
@@ -137,7 +179,7 @@ async def anlage(db: None, tmp_path: Path) -> Anlage:
 def _foto(
     projekt_id: uuid.UUID,
     erhebung: Survey,
-    flaeche: Plot,
+    flaeche: Plot | None,
     art: CaptureKind,
     ort: tuple[float, float],
     tag: int,
@@ -146,7 +188,7 @@ def _foto(
     return Photo(
         project_id=projekt_id,
         survey_id=erhebung.id,
-        plot_id=flaeche.id,
+        plot_id=flaeche.id if flaeche else None,
         sha256=uuid.uuid4().hex * 2,
         storage_key=uuid.uuid4().hex * 2,
         file_name=f"wiese-{tag}.jpg",
@@ -485,7 +527,7 @@ async def test_darwin_core_archiv(anlage: Anlage, tmp_path: Path) -> None:
         f1 = zeilen[_urn(bestand.fotos["F1"].id)]
         assert f1.data[DWC + "parentEventID"] == _urn(bestand.flaechen["Q1"])
         assert f1.data[DWC + "eventType"] == "Observation"
-        assert f1.data[DWC + "eventDate"] == "2026-06-10T08:30:00+00:00"
+        assert f1.data[DWC + "eventDate"] == "2026-06-10T10:30:00+02:00"
         assert f1.data[DWC + "coordinateUncertaintyInMeters"] == "5.0"
         assert f1.data[DWC + "dataGeneralizations"] == ""
 
@@ -639,6 +681,77 @@ async def test_optionen_und_sensible_taxa(anlage: Anlage, tmp_path: Path) -> Non
     }
 
 
+def _fotozeilen(ergebnis: dict[str, Any]) -> list[dict[str, str]]:
+    archiv = _zip(ergebnis["inhalt"])
+    return list(csv.DictReader(io.StringIO(archiv.read("fotos.csv").decode())))
+
+
+@pytest.mark.db
+async def test_nur_bestaetigte_bestimmungen_heben_den_schutz_nicht_auf(anlage: Anlage) -> None:
+    bestand = await _bestand(anlage)
+    # Der Klee ist auf F1 nur vorgeschlagen und fehlt damit im Export der bestätigten.
+    async with db_session.session_scope() as db:
+        await db.execute(
+            update(Taxon).where(Taxon.canonical_name == "Trifolium pratense").values(sensitive=True)
+        )
+    pfad = f"/api/v1/surveys/{bestand.erhebung_id}/exports"
+    for optionen in ({"confirmed_only": True}, {"confirmed_only": True, "generalize": False}):
+        ergebnis = await _exportieren(anlage, pfad, format="csv", **optionen)
+        assert "verallgemeinert_wegen_sensibler_taxa" in ergebnis["hints"]
+        assert ergebnis["generalized"] is True
+        zeilen = _fotozeilen(ergebnis)
+        assert {(z["laenge"], z["breite"], z["verallgemeinert"]) for z in zeilen} == {
+            ("11.95", "51.45", "True")
+        }
+
+
+@pytest.mark.parametrize("weg", ["vorhersagemenge", "erster_kandidat"])
+@pytest.mark.db
+async def test_sensible_art_unter_den_genannten_namen_schuetzt_die_orte(
+    anlage: Anlage, weg: str
+) -> None:
+    bestand = await _bestand(anlage)
+    async with db_session.session_scope() as db:
+        sensibel = Taxon(
+            scientific_name="Testorchis sensibilis Test.",
+            canonical_name="Testorchis sensibilis",
+            rank="SPECIES",
+            kingdom="Plantae",
+            family="Orchidaceae",
+            genus="Testorchis",
+            gbif_key=990000001,
+            sensitive=True,
+        )
+        db.add(sensibel)
+        await db.flush()
+        klee = {"taxon_key": 5358748, "name": "Trifolium pratense"}
+        orchis = {"taxon_key": 990000001, "name": "Testorchis sensibilis"}
+        if weg == "vorhersagemenge":
+            werte: dict[str, Any] = {
+                "candidates": [klee, orchis],
+                "prediction_set": [5358748, 990000001],
+            }
+        else:
+            # Fachleute haben den ersten Vorschlag des Modells zum Klee korrigiert.
+            bestaetigt = await db.scalar(select(Taxon.id).where(Taxon.gbif_key == 5358748))
+            werte = {
+                "candidates": [orchis, klee],
+                "prediction_set": [5358748],
+                "status": ResultStatus.CORRECTED,
+                "top_taxon_id": bestaetigt,
+                "final_taxon_id": bestaetigt,
+            }
+        await db.execute(
+            update(SpeciesPrediction)
+            .where(SpeciesPrediction.id == bestand.bestimmungen["klee"])
+            .values(**werte)
+        )
+    pfad = f"/api/v1/surveys/{bestand.erhebung_id}/exports"
+    ergebnis = await _exportieren(anlage, pfad, format="csv")
+    assert "verallgemeinert_wegen_sensibler_taxa" in ergebnis["hints"]
+    assert {z["verallgemeinert"] for z in _fotozeilen(ergebnis)} == {"True"}
+
+
 @pytest.mark.db
 async def test_csv_tabellen(anlage: Anlage) -> None:
     bestand = await _bestand(anlage)
@@ -690,3 +803,112 @@ async def test_export_ohne_format_und_unfertig(anlage: Anlage) -> None:
             f"/api/v1/projects/{anlage.projekt_id}/exports", headers=anlage.kopf
         )
         assert [e["id"] for e in liste.json()] == [export_id]
+
+
+def _csv_tabelle(archiv: zipfile.ZipFile, name: str) -> list[dict[str, str]]:
+    return list(csv.DictReader(io.StringIO(archiv.read(name).decode())))
+
+
+@pytest.mark.db
+async def test_csv_zeigt_texte_als_text_und_zahlen_als_zahlen(anlage: Anlage) -> None:
+    bestand = await _bestand(anlage)
+    werte = {"F1": ("=1+1", "@a.jpg"), "F2": ("+49", "wiese.jpg"), "F3": ("-3,5", "-3,5.jpg")}
+    async with db_session.session_scope() as db:
+        for name, (urheber, datei) in werte.items():
+            await db.execute(
+                update(Photo)
+                .where(Photo.id == bestand.fotos[name].id)
+                .values(creator=urheber, file_name=datei)
+            )
+        await db.execute(
+            update(Photo)
+            .where(Photo.id == bestand.fotos["F1"].id)
+            .values(location="SRID=4326;POINT(-3.5 51.48005)")
+        )
+    ergebnis = await _exportieren(
+        anlage, f"/api/v1/projects/{anlage.projekt_id}/exports", format="csv"
+    )
+    fotos = {z["foto_id"]: z for z in _csv_tabelle(_zip(ergebnis["inhalt"]), "fotos.csv")}
+    f1, f2, f3 = (fotos[str(bestand.fotos[k].id)] for k in ("F1", "F2", "F3"))
+    assert (f1["urheber"], f1["dateiname"]) == ("'=1+1", "'@a.jpg")
+    assert (f2["urheber"], f2["dateiname"]) == ("'+49", "wiese.jpg")
+    assert (f3["urheber"], f3["dateiname"]) == ("'-3,5", "'-3,5.jpg")
+    assert f1["laenge"] == "-3.5"
+    assert float(f1["laenge"]) == -3.5
+
+
+@pytest.mark.db
+async def test_zahl_der_datensaetze_mit_umbruch_in_einer_zelle(anlage: Anlage) -> None:
+    bestand = await _bestand(anlage)
+    async with db_session.session_scope() as db:
+        await db.execute(
+            update(Photo)
+            .where(Photo.id == bestand.fotos["F2"].id)
+            .values(creator="Erika\nBeispiel")
+        )
+        await db.execute(
+            update(Photo).where(Photo.id != bestand.fotos["F2"].id).values(survey_id=None)
+        )
+    ergebnis = await _exportieren(
+        anlage, f"/api/v1/surveys/{bestand.erhebung_id}/exports", format="csv"
+    )
+    archiv = _zip(ergebnis["inhalt"])
+    fotos = _csv_tabelle(archiv, "fotos.csv")
+    assert [z["urheber"] for z in fotos] == ["Erika\nBeispiel"]
+    manifest = json.loads(archiv.read("manifest.json"))
+    assert manifest["anzahl"]["fotos.csv"] == 1
+    assert ergebnis["counts"]["fotos.csv"] == 1
+
+
+@pytest.mark.db
+async def test_darwin_core_datum_in_ortszeit(anlage: Anlage, tmp_path: Path) -> None:
+    """Eine Aufnahme kurz nach Mitternacht Ortszeit gehört zum Tag der Ortszeit."""
+    bestand = await _bestand(anlage)
+    async with db_session.session_scope() as db:
+        await db.execute(
+            update(Photo)
+            .where(Photo.id == bestand.fotos["F1"].id)
+            .values(captured_at=datetime.fromisoformat("2026-06-11T00:30:00+02:00"))
+        )
+        await db.execute(
+            update(Survey)
+            .where(Survey.id == bestand.erhebung_id)
+            .values(start_date=None, end_date=None)
+        )
+    ergebnis = await _exportieren(
+        anlage, f"/api/v1/surveys/{bestand.erhebung_id}/exports", format="dwca"
+    )
+    pfad = tmp_path / "archiv.zip"
+    pfad.write_bytes(ergebnis["inhalt"])
+    with DwCAReader(str(pfad)) as leser:
+        zeilen = {z.id: z.data for z in leser}
+    assert zeilen[_urn(bestand.erhebung_id)][DWC + "eventDate"] == "2026-06-11/2026-06-12"
+    assert zeilen[_urn(bestand.flaechen["Q1"])][DWC + "eventDate"] == "2026-06-11"
+    foto = zeilen[_urn(bestand.fotos["F1"].id)]
+    assert foto[DWC + "eventDate"] == "2026-06-11T00:30:00+02:00"
+
+
+@pytest.mark.db
+async def test_fotos_mit_gleicher_datei_stehen_einmal_im_archiv(anlage: Anlage) -> None:
+    bestand = await _bestand(anlage)
+    gemeinsam = bestand.fotos["F1"].storage_key
+    async with db_session.session_scope() as db:
+        await db.execute(
+            update(Photo).where(Photo.id == bestand.fotos["F2"].id).values(storage_key=gemeinsam)
+        )
+    with warnings.catch_warnings():
+        warnings.simplefilter("error")
+        ergebnis = await _exportieren(
+            anlage, f"/api/v1/surveys/{bestand.erhebung_id}/exports", format="csv"
+        )
+    archiv = _zip(ergebnis["inhalt"])
+    namen = archiv.namelist()
+    assert len(namen) == len(set(namen))
+    assert [n for n in namen if n.startswith("fotos/")] == [f"fotos/{gemeinsam}.webp"]
+    fotos = {z["foto_id"]: z for z in _csv_tabelle(archiv, "fotos.csv")}
+    for name in ("F1", "F2"):
+        assert fotos[str(bestand.fotos[name].id)]["datei"] == f"fotos/{gemeinsam}.webp"
+    manifest = json.loads(archiv.read("manifest.json"))
+    pfade = [d["pfad"] for d in manifest["dateien"]]
+    assert len(pfade) == len(set(pfade))
+    assert set(pfade) == set(namen) - {"manifest.json"}

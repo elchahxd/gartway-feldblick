@@ -25,7 +25,32 @@ else
 fi
 
 abschnitt "Worker-Token von der Web-Instanz in den Secret Manager"
-befehl_shell "gcloud compute ssh $WEB_INSTANZ --zone=$ZONE --tunnel-through-iap --command='sudo docker compose -f /opt/feldblick/compose.yml -f /opt/feldblick/compose.gcp.yml exec -T app cat /geheim/worker_token' | gcloud secrets create feldblick-worker-token --replication-policy=user-managed --locations=$REGION --data-file=-"
+token_holen=(gcloud compute ssh "$WEB_INSTANZ" --zone="$ZONE" --tunnel-through-iap
+    "--command=sudo docker compose -f /opt/feldblick/compose.yml -f /opt/feldblick/compose.gcp.yml exec -T app cat /geheim/worker_token")
+token_ablegen=(gcloud secrets create feldblick-worker-token --replication-policy=user-managed
+    "--locations=$REGION" --data-file=-)
+if ((trockenlauf)); then
+    echo "token=\"\$($(befehl "${token_holen[@]}"))\""
+    echo "# Abbruch, wenn das Token leer ist. Besteht das Geheimnis schon, kommt eine neue Version dazu."
+    echo "printf '%s' \"\$token\" | $(befehl "${token_ablegen[@]}")"
+else
+    # Das Token geht nur über die Standardeingabe weiter und erscheint in keiner Ausgabe.
+    worker_token="$("${token_holen[@]}")" || {
+        echo "Das Worker-Token ließ sich nicht von $WEB_INSTANZ holen. Läuft der Stapel aus Schritt 4? Danach Schritt 5 erneut starten." >&2
+        exit 4
+    }
+    worker_token="${worker_token//[$'\r\n\t ']/}"
+    if [[ -z "$worker_token" ]]; then
+        echo "Die Web-Instanz $WEB_INSTANZ lieferte ein leeres Worker-Token. Danach Schritt 5 erneut starten." >&2
+        exit 4
+    fi
+    if gcloud secrets describe feldblick-worker-token >/dev/null 2>&1; then
+        printf '%s' "$worker_token" | gcloud secrets versions add feldblick-worker-token --data-file=-
+    else
+        printf '%s' "$worker_token" | "${token_ablegen[@]}"
+    fi
+    unset worker_token
+fi
 befehl gcloud secrets add-iam-policy-binding feldblick-worker-token \
     --member="serviceAccount:$konto_gpu" --role=roles/secretmanager.secretAccessor
 

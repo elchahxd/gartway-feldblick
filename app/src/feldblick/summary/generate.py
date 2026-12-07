@@ -42,7 +42,7 @@ PROMPTS = Path(__file__).parent / "prompts"
 MAX_TOKENS = 1200
 TEMPERATURE = 0.0
 SEED = 0
-CHECK_VERSION = 1
+CHECK_VERSION = 2
 
 SCOPE_WORDS = {
     SummaryScope.PHOTO: ("das Foto", "the photo"),

@@ -43,14 +43,6 @@ interface Kartendaten {
   landcover: { source: string; classes: Record<string, { de: string; en: string }> };
 }
 
-interface Foto {
-  id: string;
-  captured_at: string | null;
-  location: { lat: number; lon: number } | null;
-  license: string;
-  metadata: { kameramodell?: string | null };
-}
-
 interface Schutzgebiete {
   type: "FeatureCollection";
   features: GeoJSON.Feature<GeoJSON.Geometry, { kategorie: string; kategorie_name: { de: string; en: string } | string | null; name: string; kennung: string }>[];
@@ -148,11 +140,6 @@ export function Erhebung() {
       q.state.data?.photos.features.some((f) => f.properties.status === "PROCESSING" || f.properties.status === "UPLOADED")
         ? 5000
         : false,
-  });
-  const fotos = useQuery({
-    queryKey: ["erhebung", erhebungId, "fotos"],
-    queryFn: () => api<Foto[]>(`/api/v1/projects/${projektId}/photos?survey_id=${erhebungId}&limit=500`),
-    enabled: Boolean(projektId),
   });
 
   useBrotkrumen([
@@ -313,9 +300,10 @@ export function Erhebung() {
   const fotosGefiltert = alleFotos.filter(passt);
   const ortVon = new Map(daten?.photos.features.map((f) => [f.properties.id, f.geometry.coordinates]) ?? []);
 
-  const liste = fotos.data ?? [];
-  const zeiten = liste.map((f) => f.captured_at).filter((z): z is string => Boolean(z)).sort();
-  const kameras = [...new Set(liste.map((f) => f.metadata.kameramodell).filter((k): k is string => Boolean(k)))];
+  // Zeitraum und Kameras rechnet der Server über alle Fotos der Erhebung.
+  const von = e.captured_from;
+  const bis = e.captured_to;
+  const kameras = e.cameras;
 
   const landName = (code: number | null) =>
     code === null ? t("allgemein.unbekannt") : (daten?.landcover.classes[String(code)]?.[sprache] ?? String(code));
@@ -665,11 +653,11 @@ export function Erhebung() {
         </div>
         <div>
           <dt>{t("erhebung.aufnahmezeitraum")}</dt>
-          <dd data-text={zeiten.length ? undefined : ""}>
-            {zeiten.length
-              ? datum(zeiten[0] ?? "") === datum(zeiten[zeiten.length - 1] ?? "")
-                ? datum(zeiten[0] ?? "")
-                : t("allgemein.zeitraum", { von: datum(zeiten[0] ?? ""), bis: datum(zeiten[zeiten.length - 1] ?? "") })
+          <dd data-text={von && bis ? undefined : ""}>
+            {von && bis
+              ? datum(von) === datum(bis)
+                ? datum(von)
+                : t("allgemein.zeitraum", { von: datum(von), bis: datum(bis) })
               : t("allgemein.unbekannt")}
           </dd>
         </div>

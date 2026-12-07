@@ -18,12 +18,16 @@
 # Vor und nach jedem Schritt vergleicht sie Zahl und Prüfsumme der Zeilen von Fotos,
 # Ergebnissen und Begutachtungen sowie SHA-256 jeder Datei im Volume daten, die abgeleiteten
 # Dateien eingeschlossen. Am Ende entfernt sie Container, Volumes und Abbilder der Probe und
-# ihr Verzeichnis. Die Abbilder von B und C entfernt sie schon nach ihrem Schritt. Andere
-# Compose-Projekte und Abbilder bleiben unberührt. Den Bau-Zwischenspeicher lässt sie stehen.
+# ihr Verzeichnis. Die Abbilder von B und C entfernt sie schon nach ihrem Schritt. Jeder
+# Compose-Befehl der Probe und der Skripte, die sie aufruft, nennt das Projekt feldblick-probe,
+# auch wenn COMPOSE_PROJECT_NAME in der Umgebung etwas anderes sagt. Andere Compose-Projekte und
+# Abbilder bleiben unberührt. Den Bau-Zwischenspeicher lässt sie stehen.
 #
 # Umgebung:
 #   PROBE_PORT      Port auf localhost, Standard 8590
-#   PROBE_ORDNER    Arbeitsverzeichnis, Standard ein neues Verzeichnis unter /tmp
+#   PROBE_ORDNER    Arbeitsverzeichnis, Standard ein neues Verzeichnis unter /tmp. Ein
+#                   vorgegebenes Verzeichnis darf nicht bestehen oder muss leer sein. Am Ende
+#                   entfernt die Probe nur, was sie selbst angelegt hat.
 #   PROBE_BEHALTEN  mit 1 bleiben Instanz, Abbilder und Verzeichnis nach dem Lauf stehen
 #   PROBE_MIN_FREI_MB  freier Platz in MB, unter dem die Probe nicht baut, Standard 2048
 #   CA_BUNDLE       PEM-Datei einer eigenen Zertifizierungsstelle für den Bau, wie im
@@ -48,9 +52,26 @@ case "${1:-}" in
 esac
 
 readonly projekt=feldblick-probe
+# Gilt auch für update.sh, rollback.sh und restore.sh, die die Probe in ihrer Kopie aufruft. Eine
+# Variable der Umgebung ginge sonst der .env der Kopie vor.
+export COMPOSE_PROJECT_NAME="$projekt"
+unset COMPOSE_FILE COMPOSE_PROFILES
 quelle="$wurzel"
 port="${PROBE_PORT:-8590}"
-ordner="${PROBE_ORDNER:-$(mktemp -d /tmp/feldblick-probe.XXXXXX)}"
+# Ein eigenes Verzeichnis entfernt die Probe am Ende ganz, in einem vorgegebenen leeren
+# Verzeichnis nur ihren Inhalt.
+ordner_eigen=1
+if [[ -z "${PROBE_ORDNER:-}" ]]; then
+    ordner="$(mktemp -d /tmp/feldblick-probe.XXXXXX)"
+elif [[ -e "$PROBE_ORDNER" ]]; then
+    [[ -d "$PROBE_ORDNER" && -z "$(ls -A "$PROBE_ORDNER")" ]] ||
+        abbruch "PROBE_ORDNER $PROBE_ORDNER ist nicht leer. Die Probe braucht ein leeres oder neues Verzeichnis."
+    ordner="$(cd "$PROBE_ORDNER" && pwd)"
+    ordner_eigen=0
+else
+    mkdir -p "$PROBE_ORDNER"
+    ordner="$(cd "$PROBE_ORDNER" && pwd)"
+fi
 kopie="$ordner/feldblick"
 email=probe@example.org
 mindestens="${PROBE_MIN_FREI_MB:-2048}"
@@ -71,9 +92,9 @@ schritt() {
     printf '\n== %s (nach %d s)\n' "$*" "$((SECONDS - beginn))" >&2
 }
 
-# Compose-Befehle der Probe laufen immer in ihrer Kopie mit deren .env.
+# Compose-Befehle der Probe laufen immer in ihrer Kopie mit deren .env und ihrem Projekt.
 probe_compose() {
-    (cd "$kopie" && docker compose "$@")
+    (cd "$kopie" && docker compose -p "$projekt" "$@")
 }
 
 sql() {
@@ -113,10 +134,16 @@ aufraeumen() {
     fi
     if [[ "${PROBE_BEHALTEN:-0}" == 1 ]]; then
         melde "Instanz, Abbilder und $ordner bleiben stehen."
-    elif [[ -f "$kopie/.env" ]]; then
-        probe_compose down --volumes --remove-orphans --timeout 5 >/dev/null 2>&1 || true
-        abbilder_entfernen probe-a probe-b probe-c
-        rm -rf "$ordner"
+    else
+        if [[ -f "$kopie/.env" ]]; then
+            probe_compose down --volumes --remove-orphans --timeout 5 >/dev/null 2>&1 || true
+            abbilder_entfernen probe-a probe-b probe-c
+        fi
+        if ((ordner_eigen)); then
+            rm -rf "$ordner"
+        else
+            find "$ordner" -mindepth 1 -delete
+        fi
     fi
     if ((status == 0)); then
         printf '\nProbe bestanden nach %d s.\n' "$((SECONDS - beginn))" >&2
@@ -178,10 +205,11 @@ simulator_pid=$!
 unset worker_token
 
 basis="http://127.0.0.1:$port/api/v1"
-sitzung=""
-csrf=""
+# Sitzung und CSRF-Token stehen in einer Datei nur für die Probe, curl liest sie mit -H @Datei.
+# So erscheinen sie nicht in der Prozessliste.
+sitzungskopf="$ordner/sitzung.kopf"
 anmelden() {
-    local kopf antwort
+    local kopf antwort csrf sitzung
     kopf="$(mktemp "$ordner/kopf.XXXXXX")"
     antwort="$(E="$email" P="$passwort" jq -n '{email: env.E, password: env.P}' |
         curl -fsS -D "$kopf" -H 'content-type: application/json' \
@@ -190,11 +218,12 @@ anmelden() {
     sitzung="$(sed -n 's/^set-cookie: \(feldblick_sitzung=[^;]*\).*/\1/Ip' "$kopf")"
     rm -f "$kopf"
     [[ -n "$sitzung" && -n "$csrf" ]] || abbruch "Die Anmeldung über die Schnittstelle ist gescheitert."
+    (umask 077 && printf 'cookie: %s\nx-csrf-token: %s\n' "$sitzung" "$csrf" >"$sitzungskopf")
 }
 api() {
     local methode="$1" pfad="$2"
     shift 2
-    curl -fsS -X "$methode" -H "cookie: $sitzung" -H "x-csrf-token: $csrf" \
+    curl -fsS -X "$methode" -H @"$sitzungskopf" \
         -H "origin: http://localhost:$port" "$@" "$basis$pfad"
 }
 

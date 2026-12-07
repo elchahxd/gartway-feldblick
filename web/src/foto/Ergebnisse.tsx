@@ -78,7 +78,7 @@ export function uebersetzt(
   rueckfall: string,
 ): string {
   const wert = t(schluessel as Schluessel);
-  return wert === schluessel ? rueckfall : wert;
+  return wert && wert !== schluessel ? wert : rueckfall;
 }
 
 /* Laufende oder wartende Analyse als ruhiger Zustand in reserviertem Raum. */

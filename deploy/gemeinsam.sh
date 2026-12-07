@@ -85,7 +85,7 @@ env_wert() {
 aktuelle_version() {
     local version
     version="$(env_wert FELDBLICK_VERSION)"
-    echo "${version:-0.1.0}"
+    echo "${version:-0.1.1}"
 }
 
 # Setzt NAME=wert in .env. Eine vorhandene Zeile wird ersetzt, sonst kommt die Zeile ans Ende.

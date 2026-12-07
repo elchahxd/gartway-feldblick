@@ -125,6 +125,8 @@ async def test_gpu_budget_bei_80_und_100_prozent(db: None, tmp_path: Path) -> No
     settings = _settings(tmp_path)
 
     async def sitzung(kosten: float) -> None:
+        # Das Budget rechnet aus Laufzeit und Stundenpreis, die Dauer passt zu den Kosten.
+        ende = JETZT - timedelta(minutes=30)
         async with db_session.session_scope() as session:
             session.add(
                 GpuSession(
@@ -132,8 +134,8 @@ async def test_gpu_budget_bei_80_und_100_prozent(db: None, tmp_path: Path) -> No
                     instance="sim",
                     state=GpuState.STOPPED,
                     reason="test",
-                    requested_at=JETZT - timedelta(hours=1),
-                    stopped_at=JETZT - timedelta(minutes=30),
+                    requested_at=ende - timedelta(hours=kosten / 2.0),
+                    stopped_at=ende,
                     price_eur_hour=2.0,
                     cost_eur=kosten,
                 )

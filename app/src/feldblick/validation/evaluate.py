@@ -620,8 +620,13 @@ def summary(rows: Sequence[Row]) -> dict[str, Any]:
     note_ok: list[bool] = []
     expected_hits: list[bool] = []
     per_case: dict[str, list[bool]] = defaultdict(list)
+    checks: set[int] = set()
     for row in rows:
         rows_ = row.predicted.get("saetze", [])
+        # Bei Paketen mit festem Hinweis fehlt die Angabe `pruefung`.
+        check = (row.predicted.get("bericht") or {}).get("pruefung")
+        if check is not None:
+            checks.add(int(check))
         sentences += len(rows_)
         supported += sum(1 for s in rows_ if s["status"] == "belegt")
         for s in rows_:
@@ -653,6 +658,7 @@ def summary(rows: Sequence[Row]) -> dict[str, Any]:
         "fester_hinweis_richtig": _round(metrics.mean(note_ok)),
         "erwartete_belege_genannt": _round(metrics.mean(expected_hits)),
         "befunde": dict(sorted(findings.items())),
+        "pruefung": sorted(checks),
     }
 
 

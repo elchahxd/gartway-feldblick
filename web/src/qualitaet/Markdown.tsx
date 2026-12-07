@@ -103,7 +103,9 @@ export function zerlegeMarkdown(text: string): Block[] {
     const absatz: string[] = [];
     while (i < zeilen.length) {
       const aktuell = zeilen[i] ?? "";
-      if (!aktuell.trim() || /^(#{1,6}\s|```|>|\|)/.test(aktuell) || LISTE.test(aktuell)) break;
+      // Eine Zeile mit „|“ ohne Tabellenkopf beginnt keinen eigenen Block und bleibt im Absatz.
+      const beginnt = /^(#{1,6}\s|```|>|\|)/.test(aktuell) || LISTE.test(aktuell);
+      if (!aktuell.trim() || (beginnt && absatz.length > 0)) break;
       absatz.push(aktuell.trim());
       i += 1;
     }

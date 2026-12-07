@@ -77,6 +77,8 @@ MONTH_MIN_OBSERVATIONS = 50
 MONTH_CANDIDATES = 5
 DEFAULT_WEIGHT = 0.5
 BERLIN = ZoneInfo("Europe/Berlin")
+# Stufe, die ein Auftrag für den Ausschnitt eines Clusters meldet.
+CLUSTER_CROP = "clusterausschnitt"
 PRIOR_HINTS = frozenset(
     {
         "kein_nachweis_50km",
@@ -363,6 +365,9 @@ async def apply(
     prediction = await db.get(SpeciesPrediction, prediction_id, with_for_update=True)
     if prediction is None:
         return "fehlt"
+    cluster = prediction.params.get("cluster")
+    if cluster and _untouched_crop(prediction):
+        return CLUSTER_CROP
     photo = await db.get(Photo, prediction.photo_id)
     project = await db.get(Project, photo.project_id) if photo else None
     if photo is None or project is None:
@@ -384,6 +389,23 @@ async def apply(
     base_hints = [h for h in prediction.hints if h.get("code") not in PRIOR_HINTS]
     base = species.evaluate(raw, candidates, calibration, thresholds, job_id=prediction.job_id)
     params = dict(prediction.params)
+    if cluster:
+        # Frühere Versionen wandten das Vorwissen des Projekts auch auf Ausschnitte eines
+        # Clusters an. Es gilt wieder die Bestimmung aus dem Bild allein, und die Vorschläge
+        # des Clusters werden neu berechnet.
+        from feldblick.analysis.composition import update_suggestions
+
+        _store(prediction, candidates, raw, base, base_hints, None, [])
+        params["vorwissen"] = dict(species.CLUSTER_CROP_PRIOR)
+        prediction.params = params
+        prediction.prior_used = False
+        prediction.prior_weight = 0.0
+        prediction.needs_review = False
+        prediction.review_reasons = []
+        prediction.random_sample = False
+        await db.flush()
+        await update_suggestions(db, str(cluster["result_id"]), int(cluster["index"]))
+        return CLUSTER_CROP
     state = species.prior_status(photo, project)
     coordinates = await _coordinates(db, photo.id) if state["status"] != "aus" else None
     if coordinates is None:
@@ -492,6 +514,15 @@ async def apply(
     return gathered.level
 
 
+def _untouched_crop(prediction: SpeciesPrediction) -> bool:
+    """Ob die Bestimmung eines Clusterausschnitts noch ohne Vorwissen und Prüfgründe ist."""
+    return (
+        prediction.params.get("vorwissen") == species.CLUSTER_CROP_PRIOR
+        and not prediction.prior_used
+        and not prediction.needs_review
+    )
+
+
 def _store(
     prediction: SpeciesPrediction,
     candidates: list[species.Candidate],
@@ -530,11 +561,16 @@ async def run(db: AsyncSession, settings: Settings, job: Job) -> dict[str, Any]:
         ids = [uuid.UUID(str(job.params["prediction_id"]))]
     else:
         project_id = uuid.UUID(str(job.params["project_id"]))
+        # Ausschnitte eines Clusters bleiben ohne Vorwissen (docs/zusammensetzung.md).
         ids = list(
             await db.scalars(
                 select(SpeciesPrediction.id)
                 .join(Photo, Photo.id == SpeciesPrediction.photo_id)
-                .where(Photo.project_id == project_id, SpeciesPrediction.current)
+                .where(
+                    Photo.project_id == project_id,
+                    SpeciesPrediction.current,
+                    ~SpeciesPrediction.params.has_key("cluster"),
+                )
             )
         )
     levels: Counter[str] = Counter()

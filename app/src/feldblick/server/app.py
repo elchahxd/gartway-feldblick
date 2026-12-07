@@ -20,6 +20,7 @@ from feldblick.server import openapi
 from feldblick.server.conditional import ConditionalMiddleware
 from feldblick.server.errors import install_error_handlers
 from feldblick.server.idempotency import IdempotencyMiddleware
+from feldblick.server.inputs import FiniteNumbersMiddleware
 from feldblick.server.limits import BodySizeMiddleware, RequestLimitMiddleware
 from feldblick.server.middleware import RequestContextMiddleware
 from feldblick.server.routes import (
@@ -159,6 +160,7 @@ def create_app(settings: Settings, *, manage_database: bool = True) -> FastAPI:
     objects.configure(settings, pathways.configure(settings))
     install_error_handlers(app)
     openapi.install(app, api_routes)
+    app.add_middleware(FiniteNumbersMiddleware)
     app.add_middleware(ConditionalMiddleware)
     app.add_middleware(IdempotencyMiddleware)
     app.add_middleware(RequestLimitMiddleware, per_minute=settings.request_limit_per_minute)

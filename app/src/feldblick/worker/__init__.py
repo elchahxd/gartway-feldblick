@@ -51,6 +51,15 @@ class _CancelledError(Exception):
     """Der Auftrag wurde während der Bearbeitung abgebrochen. Änderungen werden verworfen."""
 
 
+class Deferred(Exception):  # noqa: N818
+    """Die Aufgabe darf gerade nicht laufen und kommt später ohne gezählten Versuch wieder."""
+
+    def __init__(self, seconds: float, reason: str) -> None:
+        super().__init__(reason)
+        self.seconds = seconds
+        self.reason = reason
+
+
 async def _keep_alive(job_id: Any, worker_id: str, cancelled: asyncio.Event) -> None:
     while True:
         await asyncio.sleep(queue.HEARTBEAT_SECONDS)
@@ -95,6 +104,11 @@ async def run_one(settings: Settings, worker_id: str | None = None) -> bool:
             await chain.after_success(db, locked)
     except _CancelledError:
         log.info("auftrag_verworfen", extra={"job_id": str(job_id)})
+    except Deferred as exc:
+        log.info("auftrag_zurueckgestellt", extra={"job_id": str(job_id), "grund": exc.reason})
+        with contextlib.suppress(LeaseLostError):
+            async with db_session.session_scope() as db:
+                await queue.postpone(db, job_id, worker_id, seconds=exc.seconds, reason=exc.reason)
     except Exception as exc:
         error_class = exc.error_class if isinstance(exc, AppError) else "intern"
         retryable = not isinstance(exc, AppError) or exc.status >= 500

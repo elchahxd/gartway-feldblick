@@ -18,13 +18,16 @@ from typing import Any
 
 from geoalchemy2 import WKTElement
 from PIL import Image
-from sqlalchemy import select
+from sqlalchemy import select, update
+from sqlalchemy.exc import DBAPIError, IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from feldblick.analysis.pathways import QualityRules
 from feldblick.db.models import Photo, PhotoStatus, Project, Provenance
+from feldblick.db.retry import is_deadlock
 from feldblick.errors import (
     AppError,
+    ConcurrentUploadError,
     DuplicateFileError,
     FileRejectedError,
     FileTypeError,
@@ -100,8 +103,9 @@ def prepare(path: Path, max_pixels: int) -> Prepared:
                 page = tif.pages.first
                 _check_pixels(int(page.imagewidth), int(page.imagelength), max_pixels)
             geo = geotiff.read_geoinfo(path)
-            rgb = geotiff.read_rgb(path)
             geotiff.sanitize_tiff(path)
+            # Vorschau und Analyse lesen dieselbe neu geschriebene Datei.
+            rgb = geotiff.read_rgb(path)
         except AppError:
             raise
         except Exception:
@@ -216,6 +220,89 @@ async def renew_derivatives(db: AsyncSession, storage: Storage, max_pixels: int)
     return result
 
 
+@dataclass
+class ResanitizeResult:
+    checked: int = 0
+    rewritten: int = 0
+    missing: list[str] = field(default_factory=list)
+    rejected: list[str] = field(default_factory=list)
+
+
+def _resanitize(storage: Storage, key: str, media_type: str, max_pixels: int) -> tuple[str, int]:
+    """Bereinigt ein abgelegtes Original nach den aktuellen Regeln in eine neue Datei.
+
+    Liefert Schlüssel und Größe der bereinigten Fassung. Gleicht sie dem Original, bleibt der
+    Schlüssel derselbe, und es entsteht keine neue Datei.
+    """
+    temp = storage.new_temp()
+    try:
+        shutil.copyfile(storage.original_path(key), temp)
+        Image.MAX_IMAGE_PIXELS = max_pixels
+        with Image.open(temp) as probe:
+            metadata.sanitize_file(temp, media_type, probe)
+        new_key = sha256_file(temp)
+        size = temp.stat().st_size
+        if new_key != key:
+            storage.store_original(temp)
+        return new_key, size
+    finally:
+        temp.unlink(missing_ok=True)
+
+
+def _move_derived(storage: Storage, old: str, new: str) -> None:
+    source, target = storage.derived_dir(old), storage.derived_dir(new)
+    if source.exists() and not target.exists():
+        source.rename(target)
+    else:
+        shutil.rmtree(source, ignore_errors=True)
+
+
+async def resanitize_originals(
+    db: AsyncSession, storage: Storage, max_pixels: int
+) -> ResanitizeResult:
+    """Bereinigt abgelegte Originale erneut nach den aktuellen Regeln.
+
+    Originale aus früheren Versionen können Angaben tragen, die die heutige Bereinigung
+    entfernt. Ändert sich eine Datei, wechselt ihr Schlüssel für alle Fotos, die sie nutzen,
+    die abgeleiteten Dateien ziehen mit, und die alte Fassung wird gelöscht. Ein zweiter Lauf
+    ändert nichts mehr.
+    """
+    rows = (
+        await db.execute(
+            select(Photo.storage_key, Photo.media_type)
+            .where(Photo.media_type.in_(("image/jpeg", "image/png", "image/webp")))
+            .distinct()
+            .order_by(Photo.storage_key)
+        )
+    ).all()
+    await db.commit()
+    result = ResanitizeResult()
+    for row in rows:
+        result.checked += 1
+        if not storage.original_path(row.storage_key).exists():
+            result.missing.append(row.storage_key)
+            continue
+        try:
+            new_key, size = await asyncio.to_thread(
+                _resanitize, storage, row.storage_key, row.media_type, max_pixels
+            )
+        except Exception:
+            result.rejected.append(row.storage_key)
+            continue
+        if new_key == row.storage_key:
+            continue
+        await db.execute(
+            update(Photo)
+            .where(Photo.storage_key == row.storage_key)
+            .values(storage_key=new_key, size_bytes=size)
+        )
+        await db.commit()
+        await asyncio.to_thread(_move_derived, storage, row.storage_key, new_key)
+        await asyncio.to_thread(_remove, storage.original_path(row.storage_key))
+        result.rewritten += 1
+    return result
+
+
 def _remove(path: Path) -> None:
     path.unlink(missing_ok=True)
 
@@ -225,6 +312,26 @@ async def _duplicate(db: AsyncSession, project_id: uuid.UUID, upload_sha: str) -
         select(Photo.id).where(Photo.project_id == project_id, Photo.sha256 == upload_sha)
     )
     return found
+
+
+async def _insert(db: AsyncSession, photo: Photo) -> None:
+    """Legt das Foto an. Nimmt eine andere Anfrage dieselbe Datei gleichzeitig auf, wird es
+    zur Dublette, und die übrigen Dateien der Anfrage laufen weiter."""
+    try:
+        async with db.begin_nested():
+            db.add(photo)
+            await db.flush()
+    except IntegrityError:
+        existing = await _duplicate(db, photo.project_id, photo.sha256)
+        if existing is None:
+            raise
+        raise DuplicateFileError(duplicate_of=str(existing)) from None
+    except DBAPIError as exc:
+        # Laden zwei Anfragen dieselben Dateien in verschiedener Reihenfolge, wartet jede auf
+        # die andere. PostgreSQL bricht eine Seite ab, die andere nimmt die Datei auf.
+        if not is_deadlock(exc):
+            raise
+        raise ConcurrentUploadError() from None
 
 
 async def _near_duplicates(db: AsyncSession, project_id: uuid.UUID, phash: str) -> list[uuid.UUID]:
@@ -311,8 +418,7 @@ async def ingest_file(
             findings.append({"code": "moegliche_dublette", "fotos": [str(n) for n in near]})
         findings.extend(checks)
         photo.quality_findings = findings
-        db.add(photo)
-        await db.flush()
+        await _insert(db, photo)
         return FileResult(name, "angenommen", photo_id=str(photo.id), findings=findings)
     except DuplicateFileError as exc:
         return FileResult(

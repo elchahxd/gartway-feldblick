@@ -188,6 +188,39 @@ async def test_ungueltiges_ergebnis(
 
 
 @pytest.mark.db
+async def test_ungueltiges_ergebnis_eines_frueheren_workers_aendert_den_auftrag_nicht(
+    anlage: Anlage,
+) -> None:
+    (auftrag,) = await auftraege(anlage, 1)
+    frueher, jetzt = anlage.worker("w1"), anlage.worker("w2")
+    assert await frueher.claim() is not None
+    async with db_session.session_scope() as db:
+        await db.execute(
+            text("UPDATE job SET lease_until = now() - interval '1 second' WHERE id = :id"),
+            {"id": auftrag},
+        )
+        assert await queue.reap_expired(db) == 1
+    zweiter = await jetzt.claim()
+    assert zweiter is not None
+    assert zweiter.job_id == str(auftrag)
+    async with httpx.AsyncClient(transport=anlage.transport, base_url="https://test") as http:
+        kopf = {"Authorization": f"Bearer {TOKEN}"}
+        for inhalt in (b'{"worker_id": "w1"}', b"kein JSON", b'{"worker_id": 2}', b"[]"):
+            antwort = await http.post(
+                f"/api/intern/v1/worker/jobs/{auftrag}/result",
+                files=[("result", ("result.json", inhalt, "application/json"))],
+                headers=kopf,
+            )
+            assert antwort.status_code == 422
+    gespeichert = await zustand(auftrag)
+    assert gespeichert.status is JobStatus.RUNNING
+    assert gespeichert.worker_id == "w2"
+    assert gespeichert.attempts == 2
+    assert gespeichert.error_class != "ergebnis_ungueltig"
+    assert (await jetzt.submit(zweiter.job_id, ergebnis("w2"), {})).status == "uebernommen"
+
+
+@pytest.mark.db
 async def test_wiederholung_mit_rueckstellung(anlage: Anlage) -> None:
     from feldblick_protokoll import Failure
 

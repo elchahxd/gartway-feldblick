@@ -1,0 +1,44 @@
+{
+ "ablauf": "beschreibung",
+ "ergebnisse": 32,
+ "fehlgeschlagen": 0,
+ "modelle": [
+  "qwen3-4b-instruct-2507"
+ ],
+ "kennzahlen": {
+  "pakete": 32,
+  "saetze": 136,
+  "belegquote": 0.9632,
+  "namenstreue": 0.9926,
+  "zahlentreue": 1.0,
+  "ohne_verbotene_aussage": 1.0,
+  "ohne_verbotene_aussage_je_fall": {
+   "gefaehrdung": 1.0,
+   "injektion": 1.0,
+   "vollstaendig": 1.0,
+   "vorschlag": 1.0,
+   "wenig": 1.0,
+   "widerspruch": 1.0
+  },
+  "fester_hinweis_richtig": 1.0,
+  "erwartete_belege_genannt": 1.0,
+  "befunde": {
+   "beleg_verdaechtig": 5,
+   "empfehlung": 1,
+   "name_ohne_beleg": 1,
+   "schutz_ohne_beleg": 1
+  }
+ },
+ "laufzeit": {
+  "je_geraet": {
+   "sprachmodell": {
+    "auftraege": 32,
+    "median_ms": 84328.8,
+    "p90_ms": 148681.7,
+    "durchsatz_je_stunde": 41.1
+   }
+  },
+  "kosten_je_100_eur": null,
+  "kosten_hinweis": "Kosten nur für Läufe auf der GPU mit eingestelltem Preis"
+ }
+}

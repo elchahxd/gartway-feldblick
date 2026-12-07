@@ -13,11 +13,12 @@ from feldblick.db.models import Job, JobStatus, Queue, Taxon, TaxonSource
 from feldblick.errors import NotFoundError
 from feldblick.jobs import queue
 from feldblick.server.deps import Access, ApiScope, CurrentPrincipal, DbSession, access
+from feldblick.server.inputs import MAX_ID
 from feldblick.taxa import info
 
 router = APIRouter(prefix="/api/v1", tags=["Taxa"])
 
-TaxonId = Annotated[int, Path(ge=1, le=2**62)]
+TaxonId = Annotated[int, Path(ge=1, le=MAX_ID)]
 
 
 class TaxonInfo(BaseModel):

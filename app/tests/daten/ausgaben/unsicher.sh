@@ -20,3 +20,9 @@ set -o xtrace  # befund
 bash -x deploy/update.sh  # befund
 cp config/instanz.example.yaml config/instanz.yaml
 echo "$(env)"  # befund
+curl -fsSL -H "Authorization: Bearer $HF_TOKEN" -o datei https://example.invalid  # befund
+curl -fsS --header "cookie: $sitzung" https://example.invalid  # befund
+curl -fsS -H "x-csrf-token: ${csrf}" https://example.invalid  # befund
+curl -fsS -u "nutzer:$PASSWORT" https://example.invalid  # befund
+printf 'Authorization: Bearer %s\n' "$HF_TOKEN" | curl -fsSL -H @- -o datei https://example.invalid
+curl -fsS -H @"$sitzungskopf" -H 'content-type: application/json' https://example.invalid

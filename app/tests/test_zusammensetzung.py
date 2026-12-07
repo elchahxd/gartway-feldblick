@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import importlib.util
 import math
 import shutil
 import uuid
@@ -12,9 +13,13 @@ from typing import Any
 import httpx
 import numpy as np
 import pytest
+from PIL import Image
 from sqlalchemy import select, text
 
+import feldblick
 from analyse_simulator.worker import Simulator
+from dienst_attrappen import GbifVorwissen
+from feldblick import external
 from feldblick import worker as app_worker
 from feldblick.analysis import composition
 from feldblick.config import hash_token
@@ -312,6 +317,19 @@ async def test_von_der_draufsicht_bis_zur_matrix_der_erhebung(
             headers=anlage.kopf,
         )
         assert fehlt.status_code == 404
+        # Nummern und Kennungen jenseits des Zahlenbereichs der Datenbank sind ungültig.
+        index = await client.put(
+            f"/api/v1/structure/{quelle['id']}/clusters/{2**31}",
+            json={"cover_class": "moos"},
+            headers=anlage.kopf,
+        )
+        assert (index.status_code, index.json()["error"]["fields"]) == (422, ["index"])
+        taxon = await client.put(
+            f"/api/v1/structure/{quelle['id']}/clusters/0",
+            json={"taxon_id": 2**63},
+            headers=anlage.kopf,
+        )
+        assert (taxon.status_code, taxon.json()["error"]["fields"]) == (422, ["taxon_id"])
     (zweites,) = await _get(anlage, f"/api/v1/photos/{flaechen[1][1]}/structure")
     assert zweites["clusters"][0]["label"] == "graeser"
     assert zweites["clusters"][1]["label_taxon_id"] == taxon_id
@@ -382,3 +400,219 @@ async def test_manuelle_neuanalyse_legt_neue_zusammensetzung_an(
     async with db_session.session_scope() as session:
         anzahl = await session.scalar(text("SELECT count(*) FROM job WHERE kind = 'composition'"))
     assert anzahl == 2
+
+
+# --- Ausschnitte je Cluster und Vorwissen ---------------------------------------------
+
+AUSSCHNITT_OHNE_VORWISSEN = {"status": "aus", "grund": "clusterausschnitt"}
+
+
+async def _strukturanalyse(anlage: Anlage, tmp_path: Path, foto_id: str) -> None:
+    async with client_fuer(anlage.app) as client:
+        antwort = await client.post(
+            f"/api/v1/photos/{foto_id}/structure",
+            json={"quality": "vorschau", "clusters": 3},
+            headers=anlage.kopf,
+        )
+        assert antwort.status_code == 202, antwort.text
+    assert await _simulieren(anlage, tmp_path, "CPU", "structure") == 1
+
+
+async def _ausschnitte(foto_id: str) -> list[SpeciesPrediction]:
+    async with db_session.session_scope() as session:
+        return list(
+            await session.scalars(
+                select(SpeciesPrediction)
+                .where(
+                    SpeciesPrediction.photo_id == uuid.UUID(foto_id),
+                    SpeciesPrediction.current,
+                    SpeciesPrediction.params.has_key("cluster"),
+                )
+                .order_by(SpeciesPrediction.id)
+            )
+        )
+
+
+async def _vorschlaege(anlage: Anlage, foto_id: str) -> dict[int, Any]:
+    (ergebnis,) = await _get(anlage, f"/api/v1/photos/{foto_id}/structure")
+    return {c["index"]: c["suggestions"] for c in ergebnis["clusters"]}
+
+
+async def _projektleitung(anlage: Anlage) -> dict[str, str]:
+    leitung = await konto("leitung-zusammensetzung@example.org", [Role.MANAGER])
+    async with db_session.session_scope() as session:
+        await session.execute(
+            text("INSERT INTO project_member (project_id, account_id) VALUES (:p, :a)"),
+            {"p": anlage.projekt_id, "a": leitung.id},
+        )
+    return await sitzung(anlage.app, leitung)
+
+
+@pytest.mark.db
+async def test_vorwissen_des_projekts_wirkt_nicht_auf_ausschnitte_der_cluster(
+    anlage: Anlage, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Karte, Prüfliste und Vorschläge bleiben gleich, wenn die Projektleitung das Vorwissen
+    aus- und wieder einschaltet."""
+    erhebung_id, flaechen = await _erhebung(anlage)
+    foto_id = flaechen[0][1]
+    async with db_session.session_scope() as session:
+        await session.execute(
+            text(
+                "UPDATE photo SET location = ST_SetSRID(ST_MakePoint(13.38765, 52.51234), 4326),"
+                " captured_at = '2026-07-15T10:00:00+02:00' WHERE id = CAST(:id AS uuid)"
+            ),
+            {"id": foto_id},
+        )
+    await _strukturanalyse(anlage, tmp_path, foto_id)
+    assert await _app_aufgaben(anlage) == 1
+    assert await _artbestimmungen(anlage, tmp_path) >= 3
+    vorher = await _ausschnitte(foto_id)
+    assert vorher
+    assert all(v.params["vorwissen"] == AUSSCHNITT_OHNE_VORWISSEN for v in vorher)
+    vorschlaege = await _vorschlaege(anlage, foto_id)
+
+    dienst = GbifVorwissen()
+    schluessel = {int(c["taxon_key"]) for v in vorher for c in v.candidates}
+    dienst.nah = {k: 100 for k in schluessel}
+    dienst.land = dict.fromkeys(schluessel, 1000)
+    monkeypatch.setattr(external, "TRANSPORT", dienst.transport())
+    kopf = await _projektleitung(anlage)
+    for eingeschaltet in (False, True):
+        async with client_fuer(anlage.app) as client:
+            antwort = await client.patch(
+                f"/api/v1/projects/{anlage.projekt_id}",
+                json={"prior_enabled": eingeschaltet},
+                headers=kopf,
+            )
+            assert antwort.status_code == 200, antwort.text
+            assert antwort.json()["job_id"]
+        assert await _app_aufgaben(anlage) == 1
+
+    nachher = await _ausschnitte(foto_id)
+    assert [v.id for v in nachher] == [v.id for v in vorher]
+    for alt, neu in zip(vorher, nachher, strict=True):
+        assert neu.params["vorwissen"] == AUSSCHNITT_OHNE_VORWISSEN
+        assert neu.prior_used is False
+        assert neu.needs_review is False
+        assert neu.review_reasons == []
+        assert neu.candidates == alt.candidates
+    assert await _vorschlaege(anlage, foto_id) == vorschlaege
+    karte = await _get(anlage, f"/api/v1/surveys/{erhebung_id}/map")
+    assert [f["properties"]["uncertain"] for f in karte["photos"]["features"]] == [False]
+    pruefliste = await _get(anlage, f"/api/v1/projects/{anlage.projekt_id}/review/species")
+    assert pruefliste["items"] == []
+
+
+@pytest.mark.db
+async def test_cluster_mit_gleichem_ausschnitt_behalten_beide_bestimmungen(
+    anlage: Anlage, tmp_path: Path
+) -> None:
+    """Haben zwei Cluster in denselben Quadraten je die Hälfte, bleiben beide Bestimmungen
+    aktuell, und jeder Cluster rechnet seine Vorschläge über alle seine Ausschnitte."""
+    _, flaechen = await _erhebung(anlage)
+    foto_id = flaechen[0][1]
+    await _strukturanalyse(anlage, tmp_path, foto_id)
+    async with db_session.session_scope() as session:
+        ergebnis = await composition.current_structure(session, uuid.UUID(foto_id))
+        assert ergebnis is not None
+        pfad = composition.cluster_map_path(anlage.settings, ergebnis)
+        assert pfad is not None
+    # Feines Mosaik aus zwei Clustern. Jedes Quadrat zeigt beide zu gleichen Teilen.
+    mosaik = (np.indices((40, 60)).sum(0) % 2).astype(np.uint8)
+    karte = Image.frombytes("P", (60, 40), mosaik.tobytes())
+    karte.putpalette([0, 0, 0, 255, 255, 255])
+    karte.save(pfad)
+    assert composition.representative_windows(
+        mosaik.astype(np.int64), 0, 6
+    ) == composition.representative_windows(mosaik.astype(np.int64), 1, 6)
+
+    assert await _app_aufgaben(anlage) == 1
+    assert await _artbestimmungen(anlage, tmp_path) == 6
+    ausschnitte = await _ausschnitte(foto_id)
+    assert len(ausschnitte) == 6
+    je_cluster: dict[int, list[Any]] = {}
+    for vorhersage in ausschnitte:
+        je_cluster.setdefault(vorhersage.params["cluster"]["index"], []).append(vorhersage.region)
+    assert sorted(je_cluster) == [0, 1]
+    assert sorted(map(str, je_cluster[0])) == sorted(map(str, je_cluster[1]))
+    vorschlaege = await _vorschlaege(anlage, foto_id)
+    for index in (0, 1):
+        assert {v["crops"] for v in vorschlaege[index]} == {3}
+
+
+@pytest.mark.db
+async def test_ausschnitte_frueherer_strukturergebnisse_gelten_nicht_mehr(
+    anlage: Anlage, tmp_path: Path
+) -> None:
+    _, flaechen = await _erhebung(anlage)
+    foto_id = flaechen[0][1]
+    for _ in range(2):
+        await _strukturanalyse(anlage, tmp_path, foto_id)
+        assert await _app_aufgaben(anlage) == 1
+        assert await _artbestimmungen(anlage, tmp_path) >= 3
+    async with db_session.session_scope() as session:
+        ergebnis = await composition.current_structure(session, uuid.UUID(foto_id))
+        assert ergebnis is not None
+    ausschnitte = await _ausschnitte(foto_id)
+    assert ausschnitte
+    assert {v.params["cluster"]["result_id"] for v in ausschnitte} == {str(ergebnis.id)}
+
+
+@pytest.mark.db
+async def test_aktualisierung_setzt_ausschnitte_mit_vorwissen_zurueck(
+    anlage: Anlage, tmp_path: Path
+) -> None:
+    """Bestimmungen von Ausschnitten, die mit Vorwissen gerechnet wurden, gelten nach der
+    Aktualisierung wieder aus dem Bild allein, und die Vorschläge des Clusters stimmen."""
+    _, flaechen = await _erhebung(anlage)
+    foto_id = flaechen[0][1]
+    await _strukturanalyse(anlage, tmp_path, foto_id)
+    assert await _app_aufgaben(anlage) == 1
+    assert await _artbestimmungen(anlage, tmp_path) >= 3
+    (erster, *_) = vorher = await _ausschnitte(foto_id)
+    vorschlaege = await _vorschlaege(anlage, foto_id)
+    async with db_session.session_scope() as session:
+        vorhersage = await session.get(SpeciesPrediction, erster.id)
+        assert vorhersage is not None
+        umgestellt = [
+            {**c, "probability": 1.0 / (rang + 2), "prior": 0.5}
+            for rang, c in enumerate(reversed(vorhersage.candidates))
+        ]
+        vorhersage.candidates = umgestellt
+        vorhersage.params = {
+            **vorhersage.params,
+            "vorwissen": {"status": "angewandt", "stufe": "umkreis"},
+        }
+        vorhersage.prior_used = True
+        vorhersage.prior_weight = 0.5
+        vorhersage.needs_review = True
+        vorhersage.review_reasons = ["wahrscheinlichkeit_gering"]
+        cluster = vorhersage.params["cluster"]
+        await composition.update_suggestions(session, cluster["result_id"], cluster["index"])
+    assert await _vorschlaege(anlage, foto_id) != vorschlaege
+
+    migration = _migration("0010_clusterausschnitte_ohne_vorwissen")
+    async with db_session.engine().begin() as conn:
+        assert await conn.run_sync(migration.requeue) == 1
+    assert await _app_aufgaben(anlage) == 1
+    nachher = await _ausschnitte(foto_id)
+    for alt, neu in zip(vorher, nachher, strict=True):
+        assert neu.params["vorwissen"] == AUSSCHNITT_OHNE_VORWISSEN
+        assert neu.prior_used is False
+        assert neu.needs_review is False
+        assert neu.review_reasons == []
+        assert neu.candidates == alt.candidates
+    assert await _vorschlaege(anlage, foto_id) == vorschlaege
+    async with db_session.engine().begin() as conn:
+        assert await conn.run_sync(migration.requeue) == 0
+
+
+def _migration(name: str) -> Any:
+    pfad = Path(feldblick.__file__).parent / "migrations" / "versions" / f"{name}.py"
+    spec = importlib.util.spec_from_file_location(f"migration_{name}", pfad)
+    assert spec is not None
+    assert spec.loader is not None
+    modul = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(modul)
+    return modul

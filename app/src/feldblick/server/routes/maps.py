@@ -14,6 +14,7 @@ from typing import Any
 from fastapi import APIRouter
 from sqlalchemy import exists, func, or_, select
 
+from feldblick.analysis.detections import in_current_analysis
 from feldblick.db.models import (
     Detection,
     DetectionKind,
@@ -65,7 +66,9 @@ async def survey_map(
         SpeciesPrediction.current.is_(True),
         SpeciesPrediction.needs_review.is_(True),
         SpeciesPrediction.status == ResultStatus.PROPOSED,
-        # Unsicher wie im Filter der Prüfliste. Hinweise allein machen nichts unsicher.
+        # Unsicher wie im Filter der Prüfliste. Hinweise allein machen nichts unsicher, und
+        # Ausschnitte eines Clusters gehören wie dort nicht dazu.
+        ~SpeciesPrediction.params.has_key("cluster"),
         or_(*(SpeciesPrediction.review_reasons.contains([r]) for r in REASON_GROUPS["unsicher"])),
     )
     photo_rows = (
@@ -157,6 +160,7 @@ async def survey_map(
                     Detection.kind == DetectionKind.CROWN,
                     Detection.geom.is_not(None),
                     Detection.status != ResultStatus.REJECTED,
+                    in_current_analysis(),
                 )
             )
         ).all()

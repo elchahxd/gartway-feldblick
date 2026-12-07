@@ -26,6 +26,7 @@ from feldblick.server.deps import (
     access,
     require_project,
 )
+from feldblick.server.inputs import MAX_ID
 from feldblick.server.paging import MAX_OFFSET
 from feldblick.server.routes.photos import load_photo
 from feldblick.server.routes.species import species_info
@@ -147,8 +148,8 @@ async def species_queue(
 class SpeciesReview(BaseModel):
     # Optional, damit der Projektzugang vor der Eingabe geprüft wird.
     action: Literal["bestaetigen", "waehlen", "anderes", "rang", "verwerfen"] | None = None
-    taxon_id: int | None = Field(default=None, ge=1)
-    taxon_key: int | None = None
+    taxon_id: int | None = Field(default=None, ge=1, le=MAX_ID)
+    taxon_key: int | None = Field(default=None, ge=1, le=MAX_ID)
     name: str | None = Field(default=None, max_length=300)
     rank: Literal["GENUS", "FAMILY"] | None = None
     comment: str = Field(default="", max_length=2000)

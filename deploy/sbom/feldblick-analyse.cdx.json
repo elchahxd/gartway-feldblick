@@ -1,7 +1,7 @@
 {
   "bomFormat": "CycloneDX",
   "specVersion": "1.6",
-  "serialNumber": "urn:uuid:0a5279ca-0854-5acf-a2a7-cf36d2b2f1e8",
+  "serialNumber": "urn:uuid:aa13a5fd-20eb-54f0-b645-c05cdc736058",
   "version": 1,
   "metadata": {
     "component": {
@@ -643,10 +643,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:pypi/transformers@5.25.0",
+      "bom-ref": "pkg:pypi/transformers@5.25.1",
       "name": "transformers",
-      "version": "5.25.0",
-      "purl": "pkg:pypi/transformers@5.25.0",
+      "version": "5.25.1",
+      "purl": "pkg:pypi/transformers@5.25.1",
       "licenses": [
         {
           "expression": "Apache-2.0"

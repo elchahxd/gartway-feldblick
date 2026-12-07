@@ -45,7 +45,7 @@ Tabellen und Kennzahlen nutzen tabellarische Ziffern. Wissenschaftliche Namen st
 
 ## Texte
 
-Alle Texte stehen in `web/src/i18n/de.ts` und `en.ts`. Zahlen, Anteile und Daten formatiert `Intl` nach der gewählten Sprache. Die Texte folgen den Sprachregeln des Projekts. Ein Test prüft beide Kataloge auf gleiche Schlüssel, Emojis, Gedankenstriche und Semikolons.
+Alle Texte stehen in `web/src/i18n/de.ts` und `en.ts`. Fehlt ein Text, gilt die andere Sprache und zuletzt der Schlüssel, Anzeigen mit festem Rückfall wie Dateinamen nutzen diesen. Zahlen, Anteile und Daten formatiert `Intl` nach der gewählten Sprache. Ein reines Datum wie `2026-06-01` ist ein Kalendertag und erscheint in jeder Zeitzone am selben Tag, Zeitpunkte erscheinen in Ortszeit. Die Texte folgen den Sprachregeln des Projekts. Ein Test prüft beide Kataloge auf gleiche Schlüssel, Emojis, Gedankenstriche und Semikolons.
 
 ## Sicherheit und Datenschutz im Browser
 

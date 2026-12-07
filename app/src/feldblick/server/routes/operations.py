@@ -425,18 +425,14 @@ async def gpu_costs(db: DbSession, settings: AppSettings) -> GpuCosts:
             .order_by(GpuSession.requested_at)
         )
     ).all()
+    # Eine Sitzung über einen Monatswechsel zählt in jedem Monat mit ihrem Anteil, wie im Budget.
     months: dict[str, MonthCost] = {}
     for item in sessions:
-        local = item.requested_at.astimezone(controller.BILLING_ZONE)
-        key = f"{local.year:04d}-{local.month:02d}"
-        entry = months.setdefault(key, MonthCost(month=key, cost_eur=0, sessions=0, hours=0))
-        active = item.state in controller.ACTIVE
-        end = now if active else (item.stopped_at or item.requested_at)
-        entry.cost_eur = round(
-            entry.cost_eur + (controller.session_cost(item, now) if active else item.cost_eur), 4
-        )
-        entry.sessions += 1
-        entry.hours = round(entry.hours + (end - item.requested_at).total_seconds() / 3600, 3)
+        for key, cost, hours in controller.month_shares(item, now):
+            entry = months.setdefault(key, MonthCost(month=key, cost_eur=0, sessions=0, hours=0))
+            entry.cost_eur = round(entry.cost_eur + cost, 4)
+            entry.sessions += 1
+            entry.hours = round(entry.hours + hours, 3)
     # Die Steuerung verteilt die Kosten einer Sitzung erst an ihrem Ende. Bis dahin verteilt die
     # Übersicht die bisherigen Kosten der laufenden Sitzung vorläufig nach der GPU-Zeit.
     provisional: dict[uuid.UUID, float] = {}

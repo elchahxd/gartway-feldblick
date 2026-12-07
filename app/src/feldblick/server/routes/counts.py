@@ -30,6 +30,7 @@ from feldblick.errors import NotFoundError, ValidationFailedError
 from feldblick.jobs import queue
 from feldblick.review import service as review_service
 from feldblick.server.deps import Access, ApiScope, CurrentPrincipal, DbSession, access
+from feldblick.server.inputs import MAX_INT
 from feldblick.server.routes.photos import load_photo
 
 router = APIRouter(prefix="/api/v1", tags=["Zählung"])
@@ -392,7 +393,9 @@ async def list_detections(
     return [marking_info(d, threshold) for d in rows]
 
 
-Coordinates = Annotated[list[float], Field(min_length=4, max_length=4)]
+# Pixel des ausgerichteten Bildes. Die Grenzen halten Zahlen endlich, das Bild prüft genauer.
+Pixel = Annotated[float, Field(ge=-MAX_INT, le=MAX_INT)]
+Coordinates = Annotated[list[Pixel], Field(min_length=4, max_length=4)]
 
 
 def _check_box(box: list[float], photo: Photo) -> list[float]:
@@ -550,7 +553,7 @@ async def update_detection(
 
 
 class ScaleUpdate(BaseModel):
-    frame: list[Annotated[list[float], Field(min_length=2, max_length=2)]] | None = Field(
+    frame: list[Annotated[list[Pixel], Field(min_length=2, max_length=2)]] | None = Field(
         default=None, min_length=4, max_length=4
     )
     edge_m: float | None = Field(default=None, gt=0, le=100)

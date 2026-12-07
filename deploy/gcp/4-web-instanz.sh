@@ -12,9 +12,12 @@ if ((!trockenlauf)) && [[ -z "${GPU_PREIS_EUR_STUNDE:-}" ]]; then
     exit 2
 fi
 
-umgebung="$(mktemp)"
-trap 'rm -f "$umgebung"' EXIT
-cat > "$umgebung" <<EOF
+# Die .env für die Instanz entsteht als Datei, die gcloud über die Metadaten überträgt. Der
+# Trockenlauf nennt statt der vorübergehenden Datei feldblick-web.env und gibt den Befehl aus,
+# der sie mit diesem Inhalt anlegt.
+inhalt="$(mktemp)"
+trap 'rm -f "$inhalt"' EXIT
+cat > "$inhalt" <<EOF
 APP_URL=https://$DOMAIN
 REGISTRY=$registry
 FELDBLICK_VERSION=$VERSION
@@ -30,7 +33,15 @@ abschnitt "Feste Adresse für den DNS-Eintrag"
 befehl gcloud compute addresses create "$WEB_INSTANZ" --region="$REGION"
 
 abschnitt "Inhalt der .env auf der Instanz"
-sed 's/^/#   /' "$umgebung"
+if ((trockenlauf)); then
+    umgebung=feldblick-web.env
+    echo "cat > $umgebung <<'ENDE'"
+    cat "$inhalt"
+    echo "ENDE"
+else
+    umgebung="$inhalt"
+    sed 's/^/#   /' "$inhalt"
+fi
 
 abschnitt "Web-Instanz"
 befehl gcloud compute instances create "$WEB_INSTANZ" --zone="$ZONE" \

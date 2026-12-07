@@ -266,7 +266,7 @@ PATCH_FRACTIONS = (0.05, 0.1)
 
 
 class StructureRequest(BaseModel):
-    patch_fraction: float = 0.1
+    patch_fraction: float = Field(default=0.1, gt=0, le=1)
     flips: bool = True
     method: Literal["kmeans", "gmm"] = "kmeans"
     clusters: Literal["auto"] | Annotated[int, Field(ge=2, le=12)] = "auto"

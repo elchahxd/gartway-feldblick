@@ -63,11 +63,11 @@ Er schreibt `docs/validierung/messung-gpu-simulator.md`. Titel, Tabellen und JSO
 Das Demo-Paket übernimmt eine eingerichtete Demo mit diesen zwei Befehlen. Der erste reicht das Archiv in den Container, der zweite übernimmt es.
 
 ```bash
-docker compose -f compose.yml -f compose.demo.yml exec -T app sh -c 'cat > /tmp/demo-paket.tar.gz' < demo-paket.tar.gz
+docker compose -p feldblick-demo -f compose.yml -f compose.demo.yml exec -T app sh -c 'cat > /tmp/demo-paket.tar.gz' < demo-paket.tar.gz
 ```
 
 ```bash
-docker compose -f compose.yml -f compose.demo.yml exec app feldblick demo-paket importieren /tmp/demo-paket.tar.gz
+docker compose -p feldblick-demo -f compose.yml -f compose.demo.yml exec app feldblick demo-paket importieren /tmp/demo-paket.tar.gz
 ```
 
 Danach zeigt die Demo die Ergebnisse, ohne selbst zu rechnen. Alternativ liegt der entpackte Ordner `demo-paket` unter `daten/demo/paket`, dann übernimmt ihn schon die Einrichtung.

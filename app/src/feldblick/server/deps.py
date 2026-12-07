@@ -10,11 +10,13 @@ from __future__ import annotations
 import enum
 import uuid
 from collections.abc import AsyncIterator
-from dataclasses import dataclass
+from contextvars import ContextVar
+from dataclasses import dataclass, field
 from typing import Annotated, Any
 from urllib.parse import urlsplit
 
 from fastapi import Depends, Request
+from pydantic import BaseModel
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -33,6 +35,30 @@ from feldblick.errors import (
 
 MUTATING = {"POST", "PUT", "PATCH", "DELETE"}
 API_KEY_HEADER = "x-api-key"
+
+
+@dataclass
+class Attempt:
+    """Was eine Anfrage mit Idempotenzschlüssel für spätere Wiederholungen festhält.
+
+    `projects` sind die Projekte, deren Zugang die Anfrage geprüft hat. Vor einer Wiederholung
+    prüft die Anwendung sie erneut. `confirmation` ersetzt eine Antwort mit einmaligem Geheimnis
+    im Wiederholungsspeicher."""
+
+    projects: set[uuid.UUID] = field(default_factory=set)
+    confirmation: dict[str, Any] | None = None
+
+
+attempt_var: ContextVar[Attempt | None] = ContextVar("idempotency_attempt", default=None)
+
+
+def one_time_secret(confirmation: BaseModel) -> None:
+    """Die Antwort enthält ein Geheimnis, das nur einmal erscheint.
+
+    Der Wiederholungsspeicher bewahrt statt der Antwort nur diese Bestätigung ohne Geheimnis."""
+    attempt = attempt_var.get()
+    if attempt is not None:
+        attempt.confirmation = confirmation.model_dump(mode="json")
 
 
 class Access(enum.StrEnum):
@@ -200,18 +226,23 @@ OptionalPrincipal = Annotated[Principal | None, Depends(optional_principal)]
 async def can_access_project(db: AsyncSession, principal: Principal, project_id: uuid.UUID) -> bool:
     """Administration sieht alle Projekte, sonst zählt die Mitgliedschaft.
 
-    Ein API-Schlüssel ist zusätzlich auf seine Projekte beschränkt."""
+    Ein API-Schlüssel ist zusätzlich auf seine Projekte beschränkt. Ein bejahter Zugang wird
+    für eine spätere Wiederholung derselben Anfrage vermerkt."""
     if principal.key_projects is not None and project_id not in principal.key_projects:
         return False
-    if principal.is_admin:
-        return True
-    member = await db.scalar(
-        select(ProjectMember.project_id).where(
-            ProjectMember.project_id == project_id,
-            ProjectMember.account_id == principal.account_id,
+    allowed = principal.is_admin or (
+        await db.scalar(
+            select(ProjectMember.project_id).where(
+                ProjectMember.project_id == project_id,
+                ProjectMember.account_id == principal.account_id,
+            )
         )
+        is not None
     )
-    return member is not None
+    attempt = attempt_var.get()
+    if allowed and attempt is not None:
+        attempt.projects.add(project_id)
+    return allowed
 
 
 async def require_project(db: AsyncSession, principal: Principal, project_id: uuid.UUID) -> None:

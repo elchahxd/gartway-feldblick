@@ -5,7 +5,7 @@
 # Obergrenze aus den Nachweisen, `feldblick reifegrad laden` schreibt geänderte Einstufungen als
 # neue Fassung in die Datenbank, `feldblick reifegrad dokument` erneuert den Abschnitt im Dokument.
 version: 1
-stand: 2026-12-05
+stand: 2026-12-07
 ablaeufe:
   - ablauf: bildzuordnung
     stufe: 4
@@ -261,8 +261,8 @@ ablaeufe:
         ziel: docs/beschreibung.md
         beschreibung: Belegpaket, Prompts und Prüfung der Sätze.
       - art: lauf
-        ziel: docs/validierung/laeufe/beschreibung-belegpakete-cpu-1
-        beschreibung: Lauf mit Qwen3 4B Instruct auf 32 Belegpaketen, Belegquote 0,963, Zahlentreue 1,000, keine verbotene Aussage.
+        ziel: docs/validierung/laeufe/beschreibung-belegpakete-cpu-3
+        beschreibung: Lauf mit Version 0.1.1, Qwen3 4B Instruct auf 32 Belegpaketen und der Satzprüfung in Fassung 2, Belegquote 0,963, Zahlentreue 1,000, keine verbotene Aussage. Der Lauf beschreibung-belegpakete-cpu-1 mit Version 0.1.0 und der Prüfung in Fassung 1 ergab dieselben Kennzahlen.
         pruefung: mit echtem Sprachmodell gemessen
         pruefsatz_art: EVIDENCE
     fehlend:

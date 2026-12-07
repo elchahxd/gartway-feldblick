@@ -55,6 +55,49 @@ export async function entfernen(id: string): Promise<void> {
   await vorgang(AUFTRAEGE, "readwrite", (s) => s.delete(id));
 }
 
+export function lesen<T>(id: string): Promise<T | undefined> {
+  return vorgang<T | undefined>(AUFTRAEGE, "readonly", (s) => s.get(id) as IDBRequest<T | undefined>);
+}
+
+/*
+ * Liest einen Auftrag und ändert ihn in derselben Transaktion. "schritt" erhält den gespeicherten
+ * Stand und entscheidet, ob geschrieben oder gelöscht wird. Ein Verwerfen in einem anderen Fenster
+ * kann so nicht zwischen Lesen und Schreiben fallen.
+ */
+async function bedingt<T>(id: string, schritt: (gespeichert: T | undefined, speicher: IDBObjectStore) => boolean): Promise<boolean> {
+  const db = await oeffnen();
+  return new Promise((erfuellt, abgelehnt) => {
+    const transaktion = db.transaction(AUFTRAEGE, "readwrite");
+    const speicher = transaktion.objectStore(AUFTRAEGE);
+    let ergebnis = false;
+    const anfrage = speicher.get(id);
+    anfrage.onsuccess = () => {
+      ergebnis = schritt(anfrage.result as T | undefined, speicher);
+    };
+    transaktion.oncomplete = () => erfuellt(ergebnis);
+    transaktion.onerror = () => abgelehnt(transaktion.error ?? new Error("indexeddb"));
+    transaktion.onabort = () => abgelehnt(transaktion.error ?? new Error("indexeddb"));
+  });
+}
+
+/* Schreibt einen Auftrag nur, wenn er noch in der Ablage liegt. Ergebnis: ob er noch da war. */
+export function nachtragen<T extends { id: string }>(auftrag: T): Promise<boolean> {
+  return bedingt<T>(auftrag.id, (gespeichert, speicher) => {
+    if (gespeichert === undefined) return false;
+    speicher.put(auftrag);
+    return true;
+  });
+}
+
+/* Entfernt einen Auftrag nur, wenn er die Bedingung erfüllt, etwa zum eigenen Konto gehört. */
+export function entfernenWenn<T>(id: string, bedingung: (gespeichert: T) => boolean): Promise<boolean> {
+  return bedingt<T>(id, (gespeichert, speicher) => {
+    if (gespeichert === undefined || !bedingung(gespeichert)) return false;
+    speicher.delete(id);
+    return true;
+  });
+}
+
 export async function vorratLesen<T>(schluessel: string): Promise<T | undefined> {
   return vorgang<T | undefined>(VORRAT, "readonly", (s) => s.get(schluessel) as IDBRequest<T | undefined>);
 }

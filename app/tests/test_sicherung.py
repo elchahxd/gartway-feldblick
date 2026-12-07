@@ -311,3 +311,77 @@ def test_rueckfall_ohne_stand(tmp_path: Path) -> None:
     assert lauf.returncode == 1
     assert "keinen Rückfallstand" in lauf.stderr
     assert not _aufrufe(umgebung)
+
+
+def test_update_verlangt_fuer_neuen_commit_eine_eigene_version(tmp_path: Path) -> None:
+    ordner, umgebung, commit_a, _ = _git_installation(tmp_path)
+    lauf = _lauf(ordner, "update.sh", "v0.2.0", "0.1.0", umgebung=umgebung)
+    assert lauf.returncode == 1
+    assert "eigene Version" in lauf.stderr
+    assert "v0.2.0 0.1.0-1" in lauf.stderr
+    # Abbruch vor Sicherung und Bau, die Abbilder der laufenden Version bleiben unberührt.
+    assert _git(ordner, "rev-parse", "HEAD") == commit_a
+    assert not any("--build" in a or "pg_dump" in a for a in _aufrufe(umgebung))
+    assert not (ordner / "sicherungen").exists()
+
+
+PROBE_ATTRAPPE = r"""#!/usr/bin/env bash
+echo "docker $* | projekt=${COMPOSE_PROJECT_NAME:-}" >> "$ATTRAPPE/aufrufe.txt"
+case "$*" in
+    "compose -p "*" config "*)
+        read -r _ _ name _ <<<"$*"
+        printf '{"name": "%s"}\n' "$name"
+        ;;
+    "compose config "*) printf '{"name": "%s"}\n' "${COMPOSE_PROJECT_NAME:-feldblick}" ;;
+    *" up "*) exit 1 ;;
+esac
+"""
+
+
+def _probe(
+    tmp_path: Path, probe_ordner: Path
+) -> tuple[subprocess.CompletedProcess[str], list[str]]:
+    """Probe gegen die Attrappe, mit COMPOSE_PROJECT_NAME einer Instanz in der Umgebung."""
+    ordner, umgebung, _, _ = _git_installation(tmp_path)
+    (Path(umgebung["ATTRAPPE"]) / "docker").write_text(PROBE_ATTRAPPE)
+    umgebung |= {
+        "COMPOSE_PROJECT_NAME": "feldblick",
+        "PROBE_ORDNER": str(probe_ordner),
+        "PROBE_MIN_FREI_MB": "0",
+    }
+    lauf = _lauf(ordner, "probe.sh", umgebung=umgebung)
+    return lauf, _aufrufe(umgebung)
+
+
+def test_probe_raeumt_nur_ihr_eigenes_projekt_auf(tmp_path: Path) -> None:
+    ziel = tmp_path / "probe"
+    ziel.mkdir()
+    lauf, aufrufe = _probe(tmp_path, ziel)
+    # Der Bau scheitert in der Attrappe, danach räumt die Probe auf.
+    assert lauf.returncode != 0
+    compose = [a for a in aufrufe if a.startswith("docker compose")]
+    assert any(" up " in a for a in compose)
+    assert any(" down --volumes" in a for a in compose)
+    assert all(a.startswith("docker compose -p feldblick-probe ") for a in compose), compose
+    assert all(a.endswith("projekt=feldblick-probe") for a in aufrufe), aufrufe
+    # Das vorgegebene Verzeichnis bleibt bestehen, nur der Inhalt der Probe ist fort.
+    assert ziel.is_dir()
+    assert not any(ziel.iterdir())
+
+
+def test_probe_laesst_vorhandene_dateien_stehen(tmp_path: Path) -> None:
+    ziel = tmp_path / "probe"
+    ziel.mkdir()
+    (ziel / "wichtig.txt").write_text("bleibt\n")
+    lauf, aufrufe = _probe(tmp_path, ziel)
+    assert lauf.returncode == 1
+    assert "nicht leer" in lauf.stderr
+    assert (ziel / "wichtig.txt").read_text() == "bleibt\n"
+    assert not any("down" in a for a in aufrufe)
+
+
+def test_probe_entfernt_ein_selbst_angelegtes_verzeichnis(tmp_path: Path) -> None:
+    ziel = tmp_path / "neu" / "probe"
+    lauf, _ = _probe(tmp_path, ziel)
+    assert lauf.returncode != 0
+    assert not ziel.exists()

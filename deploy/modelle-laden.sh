@@ -12,7 +12,8 @@
 #   MODELLE_VERZEICHNIS  Ziel außerhalb des Repositorys, Standard ~/feldblick-daten/modelle
 #   MODELLE_SPERRE       Modellsperre, Standard deploy/modelle.lock neben diesem Skript
 #   MODELLE_QUELLE       Basisadresse, Standard https://huggingface.co
-#   HF_TOKEN             nur für Modelle mit Zugang "token" (DINOv3), wird nur dorthin gesendet
+#   HF_TOKEN             nur für Modelle mit Zugang "token" (DINOv3), wird nur dorthin gesendet.
+#                        curl erhält ihn über die Standardeingabe, nie in der Befehlszeile
 #   MODELLE_AUSWAHL      Modelle mit Zugang "auswahl", durch Kommas getrennt, die zusätzlich zur
 #                        Grundausstattung geladen werden, etwa bioclip-2.5-vith14 für die GPU
 #
@@ -52,6 +53,18 @@ fi
 
 pruefsumme() {
   sha256sum "$1" | cut -d' ' -f1
+}
+
+# Lädt eine Datei. Der Zugang zu geschützten Modellen geht als Kopfzeile über die
+# Standardeingabe an curl, printf ist eingebaut und erscheint nicht in der Prozessliste.
+laden() {
+  local zugang="$1" teil="$2" adresse="$3"
+  if [[ "$zugang" == "token" ]]; then
+    printf 'Authorization: Bearer %s\n' "$HF_TOKEN" |
+      curl -fsSL --retry 3 --retry-delay 2 -H @- -o "$teil" "$adresse"
+  else
+    curl -fsSL --retry 3 --retry-delay 2 -o "$teil" "$adresse" </dev/null
+  fi
 }
 
 ausgewaehlt() {
@@ -103,24 +116,20 @@ while IFS=$'\t' read -r modell _aufgabe quelle revision datei sha bytes _lizenz 
     continue
   fi
 
-  kopf=()
-  if [[ "$zugang" == "token" ]]; then
-    if [[ -z "${HF_TOKEN:-}" ]]; then
-      if [[ "$modell" != "$zuletzt_uebersprungen" ]]; then
-        echo "$modell: übersprungen, HF_TOKEN fehlt (Zugang nur nach Annahme der Lizenzbedingungen)"
-        zuletzt_uebersprungen="$modell"
-      fi
-      uebersprungen=$((uebersprungen + 1))
-      continue
+  if [[ "$zugang" == "token" && -z "${HF_TOKEN:-}" ]]; then
+    if [[ "$modell" != "$zuletzt_uebersprungen" ]]; then
+      echo "$modell: übersprungen, HF_TOKEN fehlt (Zugang nur nach Annahme der Lizenzbedingungen)"
+      zuletzt_uebersprungen="$modell"
     fi
-    kopf=(-H "Authorization: Bearer $HF_TOKEN")
+    uebersprungen=$((uebersprungen + 1))
+    continue
   fi
 
   mkdir -p "$(dirname "$ziel")"
   teil="$(mktemp "$ziel.XXXXXX.teil")"
   adresse="$quelle_basis/$quelle/resolve/$revision/$datei"
   echo "$modell: lade $datei"
-  if ! curl -fsSL --retry 3 --retry-delay 2 "${kopf[@]}" -o "$teil" "$adresse"; then
+  if ! laden "$zugang" "$teil" "$adresse"; then
     rm -f "$teil"
     echo "$modell: $datei konnte nicht geladen werden" >&2
     fehler=1

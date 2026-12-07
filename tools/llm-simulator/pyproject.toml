@@ -1,13 +1,13 @@
 [project]
 name = "feldblick-llm-simulator"
-version = "0.1.0"
+version = "0.1.1"
 description = "Deterministischer Simulator eines OpenAI-kompatiblen Sprachmodell-Endpunkts"
 requires-python = ">=3.12,<3.13"
 license = "Apache-2.0"
 dependencies = ["httpx"]
 
 [build-system]
-requires = ["uv_build>=0.11,<0.12"]
+requires = ["uv_build>=0.11,<0.14"]
 build-backend = "uv_build"
 
 [tool.uv.build-backend]

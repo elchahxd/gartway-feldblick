@@ -30,6 +30,8 @@ def jpeg_mit_exif(
     breite: int = 640,
     hoehe: int = 480,
     saat: int = 1,
+    versatz: str = "+02:00",
+    aufnahme: str = "2026:06:14 10:15:00",
 ) -> bytes:
     exif = Image.Exif()
     exif[0x010F] = "Kamerahersteller"
@@ -38,8 +40,8 @@ def jpeg_mit_exif(
     exif[0x013B] = FOTOGRAF
     exif[0x0131] = "Bildbearbeitung 1.0"
     exif[0x8769] = {
-        0x9003: "2026:06:14 10:15:00",
-        0x9011: "+02:00",
+        0x9003: aufnahme,
+        0x9011: versatz,
         0x920A: 4.25,
         0xA405: 26,
         0xA430: BESITZER,
@@ -86,19 +88,47 @@ def png_bombe() -> bytes:
     )
 
 
-def geotiff(pfad: Path, aufloesung: float = 0.5, kompression: str | None = None) -> None:
+UTM_SCHLUESSEL = [1, 1, 0, 4, 1024, 0, 1, 1, 1025, 0, 1, 1, 3072, 0, 1, 25832, 3076, 0, 1, 9001]
+
+
+def geotiff(
+    pfad: Path,
+    aufloesung: float = 0.5,
+    kompression: str | None = None,
+    *,
+    schluessel: list[int] | None = None,
+    skala: tuple[float, float] | None = None,
+    ecke: tuple[float, float] = (800000.0, 5820100.0),
+    transformation: tuple[float, float, float, float, float, float] | None = None,
+    daten: np.ndarray | None = None,
+    planar: bool = False,
+) -> None:
     """GeoTIFF in UTM 32N mit bekannter Bodenauflösung, 300 mal 200 Pixel. Luftbilder aus
-    offenen Quellen sind oft mit LZW komprimiert."""
-    daten = np.asarray(_bild(300, 200, 7))
-    geokeys = [1, 1, 0, 4, 1024, 0, 1, 1, 1025, 0, 1, 1, 3072, 0, 1, 25832, 3076, 0, 1, 9001]
+    offenen Quellen sind oft mit LZW komprimiert.
+
+    `schluessel` ersetzt die Geo-Kennungen, `skala` und `ecke` Pixelgröße und linke obere Ecke,
+    `transformation` (a, b, c, d, e, f) beides durch eine affine Transformation, etwa für ein
+    gedrehtes Raster. `daten` ersetzt das Bild, `planar` speichert die Farbkanäle getrennt."""
+    bild = np.asarray(_bild(300, 200, 7)) if daten is None else daten
+    geokeys = UTM_SCHLUESSEL if schluessel is None else schluessel
+    if transformation is None:
+        sx, sy = skala or (aufloesung, aufloesung)
+        lage = [
+            (33550, 12, 3, (sx, sy, 0.0), True),
+            (33922, 12, 6, (0.0, 0.0, 0.0, ecke[0], ecke[1], 0.0), True),
+        ]
+    else:
+        a, b, c, d, e, f = transformation
+        matrix = (a, b, 0.0, c, d, e, 0.0, f, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0)
+        lage = [(34264, 12, 16, matrix, True)]
     tifffile.imwrite(
         pfad,
-        daten,
+        np.moveaxis(bild, -1, 0).copy() if planar else bild,
         photometric="rgb",
+        planarconfig="separate" if planar else "contig",
         compression=kompression,
         extratags=[
-            (33550, 12, 3, (aufloesung, aufloesung, 0.0), True),
-            (33922, 12, 6, (0.0, 0.0, 0.0, 800000.0, 5820100.0, 0.0), True),
+            *lage,
             (34735, 3, len(geokeys), tuple(geokeys), True),
             (315, 2, 0, "Koeder Software " + SERIENNUMMER, True),
         ],

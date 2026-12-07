@@ -98,7 +98,8 @@ test("GPU von Hand starten, Budgetsperre, Dienst abschalten, Offline-Betrieb und
 
   // Das Protokoll führt jede Schaltung mit Person und Änderung.
   await bereiche.getByRole("link", { name: "Protokoll" }).click();
-  await page.getByLabel("Aktion").selectOption({ label: "Dienst geschaltet" });
+  // Die Tabelle darunter hat eine sortierbare Spalte „Aktion“. Gemeint ist das Auswahlfeld des Filters.
+  await page.getByRole("combobox", { name: "Aktion", exact: true }).selectOption({ label: "Dienst geschaltet" });
   const tabelle = page.getByRole("table", { name: "Protokoll" });
   await expect(tabelle.getByRole("row")).toHaveCount(5);
   await expect(tabelle.getByText("administration@feldblick.test").first()).toBeVisible();

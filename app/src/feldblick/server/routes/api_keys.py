@@ -19,6 +19,7 @@ from feldblick.server.deps import (
     DbSession,
     access,
     can_access_project,
+    one_time_secret,
 )
 
 router = APIRouter(prefix="/api/v1/api-keys", tags=["Schlüssel"])
@@ -101,7 +102,9 @@ async def create_key(payload: KeyRequest, principal: CurrentPrincipal, db: DbSes
         object_id=new.key.id,
         after={"name": new.key.name, "projekte": new.key.project_ids, "rechte": new.key.scopes},
     )
-    return NewKeyInfo(**_info(new.key).model_dump(), secret=new.secret)
+    info = _info(new.key)
+    one_time_secret(info)
+    return NewKeyInfo(**info.model_dump(), secret=new.secret)
 
 
 @router.delete("/{key_id}", status_code=204, dependencies=[access(Access.CONTRIBUTOR)])

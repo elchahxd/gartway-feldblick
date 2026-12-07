@@ -1,6 +1,6 @@
 # Sprachmodell
 
-Feldblick spricht Sprachmodelle nur über OpenAI-kompatible Endpunkte an (`/v1/chat/completions`, `/v1/embeddings`), mit httpx und ohne SDK eines Anbieters. Der Endpunkt steht in `LLM_BASE_URL`, das Modell in `LLM_MODEL`. Externe Endpunkte sind nur mit `ALLOW_EXTERNAL_LLM=true` erlaubt.
+Feldblick spricht Sprachmodelle nur über OpenAI-kompatible Endpunkte an (`/v1/chat/completions`, `/v1/embeddings`), mit httpx und ohne SDK eines Anbieters. Der Endpunkt steht in `LLM_BASE_URL`, das Modell in `LLM_MODEL`. Externe Endpunkte sind nur mit `ALLOW_EXTERNAL_LLM=true` erlaubt. Als lokal gilt ein Endpunkt auf localhost, auf einer Loopback- oder privaten Adresse in jeder Schreibweise, auch als einzelne Zahl ohne Punkte, mit einem Namen, der nur auf solche Adressen auflöst, oder mit einem Dienstnamen ohne Punkt, der nicht auf öffentliche Adressen auflöst. Ein Host, der sich nicht eindeutig lesen lässt, gilt als extern (E-008, E-319).
 
 ## Client
 

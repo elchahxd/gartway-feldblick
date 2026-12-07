@@ -3,13 +3,22 @@
 # https://feldblick.example.org stehen.
 #
 #   caddy run --config deploy/proxy/Caddyfile
+#
+# Ohne die Anweisung log schreibt Caddy kein Zugriffsprotokoll. Wer eines einschaltet, nimmt die
+# Pfade öffentlicher Freigaben aus, denn dort steht der Zugang im Pfad. Dazu im Block
+#
+#   @freigabe path /oeffentlich/* /api/v1/public/*
+#   log_skip @freigabe
+#
+# ergänzen. Caddy vor 2.8 kennt dafür nur skip_log.
 
 feldblick.example.org {
 	encode zstd gzip
 
-	# Fotos dürfen so groß sein wie UPLOAD_MAX_BYTES, hier 200 MB.
+	# Fotos dürfen so groß sein wie UPLOAD_MAX_BYTES, Voreinstellung 200 MiB. Dazu kommt 1 MiB
+	# für die übrigen Felder des Formulars, wie in der Anwendung.
 	request_body {
-		max_size 200MB
+		max_size 201MiB
 	}
 
 	header {

@@ -169,6 +169,34 @@ EINSTUFUNG = [
     ("http://[2a00:1450:4001:80b::200e]/v1", [], EndpointClass.EXTERNAL),
     ("http://[::ffff:10.0.0.1]/v1", [], EndpointClass.LOCAL),
     ("pmtiles:///daten/karte.pmtiles", [], EndpointClass.LOCAL),
+    # Adressen ohne Punkte und in verkürzter Schreibweise zählen wie ihre Adresse.
+    ("http://134744072:8080/v1", [], EndpointClass.EXTERNAL),
+    ("http://0x8080808:8080/v1", [], EndpointClass.EXTERNAL),
+    ("http://0X08080808:8080/v1", [], EndpointClass.EXTERNAL),
+    ("http://01002004010:8080/v1", [], EndpointClass.EXTERNAL),
+    ("http://8.526344:8080/v1", [], EndpointClass.EXTERNAL),
+    ("http://8.8.2056:8080/v1", [], EndpointClass.EXTERNAL),
+    ("http://0x8.0x8.0x8.0x8:8080/v1", [], EndpointClass.EXTERNAL),
+    ("http://010.010.010.010:8080/v1", [], EndpointClass.EXTERNAL),
+    ("http://8.8.8.8.:8080/v1", [], EndpointClass.EXTERNAL),
+    ("http://[::ffff:8.8.8.8]:8080/v1", [], EndpointClass.EXTERNAL),
+    ("http://[::ffff:808:808]:8080/v1", [], EndpointClass.EXTERNAL),
+    ("http://\uff18\uff0e\uff18\uff0e\uff18\uff0e\uff18:8080/v1", [], EndpointClass.EXTERNAL),
+    ("http://2130706433:8080/v1", [], EndpointClass.LOCAL),
+    ("http://0x7f000001:8080/v1", [], EndpointClass.LOCAL),
+    ("http://127.1:8080/v1", [], EndpointClass.LOCAL),
+    ("http://0xa000001:8080/v1", [], EndpointClass.LOCAL),
+    ("http://012.1:8080/v1", [], EndpointClass.LOCAL),
+    # Zahlen, die keine gültige Adresse sind, gelten nicht als Dienstname.
+    ("http://4294967296:8080/v1", [], EndpointClass.EXTERNAL),
+    ("http://08:8080/v1", [], EndpointClass.EXTERNAL),
+    ("http://0x1g:8080/v1", [], EndpointClass.EXTERNAL),
+    ("http://1.2.3.999:8080/v1", [], EndpointClass.EXTERNAL),
+    # Dienstnamen ohne Punkt sind lokal, solange sie nicht öffentlich auflösen.
+    ("http://sprachmodell_1:8080/v1", [], EndpointClass.LOCAL),
+    ("http://sprachmodell:8080/v1", ["172.18.0.7"], EndpointClass.LOCAL),
+    ("http://sprachmodell:8080/v1", ["93.184.216.34"], EndpointClass.EXTERNAL),
+    ("http://sprach%6dodell:8080/v1", [], EndpointClass.EXTERNAL),
 ]
 
 
@@ -179,6 +207,22 @@ def test_einstufung_der_endpunkte(url: str, adressen: list[str], erwartet: Endpo
     host = urlsplit(url).hostname or ""
     ergebnis = classify_endpoint(url, _aufloesung({host: adressen}))
     assert ergebnis.classification is erwartet
+
+
+@pytest.mark.parametrize(
+    "url",
+    [
+        "http://134744072:8080/v1",
+        "http://0x8080808:8080/v1",
+        "http://01002004010:8080/v1",
+        "http://[::ffff:8.8.8.8]:8080/v1",
+    ],
+)
+def test_adresse_in_anderer_schreibweise_verhindert_start(url: str) -> None:
+    umgebung = {**BASIS, "LLM_BASE_URL": url}
+    with pytest.raises(ConfigurationError) as info:
+        parse_settings(umgebung, resolver=lambda _: [])
+    assert "ALLOW_EXTERNAL_LLM=true" in str(info.value)
 
 
 def test_startwerte_der_instanz(tmp_path: Path) -> None:

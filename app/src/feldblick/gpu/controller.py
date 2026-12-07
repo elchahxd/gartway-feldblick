@@ -21,7 +21,7 @@ from datetime import UTC, datetime, timedelta
 from typing import Any
 from zoneinfo import ZoneInfo
 
-from sqlalchemy import func, select, text
+from sqlalchemy import func, or_, select, text
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -79,10 +79,57 @@ def month_start(now: datetime) -> datetime:
     return local.replace(day=1, hour=0, minute=0, second=0, microsecond=0).astimezone(UTC)
 
 
+def next_month(start: datetime) -> datetime:
+    """Beginn des Folgemonats in der Abrechnungszone, für einen Monatsbeginn aus `month_start`."""
+    local = start.astimezone(BILLING_ZONE)
+    year, month = (local.year + 1, 1) if local.month == 12 else (local.year, local.month + 1)
+    return local.replace(year=year, month=month, day=1).astimezone(UTC)
+
+
+def month_key(start: datetime) -> str:
+    local = start.astimezone(BILLING_ZONE)
+    return f"{local.year:04d}-{local.month:02d}"
+
+
 def session_cost(session: GpuSession, until: datetime) -> float:
     """Geschätzte Kosten aus Laufzeit seit der Startanforderung und Stundenpreis."""
     seconds = max(0.0, (until - session.requested_at).total_seconds())
     return round(seconds / 3600 * session.price_eur_hour, 4)
+
+
+def session_end(session: GpuSession, now: datetime) -> datetime:
+    """Ende der abgerechneten Laufzeit: jetzt bei einer aktiven Sitzung, sonst das Stoppen."""
+    if session.state in ACTIVE:
+        return now
+    return session.stopped_at or session.requested_at
+
+
+def cost_between(session: GpuSession, start: datetime, end: datetime, now: datetime) -> float:
+    """Kosten der Laufzeit zwischen `start` und `end` zum Stundenpreis der Sitzung."""
+    begin = max(session.requested_at, start)
+    finish = min(session_end(session, now), end)
+    seconds = max(0.0, (finish - begin).total_seconds())
+    return seconds / 3600 * session.price_eur_hour
+
+
+def month_shares(session: GpuSession, now: datetime) -> list[tuple[str, float, float]]:
+    """Monat, Kosten und Stunden je Kalendermonat, den die Laufzeit der Sitzung schneidet.
+
+    Der Monat der Startanforderung steht immer in der Liste, auch ohne Laufzeit.
+    """
+    end = session_end(session, now)
+    start = month_start(session.requested_at)
+    shares: list[tuple[str, float, float]] = []
+    while True:
+        following = next_month(start)
+        begin = max(session.requested_at, start)
+        seconds = max(0.0, (min(end, following) - begin).total_seconds())
+        if seconds > 0 or not shares:
+            hours = seconds / 3600
+            shares.append((month_key(start), hours * session.price_eur_hour, hours))
+        if end <= following:
+            return shares
+        start = following
 
 
 async def budget_limit(db: AsyncSession, settings: Settings) -> float:
@@ -92,11 +139,25 @@ async def budget_limit(db: AsyncSession, settings: Settings) -> float:
 
 
 async def budget(db: AsyncSession, settings: Settings, now: datetime) -> Budget:
+    """Budget des Monats von `now`.
+
+    Jede Sitzung, deren Laufzeit den Monat schneidet, zählt mit dem Anteil bis `now` und ihrem
+    eigenen Stundenpreis. Startfreigabe, Prüfung im Betrieb und Anzeige nutzen diesen Wert.
+    """
     start = month_start(now)
-    sessions = (await db.scalars(select(GpuSession).where(GpuSession.requested_at >= start))).all()
-    spent = 0.0
-    for item in sessions:
-        spent += session_cost(item, now) if item.state in ACTIVE else item.cost_eur
+    sessions = (
+        await db.scalars(
+            select(GpuSession).where(
+                GpuSession.requested_at <= now,
+                or_(
+                    GpuSession.state.in_(ACTIVE),
+                    GpuSession.stopped_at.is_(None),
+                    GpuSession.stopped_at > start,
+                ),
+            )
+        )
+    ).all()
+    spent = sum(cost_between(item, start, now, now) for item in sessions)
     limit = await budget_limit(db, settings)
     if settings.gpu_price_eur_hour <= 0:
         level = "ok"

@@ -59,9 +59,13 @@ e2e: ## End-to-End-Tests mit Playwright gegen den Entwicklungsbetrieb (Simulator
 	$(PNPM) build
 	$(PNPM) e2e --trace off
 
+# Die Projektnamen stehen fest, damit COMPOSE_PROJECT_NAME aus Umgebung oder .env nie eine
+# Instanz trifft.
+TEST_COMPOSE = docker compose -p feldblick-test -f compose.test.yml
+
 e2e-container: ## End-to-End-Tests wie e2e, aber ganz in Containern nach compose.test.yml
-	docker compose -f compose.test.yml run --rm --build e2e; status=$$?; \
-		docker compose -f compose.test.yml down --volumes; exit $$status
+	status=0; $(TEST_COMPOSE) run --rm --build e2e || status=$$?; \
+		$(TEST_COMPOSE) down --volumes; exit $$status
 
 sim: ## Analyse-Simulator als Worker starten
 	$(UV) run python -m analyse_simulator
@@ -123,7 +127,7 @@ aktuell: ## Prüfen, dass SBOM, Lizenzliste, Schemata, ER-Diagramm und Reifegrad
 # Zertifizierungsstelle dazu, für Bau, Betrieb und das Laden der Demofotos.
 CA_BUNDLE ?= $(shell sed -n 's/^CA_BUNDLE=//p' .env 2>/dev/null | tail -n 1)
 DEMO_CA = $(if $(strip $(CA_BUNDLE)),-f deploy/ca-bundle.yml -f deploy/ca-bundle-demo.yml)
-DEMO = docker compose -f compose.yml -f compose.demo.yml $(DEMO_CA) --profile analyse --profile sprachmodell
+DEMO = docker compose -p feldblick-demo -f compose.yml -f compose.demo.yml $(DEMO_CA) --profile analyse --profile sprachmodell
 FELDBLICK_COMMIT ?= $(shell git rev-parse --short HEAD 2>/dev/null || echo unbekannt)
 export FELDBLICK_COMMIT
 

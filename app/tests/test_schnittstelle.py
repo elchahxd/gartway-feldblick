@@ -2,39 +2,64 @@
 
 from __future__ import annotations
 
+import asyncio
 import json
+import math
+import re
+import socket
+import sys
 import uuid
 from collections.abc import Iterator
 from datetime import timedelta
 from pathlib import Path
 from typing import Any
 
+import asyncpg
 import httpx
 import pytest
 from fastapi import FastAPI
-from sqlalchemy import func, select
+from sqlalchemy import delete, func, select, update
 
-from feldblick import external, retention, webhooks
+from feldblick import external, instance_store, retention, webhooks
 from feldblick import worker as app_worker
-from feldblick.config import ConfigurationError, hash_token
+from feldblick.config import ConfigurationError, Settings, hash_token
+from feldblick.db import migrate
 from feldblick.db import session as db_session
 from feldblick.db.models import (
+    AccountRole,
+    ApiKey,
     IdempotencyRecord,
     Job,
     JobStatus,
+    Photo,
+    ProjectMember,
     Queue,
     Role,
+    SamplingDesign,
     Survey,
+    SurveyMethod,
+    SurveyShare,
     Webhook,
     WebhookDelivery,
 )
 from feldblick.jobs import queue
-from feldblick.server import idempotency
+from feldblick.server import idempotency, inputs
 from feldblick.server.conditional import matches
 from feldblick.server.static import web_dist
 
 from .bilder import jpeg_mit_exif
-from .hilfen import baue_app, client_fuer, einstellungen, konto, projekt, schluessel, sitzung
+from .conftest import create_database, drop_database
+from .hilfen import (
+    BASIS,
+    baue_app,
+    client_fuer,
+    einstellungen,
+    freier_port,
+    konto,
+    projekt,
+    schluessel,
+    sitzung,
+)
 from .worker_hilfen import TOKEN, Anlage, auftraege
 
 ZIEL = "https://hooks.example.org/feldblick"
@@ -182,7 +207,13 @@ async def test_antworten_ab_500_werden_nicht_gespeichert(db: None) -> None:
         await send({"type": "http.response.start", "status": status, "headers": []})
         await send({"type": "http.response.body", "body": b"{}"})
 
-    mitte = idempotency.IdempotencyMiddleware(anwendung)
+    class OhneRechte(idempotency.IdempotencyMiddleware):
+        """Die nackte Anwendung kennt keine Routen. Hier zählt nur, was gespeichert wird."""
+
+        async def _authorize(self, *_args: Any) -> None:
+            return None
+
+    mitte = OhneRechte(anwendung)
     transport = httpx.ASGITransport(app=mitte)
     kopf = {"X-Api-Key": "fbk_test", "Idempotency-Key": "neu"}
     async with httpx.AsyncClient(transport=transport, base_url="https://test") as client:
@@ -192,6 +223,402 @@ async def test_antworten_ab_500_werden_nicht_gespeichert(db: None) -> None:
     assert [erste.status_code, zweite.status_code, dritte.status_code] == [503, 201, 201]
     assert dritte.headers["idempotent-replayed"] == "true"
     assert len(aufrufe) == 2
+
+
+async def _erhebung(projekt_id: uuid.UUID) -> uuid.UUID:
+    async with db_session.session_scope() as db:
+        survey = Survey(
+            project_id=projekt_id,
+            name="Freigabe",
+            method=SurveyMethod.QUADRAT,
+            sampling_design=SamplingDesign.SYSTEMATIC,
+        )
+        db.add(survey)
+        await db.flush()
+        return survey.id
+
+
+async def _gespeichert() -> list[IdempotencyRecord]:
+    async with db_session.session_scope() as db:
+        return list((await db.scalars(select(IdempotencyRecord))).all())
+
+
+@pytest.mark.db
+@pytest.mark.parametrize("art", ["api_schluessel", "webhook", "freigabe"])
+async def test_einmalige_geheimnisse_bleiben_ausserhalb_des_wiederholungsspeichers(
+    anlage: Anlage, art: str
+) -> None:
+    person = await konto("leitung@example.org", [Role.CONTRIBUTOR, Role.MANAGER])
+    await _mitglied(anlage.projekt_id, person.id)
+    if art == "api_schluessel":
+        kopf = anlage.kopf
+        pfad = "/api/v1/api-keys"
+        inhalt: dict[str, Any] = {
+            "name": "skript",
+            "project_ids": [str(anlage.projekt_id)],
+            "scopes": ["lesen"],
+        }
+        modell: Any = ApiKey
+    elif art == "webhook":
+        kopf = await schluessel(person, [anlage.projekt_id], ["lesen", "auftraege"])
+        pfad = f"/api/v1/projects/{anlage.projekt_id}/webhooks"
+        inhalt = {"url": ZIEL}
+        modell = Webhook
+    else:
+        kopf = await schluessel(person, [anlage.projekt_id], ["lesen", "auftraege"])
+        pfad = f"/api/v1/surveys/{await _erhebung(anlage.projekt_id)}/shares"
+        inhalt = {}
+        modell = SurveyShare
+    vorher = await _anzahl(modell)
+    kopf = kopf | {"Idempotency-Key": f"anlage-{art}"}
+    async with client_fuer(anlage.app) as client:
+        erste = await client.post(pfad, json=inhalt, headers=kopf)
+        zweite = await client.post(pfad, json=inhalt, headers=kopf)
+    assert erste.status_code == 201, erste.text
+    geheim = erste.json()["secret"] if art != "freigabe" else erste.json()["path"].split("/")[-1]
+    assert len(geheim) >= 24
+
+    assert await _anzahl(modell) == vorher + 1
+    assert zweite.status_code == 409
+    assert zweite.headers["idempotent-replayed"] == "true"
+    fehler = zweite.json()["error"]
+    assert fehler["code"] == "idempotenz_geheimnis"
+    assert fehler["resource"]["id"] == erste.json()["id"]
+    assert geheim not in zweite.text
+
+    eintraege = await _gespeichert()
+    assert len(eintraege) == 1
+    for eintrag in eintraege:
+        assert eintrag.secret_withheld
+        assert geheim.encode() not in (eintrag.body or b"")
+        assert geheim not in json.dumps(eintrag.headers)
+        assert geheim not in json.dumps(eintrag.project_ids)
+
+
+async def _mitglied(projekt_id: uuid.UUID, konto_id: uuid.UUID) -> None:
+    async with db_session.session_scope() as db:
+        db.add(ProjectMember(project_id=projekt_id, account_id=konto_id))
+
+
+@pytest.mark.db
+@pytest.mark.parametrize(
+    ("entzug", "status"),
+    [
+        ("keiner", 201),
+        ("schluessel_widerrufen", 401),
+        ("sitzung_beendet", 401),
+        ("mitgliedschaft_entzogen", 403),
+        ("rolle_entzogen", 403),
+    ],
+)
+async def test_wiederholung_prueft_die_aktuelle_berechtigung(
+    anlage: Anlage, entzug: str, status: int
+) -> None:
+    person = await konto("feld@example.org", [Role.CONTRIBUTOR, Role.MANAGER])
+    await _mitglied(anlage.projekt_id, person.id)
+    if entzug == "schluessel_widerrufen":
+        kopf = await schluessel(person, [anlage.projekt_id], ["lesen", "auftraege"])
+    else:
+        kopf = await sitzung(anlage.app, person)
+    pfad = f"/api/v1/projects/{anlage.projekt_id}/surveys"
+    basis, kopf = kopf, kopf | {"Idempotency-Key": "erhebung-entzug"}
+    async with client_fuer(anlage.app) as client:
+        erste = await client.post(pfad, json={"name": "Wiese Ost"}, headers=kopf)
+        assert erste.status_code == 201, erste.text
+        if entzug == "sitzung_beendet":
+            ende = await client.post("/api/v1/auth/logout", headers=basis)
+            assert ende.status_code == 204
+        async with db_session.session_scope() as db:
+            if entzug == "schluessel_widerrufen":
+                await db.execute(
+                    update(ApiKey)
+                    .where(ApiKey.account_id == person.id)
+                    .values(revoked_at=func.now())
+                )
+            elif entzug == "mitgliedschaft_entzogen":
+                await db.execute(
+                    delete(ProjectMember).where(
+                        ProjectMember.project_id == anlage.projekt_id,
+                        ProjectMember.account_id == person.id,
+                    )
+                )
+            elif entzug == "rolle_entzogen":
+                await db.execute(
+                    delete(AccountRole).where(
+                        AccountRole.account_id == person.id, AccountRole.role == Role.MANAGER
+                    )
+                )
+        zweite = await client.post(pfad, json={"name": "Wiese Ost"}, headers=kopf)
+    assert zweite.status_code == status, zweite.text
+    if status == 201:
+        assert zweite.headers["idempotent-replayed"] == "true"
+        assert zweite.json() == erste.json()
+    else:
+        assert "idempotent-replayed" not in zweite.headers
+        assert erste.json()["id"] not in zweite.text
+    assert await _anzahl(Survey) == 1
+
+
+async def _halb_gesendet(app: Any, pfad: str, kopf: dict[str, str], inhalt: bytes) -> int:
+    """Sendet die Hälfte des Formulars an die Anwendung, danach reißt die Verbindung ab."""
+    anfrage = httpx.Request(
+        "POST", "https://test" + pfad, files=[("files", ("feld.jpg", inhalt))], headers=kopf
+    )
+    koerper = anfrage.read()
+    nachrichten: list[dict[str, Any]] = [
+        {"type": "http.request", "body": koerper[: len(koerper) // 2], "more_body": True}
+    ]
+
+    async def receive() -> dict[str, Any]:
+        return nachrichten.pop(0) if nachrichten else {"type": "http.disconnect"}
+
+    gesendet: list[dict[str, Any]] = []
+
+    async def send(nachricht: dict[str, Any]) -> None:
+        gesendet.append(nachricht)
+
+    scope = {
+        "type": "http",
+        "asgi": {"version": "3.0"},
+        "http_version": "1.1",
+        "method": "POST",
+        "scheme": "https",
+        "path": pfad,
+        "raw_path": pfad.encode(),
+        "query_string": b"",
+        "root_path": "",
+        "headers": [(k.lower().encode(), v.encode()) for k, v in anfrage.headers.items()],
+        "client": ("127.0.0.1", 50000),
+        "server": ("test", 443),
+    }
+    await app(scope, receive, send)
+    return int(next(n["status"] for n in gesendet if n["type"] == "http.response.start"))
+
+
+@pytest.mark.db
+async def test_abgebrochener_upload_gibt_den_schluessel_frei(anlage: Anlage) -> None:
+    pfad = f"/api/v1/projects/{anlage.projekt_id}/photos"
+    kopf = anlage.kopf | {"Idempotency-Key": "aufnahme-0001"}
+    datei = jpeg_mit_exif()
+    abgebrochen = await _halb_gesendet(anlage.app, pfad, kopf, datei)
+    assert abgebrochen == 400
+    assert await _gespeichert() == []
+    async with client_fuer(anlage.app) as client:
+        erneut = await client.post(pfad, files=[("files", ("feld.jpg", datei))], headers=kopf)
+        noch_einmal = await client.post(pfad, files=[("files", ("feld.jpg", datei))], headers=kopf)
+    assert erneut.status_code == 201, erneut.text
+    assert "idempotent-replayed" not in erneut.headers
+    assert noch_einmal.status_code == 201
+    assert noch_einmal.headers["idempotent-replayed"] == "true"
+    assert await _anzahl(Photo) == 1
+
+
+@pytest.mark.db
+async def test_verwaiste_bearbeitung_wird_uebernommen(anlage: Anlage) -> None:
+    pfad = f"/api/v1/projects/{anlage.projekt_id}/surveys"
+    kopf = anlage.kopf | {"Idempotency-Key": "nach-absturz"}
+    async with client_fuer(anlage.app) as client:
+        erste = await client.post(pfad, json={"name": "Saum"}, headers=kopf)
+    assert erste.status_code == 201
+    async with db_session.session_scope() as db:
+        await db.execute(delete(Survey))
+        await db.execute(
+            update(IdempotencyRecord).values(
+                state="laeuft", status_code=None, body=None, body_sha256=None
+            )
+        )
+    async with client_fuer(anlage.app) as client:
+        frisch = await client.post(pfad, json={"name": "Saum"}, headers=kopf)
+        async with db_session.session_scope() as db:
+            await db.execute(
+                update(IdempotencyRecord).values(created_at=func.now() - timedelta(minutes=16))
+            )
+        uebernommen = await client.post(pfad, json={"name": "Saum"}, headers=kopf)
+        danach = await client.post(pfad, json={"name": "Saum"}, headers=kopf)
+    assert frisch.status_code == 409
+    assert frisch.json()["error"]["code"] == "idempotenz_laeuft"
+    assert uebernommen.status_code == 201, uebernommen.text
+    assert "idempotent-replayed" not in uebernommen.headers
+    assert danach.headers["idempotent-replayed"] == "true"
+    assert await _anzahl(Survey) == 1
+
+
+async def _gebremst(
+    app: Any, pfad: str, kopf: dict[str, str], inhalt: bytes, weiter: asyncio.Event, abbruch: bool
+) -> dict[str, Any]:
+    """Sendet eine Anfrage, deren Inhalt erst nach `weiter` ankommt oder dann abreißt."""
+    gesendet: list[dict[str, Any]] = []
+
+    async def receive() -> dict[str, Any]:
+        await weiter.wait()
+        if abbruch:
+            return {"type": "http.disconnect"}
+        return {"type": "http.request", "body": inhalt, "more_body": False}
+
+    async def send(nachricht: dict[str, Any]) -> None:
+        gesendet.append(nachricht)
+
+    kopfzeilen = kopf | {"content-type": "application/json", "content-length": str(len(inhalt))}
+    scope = {
+        "type": "http",
+        "asgi": {"version": "3.0"},
+        "http_version": "1.1",
+        "method": "POST",
+        "scheme": "https",
+        "path": pfad,
+        "raw_path": pfad.encode(),
+        "query_string": b"",
+        "root_path": "",
+        "headers": [(k.lower().encode(), v.encode()) for k, v in kopfzeilen.items()],
+        "client": ("127.0.0.1", 50001),
+        "server": ("test", 443),
+    }
+    await app(scope, receive, send)
+    start = next(n for n in gesendet if n["type"] == "http.response.start")
+    koerper = b"".join(n.get("body", b"") for n in gesendet if n["type"] == "http.response.body")
+    return {"status": int(start["status"]), "body": koerper}
+
+
+@pytest.mark.db
+@pytest.mark.parametrize("ende", ["erfolg", "abbruch"])
+async def test_uebernommene_bearbeitung_bleibt_beim_spaeten_ende_der_ersten(
+    anlage: Anlage, ende: str
+) -> None:
+    pfad = f"/api/v1/projects/{anlage.projekt_id}/surveys"
+    kopf = anlage.kopf | {"Idempotency-Key": "langsame-leitung"}
+    inhalt = json.dumps({"name": "Saum"}).encode()
+    weiter = asyncio.Event()
+    erste = asyncio.create_task(
+        _gebremst(anlage.app, pfad, kopf, inhalt, weiter, abbruch=ende == "abbruch")
+    )
+    for _ in range(200):
+        async with db_session.session_scope() as db:
+            if await db.scalar(select(func.count()).select_from(IdempotencyRecord)):
+                break
+        await asyncio.sleep(0.02)
+    async with db_session.session_scope() as db:
+        await db.execute(
+            update(IdempotencyRecord).values(created_at=func.now() - timedelta(minutes=16))
+        )
+    json_kopf = kopf | {"content-type": "application/json"}
+    async with client_fuer(anlage.app) as client:
+        zweite = await client.post(pfad, content=inhalt, headers=json_kopf)
+        assert zweite.status_code == 201, zweite.text
+        weiter.set()
+        await asyncio.wait_for(erste, timeout=20)
+        dritte = await client.post(pfad, content=inhalt, headers=json_kopf)
+    assert dritte.status_code == 201, dritte.text
+    assert dritte.headers["idempotent-replayed"] == "true"
+    assert dritte.json()["id"] == zweite.json()["id"]
+
+
+SERVER = """
+import json, sys
+import uvicorn
+from feldblick.config import parse_settings
+from feldblick.server.app import create_app
+werte, port = json.loads(sys.argv[1]), int(sys.argv[2])
+settings = parse_settings(werte, resolver=lambda _h: [])
+uvicorn.run(create_app(settings), host="127.0.0.1", port=port, log_level="warning")
+"""
+
+
+@pytest.mark.db
+async def test_abbruch_am_echten_server_gibt_den_schluessel_frei(
+    db: None, database_url: str, tmp_path: Path
+) -> None:
+    person = await konto("abbruch@example.org", [Role.CONTRIBUTOR])
+    eigenes = await projekt("Abbruch", [person])
+    kopf = await schluessel(person, [eigenes.id], ["lesen", "auftraege"])
+    port = freier_port()
+    werte = BASIS | {
+        "APP_URL": f"http://127.0.0.1:{port}",
+        "DATABASE_URL": database_url,
+        "DATA_DIR": str(tmp_path / "daten"),
+    }
+    server = await asyncio.create_subprocess_exec(
+        sys.executable,
+        "-c",
+        SERVER,
+        json.dumps(werte),
+        str(port),
+        stdout=asyncio.subprocess.DEVNULL,
+        stderr=asyncio.subprocess.DEVNULL,
+    )
+    try:
+        for _ in range(300):
+            try:
+                socket.create_connection(("127.0.0.1", port), timeout=0.2).close()
+                break
+            except OSError:
+                await asyncio.sleep(0.1)
+        pfad = f"/api/v1/projects/{eigenes.id}/photos"
+        datei = jpeg_mit_exif()
+        anfrage = httpx.Request(
+            "POST",
+            f"http://127.0.0.1:{port}{pfad}",
+            files=[("files", ("feld.jpg", datei))],
+            headers=kopf | {"Idempotency-Key": "aufnahme-echt"},
+        )
+        koerper = anfrage.read()
+        zeilen = [f"POST {pfad} HTTP/1.1", f"Host: 127.0.0.1:{port}", "Connection: close"]
+        zeilen += [f"{k}: {v}" for k, v in anfrage.headers.items() if k.lower() != "host"]
+        verbindung = socket.create_connection(("127.0.0.1", port), timeout=10)
+        verbindung.sendall(
+            ("\r\n".join(zeilen) + "\r\n\r\n").encode() + koerper[: len(koerper) // 2]
+        )
+        await asyncio.sleep(0.5)
+        verbindung.close()
+        async with httpx.AsyncClient(base_url=f"http://127.0.0.1:{port}") as client:
+            for _ in range(50):
+                erneut = await client.post(
+                    pfad,
+                    files=[("files", ("feld.jpg", datei))],
+                    headers=kopf | {"Idempotency-Key": "aufnahme-echt"},
+                )
+                if erneut.status_code != 409:
+                    break
+                await asyncio.sleep(0.2)
+    finally:
+        server.terminate()
+        await asyncio.wait_for(server.wait(), 30)
+    assert erneut.status_code == 201, erneut.text
+    assert "idempotent-replayed" not in erneut.headers
+    assert await _anzahl(Photo) == 1
+
+
+async def _alter_eintrag(url: str, geheim: str) -> int:
+    conn = await asyncpg.connect("postgresql://" + url.split("://", 1)[1])
+    try:
+        await conn.execute(
+            "INSERT INTO idempotency_record (owner_hash, key, method, path, state, status_code, "
+            "body) VALUES ($1, 'alt', 'POST', '/api/v1/api-keys', 'fertig', 201, $2)",
+            "a" * 64,
+            json.dumps({"secret": geheim}).encode(),
+        )
+        return int(await conn.fetchval("SELECT count(*) FROM idempotency_record"))
+    finally:
+        await conn.close()
+
+
+async def _eintraege_nach_update(url: str) -> list[Any]:
+    conn = await asyncpg.connect("postgresql://" + url.split("://", 1)[1])
+    try:
+        return list(await conn.fetch("SELECT * FROM idempotency_record"))
+    finally:
+        await conn.close()
+
+
+@pytest.mark.db
+def test_update_entfernt_gespeicherte_antworten_mit_geheimnis() -> None:
+    name, url = create_database()
+    try:
+        migrate.upgrade(url, "0007")
+        assert asyncio.run(_alter_eintrag(url, "fbk_" + "g" * 40)) == 1
+        migrate.upgrade(url)
+        assert asyncio.run(_eintraege_nach_update(url)) == []
+    finally:
+        drop_database(name)
 
 
 # --- Bedingte Abfragen und Seiten -----------------------------------------------------
@@ -292,6 +719,137 @@ async def test_grenzfaelle_aus_den_vertragstests(anlage: Anlage) -> None:
     assert nul.status_code == 422
     assert erzeugen.status_code == 405
     assert erzeugen.headers["allow"] == "POST"
+
+
+# --- Grenzen der Eingaben ----------------------------------------------------------------
+
+# Freie Angaben im Protokoll einer Erhebung landen als JSON in der Datenbank und haben keinen
+# festen Bereich. Endlich müssen sie trotzdem sein.
+OHNE_GRENZEN = re.compile(r"\.protocol\.\*$")
+
+
+def _zahlen(schema: dict[str, Any]) -> Iterator[tuple[str, dict[str, Any]]]:
+    """Alle Ganz- und Gleitkommazahlen in Pfad, Abfrage und Inhalt der Anfragen."""
+    teile = schema["components"]["schemas"]
+
+    def weiter(
+        knoten: dict[str, Any], pfad: str, gesehen: frozenset[str]
+    ) -> Iterator[tuple[str, dict[str, Any]]]:
+        if "$ref" in knoten:
+            name = knoten["$ref"].rsplit("/", 1)[-1]
+            if name in gesehen:
+                return
+            gesehen, knoten = gesehen | {name}, teile[name]
+        for art in ("anyOf", "oneOf", "allOf", "prefixItems"):
+            for unter in knoten.get(art, []):
+                yield from weiter(unter, pfad, gesehen)
+        if knoten.get("type") in ("integer", "number"):
+            yield pfad, knoten
+        for name, unter in knoten.get("properties", {}).items():
+            yield from weiter(unter, f"{pfad}.{name}", gesehen)
+        for art in ("items", "additionalProperties"):
+            if isinstance(knoten.get(art), dict):
+                yield from weiter(knoten[art], f"{pfad}.*", gesehen)
+
+    for adresse, methoden in schema["paths"].items():
+        for methode, operation in methoden.items():
+            for parameter in operation.get("parameters", []):
+                pfad = f"{methode.upper()} {adresse} {parameter['name']}"
+                yield from weiter(parameter.get("schema", {}), pfad, frozenset())
+            for inhalt in operation.get("requestBody", {}).get("content", {}).values():
+                yield from weiter(
+                    inhalt.get("schema", {}), f"{methode.upper()} {adresse}", frozenset()
+                )
+
+
+def test_jede_zahl_der_eingaben_hat_grenzen() -> None:
+    """Jede Zahl einer Anfrage hat beide Grenzen. Ganzzahlen bleiben in dem Bereich, den JSON
+    überall genau darstellt, damit die Beschreibung die Grenze ohne Rundung nennt."""
+    zahlen = list(_zahlen(baue_app().openapi()))
+    assert len(zahlen) > 50
+    ohne = []
+    for pfad, knoten in zahlen:
+        unten = knoten.get("minimum", knoten.get("exclusiveMinimum"))
+        oben = knoten.get("maximum", knoten.get("exclusiveMaximum"))
+        if OHNE_GRENZEN.search(pfad):
+            continue
+        if (
+            unten is None
+            or oben is None
+            or (knoten["type"] == "integer" and not -(2**53) < unten <= oben < 2**53)
+        ):
+            ohne.append(pfad)
+    assert ohne == []
+
+
+@pytest.mark.db
+async def test_nur_endliche_zahlen_in_json_eingaben(anlage: Anlage) -> None:
+    pfad = f"/api/v1/projects/{anlage.projekt_id}"
+    json_kopf = anlage.kopf | {"content-type": "application/json"}
+    async with client_fuer(anlage.app) as client:
+        unendlich = await client.patch(
+            pfad, headers=json_kopf, content=b'{"name": "A", "x": [1, {"y": Infinity}], "z": NaN}'
+        )
+        ohne_typ = await client.patch(pfad, headers=anlage.kopf, content=b'{"name": -1e400}')
+        eigener_typ = await client.patch(
+            pfad,
+            headers=anlage.kopf | {"content-type": "application/merge-patch+json"},
+            content=b'{"name": 1e999}',
+        )
+        kaputt = await client.patch(pfad, headers=json_kopf, content=b'{"name": ')
+        gueltig = await client.patch(pfad, headers=json_kopf, content=b'{"prior_enabled": false}')
+    assert unendlich.status_code == 422
+    assert unendlich.json()["error"]["fields"] == ["x.1.y", "z"]
+    assert unendlich.json()["error"]["request_id"] == unendlich.headers["x-request-id"]
+    assert ohne_typ.json()["error"]["fields"] == ["name"]
+    assert eigener_typ.json()["error"]["fields"] == ["name"]
+    assert kaputt.status_code == 422
+    assert gueltig.status_code == 200, gueltig.text
+    assert gueltig.json()["project"]["prior_enabled"] is False
+
+
+def test_pfade_unendlicher_zahlen() -> None:
+    wert = {"a": [1.0, math.inf, {"b": -math.inf}], "c": {"d": math.nan, "e": 1e308}, "f": "inf"}
+    assert inputs.non_finite_fields(wert) == ["a.1", "a.2.b", "c.d"]
+    assert inputs.non_finite_fields(math.nan) == [""]
+    tief: Any = 1.0
+    for _ in range(5000):
+        tief = [tief]
+    assert inputs.non_finite_fields(tief) == []
+
+
+async def test_pruefung_der_zahlen_liest_grosse_inhalte_in_linearer_zeit() -> None:
+    stueck, anzahl = b" " * 4096, 8192
+    angekommen: list[bytes] = []
+
+    async def ziel(scope: Any, receive: Any, send: Any) -> None:
+        while True:
+            nachricht = await receive()
+            angekommen.append(nachricht.get("body", b""))
+            if not nachricht.get("more_body"):
+                break
+        await send({"type": "http.response.start", "status": 204, "headers": []})
+        await send({"type": "http.response.body", "body": b""})
+
+    gesendet = [0]
+
+    async def receive() -> dict[str, Any]:
+        await asyncio.sleep(0)
+        gesendet[0] += 1
+        if gesendet[0] <= anzahl:
+            return {"type": "http.request", "body": stueck, "more_body": True}
+        return {"type": "http.request", "body": b"{}", "more_body": False}
+
+    antworten: list[dict[str, Any]] = []
+
+    async def send(nachricht: dict[str, Any]) -> None:
+        antworten.append(nachricht)
+
+    scope = {"type": "http", "method": "POST", "path": "/api/v1/auth/login", "headers": []}
+    # 32 MiB in Stücken zu 4 KiB. Die Prüfung der Zahlen liest sie in linearer Zeit.
+    await asyncio.wait_for(inputs.FiniteNumbersMiddleware(ziel)(scope, receive, send), 10)
+    assert antworten[0]["status"] == 204
+    assert len(b"".join(angekommen)) == len(stueck) * anzahl + 2
 
 
 # --- OpenAPI und Referenz -------------------------------------------------------------
@@ -502,6 +1060,77 @@ async def test_abgeschalteter_dienst_stellt_nicht_zu(
         job = await db.scalar(select(Job).where(Job.kind == webhooks.KIND))
         assert job is not None
         assert job.status is JobStatus.QUEUED
+
+
+async def _ping_ohne_dienst(tmp_path: Path, **werte: str) -> tuple[Settings, uuid.UUID]:
+    settings = einstellungen(DATA_DIR=str(tmp_path), WEBHOOK_HOSTS="hooks.example.org", **werte)
+    app = baue_app(settings)
+    person = await konto("wartet@example.org", [Role.CONTRIBUTOR])
+    eigenes = await projekt("Wartet", [person])
+    kopf = await sitzung(app, person)
+    hook = await _webhook(app, kopf, eigenes.id)
+    if "EXTERNAL_SERVICES" not in werte:
+        async with db_session.session_scope() as db:
+            await instance_store.update(db, None, {"offline": True})
+    async with client_fuer(app) as client:
+        ping = await client.post(f"/api/v1/webhooks/{hook['id']}/ping", headers=kopf)
+    assert ping.status_code == 202
+    return settings, uuid.UUID(ping.json()["id"])
+
+
+@pytest.mark.db
+async def test_zustellung_wartet_bis_der_dienst_wieder_erlaubt_ist(
+    db: None, tmp_path: Path, empfaenger: Empfaenger
+) -> None:
+    settings, zustellung_id = await _ping_ohne_dienst(tmp_path)
+    for _ in range(webhooks.MAX_ATTEMPTS + 2):
+        assert await app_worker.run_one(settings, "app-test")
+        async with db_session.session_scope() as db:
+            job = await db.scalar(select(Job).where(Job.kind == webhooks.KIND))
+            assert job is not None
+            assert job.status is JobStatus.QUEUED
+            assert job.attempts == 0
+            jetzt = await queue.db_now(db)
+            assert job.run_after >= jetzt + timedelta(minutes=14)
+            job.run_after = jetzt - timedelta(seconds=1)
+    async with db_session.session_scope() as db:
+        zustellung = await db.get(WebhookDelivery, zustellung_id)
+        assert zustellung is not None
+        assert (zustellung.attempts, zustellung.error) == (0, "dienst_abgeschaltet")
+        assert zustellung.delivered_at is None
+        await instance_store.update(db, None, {"offline": False})
+    assert empfaenger.anfragen == []
+    assert await app_worker.run_one(settings, "app-test")
+    assert len(empfaenger.anfragen) == 1
+    async with db_session.session_scope() as db:
+        zustellung = await db.get(WebhookDelivery, zustellung_id)
+        assert zustellung is not None
+        assert (zustellung.attempts, zustellung.error) == (1, None)
+        assert zustellung.delivered_at is not None
+        job = await db.scalar(select(Job).where(Job.kind == webhooks.KIND))
+        assert job is not None
+        assert job.status is JobStatus.SUCCEEDED
+
+
+@pytest.mark.db
+async def test_zustellung_nach_sieben_tagen_ohne_dienst_mit_grund_verworfen(
+    db: None, tmp_path: Path, empfaenger: Empfaenger
+) -> None:
+    settings, zustellung_id = await _ping_ohne_dienst(tmp_path, EXTERNAL_SERVICES="gbif")
+    async with db_session.session_scope() as db:
+        zustellung = await db.get(WebhookDelivery, zustellung_id)
+        assert zustellung is not None
+        zustellung.created_at = await queue.db_now(db) - timedelta(days=7, minutes=1)
+    assert await app_worker.run_one(settings, "app-test")
+    assert empfaenger.anfragen == []
+    async with db_session.session_scope() as db:
+        zustellung = await db.get(WebhookDelivery, zustellung_id)
+        assert zustellung is not None
+        assert (zustellung.attempts, zustellung.error) == (0, "verworfen_dienst_abgeschaltet")
+        job = await db.scalar(select(Job).where(Job.kind == webhooks.KIND))
+        assert job is not None
+        assert job.status is JobStatus.FAILED
+        assert job.error_message == "webhook_verworfen"
 
 
 @pytest.mark.db

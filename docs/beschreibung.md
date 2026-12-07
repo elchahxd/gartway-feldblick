@@ -9,7 +9,7 @@ Feldblick beschreibt ein Foto, eine Probefläche oder eine Erhebung in wenigen S
 3. Trägt das Paket weniger als `summary.min_evidence` tragende Einträge, steht ein fester Hinweis statt einer Beschreibung. Das Sprachmodell wird dann nicht gefragt.
 4. Je Sprache fragt `feldblick.summary.generate` das Sprachmodell mit strukturierter Ausgabe nach Sätzen mit Belegmarken.
 5. Jeder Satz wird geprüft. Nicht belegte Sätze werden nach Einstellung entfernt oder markiert.
-6. Das Ergebnis liegt als neue Version im Status Entwurf in `summary`, mit Belegpaket, Satzliste, Prüfbericht, Modell, Promptversion und Parametern.
+6. Das Ergebnis liegt als neue Version im Status Entwurf in `summary`, mit Belegpaket, Satzliste, Prüfbericht, Modell, Promptversion und Parametern. Der Prüfbericht nennt die Fassung der Prüfung (`pruefung`), seit 0.1.1 die Fassung 2.
 
 ## Belegpaket
 
@@ -25,7 +25,7 @@ Feldblick beschreibt ein Foto, eine Probefläche oder eine Erhebung in wenigen S
 | Landbedeckung | Lebensraumkontext | „laut ESA WorldCover“ |
 | Schutzgebiete | Lebensraumkontext | „Laut BfN liegt der Ort im Gebiet …“ und das nächste Gebiet mit Abstand |
 | Widerspruch | Lebensraumkontext | automatischer Vorschlag gegenüber Landbedeckung |
-| Fundmeldungen | Belege des Vorwissens | „Laut GBIF gibt es im Umkreis von 10 Kilometern 34 Fundmeldungen von …“ |
+| Fundmeldungen | Belege des Vorwissens | „Laut GBIF gibt es im Umkreis von 10 Kilometern 34 Fundmeldungen von …“, bei einem nur vorgeschlagenen Taxon „… Fundmeldungen des nur vorgeschlagenen Taxons …“ |
 | Gefährdung | GBIF-Zusammenfassung des Taxons | nur für bestätigte Taxa, „Laut IUCN Red List, über GBIF, …“ |
 | Interaktionen | GloBI-Zusammenfassung des Taxons | nur für bestätigte Taxa, Zahl der Partner mit zwei Beispielen |
 | Bildbeschreibung | Beleg „Bildbeschreibung durch Modell, ungeprüft“ der neuesten Beschreibung je Foto, höchstens vier | „Die ungeprüfte automatische Bildbeschreibung von Foto … lautet …“ |
@@ -56,11 +56,11 @@ Die Anfrage nutzt Temperatur 0 und Startwert 0. Das Schema verlangt mindestens e
 | `ohne_beleg` | Der Satz nennt keine Marke. |
 | `unbekannter_beleg` | Eine Marke gibt es im Paket nicht. |
 | `beleg_passt_nicht` | Weniger als die Hälfte der Inhaltswörter des Satzes steht in den genannten Belegen. Verglichen werden die ersten fünf Buchstaben, Füllwörter zählen nicht. |
-| `zahl_ohne_beleg` | Eine Zahl steht in keinem genannten Beleg. Ziffern und Zahlwörter bis zwölf werden je Sprache gelesen, eine Rundung auf die geschriebenen Stellen und Prozent gegenüber Anteil gelten als gleich. |
+| `zahl_ohne_beleg` | Eine Zahl steht in keinem genannten Beleg. Gelesen werden je Sprache Ziffern, auch mit direkt folgender Einheit wie „900m“ oder „2,5ha“, und Zahlen in Worten, deutsch in einem Wort wie „dreiundvierzig“, englisch auch über mehrere Wörter wie „two hundred and five“. „Ein“, „eine“ und „one“ allein zählen nicht. Eine Rundung auf die geschriebenen Stellen gilt als gleich, eine Null steht aber nur für null. Mal oder durch 100 gilt nur zwischen einer Prozentangabe und einem Anteil, also wenn im Satz oder im Beleg „Prozent“, „%“ oder „percent“ direkt hinter der Zahl steht. „Hälfte“, „Drittel“ und „half“ gelten als Prozent. |
 | `name_ohne_beleg` | Ein wissenschaftlicher Name kommt im ganzen Paket nicht vor. |
 | `name_nicht_im_beleg` | Ein wissenschaftlicher Name steht im Paket, aber nicht in den genannten Belegen. |
-| `vorschlag_als_tatsache` | Ein nur vorgeschlagenes Taxon steht ohne Wort wie „vorgeschlagen“, „vermutlich“ oder „automatisch“ im Satz. |
-| `schutz_ohne_quelle` | Schutzstatus oder Gefährdung ohne „laut“ oder „nach Angaben“ (englisch „according to“). |
+| `vorschlag_als_tatsache` | Ein Taxon, das im Paket nur vorgeschlagen ist, steht ohne Wort wie „vorgeschlagen“, „vermutlich“ oder „automatisch“ im Satz. Das gilt für den wissenschaftlichen, den deutschen und den englischen Namen und unabhängig davon, auf welchen Beleg sich der Satz stützt, etwa auf Fundmeldungen. |
+| `schutz_ohne_quelle` | Schutzstatus oder Gefährdung ohne „laut“ oder „nach Angaben“ (englisch „according to“). Erkannt werden unter anderem „geschützt“, „Schutzstatus“, „unter Schutz“, Schutzgebiete, Rote Liste und Gefährdung, englisch „protected“, „red list“ und „endangered“. |
 | `schutz_ohne_beleg` | Schutzstatus oder Gefährdung, ohne dass ein Schutz- oder Gefährdungsbeleg genannt ist. |
 | `empfehlung` | Wörter wie „sollte“, „empfehlen“, „ratsam“ (englisch „should“, „recommend“). |
 | `beleg_verdaechtig` | Der Satz stützt sich nur auf verdächtige Einträge. |

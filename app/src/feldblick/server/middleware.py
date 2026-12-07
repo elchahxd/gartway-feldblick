@@ -14,8 +14,17 @@ log = get_logger("feldblick.http")
 _VALID_ID = re.compile(r"^[A-Za-z0-9-]{8,64}$")
 
 
+def logged_path(scope: Scope) -> str:
+    """Pfad für das Protokoll: die Vorlage der Route, ohne Route der Pfad ohne Zugänge.
+
+    Die Oberfläche und Fehler ohne Route haben keine Vorlage. Für sie ersetzt die Schwärzung
+    Zugänge von Freigaben durch die Vorlage, etwa `/oeffentlich/{zugang}`."""
+    template = getattr(scope.get("route"), "path", None)
+    return str(template) if template else redact_text(str(scope.get("path")))
+
+
 class RequestContextMiddleware:
-    """Vergibt eine Anfrage-ID und protokolliert Methode, Pfad ohne Abfrage, Status und Dauer."""
+    """Vergibt eine Anfrage-ID und protokolliert Methode, Pfadvorlage, Status und Dauer."""
 
     def __init__(self, app: ASGIApp) -> None:
         self.app = app
@@ -42,12 +51,11 @@ class RequestContextMiddleware:
         try:
             await self.app(scope, receive, send_wrapper)
         finally:
-            route = scope.get("route")
             log.info(
                 "http_request",
                 extra={
                     "method": scope.get("method"),
-                    "path": getattr(route, "path", None) or redact_text(str(scope.get("path"))),
+                    "path": logged_path(scope),
                     "status": status,
                     "duration_ms": round((time.perf_counter() - started) * 1000, 1),
                 },

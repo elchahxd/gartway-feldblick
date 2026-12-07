@@ -62,7 +62,7 @@ Die Messung auf der CPU in `docs/validierung/messung-cpu.md` prüft die Wahl geg
 | Kronen mit DeepForest | F1 0,691 bei IoU 0,4 | bleibt, mangels Alternative mit passender Lizenz |
 | Blüten mit OWLv2 | F1 0,385, knapp eine Minute je Bild | nur als grober Hinweis geeignet. Bildbeispiele des Projekts oder ein trainiertes Modell sind nötig, bevor Blütenzahlen als Messwert gelten |
 | Strukturanalyse mit DINOv3 | Stabilität über Startwerte ARI 0,672 in der Vorschau, 0,852 in voller Qualität, volle Qualität knapp 30 Minuten je Bild auf der CPU | bleibt. Volle Qualität nur auf der GPU, die Vorschau genügt auf der CPU als erster Blick |
-| Beschreibung mit Qwen3 4B Instruct | 96,3 Prozent der Sätze belegt, Zahlentreue 1,000, keine verbotene Aussage in 32 Paketen, 73 s je Paket mit 2 Threads | bleibt für den Betrieb ohne externe Dienste. Die Belegprüfung fängt die acht beanstandeten Sätze ab, ein größeres Modell ist nicht nötig, um die Regeln einzuhalten |
+| Beschreibung mit Qwen3 4B Instruct | 96,3 Prozent der Sätze belegt, Zahlentreue 1,000, keine verbotene Aussage in 32 Paketen, im Median 73 bis 100 s je Paket mit 2 Threads für das Sprachmodell unter paralleler Last | bleibt für den Betrieb ohne externe Dienste. Die Belegprüfung fängt die fünf beanstandeten Sätze ab, ein größeres Modell ist nicht nötig, um die Regeln einzuhalten |
 
 ## Empfehlung je Einsatz
 

@@ -19,15 +19,24 @@ import uuid
 from dataclasses import dataclass, field
 from typing import Any
 
-from sqlalchemy import func, select
+from sqlalchemy import Select, func, or_, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from feldblick.db.models import SensitiveTaxon, Taxon
+from feldblick.db.models import (
+    ResultStatus,
+    SensitiveTaxon,
+    SpeciesPrediction,
+    StructureCluster,
+    StructureResult,
+    Taxon,
+)
 
 HAND = "hand"
 FILE = "datei"
 MAX_ROWS = 5000
 MAX_BYTES = 2_000_000
+# Größter Schlüssel, wie bei Kennungen der Schnittstelle.
+GBIF_KEY_MAX = 2**53 - 1
 
 # Datenlizenzen, unter denen eine Liste übernommen werden darf. Keine NC- und ND-Lizenzen.
 LICENSES = ("CC0-1.0", "CC-BY-4.0", "dl-de/zero-2-0", "dl-de/by-2-0", "ODC-PDDL-1.0")
@@ -85,7 +94,9 @@ def parse(content: bytes, file_name: str) -> list[Entry]:
     for row in rows:
         name = " ".join(str(row.get("name") or "").split()) or None
         key_text = str(row.get("gbif_key") or "").strip()
-        if key_text and not key_text.isdigit():
+        if key_text and not (
+            key_text.isascii() and key_text.isdigit() and 1 <= int(key_text) <= GBIF_KEY_MAX
+        ):
             raise ListError("gbif_key_ungueltig")
         entry = Entry(name, int(key_text) if key_text else None)
         if (entry.name or entry.gbif_key) and entry not in entries:
@@ -182,3 +193,63 @@ async def import_entries(
         )
         (result.added if added is not None else result.kept).append(taxon.canonical_name)
     return result
+
+
+async def protection_required(db: AsyncSession, photo_ids: Select[Any]) -> bool:
+    """Ob die Orte dieser Fotos nur verallgemeinert erscheinen dürfen.
+
+    Freigabe und Export fragen hier, bevor sie ihre Darstellung wählen. Es zählt jede aktuelle
+    fachliche Zuordnung eines sensiblen Taxons zu einem der Fotos, unabhängig von Probefläche,
+    Status der Begutachtung und Optionen der Darstellung. Das sind bei Artbestimmungen das
+    vorgeschlagene und das von Fachleuten gesetzte Taxon, jedes Mitglied der Vorhersagemenge und
+    der erste Kandidat des Modells, dazu benannte Cluster der Strukturanalyse, aus denen auch die
+    Deckungsanteile der Probeflächen stammen. Verworfene Artbestimmungen zählen nicht.
+    """
+    sensitive = list(await db.execute(select(Taxon.id, Taxon.gbif_key).where(Taxon.sensitive)))
+    if not sensitive:
+        return False
+    ids = {row[0] for row in sensitive}
+    keys = {int(row[1]) for row in sensitive if row[1] is not None}
+    cluster = await db.scalar(
+        select(StructureCluster.id)
+        .join(StructureResult, StructureResult.id == StructureCluster.result_id)
+        .where(
+            StructureResult.photo_id.in_(photo_ids),
+            StructureResult.current,
+            StructureCluster.label_taxon_id.in_(ids),
+        )
+        .limit(1)
+    )
+    if cluster is not None:
+        return True
+    current = (
+        SpeciesPrediction.photo_id.in_(photo_ids),
+        SpeciesPrediction.current,
+        SpeciesPrediction.status != ResultStatus.REJECTED,
+    )
+    direct = await db.scalar(
+        select(SpeciesPrediction.id)
+        .where(
+            *current,
+            or_(SpeciesPrediction.top_taxon_id.in_(ids), SpeciesPrediction.final_taxon_id.in_(ids)),
+        )
+        .limit(1)
+    )
+    if direct is not None:
+        return True
+    if not keys:
+        return False
+    first = SpeciesPrediction.candidates[0]["taxon_key"].astext
+    rows = await db.execute(select(SpeciesPrediction.prediction_set, first).where(*current))
+    for members, candidate in rows:
+        named = {*members, candidate} - {None, ""}
+        if any(_key(value) in keys for value in named):
+            return True
+    return False
+
+
+def _key(value: Any) -> int | None:
+    try:
+        return int(value)
+    except (TypeError, ValueError):
+        return None

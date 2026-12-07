@@ -16,6 +16,7 @@ SVG_NS = "http://www.w3.org/2000/svg"
 XLINK_NS = "http://www.w3.org/1999/xlink"
 MAX_BYTES = 100_000
 MAX_ELEMENTS = 2_000
+MAX_DEPTH = 100
 
 ELEMENTS = frozenset(
     {
@@ -124,6 +125,7 @@ STYLE_PROPERTIES = frozenset(
 )
 _FORBIDDEN_MARKUP = re.compile(r"<!(DOCTYPE|ENTITY)|<\?xml-stylesheet", re.IGNORECASE)
 _URL = re.compile(r"url\(\s*(['\"]?)(.*?)\1\s*\)", re.IGNORECASE)
+_DIMENSION = re.compile(r"\d+(\.\d+)?")
 _DANGER = re.compile(r"javascript:|data:|expression\s*\(|@import|\\", re.IGNORECASE)
 
 
@@ -140,6 +142,16 @@ class CleanedSvg:
     svg: str
     removed_elements: list[str] = field(default_factory=list)
     removed_attributes: list[str] = field(default_factory=list)
+
+
+def _depth(root: ET.Element) -> int:
+    deepest = 0
+    pending = [(root, 1)]
+    while pending:
+        element, level = pending.pop()
+        deepest = max(deepest, level)
+        pending.extend((child, level + 1) for child in element)
+    return deepest
 
 
 def _local(tag: str) -> tuple[str | None, str]:
@@ -181,6 +193,8 @@ def sanitize(text: str) -> CleanedSvg:
         raise SvgRejectedError("kein_svg")
     if sum(1 for _ in root.iter()) > MAX_ELEMENTS:
         raise SvgRejectedError("zu_viele_elemente")
+    if _depth(root) > MAX_DEPTH:
+        raise SvgRejectedError("zu_tief")
     result = CleanedSvg(svg="")
     removed_elements: set[str] = set()
     removed_attributes: set[str] = set()
@@ -220,7 +234,7 @@ def sanitize(text: str) -> CleanedSvg:
     visit(root)
     if "viewBox" not in root.attrib:
         width, height = root.get("width"), root.get("height")
-        if not (width and height and width.replace(".", "").isdigit() and height.isdigit()):
+        if not (width and height and _DIMENSION.fullmatch(width) and _DIMENSION.fullmatch(height)):
             raise SvgRejectedError("ohne_viewbox")
         root.set("viewBox", f"0 0 {width} {height}")
     ET.register_namespace("", SVG_NS)

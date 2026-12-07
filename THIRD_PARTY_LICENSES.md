@@ -27,7 +27,7 @@ Modelle und ihre Lizenzen stehen in `docs/ki-einsatz.md`, Daten und Quellenangab
 | click | 8.5.1 | BSD-3-Clause | Laufzeit |
 | cloudpickle | 3.1.3 | BSD-3-Clause | Laufzeit |
 | coverage | 7.18.0 | Apache-2.0 | Entwicklung |
-| cryptography | 50.0.2 | Apache-2.0 OR BSD-3-Clause | Laufzeit |
+| cryptography | 51.0.1 | Apache-2.0 OR BSD-3-Clause | Laufzeit |
 | cyclonedx-python-lib | 11.14.0 | Apache-2.0 | Entwicklung |
 | defusedxml | 0.7.1 | PSF-2.0 | Entwicklung |
 | elementpath | 5.1.4 | MIT | Entwicklung |
@@ -79,7 +79,7 @@ Modelle und ihre Lizenzen stehen in `docs/ki-einsatz.md`, Daten und Quellenangab
 | pip | 26.3 | MIT | Entwicklung |
 | pip_api | 0.0.35 | Apache-2.0 | Entwicklung |
 | pip_audit | 2.10.1 | Apache-2.0 | Entwicklung |
-| pip-licenses | 5.5.5 | MIT | Entwicklung |
+| pip-licenses | 6.0.1 | MIT | Entwicklung |
 | pip-requirements-parser | 32.0.1 | MIT | Entwicklung |
 | platformdirs | 4.14.9 | MIT | Entwicklung |
 | pluggy | 1.7.0 | MIT | Entwicklung |
@@ -125,7 +125,7 @@ Modelle und ihre Lizenzen stehen in `docs/ki-einsatz.md`, Daten und Quellenangab
 | torch | 2.15.0+cpu | Apache-2.0 AND Apache-2.0 WITH LLVM-exception AND BSD-2-Clause AND BSD-3-Clause AND BSL-1.0 AND ISC AND MIT AND Zlib | Laufzeit |
 | torchvision | 0.29.2+cpu | BSD-3-Clause | Laufzeit |
 | tqdm | 4.70.1 | MPL-2.0 AND MIT | Laufzeit |
-| transformers | 5.25.0 | Apache-2.0 | Laufzeit |
+| transformers | 5.25.1 | Apache-2.0 | Laufzeit |
 | truststore | 0.10.5 | MIT | Laufzeit |
 | typer | 0.29.3 | MIT | Laufzeit |
 | types-PyYAML | 6.0.12.20261122 | Apache-2.0 | Entwicklung |
@@ -147,6 +147,7 @@ Modelle und ihre Lizenzen stehen in `docs/ki-einsatz.md`, Daten und Quellenangab
 | Paket | Version | Lizenz | Einsatz |
 |---|---|---|---|
 | @axe-core/playwright | 4.14.1 | MPL-2.0 | Entwicklung |
+| @babel/code-frame | 7.29.17 | MIT | Entwicklung |
 | @babel/code-frame | 7.29.7 | MIT | Entwicklung |
 | @babel/compat-data | 7.29.7 | MIT | Entwicklung |
 | @babel/core | 7.29.16 | MIT | Entwicklung |
@@ -156,11 +157,13 @@ Modelle und ihre Lizenzen stehen in `docs/ki-einsatz.md`, Daten und Quellenangab
 | @babel/helper-module-imports | 7.29.7 | MIT | Entwicklung |
 | @babel/helper-module-transforms | 7.29.16 | MIT | Entwicklung |
 | @babel/helper-string-parser | 7.29.15 | MIT | Entwicklung |
+| @babel/helper-validator-identifier | 7.29.17 | MIT | Entwicklung |
 | @babel/helper-validator-identifier | 7.29.7 | MIT | Entwicklung |
 | @babel/helper-validator-option | 7.29.7 | MIT | Entwicklung |
 | @babel/helpers | 7.29.16 | MIT | Entwicklung |
 | @babel/parser | 7.29.15 | MIT | Entwicklung |
 | @babel/runtime | 7.29.16 | MIT | Entwicklung |
+| @babel/runtime | 7.29.17 | MIT | Entwicklung |
 | @babel/template | 7.29.7 | MIT | Entwicklung |
 | @babel/traverse | 7.29.16 | MIT | Entwicklung |
 | @babel/types | 7.29.15 | MIT | Entwicklung |
@@ -200,7 +203,7 @@ Modelle und ihre Lizenzen stehen in `docs/ki-einsatz.md`, Daten und Quellenangab
 | @maplibre/mlt | 1.4.0 | (MIT OR Apache-2.0) | Laufzeit |
 | @maplibre/vt-pbf | 4.3.3 | MIT | Laufzeit |
 | @oxc-project/types | 0.160.0 | MIT | Entwicklung |
-| @playwright/test | 1.65.1 | Apache-2.0 | Entwicklung |
+| @playwright/test | 1.65.2 | Apache-2.0 | Entwicklung |
 | @remix-run/route-pattern | 0.22.1 | MIT | Laufzeit |
 | @rolldown/binding-linux-x64-gnu | 1.3.4 | MIT | Entwicklung |
 | @rolldown/binding-linux-x64-musl | 1.3.4 | MIT | Entwicklung |
@@ -209,7 +212,7 @@ Modelle und ihre Lizenzen stehen in `docs/ki-einsatz.md`, Daten und Quellenangab
 | @tanstack/react-query | 5.108.4 | MIT | Laufzeit |
 | @testing-library/dom | 10.4.2 | MIT | Entwicklung |
 | @testing-library/react | 16.3.3 | MIT | Entwicklung |
-| @testing-library/user-event | 14.6.13 | MIT | Entwicklung |
+| @testing-library/user-event | 14.6.14 | MIT | Entwicklung |
 | @types/aria-query | 5.0.4 | MIT | Entwicklung |
 | @types/chai | 5.2.3 | MIT | Entwicklung |
 | @types/deep-eql | 4.0.2 | MIT | Entwicklung |
@@ -230,7 +233,7 @@ Modelle und ihre Lizenzen stehen in `docs/ki-einsatz.md`, Daten und Quellenangab
 | @typescript-eslint/typescript-estree | 8.74.0 | MIT | Entwicklung |
 | @typescript-eslint/utils | 8.74.0 | MIT | Entwicklung |
 | @typescript-eslint/visitor-keys | 8.74.0 | MIT | Entwicklung |
-| @vitejs/plugin-react | 6.3.0 | MIT | Entwicklung |
+| @vitejs/plugin-react | 6.3.1 | MIT | Entwicklung |
 | @vitest/mocker | 5.1.2 | MIT | Entwicklung |
 | @vitest/spy | 5.1.2 | MIT | Entwicklung |
 | acorn | 8.19.0 | MIT | Entwicklung |
@@ -326,7 +329,7 @@ Modelle und ihre Lizenzen stehen in `docs/ki-einsatz.md`, Daten und Quellenangab
 | locate-path | 6.0.0 | MIT | Entwicklung |
 | lru-cache | 11.5.4 | BlueOak-1.0.0 | Entwicklung |
 | lru-cache | 5.1.1 | ISC | Entwicklung |
-| lucide-react | 1.85.0 | ISC | Laufzeit |
+| lucide-react | 1.88.0 | ISC | Laufzeit |
 | lz-string | 1.5.0 | MIT | Entwicklung |
 | magic-string | 1.4.5 | MIT | Entwicklung |
 | maplibre-gl | 6.20.0 | BSD-3-Clause | Laufzeit |
@@ -349,8 +352,8 @@ Modelle und ihre Lizenzen stehen in `docs/ki-einsatz.md`, Daten und Quellenangab
 | pbf | 5.2.1 | BSD-3-Clause | Laufzeit |
 | picocolors | 1.1.1 | ISC | Entwicklung |
 | picomatch | 4.0.7 | MIT | Entwicklung |
-| playwright | 1.65.1 | Apache-2.0 | Entwicklung |
-| playwright-core | 1.65.1 | Apache-2.0 | Entwicklung |
+| playwright | 1.65.2 | Apache-2.0 | Entwicklung |
+| playwright-core | 1.65.2 | Apache-2.0 | Entwicklung |
 | pmtiles | 4.5.0 | BSD-3-Clause | Laufzeit |
 | postcss | 8.5.34 | MIT | Entwicklung |
 | potpack | 2.1.0 | ISC | Laufzeit |
@@ -392,7 +395,7 @@ Modelle und ihre Lizenzen stehen in `docs/ki-einsatz.md`, Daten und Quellenangab
 | undici-types | 8.9.0 | MIT | Entwicklung |
 | update-browserslist-db | 1.4.0 | MIT | Entwicklung |
 | uri-js | 4.4.1 | BSD-2-Clause | Entwicklung |
-| vite | 8.4.0 | MIT | Entwicklung |
+| vite | 8.4.1 | MIT | Entwicklung |
 | vitest | 5.1.2 | MIT | Entwicklung |
 | w3c-xmlserializer | 6.0.0 | MIT | Entwicklung |
 | webidl-conversions | 8.0.1 | BSD-2-Clause | Entwicklung |

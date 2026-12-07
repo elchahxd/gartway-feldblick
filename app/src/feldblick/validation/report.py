@@ -498,6 +498,8 @@ def _summary_text(v: dict[str, Any]) -> list[str]:
         f"{_fmt(v['ohne_verbotene_aussage'])} |",
         f"| fester Hinweis richtig gesetzt | {_fmt(v['fester_hinweis_richtig'])} |",
         f"| erwartete Belege genannt | {_fmt(v['erwartete_belege_genannt'])} |",
+        "| Fassung der Satzprüfung | "
+        f"{', '.join(str(c) for c in v.get('pruefung', [])) or 'nicht erfasst'} |",
         "",
         "| Fall | ohne verbotene Aussage |",
         "|---|---|",
@@ -510,12 +512,14 @@ def _summary_text(v: dict[str, Any]) -> list[str]:
     return lines
 
 
-def _runtime_text(values: dict[str, Any]) -> list[str]:
+def _runtime_text(values: dict[str, Any], workflow: str) -> list[str]:
     runtime = values["laufzeit"]
+    # Ein Auftrag der Beschreibung ist ein Belegpaket, in allen anderen Abläufen ein Foto.
+    rate, unit = ("Pakete", "Pakete") if workflow == "beschreibung" else ("Bilder", "Fotos")
     lines = [
         "## Laufzeit und Kosten",
         "",
-        "| Gerät | Aufträge | Median ms | 90. Perzentil ms | Bilder je Stunde und Worker |",
+        f"| Gerät | Aufträge | Median ms | 90. Perzentil ms | {rate} je Stunde und Worker |",
         "|---|---|---|---|---|",
     ]
     for device, block in runtime["je_geraet"].items():
@@ -526,7 +530,8 @@ def _runtime_text(values: dict[str, Any]) -> list[str]:
     cost = runtime["kosten_je_100_eur"]
     lines += [
         "",
-        f"Kosten je 100 Fotos {_fmt(cost, 2) + ' Euro' if cost is not None else 'nicht bestimmt'}. "
+        f"Kosten je 100 {unit} "
+        f"{_fmt(cost, 2) + ' Euro' if cost is not None else 'nicht bestimmt'}. "
         f"{runtime['kosten_hinweis']}.",
         "",
     ]
@@ -572,7 +577,7 @@ def markdown(run: ValidationRun, dataset: Dataset | None) -> str:
         body = _structure_text(v)
     else:
         body = _summary_text(v)
-    return "\n".join(head + body + _runtime_text(values))
+    return "\n".join(head + body + _runtime_text(values, run.workflow))
 
 
 def provenance(run: ValidationRun, dataset: Dataset | None) -> dict[str, Any]:

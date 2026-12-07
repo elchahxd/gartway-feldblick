@@ -200,6 +200,9 @@ class Item:
     review_reasons: list[str] = field(default_factory=list)
     # Name der Quelle, den ein Satz nennen muss, etwa der Titel eines Berichts.
     source: str = ""
+    # Deutsche und englische Namen nur vorgeschlagener Taxa. Auch mit ihnen steht ein Taxon im
+    # Satz nur als Vorschlag.
+    proposed_common_names: list[str] = field(default_factory=list)
 
     def __post_init__(self) -> None:
         self.de = clean(self.de)
@@ -210,8 +213,10 @@ class Item:
         return self.de if language == "de" else self.en
 
     def as_json(self) -> dict[str, Any]:
-        # Die Quelle steht nur bei Einträgen, die eine haben. So bleiben ältere Pakete gleich.
-        source = {"quelle": self.source} if self.source else {}
+        # Quelle und Namen stehen nur bei Einträgen, die sie haben. So bleiben ältere Pakete gleich.
+        extra: dict[str, Any] = {"quelle": self.source} if self.source else {}
+        if self.proposed_common_names:
+            extra["vorgeschlagene_trivialnamen"] = list(self.proposed_common_names)
         return {
             "marke": self.marker,
             "art": self.kind,
@@ -226,7 +231,7 @@ class Item:
             "verweise": self.refs,
             "mengen": self.set_sizes,
             "pruefgruende": self.review_reasons,
-            **source,
+            **extra,
         }
 
     @classmethod
@@ -245,6 +250,7 @@ class Item:
             set_sizes=[int(n) for n in data.get("mengen", [])],
             review_reasons=[str(r) for r in data.get("pruefgruende", [])],
             source=str(data.get("quelle", "")),
+            proposed_common_names=[str(n) for n in data.get("vorgeschlagene_trivialnamen", [])],
         )
         item.marker = data.get("marke", "")
         return item
@@ -618,6 +624,7 @@ async def _taxa(db: AsyncSession, found: Scope) -> tuple[list[Item], dict[int, T
                 en=en,
                 names=[name],
                 proposed_names=[name],
+                proposed_common_names=[n for n in (taxon.name_de, taxon.name_en) if n],
                 numbers=[
                     len(tally.photos),
                     share,
@@ -1014,25 +1021,36 @@ async def occurrence_counts(
     return best
 
 
-async def _occurrences(db: AsyncSession, found: Scope, taxa: dict[int, Taxon]) -> list[Item]:
+async def _occurrences(
+    db: AsyncSession, found: Scope, taxa: dict[int, Taxon], confirmed: set[int]
+) -> list[Item]:
     keyed = {t.gbif_key: t for t in taxa.values() if t.gbif_key}
     best = await occurrence_counts(db, found.photos, set(keyed))
     items = []
     for gbif_key, (radius, count, evidence_id) in sorted(best.items()):
-        name = keyed[gbif_key].canonical_name
+        taxon = keyed[gbif_key]
+        name = taxon.canonical_name
+        # Fundmeldungen machen aus einem Vorschlag keine Bestimmung. Der Eintrag sagt das selbst.
+        proposed = taxon.id not in confirmed
+        of_de = f"des nur vorgeschlagenen Taxons {name}" if proposed else f"von {name}"
+        of_en = f"{name}, which is only suggested," if proposed else name
         items.append(
             Item(
                 key=f"fundmeldungen:{gbif_key}",
                 kind="fundmeldungen",
                 de=(
                     f"Laut GBIF gibt es im Umkreis von {fmt(radius, 'de')} Kilometern {count} "
-                    f"Fundmeldungen von {name}."
+                    f"Fundmeldungen {of_de}."
                 ),
                 en=(
-                    f"According to GBIF there are {count} occurrence records of {name} within "
+                    f"According to GBIF there are {count} occurrence records of {of_en} within "
                     f"{fmt(radius, 'en')} kilometres."
                 ),
                 names=[name],
+                proposed_names=[name] if proposed else [],
+                proposed_common_names=(
+                    [n for n in (taxon.name_de, taxon.name_en) if n] if proposed else []
+                ),
                 numbers=[radius, count],
                 refs={"beleg": [evidence_id]},
             )
@@ -1148,7 +1166,7 @@ async def build(
         *await _composition(db, found),
         *await _habitat(db, found),
         *await _descriptions(db, found),
-        *await _occurrences(db, found, taxa),
+        *await _occurrences(db, found, taxa, confirmed),
         *await _taxon_sources(db, taxa, confirmed),
         *await _reports(db, found, quoted, settings, llm),
     ]:

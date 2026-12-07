@@ -64,12 +64,13 @@ befehl() {
     fi
 }
 
-# Wie befehl, aber für eine Zeile mit Pipe oder Umleitung.
+# Wie befehl, aber für eine Zeile mit Pipe oder Umleitung. Scheitert ein Teil der Pipe,
+# scheitert die ganze Zeile.
 befehl_shell() {
     if ((trockenlauf)); then
         echo "$1"
     else
-        bash -c "$1"
+        bash -o pipefail -c "$1"
     fi
 }
 

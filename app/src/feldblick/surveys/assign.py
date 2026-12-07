@@ -66,8 +66,16 @@ async def assign_photo(db: AsyncSession, photo: Photo) -> Assignment:
     found = await candidates(db, photo, buffer_for(photo))
     manual = photo.plot_id is not None and photo.plot_source is Provenance.REVIEW
     if manual:
-        if found and found[0][0] != photo.plot_id:
-            note = f"Der Aufnahmeort liegt in Probefläche {found[0][1]}."
+        # Die Wahl passt, wenn die gewählte Fläche dem Ort so nah ist wie die nächste,
+        # in der Schnittmenge zweier Flächen also jede von beiden.
+        chosen = [c for c in found if c[0] == photo.plot_id]
+        if found and not (chosen and chosen[0][2] <= found[0][2]):
+            nearest = found[0]
+            note = (
+                f"Der Aufnahmeort liegt in Probefläche {nearest[1]}."
+                if nearest[2] == 0.0
+                else f"Der Aufnahmeort liegt am nächsten an Probefläche {nearest[1]}."
+            )
             photo.plot_note = note
             return Assignment(str(photo.id), _id(photo.plot_id), "abweichung", note)
         photo.plot_note = None

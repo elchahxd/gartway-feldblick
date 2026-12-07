@@ -4,10 +4,11 @@ from __future__ import annotations
 
 import uuid
 from datetime import UTC, datetime
-from typing import Any
+from typing import Annotated, Any
 
 import numpy as np
 from fastapi import APIRouter
+from fastapi import Path as PathParam
 from pydantic import BaseModel, Field
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -35,6 +36,7 @@ from feldblick.server.deps import (
     access,
     require_project,
 )
+from feldblick.server.inputs import MAX_ID, MAX_INT
 from feldblick.server.routes.structure import load_result
 
 router = APIRouter(prefix="/api/v1", tags=["Zusammensetzung"])
@@ -116,7 +118,7 @@ class ClusterName(BaseModel):
     """Genau eine Angabe benennt den Cluster, keine Angabe entfernt die Benennung."""
 
     cover_class: str | None = Field(default=None, max_length=40)
-    taxon_id: int | None = None
+    taxon_id: int | None = Field(default=None, ge=1, le=MAX_ID)
     comment: str = Field(default="", max_length=2000)
 
 
@@ -135,7 +137,7 @@ class ClusterNamed(BaseModel):
 )
 async def name_cluster(
     result_id: uuid.UUID,
-    index: int,
+    index: Annotated[int, PathParam(ge=0, le=MAX_INT)],
     payload: ClusterName,
     principal: CurrentPrincipal,
     db: DbSession,

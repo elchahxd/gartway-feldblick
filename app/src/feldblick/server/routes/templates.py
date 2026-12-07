@@ -33,6 +33,7 @@ from feldblick.server.deps import (
     access,
     require_project,
 )
+from feldblick.server.inputs import MAX_INT
 
 router = APIRouter(prefix="/api/v1", tags=["Zählung"])
 
@@ -50,7 +51,9 @@ JOB_PARAMS = {
     "model": MODEL,
 }
 
-Coordinates = Annotated[list[float], Field(min_length=4, max_length=4)]
+Coordinates = Annotated[
+    list[Annotated[float, Field(ge=-MAX_INT, le=MAX_INT)]], Field(min_length=4, max_length=4)
+]
 
 
 def object_set(template_id: uuid.UUID | str) -> str:

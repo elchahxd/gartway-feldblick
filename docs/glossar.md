@@ -98,7 +98,7 @@ Bezeichner im Code, in Tabellen und Spalten sind englisch. Die Oberfläche und d
 | Zwischenspeicher | `external_cache` | Antworten externer Dienste mit Abrufzeit und Prüfsumme |
 | Beleg | `evidence` | Quelle mit Adresse, Abrufzeit, Zitierweise und Prüfsumme |
 | Glättung | `smooth` | Rückgriff von Umkreis auf Bundesland und Deutschland |
-| Bodenauflösung | `ground_resolution_m` | Kantenlänge eines Pixels am Boden in Metern, aus der Georeferenz oder als Angabe |
+| Bodenauflösung | `ground_resolution_m` | Kantenlänge eines Pixels am Boden in Metern, bei rechteckigen Pixeln das geometrische Mittel der Kanten, aus der Georeferenz oder als Angabe |
 | Kronenfläche | `area_m2` | Fläche der Ellipse im Rahmen einer Krone in Quadratmetern |
 | Kronen je Hektar | `per_hectare` | Kronenzahl mit Intervall geteilt durch die Bildfläche in Hektar |
 | Deckungsklasse | `cover_class` | Sammelklasse für die Benennung eines Clusters, etwa Gräser oder offener Boden |

@@ -7,6 +7,8 @@ Höhe), weil Kronen eher rund als eckig sind und der Rahmen sie umschließt.
 
 Die Bodenauflösung kommt aus der Georeferenz oder aus einer Angabe von Fachleuten.
 Ohne Bodenauflösung gibt es Zahl und Intervall, aber keine Flächen und keine Dichte.
+Flächen rechnen mit der Bodenfläche eines Pixels, die bei georeferenzierten Bildern
+aus der Georeferenz kommt (`GeoInfo.pixel_area_m2`), nicht aus der quadrierten Auflösung.
 """
 
 from __future__ import annotations
@@ -18,11 +20,11 @@ from typing import Any, Literal, cast
 import numpy as np
 from geoalchemy2.elements import WKTElement
 from pyproj import Transformer
-from sqlalchemy import or_, select, update
+from sqlalchemy import select, update
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from feldblick.analysis import counting
-from feldblick.analysis.detections import calibration_for, corrected
+from feldblick.analysis.detections import calibration_for, corrected, in_current_analysis
 from feldblick.db.models import (
     CountResult,
     Detection,
@@ -74,8 +76,11 @@ ASSUMPTIONS = [
 
 @dataclass(frozen=True)
 class Resolution:
+    # Kantenlänge eines Pixels für die Arbeitsgröße der Erkennung
     metres: float
     source: Literal["georeferenz", "angabe"]
+    # Bodenfläche eines Pixels für Kronenflächen und Bildfläche
+    pixel_area_m2: float
 
 
 def georeference(photo: Photo) -> GeoInfo | None:
@@ -85,20 +90,20 @@ def georeference(photo: Photo) -> GeoInfo | None:
 def resolution_of(photo: Photo) -> Resolution | None:
     geo = georeference(photo)
     if geo is not None:
-        return Resolution(geo.ground_resolution_m(), "georeferenz")
+        return Resolution(geo.ground_resolution_m(), "georeferenz", geo.pixel_area_m2())
     stated = (photo.geo or {}).get("bodenaufloesung_m")
     if stated is None:
         return None
-    return Resolution(float(stated), "angabe")
+    return Resolution(float(stated), "angabe", float(stated) ** 2)
 
 
-def crown_area_m2(bbox: list[float], resolution_m: float) -> float:
+def crown_area_m2(bbox: list[float], pixel_area_m2: float) -> float:
     x0, y0, x1, y1 = (float(v) for v in bbox)
-    return math.pi / 4 * (x1 - x0) * (y1 - y0) * resolution_m**2
+    return math.pi / 4 * (x1 - x0) * (y1 - y0) * pixel_area_m2
 
 
-def image_area_ha(photo: Photo, resolution_m: float) -> float:
-    return photo.width * photo.height * resolution_m**2 / 10_000
+def image_area_ha(photo: Photo, pixel_area_m2: float) -> float:
+    return photo.width * photo.height * pixel_area_m2 / 10_000
 
 
 def _corners(bbox: list[float]) -> list[tuple[float, float]]:
@@ -137,7 +142,7 @@ def apply_shape(row: Detection, shapes: Shapes | None, resolution: Resolution | 
         ring = shapes.crs(bbox)
         row.polygon = ring
         row.geom = WKTElement(shapes.wkt(shapes.wgs84(ring)), srid=4326)
-    row.area_m2 = round(crown_area_m2(bbox, resolution.metres), 3) if resolution else None
+    row.area_m2 = round(crown_area_m2(bbox, resolution.pixel_area_m2), 3) if resolution else None
 
 
 @handles("crowns")
@@ -232,15 +237,17 @@ async def current_count(db: AsyncSession, photo_id: Any) -> CountResult | None:
     )
 
 
-async def markings(db: AsyncSession, photo_id: Any, job_id: Any) -> list[Detection]:
-    """Kronen des aktuellen Auftrags und von Fachleuten ergänzte Kronen."""
+async def markings(db: AsyncSession, photo_id: Any) -> list[Detection]:
+    """Kronen der aktuellen Zählung und von Fachleuten ergänzte Kronen, auch verworfene.
+
+    Dieselbe Auswahl gilt für Karte und Export (`in_current_analysis`)."""
     return list(
         await db.scalars(
             select(Detection)
             .where(
                 Detection.photo_id == photo_id,
                 Detection.object_set == CROWN_SET,
-                or_(Detection.job_id == job_id, Detection.origin == Provenance.REVIEW),
+                in_current_analysis(),
             )
             .order_by(Detection.created_at, Detection.id)
         )
@@ -259,7 +266,7 @@ def weight(row: Detection) -> float:
     return float(row.probability if row.probability is not None else row.score or 0.0)
 
 
-def histogram(rows: list[Detection], resolution_m: float) -> list[dict[str, Any]]:
+def histogram(rows: list[Detection], pixel_area_m2: float) -> list[dict[str, Any]]:
     """Verteilung der Kronenflächen als erwartete Zahl je Klasse und Zahl über der Schwelle."""
     edges = list(HISTOGRAM_EDGES_M2)
     expected = [0.0] * len(edges)
@@ -268,7 +275,7 @@ def histogram(rows: list[Detection], resolution_m: float) -> list[dict[str, Any]
         w = weight(row)
         if w <= 0:
             continue
-        area = crown_area_m2([float(v) for v in row.bbox], resolution_m)
+        area = crown_area_m2([float(v) for v in row.bbox], pixel_area_m2)
         index = max(i for i, low in enumerate(edges) if area >= low)
         expected[index] += w
         if w >= DISPLAY_THRESHOLD:
@@ -325,14 +332,14 @@ def summarize(photo: Photo, row: CountResult, rows: list[Detection]) -> dict[str
     }
     if resolution is None:
         return result
-    area = image_area_ha(photo, resolution.metres)
+    area = image_area_ha(photo, resolution.pixel_area_m2)
     result["area_ha"] = round(area, 4)
     result["per_hectare"] = {
         "automatic": per_hectare(result["automatic"], area),
         "corrected": per_hectare(fixed, area) if fixed else None,
         "level": row.level,
     }
-    result["histogram"] = histogram(rows, resolution.metres)
+    result["histogram"] = histogram(rows, resolution.pixel_area_m2)
     return result
 
 
@@ -358,7 +365,7 @@ def feature_collection(photo: Photo, rows: list[Detection], calibrated: bool) ->
                     "origin": row.origin.value,
                     "probability": row.probability,
                     "score": row.score,
-                    "area_m2": round(crown_area_m2(bbox, resolution.metres), 3)
+                    "area_m2": round(crown_area_m2(bbox, resolution.pixel_area_m2), 3)
                     if resolution
                     else None,
                     "bbox_px": bbox,

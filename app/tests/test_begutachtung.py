@@ -279,6 +279,13 @@ async def test_aktionen_pruefsatz_und_taxoninformationen(anlage: Anlage) -> None
     )
     assert antwort["prediction"]["status"] == "REJECTED"
     await _anfrage(anlage, "POST", pfad.format(verworfen), 422, json={})
+    # Kennungen jenseits des Zahlenbereichs der Datenbank sind eine ungültige Eingabe.
+    offen = await _bestimmung(anlage, taxa, prioritaet=0.5)
+    for feld in ("taxon_id", "taxon_key"):
+        zu_gross = await _anfrage(
+            anlage, "POST", pfad.format(offen), 422, json={"action": "anderes", feld: 2**63}
+        )
+        assert zu_gross["error"]["fields"] == [feld]
 
     async with db_session.session_scope() as db:
         eintraege = list(await db.scalars(select(DatasetItem)))

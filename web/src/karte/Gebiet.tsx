@@ -22,6 +22,12 @@ export function umfangVon(geometrie: GeoJSON.Geometry | null | undefined): Umfan
   return [Math.min(...x), Math.min(...y), Math.max(...x), Math.max(...y)];
 }
 
+/* Eckpunkte der äußeren Ringe aller Polygone, ohne den wiederholten Schlusspunkt. */
+export function eckpunkte(flaeche: Flaeche): number {
+  const polygone = flaeche.type === "Polygon" ? [flaeche.coordinates] : flaeche.coordinates;
+  return polygone.reduce((summe, ringe) => summe + Math.max((ringe[0]?.length ?? 1) - 1, 0), 0);
+}
+
 /* Liest Polygon oder Multipolygon aus GeoJSON (Geometrie, Feature oder Sammlung). */
 export function flaecheAus(text: string): Flaeche | null {
   let daten: unknown;
@@ -114,7 +120,7 @@ export function GebietWahl({
     setzeUmfang(umfangVon(flaeche));
   };
 
-  const ecken = wert ? (wert.type === "Polygon" ? (wert.coordinates[0]?.length ?? 1) - 1 : wert.coordinates.length) : 0;
+  const ecken = wert ? eckpunkte(wert) : 0;
   return (
     <div className="gebiet">
       <Karte

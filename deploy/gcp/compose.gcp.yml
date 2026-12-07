@@ -1,5 +1,5 @@
 # Ergänzung zu compose.yml für die Web-Instanz in Google Cloud. Abbilder aus der Artifact
-# Registry, GPU-Steuerung über die Compute-Schnittstelle. 5-web-instanz.sh legt die Datei mit
+# Registry, GPU-Steuerung über die Compute-Schnittstelle. 4-web-instanz.sh legt die Datei mit
 # compose.yml und einer .env auf der Instanz ab, web-start.sh startet beide.
 #
 #   docker compose -f compose.yml -f compose.gcp.yml up -d --no-build
@@ -20,18 +20,18 @@ x-gpu: &gpu
 
 services:
   geheimnisse:
-    image: ${REGISTRY:?REGISTRY fehlt in .env}/feldblick-app:${FELDBLICK_VERSION:-0.1.0}
+    image: ${REGISTRY:?REGISTRY fehlt in .env}/feldblick-app:${FELDBLICK_VERSION:-0.1.1}
   db:
-    image: ${REGISTRY}/feldblick-db:16-${FELDBLICK_VERSION:-0.1.0}
+    image: ${REGISTRY}/feldblick-db:16-${FELDBLICK_VERSION:-0.1.1}
   app:
-    image: ${REGISTRY}/feldblick-app:${FELDBLICK_VERSION:-0.1.0}
+    image: ${REGISTRY}/feldblick-app:${FELDBLICK_VERSION:-0.1.1}
     environment: *gpu
   app-worker:
-    image: ${REGISTRY}/feldblick-app:${FELDBLICK_VERSION:-0.1.0}
+    image: ${REGISTRY}/feldblick-app:${FELDBLICK_VERSION:-0.1.1}
     environment: *gpu
   analyse:
-    image: ${REGISTRY}/feldblick-analyse:${FELDBLICK_VERSION:-0.1.0}-cpu
+    image: ${REGISTRY}/feldblick-analyse:${FELDBLICK_VERSION:-0.1.1}-cpu
     environment:
       ANALYSE_QUEUES: CPU
   modelle:
-    image: ${REGISTRY}/feldblick-analyse:${FELDBLICK_VERSION:-0.1.0}-cpu
+    image: ${REGISTRY}/feldblick-analyse:${FELDBLICK_VERSION:-0.1.1}-cpu

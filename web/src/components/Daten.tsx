@@ -395,7 +395,7 @@ export function Intervall({
   const { t, zahl, prozent } = useSprache();
   const [links, rechts, schritt] = skalaMax ? [0, skalaMax, skalaMax] : ausschnitt(wert, unten, oben);
   const lage = (x: number) => `${Math.min(Math.max((x - links) / (rechts - links), 0), 1) * 100}%`;
-  const randStellen = Number.isInteger(schritt) ? 0 : schritt >= 0.1 ? 1 : 2;
+  const randStellen = stellenVon(schritt);
   return (
     <figure className="intervall" aria-label={beschriftung} data-kalibriert={kalibriert === false ? "nein" : undefined}>
       {titel && <span className="intervall-titel">{titel}</span>}
@@ -444,6 +444,13 @@ function runderSchritt(x: number): number {
  * auf runden Werten und nie unter null. So nimmt das Intervall etwa ein Drittel der Achse ein,
  * und Lage und Grenzen sind auch bei schmalen Intervallen ablesbar.
  */
+/* Nachkommastellen eines Schritts in Dezimalschreibweise, 0,25 braucht zwei und 0,025 drei. Die
+   Enden der Achse sind Vielfache des Schritts und brauchen nicht mehr. */
+function stellenVon(schritt: number): number {
+  const [, nachkomma = ""] = schritt.toFixed(10).replace(/0+$/, "").split(".");
+  return nachkomma.length;
+}
+
 export function ausschnitt(wert: number, unten: number, oben: number): [number, number, number] {
   const breite = Math.max(oben - unten, Math.abs(wert) * 0.05, 1e-6);
   const roh = [Math.min(unten, wert) - breite, Math.max(oben, wert) + breite] as const;

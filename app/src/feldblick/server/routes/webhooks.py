@@ -20,6 +20,7 @@ from feldblick.server.deps import (
     CurrentPrincipal,
     DbSession,
     access,
+    one_time_secret,
     require_project,
 )
 
@@ -120,7 +121,9 @@ async def create_webhook(
         object_id=hook.id,
         after={"url": url, "events": hook.events, "project_id": str(project_id)},
     )
-    return WebhookCreated(**_info(hook).model_dump(), secret=webhooks.secret(settings, hook.id))
+    info = _info(hook)
+    one_time_secret(info)
+    return WebhookCreated(**info.model_dump(), secret=webhooks.secret(settings, hook.id))
 
 
 @router.get(

@@ -35,11 +35,19 @@ STEM = 5
 _THOUSANDS = {"de": ".\u00a0\u202f", "en": ",\u00a0\u202f"}
 NUMBER = {
     language: re.compile(
-        rf"(?<![\w.,])(\d{{1,3}}(?:[{separators}]\d{{3}})+|\d+)(?:([.,])(\d+))?(?![\w])"
+        rf"(?<![\w.,])(\d{{1,3}}(?:[{separators}]\d{{3}})+|\d+)(?:([.,])(\d+))?(?!\d)"
     )
     for language, separators in _THOUSANDS.items()
 }
 WORD = re.compile(r"[A-Za-zÄÖÜäöüß]+")
+# Wörter mit Bindestrich bleiben zusammen, damit „twenty-one“ eine Zahl ergibt.
+NUMBER_TOKEN = re.compile(r"[A-Za-zÄÖÜäöüß]+(?:-[A-Za-zÄÖÜäöüß]+)*")
+AFTER_DIGIT = re.compile(r"\d\s*$")
+# Prozent direkt hinter einer Zahl, auch in „95-Prozent-Intervall“.
+PERCENT_AFTER = {
+    "de": re.compile(r"\s*-?\s*(?:prozent|%)", re.IGNORECASE),
+    "en": re.compile(r"\s*-?\s*(?:percent|per cent|%)", re.IGNORECASE),
+}
 BINOMIAL = re.compile(r"\b([A-Z][a-zë]{2,}) ([a-z][a-z-]{2,})\b")
 LATIN_ENDING = re.compile(
     r"(?:us|um|a|is|ii|ae|i|es|ens|ans|ys|yx|ix|ex|ale|are|ile|ense|enne|ore|oides|ides)$"
@@ -49,13 +57,22 @@ NUMBER_WORDS = {
     "de": {
         "null": 0, "ein": 1, "eine": 1, "einer": 1, "einem": 1, "einen": 1, "eins": 1,
         "zwei": 2, "drei": 3, "vier": 4, "fünf": 5, "sechs": 6, "sieben": 7, "acht": 8,
-        "neun": 9, "zehn": 10, "elf": 11, "zwölf": 12, "hälfte": 50, "drittel": 33,
+        "neun": 9, "zehn": 10, "elf": 11, "zwölf": 12, "dreizehn": 13, "vierzehn": 14,
+        "fünfzehn": 15, "sechzehn": 16, "siebzehn": 17, "achtzehn": 18, "neunzehn": 19,
+        "zwanzig": 20, "dreißig": 30, "dreissig": 30, "vierzig": 40, "fünfzig": 50,
+        "sechzig": 60, "siebzig": 70, "achtzig": 80, "neunzig": 90,
     },
     "en": {
         "zero": 0, "one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6,
-        "seven": 7, "eight": 8, "nine": 9, "ten": 10, "eleven": 11, "twelve": 12, "half": 50,
+        "seven": 7, "eight": 8, "nine": 9, "ten": 10, "eleven": 11, "twelve": 12,
+        "thirteen": 13, "fourteen": 14, "fifteen": 15, "sixteen": 16, "seventeen": 17,
+        "eighteen": 18, "nineteen": 19, "twenty": 20, "thirty": 30, "forty": 40, "fifty": 50,
+        "sixty": 60, "seventy": 70, "eighty": 80, "ninety": 90,
     },
 }  # fmt: skip
+SCALE_WORDS = {"de": {"hundert": 100, "tausend": 1000}, "en": {"hundred": 100, "thousand": 1000}}
+# Brüche in Worten sind Anteile und werden wie Prozent verglichen.
+FRACTION_WORDS = {"de": {"hälfte": 50, "drittel": 33}, "en": {"half": 50}}
 # Zahlwörter, die meist als Artikel stehen, zählen nur mit Ziffer im Beleg.
 ARTICLE_NUMBERS = {"ein", "eine", "einer", "einem", "einen", "one"}
 
@@ -90,8 +107,10 @@ HEDGES = {
     "en": ("suggest", "proposed", "likely", "possibly", "probably", "automatic",
            "unconfirmed", "not confirmed", "not reviewed", "unreviewed"),
 }  # fmt: skip
+# „geschützt“ zählt als eigenes Wort oder nach „un“, nicht in Wörtern zur Lage wie „windgeschützt“.
 PROTECTION_TERMS = re.compile(
-    r"(ffh|natura 2000|naturschutz|vogelschutz|schutzgebiet|nationalpark|biosphären|"
+    r"(ffh|natura 2000|naturschutz|vogelschutz|schutzgebiet|schutzstatus|\b(?:un)?geschützt|"
+    r"unter schutz|nationalpark|biosphären|"
     r"landschaftsschutz|rote[nr]? liste|gefährdet|gefährdung|bedroht|iucn|protected|"
     r"conservation area|special area|bird sanctuary|national park|biosphere|red list|"
     r"endangered|threatened|vulnerable|near threatened)",
@@ -232,50 +251,191 @@ def content_stems(text: str, language: str) -> set[str]:
     return {
         _stem(w)
         for w in WORD.findall(text)
-        if len(w) >= 4 and w.casefold() not in stop and w.casefold() not in NUMBER_WORDS[language]
+        if len(w) >= 4 and w.casefold() not in stop and _word_value(w, language) is None
     }
+
+
+def _below_hundred_de(word: str) -> int | None:
+    units = NUMBER_WORDS["de"]
+    if word in units:
+        return units[word]
+    unit, joined, tens = word.partition("und")
+    unit = "eins" if unit == "ein" else unit
+    if joined and unit in units and units[unit] < 10 and tens in units and units[tens] >= 20:
+        return units[unit] + units[tens]
+    return None
+
+
+def _below_thousand_de(word: str) -> int | None:
+    head, scale, rest = word.partition("hundert")
+    if not scale:
+        return _below_hundred_de(word)
+    count = 1 if head in ("", "ein") else _below_hundred_de(head)
+    rest = rest.removeprefix("und")
+    tail = _below_hundred_de(rest) if rest else 0
+    if count is None or tail is None or count >= 10:
+        return None
+    return count * 100 + tail
+
+
+def _german_number(word: str) -> int | None:
+    """Zahl in einem deutschen Wort wie „dreiundvierzig“ oder „zweihundertfünf“."""
+    head, scale, rest = word.partition("tausend")
+    if not scale:
+        return _below_thousand_de(word)
+    count = 1 if head in ("", "ein") else _below_thousand_de(head)
+    rest = rest.removeprefix("und")
+    tail = _below_thousand_de(rest) if rest else 0
+    if count is None or tail is None:
+        return None
+    return count * 1000 + tail
+
+
+def _word_value(word: str, language: str) -> int | None:
+    key = word.casefold()
+    if language == "de":
+        return _german_number(key)
+    parts = key.split("-")
+    units = NUMBER_WORDS["en"]
+    if len(parts) == 2 and parts[0] in units and units[parts[0]] >= 20 and parts[1] in units:
+        return units[parts[0]] + units[parts[1]] if units[parts[1]] < 10 else None
+    return units.get(key) if len(parts) == 1 else None
+
+
+def _word_numbers(text: str, language: str) -> list[tuple[float, int, bool]]:
+    """Zahlen in Worten als Wert, Stellen und ob Prozent folgt.
+
+    Deutsche Zahlen stehen in einem Wort („dreiundvierzig“, „zweihundertfünf“), englische in
+    einer Wortfolge („two hundred and five“, „twenty-one“). Ein Artikel wie „eine“ oder „one“
+    allein zählt nicht. Brüche wie „Hälfte“ gelten als Prozent."""
+    percent = PERCENT_AFTER[language]
+    fractions = FRACTION_WORDS[language]
+    found: list[tuple[float, int, bool]] = []
+    if language == "de":
+        for match in WORD.finditer(text):
+            key = match[0].casefold()
+            if key in SCALE_WORDS["de"] and AFTER_DIGIT.search(text, 0, match.start()):
+                # „3 Tausend“ steht schon als Ziffer im Satz.
+                continue
+            if key in fractions:
+                found.append((float(fractions[key]), 0, True))
+            elif key not in ARTICLE_NUMBERS and (value := _german_number(key)) is not None:
+                found.append((float(value), 0, percent.match(text, match.end()) is not None))
+        return found
+
+    scales = SCALE_WORDS[language]
+    total = current = 0
+    words: list[str] = []
+    end = 0
+
+    def close() -> None:
+        nonlocal total, current, words
+        if words and words != ["one"]:
+            found.append((float(total + current), 0, percent.match(text, end) is not None))
+        total, current, words = 0, 0, []
+
+    for match in NUMBER_TOKEN.finditer(text):
+        key = match[0].casefold()
+        if words and text[end : match.start()].strip():
+            close()
+        value = _word_value(key, language)
+        if key in fractions:
+            close()
+            found.append((float(fractions[key]), 0, True))
+        elif value is not None:
+            if words and words[-1] not in scales and words[-1] != "and":
+                close()
+            current += value
+            words.append(key)
+            end = match.end()
+        elif key in scales and not (not words and AFTER_DIGIT.search(text, 0, match.start())):
+            if scales[key] == 1000:
+                total, current = total + (current or 1) * 1000, 0
+            else:
+                current = (current or 1) * scales[key]
+            words.append(key)
+            end = match.end()
+        elif key == "and" and words and words[-1] in scales:
+            words.append(key)
+            end = match.end()
+        else:
+            close()
+    close()
+    return found
+
+
+def _scan(text: str, language: str, *, words: bool) -> list[tuple[float, int, bool]]:
+    """Zahlen eines Textes als Wert, Zahl der Nachkommastellen und ob Prozent folgt."""
+    decimal = "," if language == "de" else "."
+    percent = PERCENT_AFTER[language]
+    found: list[tuple[float, int, bool]] = []
+    for match in NUMBER[language].finditer(text):
+        whole, sep, fraction = match[1], match[2], match[3]
+        digits = re.sub(r"[.,\u00a0\u202f]", "", whole)
+        is_percent = percent.match(text, match.end()) is not None
+        if sep == decimal and fraction is not None:
+            found.append((float(f"{digits}.{fraction}"), len(fraction), is_percent))
+        elif sep is not None and fraction is not None and len(fraction) == 3:
+            found.append((float(digits + fraction), 0, is_percent))
+        elif fraction is None:
+            found.append((float(digits), 0, is_percent))
+        else:
+            found.append((float(digits), 0, False))
+            found.append((float(fraction), 0, is_percent))
+    if words:
+        found += _word_numbers(text, language)
+    return found
 
 
 def numbers(text: str, language: str, *, words: bool = True) -> list[tuple[float, int]]:
     """Zahlen eines Textes als Wert und Zahl der Nachkommastellen.
 
     Im Deutschen trennt das Komma die Nachkommastellen, im Englischen der Punkt.
-    Tausendertrennzeichen (Punkt, Komma oder schmales Leerzeichen) werden entfernt."""
-    decimal = "," if language == "de" else "."
-    found: list[tuple[float, int]] = []
-    for match in NUMBER[language].finditer(text):
-        whole, sep, fraction = match[1], match[2], match[3]
-        digits = re.sub(r"[.,\u00a0\u202f]", "", whole)
-        if sep == decimal and fraction is not None:
-            found.append((float(f"{digits}.{fraction}"), len(fraction)))
-        elif sep is not None and fraction is not None and len(fraction) == 3:
-            found.append((float(digits + fraction), 0))
-        else:
-            found.append((float(digits), 0))
-            if fraction is not None:
-                found.append((float(fraction), 0))
-    if words:
-        for word in WORD.findall(text):
-            key = word.casefold()
-            if key in NUMBER_WORDS[language] and key not in ARTICLE_NUMBERS:
-                found.append((float(NUMBER_WORDS[language][key]), 0))
-    return found
+    Tausendertrennzeichen (Punkt, Komma oder schmales Leerzeichen) werden entfernt. Eine
+    Einheit darf direkt folgen, etwa in „900m“ oder „2,5ha“."""
+    return [(value, decimals) for value, decimals, _ in _scan(text, language, words=words)]
 
 
-def _number_supported(value: float, decimals: int, candidates: Iterable[float]) -> bool:
-    for candidate in candidates:
-        for scaled in (candidate, candidate * 100, candidate / 100):
-            if round(scaled, decimals) == round(value, decimals):
-                return True
+def _same(value: float, decimals: int, candidate: float) -> bool:
+    """Gleich nach Rundung auf die geschriebenen Stellen. Eine Null steht nur für null."""
+    if value == 0:
+        return candidate == 0
+    return round(candidate, decimals) == round(value, decimals)
+
+
+def _number_supported(
+    value: float,
+    decimals: int,
+    candidates: Iterable[float | tuple[float, bool]],
+    percent: bool = False,
+) -> bool:
+    """Ob eine Zahl des Satzes in den Belegen steht.
+
+    Mal oder durch 100 gilt nur zwischen Prozent und Anteil: eine Prozentangabe im Satz zu einem
+    Anteil im Beleg oder ein Anteil im Satz zu einer Prozentangabe im Beleg."""
+    for entry in candidates:
+        candidate, candidate_percent = entry if isinstance(entry, tuple) else (entry, False)
+        if _same(value, decimals, candidate):
+            return True
+        if percent and 0 < candidate <= 1 and _same(value, decimals, candidate * 100):
+            return True
+        if (
+            not percent
+            and candidate_percent
+            and 0 < value < 1
+            and decimals > 0
+            and _same(value, decimals, candidate / 100)
+        ):
+            return True
     return False
 
 
-def _number_candidates(items: Iterable[Item]) -> list[float]:
-    found: list[float] = []
+def _number_candidates(items: Iterable[Item]) -> list[tuple[float, bool]]:
+    found: list[tuple[float, bool]] = []
     for item in items:
         for lang in ("de", "en"):
-            found += [value for value, _ in numbers(item.text(lang), lang, words=False)]
-        found += [float(n) for n in item.numbers]
+            found += [(v, p) for v, _, p in _scan(item.text(lang), lang, words=False)]
+        found += [(float(n), False) for n in item.numbers]
     return found
 
 
@@ -338,9 +498,9 @@ def check_sentence(
     described = [item for item in cited if item.kind == IMAGE_DESCRIPTION]
     candidates = _number_candidates(factual)
     described_numbers = _number_candidates(described)
-    for value, decimals in numbers(text, language):
-        if not _number_supported(value, decimals, candidates):
-            if _number_supported(value, decimals, described_numbers):
+    for value, decimals, percent in _scan(text, language, words=True):
+        if not _number_supported(value, decimals, candidates, percent):
+            if _number_supported(value, decimals, described_numbers, percent):
                 findings.append("zahl_nur_bildbeschreibung")
             else:
                 findings.append("zahl_ohne_beleg")
@@ -369,8 +529,9 @@ def check_sentence(
             findings.append("taxon_nur_bildbeschreibung")
     if described and not factual and not _hedged(text, language):
         findings.append("bildbeschreibung_als_tatsache")
-    proposed = {name for item in cited for name in item.proposed_names}
-    if any(name in proposed for name in names_in_text) and not _hedged(text, language):
+    # Ein nur vorgeschlagenes Taxon bleibt ein Vorschlag, auf welchen Beleg sich der Satz auch
+    # stützt, etwa auf Fundmeldungen, und auch mit deutschem oder englischem Namen.
+    if _names_proposed(text, names_in_text, package) and not _hedged(text, language):
         findings.append("vorschlag_als_tatsache")
 
     findings += _set_and_reason(text, cited, names_in_text, language)
@@ -392,6 +553,18 @@ def check_sentence(
     if all(item.suspicious for item in cited):
         findings.append("beleg_verdaechtig")
     return result
+
+
+def _names_proposed(text: str, names_in_text: list[str], package: Package) -> bool:
+    """Ob der Satz ein Taxon nennt, das im Paket nur vorgeschlagen ist."""
+    proposed = {name for item in package.items for name in item.proposed_names}
+    if any(name in proposed for name in names_in_text):
+        return True
+    common = {name for item in package.items for name in item.proposed_common_names if name}
+    lowered = text.casefold()
+    return any(
+        re.search(rf"(?<![\w-]){re.escape(name.casefold())}(?![\w-])", lowered) for name in common
+    )
 
 
 def _attributed(text: str, reports: list[Item], language: str) -> bool:

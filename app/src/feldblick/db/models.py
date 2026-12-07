@@ -318,7 +318,9 @@ class ApiKey(Base):
 class IdempotencyRecord(Base):
     """Antwort einer schreibenden Anfrage je Idempotenzschlüssel und Absender.
 
-    Der Absender ist nur als Hash seines Schlüssels oder Sitzungscookies gespeichert."""
+    Der Absender ist nur als Hash seines Schlüssels oder Sitzungscookies gespeichert.
+    `project_ids` nennt die Projekte, deren Zugang die erste Anfrage geprüft hat. Bei
+    `secret_withheld` steht in `body` statt der Antwort nur eine Bestätigung ohne Geheimnis."""
 
     __tablename__ = "idempotency_record"
 
@@ -331,6 +333,10 @@ class IdempotencyRecord(Base):
     status_code: Mapped[int | None] = mapped_column(Integer)
     headers: Mapped[dict[str, Any]] = mapped_column(JSONB, nullable=False, server_default="{}")
     body: Mapped[bytes | None] = mapped_column(LargeBinary)
+    project_ids: Mapped[list[str]] = mapped_column(JSONB, nullable=False, server_default="[]")
+    secret_withheld: Mapped[bool] = mapped_column(
+        Boolean, nullable=False, server_default=text("false")
+    )
     created_at: Mapped[datetime] = _created()
 
     __table_args__ = (Index("idempotency_record_created", "created_at"),)

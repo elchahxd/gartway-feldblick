@@ -109,6 +109,16 @@ def _referenced(envelope: ResultEnvelope) -> set[str]:
     return set(files.values()) if isinstance(files, dict) else set()
 
 
+def claimed_worker(raw_json: str) -> str | None:
+    """Worker, den eine Lieferung nennt, auch wenn sie sonst nicht dem Schema entspricht."""
+    try:
+        raw = json.loads(raw_json)
+    except (json.JSONDecodeError, TypeError):
+        return None
+    worker_id = raw.get("worker_id") if isinstance(raw, dict) else None
+    return worker_id if isinstance(worker_id, str) else None
+
+
 def parse(raw_json: str) -> tuple[ResultEnvelope, dict[str, Any]]:
     try:
         raw = json.loads(raw_json)
@@ -138,14 +148,16 @@ async def accept(
 ) -> str:
     """Übernimmt ein Ergebnis. Liefert `uebernommen` oder `bereits_uebernommen`.
 
-    Ein ungültiges Ergebnis zählt als gescheiterter Versuch. Der Aufrufer muss die
-    Sitzung dann trotz Fehler festschreiben (siehe `ResultInvalidError.context`)."""
+    Ein ungültiges Ergebnis des Workers, dem der Auftrag zugeteilt ist, zählt als gescheiterter
+    Versuch. Der Aufrufer muss die Sitzung dann trotz Fehler festschreiben (siehe
+    `ResultInvalidError.context`). Ein ungültiges Ergebnis eines anderen Workers ändert den
+    Auftrag nicht."""
     _load_handlers()
     job = await queue.lock(db, job_id)
     try:
         envelope, raw = parse(raw_json)
     except ResultInvalidError:
-        if job.status is JobStatus.RUNNING:
+        if job.status is JobStatus.RUNNING and claimed_worker(raw_json) == job.worker_id:
             await queue.record_failure(
                 db, job, error_class="ergebnis_ungueltig", message="Schema", retryable=True
             )

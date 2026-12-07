@@ -4,9 +4,10 @@ from __future__ import annotations
 
 import asyncio
 import uuid
-from datetime import datetime, timedelta
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from typing import Any
+from zoneinfo import ZoneInfo
 
 import httpx
 import pytest
@@ -245,6 +246,72 @@ async def test_budget_waehrend_der_sitzung_erreicht(tmp_path: Path) -> None:
     assert sitzung_.stop_reason == "budget"
     # Gestoppt im ersten Takt nach Erreichen des Budgets, die Überschreitung bleibt klein.
     assert 3.0 <= sitzung_.cost_eur < 3.1
+
+
+@pytest.mark.db
+async def test_sitzung_ueber_den_monatswechsel_zaehlt_in_beiden_monaten(tmp_path: Path) -> None:
+    """31. Januar 23:30 bis 1. Februar 00:30 in Berlin zu 2 Euro je Stunde: je 1 Euro."""
+    anlage = await _anlage(tmp_path, GPU_PRICE_EUR_HOUR="2.0", GPU_BUDGET_EUR_MONTH="1.3")
+    berlin = ZoneInfo("Europe/Berlin")
+    beginn = datetime(2026, 1, 31, 23, 30, tzinfo=berlin)
+    ende = datetime(2026, 2, 1, 0, 30, tzinfo=berlin)
+    async with db_session.session_scope() as db:
+        eintrag = GpuSession(
+            provider="simulator",
+            instance="sim-gpu",
+            state=GpuState.READY,
+            reason="bedarf",
+            requested_at=beginn,
+            ready_at=beginn + timedelta(seconds=30),
+            # Der Stundenpreis der Sitzung gilt, auch wenn die Einstellung sich ändert.
+            price_eur_hour=2.0,
+        )
+        db.add(eintrag)
+    sitzung_id = eintrag.id
+    andere = einstellungen(
+        DATA_DIR=str(tmp_path / "daten"), GPU_PROVIDER="simulator", GPU_PRICE_EUR_HOUR="5.0"
+    )
+
+    async def ausgegeben(jetzt: datetime) -> float:
+        async with db_session.session_scope() as db:
+            return (await controller.budget(db, andere, jetzt)).spent_eur
+
+    januar = await ausgegeben(datetime(2026, 1, 31, 23, 59, 59, tzinfo=berlin))
+    assert januar == pytest.approx(1.0, abs=1e-3)
+    assert await ausgegeben(ende) == pytest.approx(1.0)
+    assert await ausgegeben(datetime(2026, 2, 1, 0, 15, tzinfo=berlin)) == pytest.approx(0.5)
+
+    # Startfreigabe und Prüfung im Betrieb sehen denselben Februar.
+    uhr = Uhr(ende.astimezone(UTC))
+    anbieter = SimulatorProvider(30, clock=uhr)
+    async with db_session.session_scope() as db:
+        assert not (await controller.budget(db, anlage.settings, ende)).allows_start(10)
+    sparsam = einstellungen(
+        DATA_DIR=str(tmp_path / "daten"),
+        GPU_PROVIDER="simulator",
+        GPU_PRICE_EUR_HOUR="2.0",
+        GPU_BUDGET_EUR_MONTH="0.9",
+    )
+    assert await takt(sparsam, anbieter, uhr) == "budget_erreicht"
+
+    async with db_session.session_scope() as db:
+        gestoppt = await db.get(GpuSession, sitzung_id)
+        assert gestoppt is not None
+        gestoppt.state = GpuState.STOPPED
+        gestoppt.stopped_at = ende
+        gestoppt.cost_eur = controller.session_cost(gestoppt, ende)
+    assert await ausgegeben(ende) == pytest.approx(1.0)
+    assert await ausgegeben(datetime(2026, 2, 20, tzinfo=berlin)) == pytest.approx(1.0)
+    assert await ausgegeben(datetime(2026, 3, 1, 0, 30, tzinfo=berlin)) == 0.0
+
+    async with client_fuer(anlage.app) as client:
+        kosten = (await client.get("/api/v1/operations/gpu/costs", headers=anlage.kopf)).json()
+    monate = {m["month"]: m for m in kosten["months"]}
+    assert monate["2026-01"]["cost_eur"] == pytest.approx(1.0)
+    assert monate["2026-02"]["cost_eur"] == pytest.approx(1.0)
+    assert monate["2026-01"]["hours"] == pytest.approx(0.5)
+    assert monate["2026-02"]["hours"] == pytest.approx(0.5)
+    assert monate["2026-01"]["sessions"] == monate["2026-02"]["sessions"] == 1
 
 
 @pytest.mark.db

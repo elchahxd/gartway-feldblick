@@ -57,7 +57,7 @@ Die Anwendung meldet sich ohne Schlüsseldatei über den Metadatendienst der Web
 
 ## GPU nach Bedarf
 
-Warten Aufträge für die GPU, startet die Anwendung die Instanz und zeigt „GPU startet“ mit der erwarteten Bereitschaft. `gpu-start.sh` hängt den Datenträger der Modelle ein, holt Abbild und Token, lädt fehlende Modelle mit Prüfsumme und startet über `deploy/gpu/instanz-start.sh` den Worker. Nach `LEERLAUF_MINUTEN` ohne Auftrag endet der Worker, und die Instanz fährt herunter. Unabhängig davon stoppt die Anwendung die Instanz nach `GPU_IDLE_MINUTES` ohne Herzschlag und nach `GPU_MAX_SESSION_MINUTES`.
+Warten Aufträge für die GPU, startet die Anwendung die Instanz und zeigt „GPU startet“ mit der erwarteten Bereitschaft. `gpu-start.sh` hängt den Datenträger der Modelle ein, holt Abbild und Token, lädt fehlende Modelle mit Prüfsumme und startet über `deploy/gpu/instanz-start.sh` den Worker. Nach `LEERLAUF_MINUTEN` ohne Auftrag endet der Worker, und die Instanz fährt herunter. Unabhängig davon stoppt die Anwendung die Instanz nach `GPU_IDLE_MINUTES` ohne Auftrag, nach `GPU_HEARTBEAT_TIMEOUT_MINUTES` ohne Herzschlag und nach `GPU_MAX_SESSION_MINUTES`.
 
 Die erste Sicherung gegen Kosten ist das Budget der Anwendung (`GPU_BUDGET_EUR_MONTH`). Ist es erreicht, startet sie die GPU nicht mehr und zeigt das in der Ansicht Betrieb. Die Budgetwarnung aus Schritt 6 zählt die tatsächlich abgerechneten Kosten des Projekts und schreibt an die Abrechnungsverantwortlichen. Sie hält nichts an.
 

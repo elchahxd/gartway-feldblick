@@ -14,6 +14,7 @@ from feldblick import audit
 from feldblick.db.models import SensitiveTaxon, Taxon
 from feldblick.errors import NotFoundError, SensitiveTaxonPresentError, ValidationFailedError
 from feldblick.server.deps import Access, CurrentPrincipal, DbSession, access
+from feldblick.server.inputs import MAX_ID
 from feldblick.taxa import sensitive
 
 router = APIRouter(prefix="/api/v1/admin", tags=["Verwaltung"])
@@ -39,7 +40,7 @@ class SensitiveAdd(BaseModel):
     """Ein Taxon nach Namen oder GBIF-Schlüssel, mit einer kurzen Begründung."""
 
     name: str | None = Field(default=None, max_length=300)
-    gbif_key: int | None = Field(default=None, ge=1)
+    gbif_key: int | None = Field(default=None, ge=1, le=MAX_ID)
     note: str | None = Field(default=None, max_length=300)
 
 

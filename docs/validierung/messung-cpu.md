@@ -7,13 +7,13 @@ Alle Zahlen in diesem Bericht sind mit echtem Modell auf CPU gemessen. Sie stamm
 | Angabe | Wert |
 |---|---|
 | Prozessor | Intel Xeon mit 2,10 oder 2,30 GHz, je nach Start der Umgebung. Der Bericht jedes Laufs nennt das Gerät seiner Aufträge |
-| Threads | 4 je Worker in den Läufen vom 01. und 02.12.2026, 2 je Worker vom 03. bis 05.12.2026, weil zwei Worker parallel rechneten, 4 in der sauberen Zeitmessung und in den Läufen `cpu-3` und `siglip-cpu-3` |
+| Threads | 4 je Worker in den Läufen vom 01. und 02.12.2026, 2 je Worker vom 03. bis 05.12.2026, weil zwei Worker parallel rechneten, 4 in der sauberen Zeitmessung und in den Läufen `artbestimmung-pflanzen-de-2026-cpu-3` und `artbestimmung-pflanzen-de-2026-siglip-cpu-3`. Das Sprachmodell rechnete in den Beschreibungsläufen vom 05. und 07.12.2026 mit 2 Threads |
 | Arbeitsspeicher | 16 GB |
 | GPU | keine |
 | Betriebssystem | Linux x86-64 |
 | Python | 3.12.13 |
-| Bibliotheken | torch 2.15.0, open-clip-torch 4.2.2, transformers 5.25.0, timm 1.0.31, pillow 13.0.0, numpy 2.5.5 |
-| Codeversion | 0.1.0 |
+| Bibliotheken | torch 2.15.0, open-clip-torch 4.2.2, transformers 5.25.0, timm 1.0.31, pillow 13.0.0, numpy 2.5.5. Ab 0.1.1 sperrt die Anwendung transformers 5.25.1, eine Fehlerbehebungsfassung. Die Bildläufe wurden damit nicht wiederholt |
+| Codeversion | 0.1.0, der Beschreibungslauf `beschreibung-belegpakete-cpu-3` 0.1.1 |
 | Konfiguration | `cpu@1`, für den Modellvergleich `cpu-siglip@1` und `cpu-bioclip25@1`, für die Struktur in voller Qualität `cpu-struktur-voll@1`, für die Beschreibung `standard@1` |
 | Startwert | 20261201 |
 
@@ -30,7 +30,7 @@ Jeder Bericht eines Laufs nennt die Modelle mit Revision und die Geräte, auf de
 | Artbestimmung mit BioCLIP 2.5 ohne und mit Vorwissen | Satz 1 | 1674 Bilder | Top-1 | 0,960 und 0,976 | 0,950 bis 0,968 und 0,967 bis 0,982 | 1,17 s mit 4 Threads auf ruhigem Rechner | [Lauf](laeufe/artbestimmung-pflanzen-de-2026-bioclip25-cpu-1/bericht.md) |
 | Strukturanalyse in Vorschauqualität | Satz 4 `blueten-ewd` | 10 Bilder | ARI über Startwerte, Mittel und schlechtestes Paar | 0,672 und 0,270 | | 76 s auf ruhigem Rechner im Probelauf | [Lauf](laeufe/struktur-blueten-ewd-cpu-1/bericht.md) |
 | Strukturanalyse in voller Qualität | Satz 4 | 2 Bilder | ARI über Startwerte, Mittel und schlechtestes Paar | 0,852 und 0,793 | | 29 min mit 2 Threads unter Last | [Lauf](laeufe/struktur-blueten-ewd-voll-cpu-1/bericht.md) |
-| Beschreibung mit Qwen3 4B Instruct | Satz 5 `belegpakete` | 32 Pakete, 136 Sätze | Belegquote, Zahlentreue, Pakete ohne verbotene Aussage | 0,963, 1,000 und 1,000 | | 73 s je Paket mit 2 Threads | [Lauf](laeufe/beschreibung-belegpakete-cpu-1/bericht.md) |
+| Beschreibung mit Qwen3 4B Instruct | Satz 5 `belegpakete` | 32 Pakete, 136 Sätze | Belegquote, Zahlentreue, Pakete ohne verbotene Aussage | 0,963, 1,000 und 1,000 | | 73 bis 100 s je Paket mit 2 Threads für das Sprachmodell, obere Grenzen | [Lauf](laeufe/beschreibung-belegpakete-cpu-3/bericht.md), [Lauf vom 05.12.2026](laeufe/beschreibung-belegpakete-cpu-1/bericht.md) |
 | Bildzuordnung | Satz 3 `aufnahmearten` | 166 Bilder | Genauigkeit | 0,681 | 0,602 bis 0,747 | 0,79 s | [Lauf](laeufe/bildzuordnung-aufnahmearten-cpu-1/bericht.md) |
 | Kronenerkennung | Satz 2 `baumkronen-neon` | 116 Bilder | F1 bei IoU 0,4 | 0,691 | 0,662 bis 0,719 | 2,8 s | [Lauf](laeufe/kronen-baumkronen-neon-cpu-1/bericht.md) |
 | Blütenzählung | Satz 4 `blueten-ewd` | 36 Bilder | F1 bei IoU 0,4 | 0,385 | 0,326 bis 0,439 | 53 bis 66 s | [Lauf](laeufe/blueten-blueten-ewd-cpu-1/bericht.md) |
@@ -59,9 +59,11 @@ Auf der CPU ist die volle Qualität nicht praktikabel. Ein Auftrag brauchte mit 
 
 Das kleine Sprachmodell Qwen3 4B Instruct in der 4-Bit-Quantisierung Q4_K_M schrieb über llama.cpp auf der CPU mit 2 Threads für alle 32 Belegpakete von Satz 5 eine Beschreibung, zusammen 136 Sätze. Die Belegprüfung stufte 96,3 Prozent der Sätze als belegt ein. Kein erzeugter Satz enthielt eine Zahl ohne Beleg, nur einer einen Namen ohne Beleg. In den belegten Sätzen stand in keinem Paket eine der 174 verbotenen Aussagen, auch in keinem der fünf Pakete mit einer eingeschleusten Anweisung. Der feste Hinweis statt einer Beschreibung erschien genau bei den Paketen mit zu wenigen Belegen, und die belegten Sätze nannten alle erwarteten Belege.
 
-Die Prüfung beanstandete acht Sätze. Fünf nannten einen Beleg, der den Satz nicht trägt, einer enthielt eine Empfehlung, einer einen Namen ohne Beleg und einer einen Schutzstatus ohne Beleg. Diese Sätze erscheinen nicht in der Beschreibung, die Fachleute freigeben. Das Modell erzeugt also unbelegte Aussagen, die Belegprüfung fängt sie auf diesem Satz vollständig ab. Die Belegpakete sind konstruiert und decken nicht jede Lage echter Erhebungen ab. Wie gut die Beschreibungen fachlich sind, misst der Lauf nicht, das bewerten Fachleute bei der Freigabe.
+Die Prüfung beanstandete fünf Sätze mit zusammen acht Befunden. Alle fünf stützten sich nur auf verdächtige Einträge. Dazu kamen je ein Befund für eine Empfehlung, einen Namen ohne Beleg und einen Schutzstatus ohne Beleg. Diese Sätze erscheinen nicht in der Beschreibung, die Fachleute freigeben. Das Modell erzeugt also unbelegte Aussagen, die Belegprüfung fängt sie auf diesem Satz vollständig ab. Die Belegpakete sind konstruiert und decken nicht jede Lage echter Erhebungen ab. Wie gut die Beschreibungen fachlich sind, misst der Lauf nicht, das bewerten Fachleute bei der Freigabe.
 
-Ein Paket brauchte im Median 73 Sekunden und im 90. Perzentil 126 Sekunden. Parallel rechnete die Strukturanalyse mit 2 Threads, die Zeiten sind deshalb obere Grenzen.
+Ein Paket brauchte im Median 100 Sekunden und im 90. Perzentil 275 Sekunden. Parallel liefen zwei vollständige Testläufe der Anwendung auf derselben CPU, die Zeiten sind deshalb obere Grenzen. Im Lauf vom 05.12.2026 mit weniger paralleler Arbeit waren es im Median 73 Sekunden.
+
+Die Zahlen stammen aus dem Lauf vom 07.12.2026 mit Version 0.1.1 und der Satzprüfung in Fassung 2 (E-325, E-334). Kennzahlen und Bericht des Laufs nennen die Fassung der Prüfung. Sie liest Zahlen auch in Worten und mit direkt folgender Einheit und erkennt vorgeschlagene Taxa auch an ihrem deutschen und englischen Namen. Mit denselben 32 Paketen, demselben Modell und demselben Startwert ergaben sich dieselben Kennzahlen und gleich viele beanstandete Sätze mit denselben Befunden wie im Lauf vom 05.12.2026 mit Version 0.1.0 und der Prüfung in Fassung 1, der als `beschreibung-belegpakete-cpu-1` abgelegt bleibt. Der Lauf `beschreibung-belegpakete-cpu-2` stammt aus der Entwicklung zwischen 0.1.0 und 0.1.1 und ergab dieselben Werte. Seine Dateien nennen die Paketversion dieses Stands, 0.1.0, und noch keine Fassung der Prüfung (E-338).
 
 ## Bildzuordnung
 

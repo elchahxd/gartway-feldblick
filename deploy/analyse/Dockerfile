@@ -44,7 +44,7 @@ RUN --mount=type=secret,id=ca_bundle,required=false \
 
 FROM ${PYTHON}
 ARG VARIANTE=cpu
-ARG VERSION=0.1.0
+ARG VERSION=0.1.1
 ARG COMMIT=unbekannt
 LABEL org.opencontainers.image.title="feldblick-analyse" \
       org.opencontainers.image.description="Analyse-Worker von Feldblick, Variante ${VARIANTE}" \

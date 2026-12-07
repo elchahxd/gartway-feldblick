@@ -53,8 +53,11 @@ Server mit 304 ohne Inhalt, solange sich nichts geändert hat.
 
 Schreibende Anfragen nehmen die Kopfzeile `Idempotency-Key` mit bis zu 200 Zeichen. Eine
 Wiederholung mit gleichem Schlüssel und gleichem Inhalt liefert die erste Antwort erneut, mit
-`Idempotent-Replayed: true`. Ein anderer Inhalt ergibt 422, eine noch laufende Bearbeitung 409.
-Bei `multipart/form-data` zählen nur Methode und Pfad. Schlüssel gelten 24 Stunden.
+`Idempotent-Replayed: true`, sofern Anmeldung und Rechte weiter gelten. Ein anderer Inhalt ergibt
+422, eine noch laufende Bearbeitung 409 mit `idempotenz_laeuft`. Enthielt die erste Antwort ein
+Geheimnis, das nur einmal erscheint, ergibt die Wiederholung 409 mit `idempotenz_geheimnis` und
+der angelegten Ressource ohne Geheimnis unter `resource`. Bei `multipart/form-data` und bei
+Routen, die keinen Inhalt lesen, zählen nur Methode und Pfad. Schlüssel gelten 24 Stunden.
 
 ## Aufträge
 
@@ -122,6 +125,10 @@ ERROR_SCHEMA: dict[str, Any] = {
                 },
                 "request_id": {"type": "string"},
                 "fields": {"type": "array", "items": {"type": "string"}},
+                "resource": {
+                    "type": "object",
+                    "description": "Angelegte Ressource ohne Geheimnis (`idempotenz_geheimnis`)",
+                },
             },
         }
     },

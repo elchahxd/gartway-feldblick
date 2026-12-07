@@ -5,6 +5,10 @@ legt `job_finished` je passendem Webhook eine Zustellung an und stellt einen Auf
 `webhook` in die Warteschlange APP. Der App-Worker sendet die Zustellung mit Signatur,
 hält jeden Versuch fest und wiederholt mit wachsender Pause.
 
+Ist der Dienst `webhooks` abgeschaltet oder arbeitet die Instanz offline, wartet die Zustellung
+ohne gezählten Versuch und wird alle 15 Minuten erneut geprüft. Nach sieben Tagen ohne Freigabe
+wird sie mit dem Grund `verworfen_dienst_abgeschaltet` festgehalten und nicht mehr gesendet.
+
 Der Inhalt nennt nur Kennungen, Art und Status, nie Orte oder Fotos. Ziele sind nur Hosts
 aus `WEBHOOK_HOSTS`, und der Dienst `webhooks` lässt sich wie jeder externe Dienst
 abschalten.
@@ -21,7 +25,7 @@ import hmac
 import json
 import time
 import uuid
-from datetime import datetime
+from datetime import datetime, timedelta
 from typing import Any
 from urllib.parse import urlsplit
 
@@ -30,10 +34,10 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from feldblick.config import Settings
 from feldblick.db.models import Job, JobStatus, Queue, Webhook, WebhookDelivery
-from feldblick.errors import ExternalServiceError, ServiceDisabledError, ValidationFailedError
+from feldblick.errors import ExternalServiceError, ValidationFailedError
 from feldblick.jobs import queue
 from feldblick.logs import get_logger
-from feldblick.worker import app_task
+from feldblick.worker import Deferred, app_task
 
 log = get_logger("feldblick.webhooks")
 
@@ -47,6 +51,10 @@ DELIVERY_HEADER = "Feldblick-Delivery"
 TOLERANCE_SECONDS = 300
 TIMEOUT_SECONDS = 10.0
 MAX_ATTEMPTS = 5
+HOLD_SECONDS = 15 * 60
+HOLD_LIMIT = timedelta(days=7)
+WAITING = "dienst_abgeschaltet"
+DISCARDED = "verworfen_dienst_abgeschaltet"
 LOCAL_HOSTS = frozenset({"localhost", "127.0.0.1", "::1"})
 
 _STATUS_EVENT = {
@@ -61,6 +69,13 @@ class WebhookDeliveryError(ExternalServiceError):
     code = "webhook_zustellung"
     message_de = "Das Ziel des Webhooks hat die Benachrichtigung nicht angenommen."
     message_en = "The webhook target did not accept the notification."
+
+
+class WebhookDiscardedError(ExternalServiceError):
+    status = 409
+    code = "webhook_verworfen"
+    message_de = "Die Benachrichtigung wurde verworfen, der Dienst war sieben Tage abgeschaltet."
+    message_en = "The notification was discarded, the service was switched off for seven days."
 
 
 def secret(settings: Settings, webhook_id: uuid.UUID) -> str:
@@ -182,6 +197,16 @@ async def _record(
             record.delivered_at = await queue.db_now(own)
 
 
+async def _note(delivery_id: uuid.UUID, reason: str) -> None:
+    """Vermerkt, warum eine Zustellung wartet oder verworfen wurde, ohne Versuch zu zählen."""
+    from feldblick.db import session as db_session
+
+    async with db_session.session_scope() as own:
+        record = await own.get(WebhookDelivery, delivery_id, with_for_update=True)
+        if record is not None and record.delivered_at is None:
+            record.error = reason
+
+
 @app_task(KIND)
 async def deliver(db: AsyncSession, settings: Settings, job: Job) -> dict[str, Any]:
     from feldblick import external
@@ -194,7 +219,12 @@ async def deliver(db: AsyncSession, settings: Settings, job: Job) -> dict[str, A
     if hook is None or not hook.active:
         return {"zugestellt": False, "grund": "webhook_inaktiv"}
     if not await switches.service_enabled(db, settings, SERVICE):
-        raise ServiceDisabledError(SERVICE)
+        if await queue.db_now(db) - delivery.created_at >= HOLD_LIMIT:
+            await _note(delivery.id, DISCARDED)
+            log.info("webhook_verworfen", extra={"webhook_id": str(hook.id), "grund": DISCARDED})
+            raise WebhookDiscardedError()
+        await _note(delivery.id, WAITING)
+        raise Deferred(HOLD_SECONDS, WAITING)
     url = check_url(settings, hook.url)
     body = json.dumps(delivery.payload, ensure_ascii=False, separators=(",", ":")).encode()
     headers = {

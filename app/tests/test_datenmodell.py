@@ -51,6 +51,40 @@ def test_migrationen_hin_und_zurueck() -> None:
         drop_database(name)
 
 
+async def _spalten(url: str) -> set[tuple[str, str]]:
+    conn = await asyncpg.connect("postgresql://" + url.split("://", 1)[1])
+    try:
+        rows = await conn.fetch(
+            "SELECT table_name, column_name FROM information_schema.columns "
+            "WHERE table_schema = 'public'"
+        )
+        return {(r["table_name"], r["column_name"]) for r in rows}
+    finally:
+        await conn.close()
+
+
+@pytest.mark.db
+def test_migrationen_der_version_0_1_1_hin_und_zurueck() -> None:
+    """Von 0.1.0 (Revision 0007) auf 0.1.1 und zurück, danach wieder auf 0.1.1."""
+    name, url = create_database()
+    try:
+        migrate.upgrade(url, "0007")
+        vorher = asyncio.run(_spalten(url))
+        migrate.upgrade(url)
+        assert asyncio.run(_revision(url)) == "0011"
+        neu = asyncio.run(_spalten(url))
+        assert vorher < neu
+        migrate.downgrade(url, "0007")
+        assert asyncio.run(_revision(url)) == "0007"
+        # Die vorige Version findet alle ihre Spalten wieder.
+        assert vorher <= asyncio.run(_spalten(url))
+        migrate.upgrade(url)
+        assert asyncio.run(_revision(url)) == "0011"
+        assert asyncio.run(_spalten(url)) == neu
+    finally:
+        drop_database(name)
+
+
 async def _revision(url: str, neu: str | None = None) -> str | None:
     db_session.configure(url, pool_size=1)
     try:
