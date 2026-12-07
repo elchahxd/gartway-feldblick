@@ -1,7 +1,7 @@
 # Datenbank für Feldblick: PostgreSQL 16 mit PostGIS und pgvector.
 # Das Grundabbild ist auf seinen Digest festgelegt. pgvector bleibt in der Reihe 0.8, weil das
 # Paketarchiv von PostgreSQL ältere Fassungen derselben Reihe nicht aufbewahrt.
-FROM postgis/postgis:16-3.6@sha256:d07ce3f06f657b6516c7511412232e97174d7e9dcf4c9fe520109b682b44a201
+FROM postgis/postgis:18-3.7@sha256:50e0ff06abeb94b6722ec9b64ae06adea4271b0c7f200934b81be72a2d7a827a
 
 RUN apt-get update \
     && apt-get install -y --no-install-recommends "postgresql-16-pgvector=0.8.*" \
