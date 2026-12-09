@@ -16,6 +16,7 @@ from feldblick.analysis import objects, pathways
 from feldblick.analysis import species as species_analysis
 from feldblick.config import Settings
 from feldblick.db import session as db_session
+from feldblick.geo import basemap
 from feldblick.server import openapi
 from feldblick.server.conditional import ConditionalMiddleware
 from feldblick.server.errors import install_error_handlers
@@ -64,7 +65,7 @@ from feldblick.server.routes import (
     webhooks,
     worker,
 )
-from feldblick.server.static import SecurityHeadersMiddleware, SpaFiles, basemap_origin, web_dist
+from feldblick.server.static import SecurityHeadersMiddleware, SpaFiles, web_dist
 
 log = logging.getLogger("feldblick.server")
 
@@ -166,7 +167,9 @@ def create_app(settings: Settings, *, manage_database: bool = True) -> FastAPI:
     app.add_middleware(RequestLimitMiddleware, per_minute=settings.request_limit_per_minute)
     # Eine Anfrage darf so groß sein wie eine Datei und der Rest des Formulars.
     app.add_middleware(BodySizeMiddleware, max_bytes=settings.upload_max_bytes + 1024 * 1024)
-    app.add_middleware(SecurityHeadersMiddleware, basemap=basemap_origin(settings.basemap_url))
+    app.add_middleware(
+        SecurityHeadersMiddleware, basemap=" ".join(basemap.origins(settings)) or None
+    )
     app.add_middleware(RequestContextMiddleware)
     for router in ROUTERS:
         app.include_router(router)

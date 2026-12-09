@@ -1,8 +1,9 @@
 """Kartenansicht einer Erhebung in einer Antwort.
 
-Die Karte zeigt Fotos mit Ort, Probeflächen, georeferenzierte Kronen und als Kontext die
-Landbedeckung aus dem Lebensraumkontext. Schutzgebiete kommen über `/protected-areas` mit dem
-Ausschnitt der Karte. Dieselben Angaben speisen die Listenansicht der Oberfläche.
+Die Karte zeigt Fotos mit Ort, Probeflächen, georeferenzierte Kronen, die Umrisse
+georeferenzierter Luftbilder und als Kontext die Landbedeckung aus dem Lebensraumkontext.
+Schutzgebiete kommen über `/protected-areas` mit dem Ausschnitt der Karte. Dieselben Angaben
+speisen die Listenansicht der Oberfläche.
 """
 
 from __future__ import annotations
@@ -52,7 +53,13 @@ def _landcover(context: HabitatContext | None) -> int | None:
 async def survey_map(
     survey_id: uuid.UUID, principal: CurrentPrincipal, db: DbSession
 ) -> dict[str, Any]:
-    """Fotos, Probeflächen, Kronen und Landbedeckung einer Erhebung als GeoJSON."""
+    """Fotos, Probeflächen, Kronen, Luftbildumrisse und Landbedeckung einer Erhebung als GeoJSON.
+
+    Der Umriss eines Luftbilds nennt seine Ecken in der Reihenfolge des Bildes: oben links, oben
+    rechts, unten rechts, unten links. So lässt sich die Vorschau lagerichtig auf die Karte legen.
+    Jedes Foto nennt mit `location_accuracy_m` den Halbmesser seiner Ortsunsicherheit in Metern
+    und mit `location_source` die Herkunft des Orts.
+    """
     survey = await load_survey(db, principal, survey_id)
     area = await db.scalar(select(func.ST_AsGeoJSON(Survey.area)).where(Survey.id == survey.id))
     extent = await db.scalar(
@@ -78,6 +85,7 @@ async def survey_map(
                 func.ST_X(Photo.location),
                 func.ST_Y(Photo.location),
                 uncertain.label("uncertain"),
+                func.ST_AsGeoJSON(Photo.footprint),
             )
             .where(Photo.survey_id == survey.id)
             .order_by(Photo.created_at)
@@ -113,7 +121,8 @@ async def survey_map(
 
     photos: list[dict[str, Any]] = []
     without_location: list[dict[str, Any]] = []
-    for photo, lon, lat, is_uncertain in photo_rows:
+    aerials: list[dict[str, Any]] = []
+    for photo, lon, lat, is_uncertain, footprint in photo_rows:
         properties = {
             "id": str(photo.id),
             "file_name": photo.file_name,
@@ -123,7 +132,20 @@ async def survey_map(
             "plot": codes.get(photo.plot_id) if photo.plot_id else None,
             "landcover": _landcover(by_photo.get(photo.id)),
             "captured_at": photo.captured_at.isoformat() if photo.captured_at else None,
+            # Halbmesser der Ortsunsicherheit und Herkunft des Orts. Die Karte zeigt damit, ob
+            # ein Punkt für einen Ort im Gelände steht oder für ein Gebiet.
+            "location_accuracy_m": photo.location_accuracy_m,
+            "location_source": photo.location_source.value if photo.location_source else None,
         }
+        if footprint:
+            aerials.append(
+                {
+                    "type": "Feature",
+                    "id": str(photo.id),
+                    "geometry": json.loads(footprint),
+                    "properties": {"id": str(photo.id), "file_name": photo.file_name},
+                }
+            )
         if lon is None or lat is None:
             without_location.append(properties)
             continue
@@ -197,6 +219,7 @@ async def survey_map(
         "photos_without_location": without_location,
         "plots": _collection(plots),
         "crowns": _collection(crowns),
+        "aerials": _collection(aerials),
         "landcover": {
             "source": LANDCOVER_SOURCE,
             "classes": {

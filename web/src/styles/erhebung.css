@@ -297,6 +297,178 @@
   box-shadow: var(--fokus);
 }
 
+/* Ein Bündel, das sich durch Zoomen nicht teilen lässt, öffnet eine Auswahl. Der zweite Ring
+   unterscheidet es von einem Bündel, das beim Klick nur heranzoomt. */
+.karten-buendel[data-teilbar="nein"] {
+  box-shadow:
+    0 0 0 2px var(--grau-800),
+    var(--schatten-1);
+}
+
+.karten-buendel[data-teilbar="nein"]:focus-visible,
+.karten-buendel[aria-expanded="true"] {
+  box-shadow: var(--fokus);
+}
+
+/* Auswahl der Fotos eines Bündels. Die Karte legt das Fenster an den Ort des Bündels, die Spitze
+   zeigt darauf. Der Schatten folgt dem Umriss samt Spitze. */
+.karten-wahl-fenster {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 3;
+  border-radius: var(--radius-l);
+  background: var(--flaeche);
+  color: var(--text);
+  font: var(--text-s) / 1.4 var(--schrift);
+  filter: drop-shadow(0 0 1px rgb(14 17 16 / 45%)) drop-shadow(0 6px 12px rgb(14 17 16 / 16%));
+}
+
+.karten-wahl-fenster::before {
+  content: "";
+  position: absolute;
+  left: var(--wahl-spitze, 50%);
+  width: 14px;
+  height: 14px;
+  background: var(--flaeche);
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.karten-wahl-fenster[data-lage="unten"]::before {
+  top: 0;
+}
+
+.karten-wahl-fenster[data-lage="oben"]::before {
+  top: 100%;
+}
+
+/* Die Fläche liegt über der Spitze, damit deren innere Hälfte den Kopf nicht überdeckt. */
+.karten-wahl {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  width: min(288px, var(--wahl-breite, 288px));
+  max-height: min(344px, var(--wahl-hoehe, 344px));
+  border-radius: var(--radius-l);
+  background: var(--flaeche);
+}
+
+.karten-wahl-kopf {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--r2);
+  padding: var(--r2) var(--r2) var(--r2) var(--r3);
+  border-bottom: var(--linie-leise);
+}
+
+.karten-wahl-kopf h2 {
+  margin: 0;
+  font-size: var(--text-s);
+  font-weight: 600;
+}
+
+.karten-wahl-liste {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  padding: var(--r1);
+  list-style: none;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.karten-wahl-eintrag {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr);
+  align-items: center;
+  gap: var(--r3);
+  width: 100%;
+  padding: var(--r1);
+  border: 0;
+  border-radius: var(--radius-m);
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color var(--dauer);
+}
+
+.karten-wahl-eintrag:hover {
+  background: var(--flaeche-zwei);
+}
+
+.karten-wahl-eintrag[aria-current="true"] {
+  background: var(--akzent-schwach);
+}
+
+/* Der Ring liegt innen, weil die Liste rollt und einen äußeren Ring abschneiden würde. */
+.karten-wahl-eintrag:focus-visible {
+  outline: 2px solid var(--akzent);
+  outline-offset: -2px;
+}
+
+.karten-wahl-eintrag img,
+.karten-wahl-ohne-bild {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-s);
+  background: var(--flaeche-tief);
+  object-fit: cover;
+}
+
+.karten-wahl-text {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.karten-wahl-name {
+  overflow: hidden;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.karten-wahl-eintrag[aria-current="true"] .karten-wahl-name {
+  color: var(--akzent-auf-hell);
+}
+
+.karten-wahl-zusatz {
+  display: flex;
+  align-items: center;
+  gap: var(--r1);
+  color: var(--text-zwei);
+  font-size: var(--text-xs);
+}
+
+/* Hinweis auf einen verallgemeinerten oder ungenauen Ort in den Angaben zum Foto. */
+.ort-hinweis {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--r2);
+  margin: 0;
+  padding: var(--r2) var(--r3);
+  border: 1px solid color-mix(in oklab, var(--hinweis) 30%, white);
+  border-radius: var(--radius-m);
+  background: var(--hinweis-flaeche);
+  color: var(--text);
+  font-size: var(--text-s);
+}
+
+.ort-hinweis > svg {
+  width: 16px;
+  height: 16px;
+  margin-top: 2px;
+  color: var(--hinweis);
+}
+
+.ort-hinweis strong {
+  display: block;
+  font-weight: 600;
+}
+
 .karten-layout {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 300px;
@@ -660,12 +832,38 @@
   .raster-plan {
     grid-template-columns: minmax(0, 1fr);
   }
+
+  /* Unter der Karte steht das gewählte Foto in voller Breite. Vorschaubild und Angaben teilen
+     sich dort eine Zeile, der Hinweis zum Ort steht gleich unter dem Namen. */
+  .karten-auswahl {
+    grid-template-columns: minmax(96px, 160px) minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .karten-auswahl > .karten-auswahl-kopf {
+    order: -2;
+    grid-column: 1 / -1;
+  }
+
+  .karten-auswahl > .ort-hinweis {
+    order: -1;
+    grid-column: 1 / -1;
+  }
+
+  .karten-auswahl > .knopf {
+    grid-column: 1 / -1;
+    justify-self: start;
+  }
 }
 
 @media (width < 640px) {
   .raster-2,
   .upload-stapel {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .karten-auswahl > .knopf {
+    justify-self: stretch;
   }
 
   .kennzahlen {

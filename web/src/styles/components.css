@@ -495,7 +495,8 @@ input[type="date"].eingabe::-webkit-calendar-picker-indicator {
   white-space: nowrap;
 }
 
-.tabelle tbody tr:last-child td {
+.tabelle tbody tr:last-child td,
+.tabelle tbody tr:last-child th {
   border-bottom: 0;
 }
 
@@ -1016,6 +1017,16 @@ input[type="range"]:focus-visible::-webkit-slider-thumb {
   background: repeating-linear-gradient(90deg, currentcolor 0 4px, transparent 4px 7px);
 }
 
+/* Gestrichelter Kreis mit leichter Füllung, wie der Kreis einer Ortsunsicherheit auf der Karte. */
+.legende-marke[data-form="umkreis"] {
+  width: 14px;
+  height: 14px;
+  border: 1.5px dashed currentcolor;
+  border-radius: 50%;
+  background: color-mix(in srgb, currentcolor 12%, transparent);
+  box-shadow: none;
+}
+
 .legende-symbol {
   width: 16px;
   height: 16px;
@@ -1349,51 +1360,112 @@ input[type="range"]:focus-visible::-webkit-slider-thumb {
 /* --- Rahmen für Karte und Bildbetrachter ------------------------------------------------- */
 .kartenrahmen {
   position: relative;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
   min-height: 240px;
   overflow: hidden;
   border: var(--linie);
   border-radius: var(--radius-l);
   background: #eef0ee;
+  container: kartenrahmen / inline-size;
 }
 
 .kartenrahmen-flaeche {
-  position: absolute;
-  inset: 0;
+  position: relative;
+  grid-row: 1;
+  min-height: 0;
 }
 
+/* Die Quellenangabe steht unten rechts über der Karte und lässt links Platz für den Maßstab. */
 .kartenrahmen-quelle {
   position: absolute;
   right: 0;
   bottom: 0;
   z-index: 2;
-  max-width: 100%;
+  max-width: calc(100% - 136px);
   padding: 2px var(--r2);
   border-top: var(--linie);
   border-left: var(--linie);
   border-top-left-radius: var(--radius-s);
   background: var(--grau-0);
   font-size: var(--text-xs);
+  line-height: 1.45;
   color: var(--text-zwei);
 }
 
-/* Lade- und Fehlerzustand der Grundkarte, oben mittig über der Karte. */
-.karte-zustand {
+/* In schmalen Karten steht sie als Zeile unter der Karte. Eine lange Namensnennung bräche dort
+   sonst über mehrere Zeilen in die Karte und über den Maßstab. */
+@container kartenrahmen (width < 520px) {
+  .kartenrahmen-quelle {
+    position: static;
+    grid-row: 2;
+    max-width: none;
+    border-left: 0;
+    border-radius: 0;
+  }
+}
+
+.kartenrahmen-quelle a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.kartenrahmen-quelle a:hover {
+  color: var(--text);
+}
+
+/* Meldungen der Grundkarte, oben mittig über der Karte: Lade- und Fehlerzustand und der
+   Hinweis, dass die Grundkarte den Ausschnitt nicht abdeckt. */
+.karte-meldungen {
   position: absolute;
   top: var(--r3);
   left: 50%;
   z-index: 2;
+  display: grid;
+  justify-items: center;
+  gap: var(--r2);
+  width: max-content;
+  max-width: calc(100% - 2 * var(--r12));
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.karte-meldungen > * {
+  pointer-events: auto;
+}
+
+.karte-zustand,
+.karte-hinweis {
   display: flex;
   align-items: center;
   gap: var(--r3);
-  max-width: calc(100% - 2 * var(--r12));
+  max-width: 100%;
+  margin: 0;
   padding: var(--r1) var(--r3);
-  transform: translateX(-50%);
   border: var(--linie);
   border-radius: var(--radius-m);
   background: var(--grau-0);
   box-shadow: var(--schatten-1);
   font-size: var(--text-xs);
   color: var(--text-zwei);
+}
+
+.karte-hinweis {
+  align-items: start;
+  gap: var(--r2);
+  max-width: min(100%, 46ch);
+  padding: var(--r2) var(--r3);
+  line-height: 1.45;
+  color: var(--text);
+}
+
+.karte-hinweis svg {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  margin-top: 2px;
+  color: var(--hinweis);
 }
 
 .karte-zustand-knopf {

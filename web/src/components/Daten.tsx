@@ -122,12 +122,12 @@ export function Ebenenwahl({
 export interface LegendenEintrag {
   text: ReactNode;
   farbe: string;
-  form?: "rahmen" | "flaeche" | "linie" | "strich" | "punkt" | "raute" | "ring" | "kerbe" | "intervall";
+  form?: "rahmen" | "flaeche" | "linie" | "strich" | "umkreis" | "punkt" | "raute" | "ring" | "kerbe" | "intervall";
   /** Kartensymbol mit Form, wie es auf der Karte erscheint. */
   symbol?: KartenSymbol;
 }
 
-function Symbolmarke({ symbol }: { symbol: KartenSymbol }) {
+export function Symbolmarke({ symbol }: { symbol: KartenSymbol }) {
   const z = zeichnung(symbol, "var(--grau-0)");
   return (
     <svg className="legende-symbol" viewBox={`0 0 ${SYMBOLGROESSE} ${SYMBOLGROESSE}`} aria-hidden="true">
@@ -164,7 +164,7 @@ export function Legende({
                   style={
                     e.form === "ring"
                       ? { borderColor: e.farbe }
-                      : e.form === "strich" || e.form === "intervall"
+                      : e.form === "strich" || e.form === "umkreis" || e.form === "intervall"
                         ? { color: e.farbe }
                         : e.form === "rahmen"
                           ? ({ borderColor: e.farbe, "--fuellung": e.farbe } as React.CSSProperties)

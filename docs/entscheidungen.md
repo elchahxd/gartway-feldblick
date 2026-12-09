@@ -2071,3 +2071,129 @@ Begründung: Wie bei cryptography und pip-licenses gilt die neueste Fassung der 
 07.12.2026. Der Beschreibungslauf auf den 32 Belegpaketen läuft mit Version 0.1.1 erneut und liegt als `docs/validierung/laeufe/beschreibung-belegpakete-cpu-3` ab. Messbericht und Reifegrad verweisen auf diesen Lauf. Die Läufe `cpu-1` mit 0.1.0 und `cpu-2` aus der Entwicklung zwischen 0.1.0 und 0.1.1 bleiben abgelegt. Kennzahlen und Bericht eines Beschreibungslaufs nennen ab 0.1.1 unter `pruefung` die Fassungen der Satzprüfung, mit denen die Pakete geprüft wurden.
 
 Begründung: Welche Fassung der Satzprüfung ein Lauf verwendet hat, soll aus seinen abgelegten Dateien hervorgehen. Die Dateien von `cpu-2` nennen nur die Paketversion ihres Stands, 0.1.0, und keine Fassung der Prüfung, und E-334 änderte die Prüfung danach noch einmal. Der neue Lauf nennt Version 0.1.1 und Fassung 2. Kennzahlen, Zahl der beanstandeten Sätze und Befunde sind dieselben wie in `cpu-1` und `cpu-2`. Die Laufzeit ist mit 100 Sekunden im Median höher, weil parallel zwei Testläufe rechneten.
+
+## E-339 Anmeldeseite füllt genau das Fenster
+
+08.12.2026. Die Anmeldeseite ist genau so hoch wie das Fenster und rollt als Ganzes nie. Das Hinweisband belegt die erste Zeile, darunter teilen sich Zeichnung und Formular die übrige Höhe. Die Zeichnung des Stichprobenplans passt sich der Höhe an, der Erklärtext darunter bleibt sichtbar. Reicht die Höhe für das Formular nicht, rollt nur seine Spalte. Unter 1024 Pixeln Breite und unter 480 Pixeln Höhe steht das Formular allein. Marke und Formular sind höchstens 400 Pixel breit und sitzen in der Mitte der Spalte.
+
+Begründung: Mit einer Mindesthöhe statt einer festen Höhe wuchs die Zeile mit der Zeichnung, die sich nach der Breite der Spalte richtete. Ab etwa 1280 Pixeln Breite war die Zeichnung höher als das Fenster, unten abgeschnitten, und der Erklärtext lag außerhalb. Die Grenze von 480 Pixeln Höhe lässt der Zeichnung neben Rändern und Erklärtext mindestens 200 Pixel, darunter wäre sie nicht mehr als Plan zu erkennen. Zwischen 720 und 1023 Pixeln Breite blieb für die Zeichnung zu wenig Platz neben dem Formular. Die übrigen Seiten rollen als Dokument und enthalten keine Fläche, die mit der Zeile wächst. Sie bleiben unverändert.
+
+## E-340 Karte erklärt Ausschnitte außerhalb des Gebiets der Grundkarte
+
+08.12.2026. Jede Grundkarte hat ein Gebiet, das sie abdeckt. `BASEMAP_COVERAGE` nennt es als `deutschland`, `welt`, als Rechteck `West,Süd,Ost,Nord` oder als GeoJSON-Datei mit einem Polygon. Ohne Angabe gilt für basemap.de der mitgelieferte Umriss Deutschlands und für jede andere Grundkarte keine Grenze. Die Oberfläche liest das Gebiet über `GET /api/v1/interface/basemap-coverage` und prüft bei jeder Bewegung der Karte, ob der Ausschnitt ganz darin liegt. Liegt er ganz oder teilweise außerhalb, steht oben in der Karte ein ruhiger Hinweis, für basemap.de „Die Grundkarte basemap.de deckt nur Deutschland ab.“, in beiden Sprachen. Der Umriss stammt aus den Verwaltungsgebieten 1:250 000 des BKG (dl-de/by-2-0), ist vereinigt, um 400 m vereinfacht und umfasst rund 1400 Punkte (`tools/grundkarte/abdeckung.py`).
+
+Begründung: Außerhalb Deutschlands liefert basemap.de keine Kacheln. Die Karte zeigte Gebiet und Punkte vor einer leeren grauen Fläche, ohne jede Erklärung, und das sah nach einem Fehler aus. Ein Rechteck um Deutschland hätte Luxemburg, Zürich, Salzburg, Prag und den Süden Dänemarks als abgedeckt gemeldet, deshalb der Umriss. Mit 400 m Toleranz bleibt er unter 25 KB, und die Prüfung im Browser kostet bei jeder Bewegung weit unter einer Millisekunde. Fehlende Kacheln außerhalb des Gebiets zählen nicht mehr als Störung der Grundkarte, weil der Hinweis sie erklärt.
+
+## E-341 Zweite Grundkarte basemap.world als eigener Dienst, voreingestellt aus
+
+08.12.2026. Für Ausschnitte, die nicht ganz im Gebiet der ersten Grundkarte liegen, gibt es eine zweite Grundkarte. Voreingestellt ist basemap.world des BKG als Vektorkarte (`BASEMAP_WORLD_URL`). Sie ist ein eigener Dienst `basemap_world`, steht mit Zweck, gesendeten Angaben und Lizenz im Systemstatus und ist anders als alle übrigen Dienste nicht in der Voreinstellung von `EXTERNAL_SERVICES` enthalten. Erst mit der Freigabe nennt die Schnittstelle der Oberfläche ihre Adresse, und erst dann erlaubt die Content Security Policy ihre Herkunft. Die Administration schaltet sie wie jeden Dienst zur Laufzeit ab und an, der Offline-Betrieb sperrt sie. Die Karte lädt sie nur außerhalb des Gebiets der ersten Grundkarte. Innerhalb bleibt es bei der ersten, auch wenn die zweite freigegeben ist. Die Demo gibt sie in `compose.demo.yml` frei, weil zwei ihrer drei Erhebungen außerhalb Deutschlands liegen. Eine andere zweite Grundkarte ist als Stildatei oder als Vorlage für Rasterkacheln möglich und braucht dann eine eigene Namensnennung, sonst startet die Anwendung nicht.
+
+Begründung: basemap.world kommt vom selben Anbieter und vom selben Host wie basemap.de, braucht keinen Schlüssel und kein Konto und steht unter CC BY 4.0, außerhalb Deutschlands mit Daten von OpenStreetMap unter ODbL 1.0 und von Natural Earth. Eine Instanz, die basemap.de nutzt, öffnet dem Browser damit keinen weiteren Empfänger, und das Kartenbild bleibt beim Wechsel im selben Stil. Geprüft und verworfen wurden TopPlusOpen des BKG, eine weltweite Rasterkarte unter dl-de/by-2-0, die beim Zoomen unschärfer ist und neben der Vektorkarte wie ein Bruch wirkt, und die Kachelserver von OpenStreetMap, deren Nutzungsrichtlinie sie nicht als Grundlast fremder Anwendungen vorsieht und keine Verfügbarkeit zusagt. Voreingestellt aus ist der Dienst, weil eine Instanz, die nur in Deutschland arbeitet, ihn nicht braucht und kein Betreiber durch ein Update einen neuen Empfänger von Kartenausschnitten bekommen soll. Der Browser sendet dem Dienst die Kachelnummern des Ausschnitts und seine IP-Adresse, keine Fotos, keine Konten und wegen `Referrer-Policy: no-referrer` auch nicht die Adresse der Instanz.
+
+## E-342 Namensnennung der Grundkarten mit Verweisen und Jahr
+
+08.12.2026. Die Quellenangabe am Kartenrand nennt für basemap.de „© GeoBasis-DE / BKG (Jahr) CC BY 4.0“ und für basemap.world „© basemap.de / BKG (Jahr) CC BY 4.0, außerhalb Deutschlands © Open Street Map Mitwirkende ODbL v. 1.0, © OpenMapTiles, Datenquellen“, jeweils mit Verweisen auf das BKG, die Lizenztexte und bei basemap.world auf das Dokument der Datenquellen. Das Jahr ist das laufende Jahr in der Zeitzone Europe/Berlin. In `BASEMAP_ATTRIBUTION` und `BASEMAP_WORLD_ATTRIBUTION` wird `[Text](https://…)` zu einem Verweis und `{jahr}` zum laufenden Jahr, andere Verweisziele als `http` und `https` bleiben Text. Die Angabe liegt unten rechts in der Karte und lässt links Platz für den Maßstab. In Karten unter 520 Pixeln Breite steht sie als Zeile unter der Karte.
+
+Begründung: Die Nutzungsbedingungen beider Dienste verlangen den Quellenvermerk mit dem Jahr des letzten Datenbezugs und mit Verweisen auf Anbieter und Lizenz. Der Browser bezieht die Kacheln bei jedem Aufruf neu, das laufende Jahr ist deshalb das Jahr des Datenbezugs. Die frühere Angabe war reiner Text ohne Verweise und mit festem Wortlaut. Die Kurzform für basemap.world mit dem Verweis „Datenquellen“ sehen deren Nutzungsbedingungen ausdrücklich vor, die lange Liste aller Quellen hätte in keiner Karte Platz. Über der Karte verdeckte die längere Angabe im schmalen Fenster den Maßstab und ein Fünftel des Kartenbilds, darunter bleibt beides frei und die Angabe trotzdem immer sichtbar.
+
+## E-343 Nur Fehler einer Kartenquelle gelten als fehlende Kacheln
+
+08.12.2026. Die Karte meldet „Die Grundkarte ließ sich nicht vollständig laden“ nur noch bei Fehlern, die MapLibre einer Quelle der Grundkarte zuordnet. Meldungen zum Stil selbst, etwa zu einer Ebene, die eine Quelle nicht führt, ändern den Zustand nicht. Beim Wechsel der Grundkarte legt die Karte ihre eigenen Ebenen neu an, auch wenn React das Aus und Ein des Ladezustands zu einem Schritt bündelt, und setzt unveränderte Daten einer Ebene nicht erneut.
+
+Begründung: Der Stil von basemap.world verweist auf einige Ebenen, die seine Kacheln nicht enthalten. MapLibre meldet das als Fehler ohne Quelle, das Kartenbild ist dabei vollständig. Die Karte zeigte trotzdem die Störungsmeldung über einer einwandfreien Karte. Ohne erneutes Setzen unveränderter Daten rechnet ein Regler oder ein neues Luftbild die Bündel der Fotos nicht neu.
+
+## E-344 Attrappe der zweiten Grundkarte im Entwicklungsbetrieb
+
+08.12.2026. Der Entwicklungsbetrieb startet auf dem übernächsten Port eine Attrappe, die Rasterkacheln `/{z}/{x}/{y}.png` vom eigenen Rechner liefert (`dienst_attrappen.weltkarte`). Sie ist als zweite Grundkarte mit eigener Namensnennung eingestellt und in `EXTERNAL_SERVICES` freigegeben, aber in `config/entwicklung/instanz.yaml` abgeschaltet. Das Gebiet der ersten Grundkarte steht dort fest auf `deutschland`. Der End-to-End-Test schaltet die zweite Grundkarte ein und nach jedem Lauf wieder aus.
+
+Begründung: Der Test soll über die Netzwerkanfragen belegen, dass der Browser ohne Freigabe nichts von der zweiten Grundkarte lädt und mit Freigabe Kacheln erhält. Dafür braucht sie eine eigene Herkunft, die sich von der Anwendung unterscheidet, und das Testpaket darf keinen echten Dienst anfragen. Abgeschaltet verhält sich der Entwicklungsbetrieb wie eine Instanz ohne die zweite Grundkarte, so bleiben die übrigen Tests und die Bildschirmfotos unverändert.
+
+## E-345 Georeferenzierte Luftbilder als Ebene der Erhebungskarte
+
+08.12.2026. Die Karte einer Erhebung zeigt georeferenzierte Luftbilder in der zuschaltbaren Ebene „Luftbilder“ mit Umriss und Vorschau, voreingestellt sichtbar und mit Regler für die Deckkraft. `GET /api/v1/surveys/{id}/map` nennt unter `aerials` je Luftbild den gespeicherten Umriss, dessen Ecken in der Reihenfolge des Bildes stehen. Die Karte legt darauf das vorhandene Vorschaubild als Bildquelle von MapLibre. Sie lädt eine Vorschau erst, wenn das Bild im Ausschnitt liegt und mindestens 24 Pixel breit erscheint, höchstens 24 Bilder zugleich und ab 480 Pixeln die mittlere statt der kleinen Größe. Ohne georeferenziertes Luftbild steht die Ebene mit dem Hinweis „Keine georeferenzierten Luftbilder“ in der Liste und lässt sich nicht schalten.
+
+Begründung: Umriss, Vorschaubilder und MapLibre waren vorhanden, die Ebene braucht keine neue Abhängigkeit und keinen weiteren Dienst. Vier Ecken reichen, weil ein Luftbild im Raster seines Bezugssystems auf der Karte ein Parallelogramm bleibt. Eine Erhebung außerhalb des Gebiets der Grundkarte zeigt damit auch ohne zweite Grundkarte ein Bild des Geländes. Die Grenzen halten eine Befliegung mit vielen hundert Bildern leicht, in der Übersicht bleiben die Umrisse. Kacheln aus der Bildpyramide in voller Auflösung wurden verworfen, weil die Pyramide im Bildraster und nicht im Kachelschema der Karte liegt und die volle Auflösung im Bildbetrachter der Fotoansicht bereitsteht.
+
+## E-346 Bündel bleiben bis zur höchsten Zoomstufe, untrennbare Bündel öffnen eine Auswahl
+
+08.12.2026. Die Karte bündelt Fotos bis zur höchsten Zoomstufe 22 (`HOECHSTE_STUFE` in `web/src/karte/Karte.tsx`, Quelle mit `clusterMaxZoom` 22 und `maxzoom` 23). Ein Klick auf ein Bündel vergrößert den Ausschnitt bis zu der Stufe, auf der es sich teilt. Liegt diese Stufe über der höchsten der Karte, gilt das Bündel als untrennbar. Es trägt einen doppelten Rand, heißt für Vorleseprogramme „7 Fotos am selben Ort, Auswahl öffnen“ und öffnet beim Klick die Auswahl seiner Fotos mit Vorschaubild, Dateiname und Status. Die Karte fächert solche Bündel nicht auf.
+
+Begründung: Bisher endete die Bündelung bei Stufe 17. Darüber lagen Fotos mit derselben Koordinate als ein einzelner Punkt übereinander, in der Demo fünf, sieben und acht Fotos, und nur das oberste ließ sich wählen. Ein Fächer um den Punkt herum verschiebt Fotos an Orte, an denen sie nicht aufgenommen wurden, braucht bei vielen Fotos mehrere Ringe und wäre mit der Tastatur schwer zu erreichen. Eine Liste am Bündel zeigt dagegen Vorschaubild, Name und Status in einer Reihenfolge, lässt sich mit Pfeiltasten bedienen und lässt die Lage der Punkte unverändert. Die Bündelung bis zur höchsten Stufe stellt sicher, dass es keine Stufe gibt, auf der Punkte unbemerkt übereinander liegen.
+
+## E-347 Auswahl eines Bündels als eigenes Element im Kartenrahmen
+
+08.12.2026. Die Auswahl eines Bündels ist ein eigenes Element im Kartenrahmen mit der Rolle eines Dialogs, kein Fenster der Kartenbibliothek. Sie steht über oder unter dem Bündel, wo mehr Platz ist, wird seitlich in die Karte geschoben und in der Höhe auf den freien Platz begrenzt, mindestens 144 Pixel. Die Spitze zeigt auf das Bündel. Die Liste rollt, wenn sie höher wäre. Die Auswahl folgt dem Bündel beim Verschieben und schließt sich, wenn der Ort den Ausschnitt verlässt, bei einem Klick in die Karte, bei einem zweiten Klick auf das Bündel und mit Escape. Mit Escape und mit dem Knopf „Schließen“ geht der Fokus zurück an das Bündel. Ein Bündel, das neben dem Ausschnitt liegt und den Fokus der Tastatur erhält, holt die Karte in die Mitte. Wird ein solches Bündel ohne Fokus ausgelöst, etwa von einem Vorleseprogramm, springt die Karte zu ihm, bevor die Auswahl erscheint.
+
+Begründung: Das Fenster der Kartenbibliothek hält sich nur dann in der Karte, wenn es höchstens zwei Drittel so breit und halb so hoch ist wie sie. Bei 390 Pixeln Fensterbreite ragte die Auswahl eines Bündels am Kartenrand über den Rand hinaus und war abgeschnitten. Die eigene Platzierung rechnet mit der wirklichen Größe der Auswahl und des Kartenausschnitts und hält sie in jeder Fenstergröße vollständig sichtbar. Die Karte führt Bündel aus allen geladenen Kacheln als Schaltflächen, also auch solche knapp neben dem Ausschnitt. Die Kartenbibliothek nimmt das Rollen ihres Behälters zurück, mit dem der Browser ein fokussiertes Element sonst ins Bild holt. Ohne eigenes Nachführen läge der Fokus auf einem unsichtbaren Bündel, und seine Auswahl erschiene außerhalb der Karte.
+
+## E-348 Schwelle von 100 m für grobe Orte, Wortlaut nach Herkunft
+
+08.12.2026. Ein Ort gilt ab 100 m Ortsunsicherheit als grob (`GROB_AB_M` in `web/src/karte/ortsunsicherheit.ts`). Wird ein Foto mit grobem Ort gewählt, zeichnet die Karte der Erhebung seinen Unsicherheitskreis, und die Seitenleiste nennt den Wert. Bei einem übernommenen Ort (Herkunft `IMPORT`) lautet der Hinweis „Ort verallgemeinert, etwa ± 6 km“, bei jedem anderen groben Ort „Ort ungenau, etwa ± 250 m“. Unter 1 km steht der Wert auf 10 m gerundet, darüber in Kilometern, bis 10 km mit einer Nachkommastelle. Die Fotoansicht zeigt unter Aufnahmeort denselben Kreis und denselben Hinweis und nennt die Genauigkeit in Metern nur noch bei Orten unter der Schwelle. `GET /api/v1/surveys/{id}/map` nennt dafür je Foto `location_accuracy_m` und `location_source`.
+
+Begründung: Die Ortung eines Telefons liegt im Gelände meist zwischen 3 und 30 m, unter Bäumen und an Hängen bis etwa 50 m. Die Zuordnung zu Probeflächen rechnet mit höchstens 30 m. Ab 100 m steht ein Punkt nicht mehr für einen Ort im Gelände, sondern für ein Gebiet, und wer ihn als Fundort liest, irrt sich. Die Fotos der Demo tragen 6 und 10 km, weil ihre Orte auf der Mitte einer Rasterzelle von 0,1 Grad stehen. Das Wort „verallgemeinert“ trifft nur zu, wenn die Quelle den Ort so geliefert hat. Eine schlechte Ortung des Geräts ist ungenau, nicht verallgemeinert, deshalb unterscheidet der Hinweis nach der Herkunft. Die Schwelle liegt in der Oberfläche, weil sie nur die Darstellung steuert und kein gespeichertes Ergebnis ändert.
+
+## E-349 Unsicherheitskreis im Ausschnitt, Karte holt ihn nur bei Bedarf heran
+
+08.12.2026. Der erste Ausschnitt einer Erhebung schließt die Unsicherheitskreise ihrer Fotos mit grobem Ort ein. Wird ein solches Foto gewählt, vergrößert die Karte nicht, sie verkleinert oder verschiebt den Ausschnitt nur dann, wenn der Kreis nicht vollständig zu sehen ist. Der Ausschnitt folgt dem Kreis einmal je Auswahl. Lädt die Erhebung ihre Angaben neu, bleibt der Ausschnitt, wie er ist.
+
+Begründung: Ein Kreis von 6 km Halbmesser ist auf einer hohen Zoomstufe größer als die Karte und damit unsichtbar, der Hinweis in der Seitenleiste verwiese auf etwas, das niemand sieht. Ein Sprung auf den Kreis bei jeder Auswahl nähme dagegen den Ausschnitt weg, den jemand gerade eingestellt hat. Solange Fotos in Auswertung sind, lädt die Erhebung ihre Angaben alle fünf Sekunden neu. Die Karte vergleicht das Ziel deshalb nach seinem Wert und nicht nach dem Objekt.
+
+## E-350 Gewähltes Foto zuerst in der Seitenleiste, in schmalen Fenstern als kompakte Karte
+
+08.12.2026. Die Angaben zum gewählten Foto stehen in der Seitenleiste der Erhebung an erster Stelle, vor Ebenen und Legende. Unter 1100 Pixeln Breite, wo die Seitenleiste unter der Karte steht, ist die Auswahl eine kompakte Karte mit dem Vorschaubild neben den Angaben, und die Seite rollt nur so weit, dass der Name des gewählten Fotos sichtbar wird. Die Einträge der Auswahl eines Bündels nennen neben dem Status auch „unsicher, zur Prüfung“.
+
+Begründung: Bisher stand die Auswahl unter Ebenen und Legende. In schmalen Fenstern lag sie damit unterhalb des sichtbaren Bereichs, und nach dem Klick auf einen Punkt änderte sich scheinbar nichts. Rollte die Seite bis zur ganzen Auswahl, verschwand die Karte mit dem Unsicherheitskreis aus dem Fenster. Die kompakte Karte hält Karte und Auswahl zugleich im Blick.
+
+## E-351 Karte passt sich je Umfang einmal ein, verglichen nach den Werten
+
+09.12.2026. Jede Karte passt ihren Ausschnitt einmal auf den übergebenen Umfang ein und danach erst wieder, wenn sich dessen Werte ändern. Lädt eine Seite ihre Angaben neu und der Umfang bleibt derselbe, bleibt der Ausschnitt, den jemand eingestellt hat.
+
+Begründung: Die Karte verglich den Umfang nach dem Objekt. Die Erhebung berechnet ihn aus den geladenen Angaben und fragt diese alle fünf Sekunden neu ab, solange Fotos hochgeladen oder in Auswertung sind. Mit jedem geänderten Status entstand ein neues Objekt mit denselben Werten, und die Karte sprang auf die Übersicht zurück. Wer während einer Auswertung heranzoomte, etwa um ein Bündel zu öffnen, verlor den Ausschnitt nach wenigen Sekunden. Die Minikarte der Fotoansicht und die Karte beim Anlegen einer Erhebung bildeten den Umfang bei jedem Zeichnen neu und setzten den Ausschnitt ebenso zurück. Der Vergleich nach Werten behebt alle drei Stellen. Wer dieselbe Gebietsdatei ein zweites Mal lädt, bekommt den Ausschnitt dadurch nicht erneut eingepasst. Das wiegt weniger als ein Ausschnitt, der von selbst springt.
+
+## E-352 Betriebsart der Analyse aus Anbieter und Gerät der Worker
+
+09.12.2026. `GET /api/v1/interface/gpu` und `GET /api/v1/operations/gpu` nennen im Feld `mode` die Betriebsart der Bildanalyse. Mit einem Anbieter heißt sie `bedarf`. Ohne Anbieter entscheiden die verbundenen Worker an der Warteschlange GPU. Melden alle eine CPU als Gerät, heißt sie `cpu`, meldet einer ein anderes Gerät, heißt sie `dauerhaft`, und ohne verbundenen Worker `kein_worker`. Als CPU gilt eine Gerätemeldung, die mit „cpu“ beginnt, so wie sie der Analyse-Worker und die Simulatoren senden. Ein Worker ohne Gerätemeldung gilt nicht als CPU. Verbunden ist ein Worker mit Herzschlag innerhalb von `GPU_HEARTBEAT_TIMEOUT_MINUTES`.
+
+Begründung: `GPU_PROVIDER=none` steht für zwei verschiedene Anlagen, den Betrieb ohne GPU und den eigenen Server mit dauerhafter GPU. Die Einstellung allein unterscheidet sie nicht, und eine weitere Einstellung könnte dem widersprechen, was tatsächlich läuft. Der Worker weiß, worauf er rechnet, und meldet es bei jeder Anmeldung. Fehlt die Meldung, bleibt es bei der bisherigen Anzeige, damit die Oberfläche keine CPU behauptet, die niemand gemeldet hat. Die Werte sind deutsch wie die übrigen Zustandswörter derselben Antworten.
+
+## E-353 Wortlaut der Anzeige ohne GPU
+
+09.12.2026. Ohne GPU steht im Kopf „Analyse auf der CPU“, englisch „Analysis on the CPU“, und ohne verbundenen Worker „Analyse ohne Worker“, englisch „Analysis without a worker“. Mit GPU nach Bedarf und mit dauerhafter GPU bleibt „GPU“ mit dem bisherigen Zustandswort. Wartet genau ein Auftrag, steht „1 Auftrag wartet“, sonst die Zahl in der Schreibweise der Sprache. Der Bereich GPU verwendet dieselben Wörter über dieselbe Funktion (`analyseWorte` in `web/src/shell/AnalyseAnzeige.tsx`).
+
+Begründung: Auf einer Anlage ohne GPU stand im Kopf „GPU arbeitet, 27 Aufträge warten“. Das ließ eine GPU vermuten, die es nicht gibt, und erklärte nicht, warum die Analyse langsam ist. Die Anzeige nennt jetzt, wo gerechnet wird. Ein eigener Wortlaut für den fehlenden Worker macht den häufigsten Grund für liegengebliebene Aufträge sichtbar, ohne dass jemand die Ansicht Betrieb öffnen muss.
+
+## E-354 Die Zahl im Kopf zählt in jeder Betriebsart die Warteschlange GPU
+
+09.12.2026. Die Zahl hinter dem Zustand zählt die wartenden Aufträge der Warteschlange GPU, auch wenn der Analyse-Worker ohne GPU beide Warteschlangen bedient. Dieselbe Zahl steht im Bereich GPU unter den Kennzahlen und im Bereich Warteschlange in der Zeile GPU. Ein Test liest alle drei Antworten des Servers in den drei Betriebsarten und vergleicht sie.
+
+Begründung: Erwogen war, ohne GPU die Aufträge der Warteschlangen CPU und GPU zusammenzuzählen, weil derselbe Worker beide rechnet. Die Zahl hätte dann je Betriebsart etwas anderes bedeutet und in der Ansicht Betrieb erst nach dem Addieren zweier Zeilen gestimmt. Die Aufträge der Warteschlange CPU dauern Sekunden und stauen sich kaum, die lange Wartezeit entsteht in der Warteschlange GPU. Eine Zahl mit einer Bedeutung, die an drei Stellen gleich lautet, ist leichter zu prüfen.
+
+## E-355 Bereich GPU ohne Steuerung zeigt die Betriebsart statt eines leeren Zustands
+
+09.12.2026. Ohne Anbieter zeigt der Bereich GPU eine Tafel mit der Betriebsart, einer Erklärung in einem Satz, den wartenden und laufenden Aufträgen der Warteschlange GPU und den verbundenen Workern mit ihrem Gerät. Start, Stopp, Budget, Sitzungen und Kosten erscheinen nur mit einem Anbieter. Der Bereich Warteschlange erklärt unter der Tabelle, wer die Zeile GPU rechnet, wenn keine GPU eingerichtet oder kein Worker verbunden ist. Die Einleitung des Bereichs GPU gilt für alle Betriebsarten.
+
+Begründung: Bisher stand dort nur „Keine GPU-Steuerung eingerichtet“. Die Zahl aus dem Kopf fand sich in diesem Bereich nicht wieder, und der Verweis aus dem Kopf führte auf eine Seite ohne Auskunft. Die Zeile GPU der Warteschlangen las sich ohne Erklärung wie eine vorhandene GPU.
+
+## E-356 Ohne Anbieter wartet ein Auftrag nie auf eine GPU
+
+09.12.2026. Ohne Anbieter trägt ein wartender Auftrag der Warteschlange GPU immer den Zustand `ungesteuert`, auch wenn kein Worker verbunden ist. Die Fotoansicht zeigt dann „Analyse wartet“ mit dem Hinweis des Servers und nicht „Wartet auf die GPU“. Der Hinweis `gpu_kein_worker` lautet „Zurzeit ist kein Analyse-Worker verbunden, der diesen Auftrag rechnet.“ Das ändert E-209 für den Fall, dass der Worker fehlt.
+
+Begründung: Fehlte auf einer Anlage ohne GPU der Analyse-Worker, stand in der Fotoansicht „Wartet auf die GPU“ und im Hinweis „kein GPU-Worker“. Beides nannte eine GPU, die es nicht gibt. Der Grund ist der fehlende Worker, und der Hinweis sagt das jetzt ohne das Wort GPU.
+
+## E-357 Die Warteschlange heißt überall „Warteschlange GPU“
+
+09.12.2026. Oberfläche, Selbstprüfung, Hilfe und Betriebsdokumentation nennen die Warteschlange „Warteschlange GPU“ und nicht mehr teils „GPU-Warteschlange“. Englisch bleibt es bei „GPU queue“.
+
+Begründung: Beide Schreibweisen standen nebeneinander. „Warteschlange GPU“ nennt den Namen der Warteschlange, so wie ihn die Tabelle der Warteschlangen und `ANALYSE_QUEUES` führen, und legt weniger nahe, dass eine GPU vorhanden ist.
+
+## E-358 Zahlen der Warteschlangentabelle stehen in einer Flucht
+
+09.12.2026. In der Tabelle der Warteschlangen stehen die Zahl mit Filter und die Null im selben Kasten mit gleicher Schriftgröße, die Überschrift der Spalte rückt um dessen Innenabstand ein. Die Ziffern einer Spalte enden damit auf derselben Linie wie ihre Überschrift, und jede Zeile ist gleich hoch. Der Zeilenkopf der letzten Zeile einer Tabelle trägt keine Linie mehr.
+
+Begründung: An einem Bildschirmfoto der Warteschlangen fiel auf, dass die 27 nicht über den Nullen darunter steht. Die Zahl mit Filter ist ein Knopf mit Innenabstand und Rand und stand 9 Pixel weiter links als die Null, die als kleinerer Text ohne Kasten gesetzt war. Die Zeile mit Knopf war zudem höher. Unter dem Zeilenkopf der letzten Zeile blieb eine Linie stehen, die an der ersten Spalte endete, weil die Regel für die letzte Zeile nur Datenzellen traf.
+
+## E-359 Version 0.1.2 enthält nur die Behebungen der Oberfläche
+
+09.12.2026. Version 0.1.2 bringt die Behebungen an Anmeldeseite, Karte, Fotoorten, Anzeige der Analyse ohne GPU und den Abruf eigener Abbilder durch Compose. Die offenen Abhängigkeitsupdates (PostGIS 16-3.7, Python-Gruppe mit transformers, TypeScript 7) und der Befehl zum Setzen eines Passworts folgen in einem späteren Release.
+
+Begründung: Die öffentliche Demo soll die sichtbaren Behebungen bald zeigen. Die Updates berühren Datenbank, Modelle und Werkzeugkette und brauchen eigene Prüfläufe, zum Teil neue Messungen auf der CPU. Sie mit den Behebungen zu bündeln, hielte diese zurück, ohne dass Nutzende davon etwas sehen. Ein Release ohne Migration lässt sich ohne Sicherung auf 0.1.1 zurücksetzen.

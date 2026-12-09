@@ -18,7 +18,7 @@ from __future__ import annotations
 
 import dataclasses
 from datetime import UTC, datetime, timedelta
-from typing import Any
+from typing import Any, Literal
 from zoneinfo import ZoneInfo
 
 from sqlalchemy import func, or_, select, text
@@ -398,6 +398,31 @@ async def stop_session(
     return session
 
 
+AnalysisMode = Literal["bedarf", "dauerhaft", "cpu", "kein_worker"]
+
+
+def is_cpu_device(device: str | None) -> bool:
+    """Ob die Gerätemeldung eines Workers eine CPU nennt. Ohne Meldung gilt das nicht."""
+    return (device or "").strip().lower().startswith("cpu")
+
+
+async def analysis_mode(db: AsyncSession, settings: Settings, now: datetime) -> AnalysisMode:
+    """Betriebsart der Bildanalyse für die Anzeige im Kopf und die Ansicht Betrieb.
+
+    Mit einem Anbieter startet die GPU nach Bedarf. Ohne Anbieter entscheiden die verbundenen
+    Worker an der Warteschlange GPU. Melden alle eine CPU, rechnet die Analyse auf der CPU.
+    Meldet einer ein anderes Gerät, ist eine GPU dauerhaft verbunden.
+    """
+    if settings.gpu_provider != "none":
+        return "bedarf"
+    recent = now - timedelta(minutes=settings.gpu_heartbeat_timeout_minutes)
+    rows = (await db.scalars(select(Worker).where(Worker.last_seen_at >= recent))).all()
+    devices = [w.device for w in rows if Queue.GPU.value in (w.queues or [])]
+    if not devices:
+        return "kein_worker"
+    return "cpu" if all(is_cpu_device(d) for d in devices) else "dauerhaft"
+
+
 HINTS = {
     "gpu_budget": (
         "Das Monatsbudget für die GPU ist erreicht. Der Auftrag wartet, bis die Administration "
@@ -412,8 +437,10 @@ HINTS = {
         "CPU analyses continue.",
     ),
     "gpu_kein_worker": (
-        "Zurzeit ist kein GPU-Worker verbunden. Der Auftrag wartet, bis einer verfügbar ist.",
-        "No GPU worker is connected at the moment. The job waits until one is available.",
+        "Zurzeit ist kein Analyse-Worker verbunden, der diesen Auftrag rechnet. Der Auftrag "
+        "wartet, bis einer verfügbar ist.",
+        "No analysis worker that runs this job is connected at the moment. The job waits until "
+        "one is available.",
     ),
 }
 

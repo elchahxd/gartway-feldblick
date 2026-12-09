@@ -3,7 +3,8 @@
 `Dienste` beantwortet Anfragen an GBIF, GloBI und EoL mit aufgezeichneten Antworten
 aus `daten/`. `GbifVorwissen` liefert für das ortsbezogene Vorwissen feste, aus den
 Parametern abgeleitete Zählungen. Beide zeichnen jede Anfrage auf. `Landbedeckung` und
-`Schutzgebiete` liefern synthetische Geodaten für den Entwicklungsbetrieb.
+`Schutzgebiete` liefern synthetische Geodaten für den Entwicklungsbetrieb. Das Modul
+`weltkarte` liefert Rasterkacheln als zweite Grundkarte.
 """
 
 from dienst_attrappen.aufzeichnungen import DATEN, Dienste

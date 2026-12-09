@@ -18,7 +18,7 @@ import { Link, Outlet, ScrollRestoration, useLocation, useMatches } from "react-
 import { api } from "../api/client";
 import { bandText, useInstanz, useSitzung, type Rolle } from "../api/sitzung";
 import { useSprache, type Schluessel } from "../i18n";
-import { bereitIn } from "../components/bereit";
+import { AnalyseAnzeige, type Analysezustand } from "./AnalyseAnzeige";
 import { usePfad } from "./Pfad";
 
 /* Neutrales Signet: Bildausschnitt mit Halm. Ein eingestelltes Logo ersetzt es. */
@@ -74,56 +74,15 @@ const NAVI_FUSS: NaviEintrag[] = [
   { pfad: "/gestaltung", text: "navi.gestaltung", symbol: <Palette aria-hidden="true" />, rolle: "ADMIN" },
 ];
 
-interface GpuAnzeige {
-  state: "ungesteuert" | "aus" | "startet" | "bereit" | "arbeitet" | "gesperrt";
-  queued: number;
-  running: number;
-  expected_ready_at: string | null;
-}
-
 function GpuAnzeiger() {
-  const { t, zeit, zahl } = useSprache();
   const verwaltung = useSitzung().hatRolle("ADMIN");
   const abfrage = useQuery({
     queryKey: ["gpu-anzeige"],
-    queryFn: () => api<GpuAnzeige>("/api/v1/interface/gpu"),
+    queryFn: () => api<Analysezustand>("/api/v1/interface/gpu"),
     refetchInterval: 10_000,
   });
   if (!abfrage.data) return null;
-  const gpu = abfrage.data;
-  const zustand = t(`gpu.${gpu.state}`);
-  // Bezugszeit ist der Abruf. Die Anzeige fragt alle zehn Sekunden neu.
-  const erwartet = (ziel: string) => {
-    const dauer = bereitIn(ziel, abfrage.dataUpdatedAt, t, zahl);
-    return dauer ? t("gpu.erwartetIn", { dauer }) : t("gpu.erwartet", { zeit: zeit(ziel) });
-  };
-  const details = [
-    gpu.queued ? t("gpu.warten", { anzahl: gpu.queued }) : null,
-    gpu.expected_ready_at ? erwartet(gpu.expected_ready_at) : null,
-  ]
-    .filter(Boolean)
-    .join(", ");
-  const inhalt = (
-    <>
-      <span className="gpu-punkt" aria-hidden="true" />
-      <span>
-        {t("gpu.titel")} <strong>{zustand}</strong>
-        {details && <span className="gpu-details">, {details}</span>}
-      </span>
-    </>
-  );
-  if (verwaltung) {
-    return (
-      <Link className="gpu-anzeige" data-zustand={gpu.state} to="/betrieb/gpu" title={t("gpu.zumBetrieb")}>
-        {inhalt}
-      </Link>
-    );
-  }
-  return (
-    <span className="gpu-anzeige" data-zustand={gpu.state} role="status">
-      {inhalt}
-    </span>
-  );
+  return <AnalyseAnzeige stand={abfrage.data} verwaltung={verwaltung} bezug={abfrage.dataUpdatedAt} />;
 }
 
 export function Sprachwahl() {

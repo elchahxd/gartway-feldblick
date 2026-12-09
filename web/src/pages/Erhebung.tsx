@@ -1,11 +1,11 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import type { ExpressionSpecification } from "maplibre-gl";
-import { ChartColumn, ImageUp, MapPin, MapPinOff, Share2, Smartphone, X } from "lucide-react";
-import { useCallback, useMemo, useState, type FormEvent } from "react";
+import { ChartColumn, ImageUp, Info, MapPin, MapPinOff, Share2, Smartphone, X } from "lucide-react";
+import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import { Link, useParams } from "react-router";
 import { api } from "../api/client";
 import { useSitzung } from "../api/sitzung";
-import { Ebenenwahl, Legende, type Ebene, type LegendenEintrag } from "../components/Daten";
+import { Ebenenwahl, Legende, Symbolmarke, type Ebene, type LegendenEintrag } from "../components/Daten";
 import { Abzeichen, Auswahl, Knopf, Kontrollkasten, Meldung, Textfeld } from "../components/Grundbausteine";
 import { Reiter, Tabelle, type Spalte } from "../components/Struktur";
 import { FehlerZustand, fehlerText, LeerZustand, Skelett } from "../components/Zustaende";
@@ -13,7 +13,9 @@ import { Freigabe } from "../erhebung/Freigabe";
 import { Upload, type Lizenz } from "../erhebung/Upload";
 import { useSprache, type Schluessel } from "../i18n";
 import { umfangVon } from "../karte/Gebiet";
-import { farbwert, Karte, type KartenEbene, type Umfang } from "../karte/Karte";
+import { farbwert, Karte, type Farbe, type KartenEbene, type Umfang } from "../karte/Karte";
+import { luftbilderImAusschnitt, type Kartenbild, type Luftbildumriss } from "../karte/luftbilder";
+import { istGrob, kreis, kreisUmfang, ortshinweis, umfangDerOrte } from "../karte/ortsunsicherheit";
 import { useBrotkrumen } from "../shell/Pfad";
 import { statusArt, type Erhebung as ErhebungDaten } from "./Projekt";
 import type { Projekt } from "./Projekte";
@@ -31,6 +33,9 @@ interface FotoMerkmal {
   plot: string | null;
   landcover: number | null;
   captured_at: string | null;
+  /** Halbmesser der Ortsunsicherheit in Metern. */
+  location_accuracy_m: number | null;
+  location_source: string | null;
 }
 
 interface Kartendaten {
@@ -40,6 +45,8 @@ interface Kartendaten {
   photos_without_location: FotoMerkmal[];
   plots: GeoJSON.FeatureCollection<GeoJSON.Polygon, { id: string; code: string; area_m2: number; origin: string; landcover: number | null }>;
   crowns: GeoJSON.FeatureCollection<GeoJSON.Polygon, { id: string; photo_id: string; probability: number | null; area_m2: number | null }>;
+  /** Umrisse georeferenzierter Luftbilder, die Ecken in der Reihenfolge des Bildes. */
+  aerials: { type: "FeatureCollection"; features: Luftbildumriss[] };
   landcover: { source: string; classes: Record<string, { de: string; en: string }> };
 }
 
@@ -73,10 +80,10 @@ function fotoSymbol(status: FotoStatus, unsicher = false): KartenSymbol {
   return { form: STATUSFORM[status], farbe: farbe(STATUSFARBE[status]), rand: unsicher ? farbe("daten-8") : undefined };
 }
 
-function landAusdruck(codes: number[]): KartenEbene["farbe"] {
+function landAusdruck(codes: number[]): Farbe {
   if (!codes.length) return farbwert("grau-300", "#aab2ae");
   const paare = codes.flatMap((c) => [c, landfarbe(c)]);
-  return ["match", ["coalesce", ["get", "landcover"], -1], ...paare, farbwert("grau-300", "#aab2ae")] as unknown as KartenEbene["farbe"];
+  return ["match", ["coalesce", ["get", "landcover"], -1], ...paare, farbwert("grau-300", "#aab2ae")] as unknown as Farbe;
 }
 
 function OrtEingabe({ foto, speichern, laeuft }: { foto: FotoMerkmal; speichern: (lat: number, lon: number) => void; laeuft: boolean }) {
@@ -119,6 +126,7 @@ export function Erhebung() {
     { id: "fotos", name: "", sichtbar: true, deckkraft: 1 },
     { id: "flaechen", name: "", sichtbar: true, deckkraft: 0.25 },
     { id: "kronen", name: "", sichtbar: true, deckkraft: 0.35 },
+    { id: "luftbilder", name: "", sichtbar: true, deckkraft: 1 },
     { id: "landbedeckung", name: "", sichtbar: false, deckkraft: 0.5 },
     { id: "schutzgebiete", name: "", sichtbar: false, deckkraft: 0.15 },
   ]);
@@ -189,11 +197,53 @@ export function Erhebung() {
     return (
       umfangVon(daten.area) ??
       umfangVon(daten.plot_extent) ??
-      (daten.photos.features.length
-        ? umfangVon({ type: "MultiPoint", coordinates: daten.photos.features.map((f) => f.geometry.coordinates) })
-        : null)
+      // Ein grober Ort zählt mit seinem Kreis, damit die Karte nicht auf einen Punkt zoomt, der
+      // nur für ein Gebiet steht.
+      umfangDerOrte(
+        daten.photos.features.map((f) => ({
+          lon: f.geometry.coordinates[0] ?? 0,
+          lat: f.geometry.coordinates[1] ?? 0,
+          genauigkeit: f.properties.location_accuracy_m,
+        })),
+      )
     );
   }, [daten]);
+
+  // Kreis der Ortsunsicherheit des gewählten Fotos. Ort, Halbmesser und Herkunft kommen aus den
+  // aktuellen Daten der Karte, damit ein verschobenes Foto seinen Kreis mitnimmt.
+  const gewaehltId = gewaehlt?.id;
+  const unsicherheit = useMemo(() => {
+    const merkmal = gewaehltId ? daten?.photos.features.find((f) => f.properties.id === gewaehltId) : undefined;
+    const [lon, lat] = merkmal?.geometry.coordinates ?? [];
+    const meter = merkmal?.properties.location_accuracy_m;
+    if (!merkmal || lon === undefined || lat === undefined || !istGrob(meter)) return null;
+    return {
+      meter,
+      herkunft: merkmal.properties.location_source,
+      flaeche: kreis(lon, lat, meter),
+      umfang: kreisUmfang(lon, lat, meter),
+    };
+  }, [daten, gewaehltId]);
+  const kreisDaten = useMemo<GeoJSON.FeatureCollection>(
+    () => ({ type: "FeatureCollection", features: unsicherheit ? [unsicherheit.flaeche] : [] }),
+    [unsicherheit],
+  );
+
+  // Der Name des gewählten Fotos kommt in den Blick, wenn er außerhalb des Fensters liegt, etwa
+  // im schmalen Fenster unter der Karte. Die Seite rollt dafür nur so weit wie nötig, damit Karte
+  // und Auswahl eines Bündels stehen bleiben.
+  const auswahlKopf = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (gewaehltId) auswahlKopf.current?.scrollIntoView?.({ block: "nearest" });
+  }, [gewaehltId]);
+
+  // Vorschaubilder der Luftbilder im Ausschnitt. Der Vergleich über den Text hält die Liste
+  // gleich, solange sich die Auswahl nicht ändert, und die Karte führt dann nichts nach.
+  const luftbildWahl = useMemo(
+    () => JSON.stringify(sichtbar("luftbilder") ? luftbilderImAusschnitt(daten?.aerials.features ?? [], ausschnitt) : []),
+    [daten, ausschnitt, sichtbar],
+  );
+  const luftbilder = useMemo(() => JSON.parse(luftbildWahl) as Kartenbild[], [luftbildWahl]);
 
   const kartenEbenen = useMemo<KartenEbene[]>(() => {
     if (!daten || !gefiltert) return [];
@@ -233,6 +283,20 @@ export function Erhebung() {
         sichtbar: sichtbar("landbedeckung"),
       },
       {
+        id: "luftbilder",
+        art: "bilder",
+        bilder: luftbilder,
+        deckkraft: deckkraft("luftbilder"),
+        sichtbar: sichtbar("luftbilder"),
+      },
+      {
+        id: "luftbild-umrisse",
+        art: "linie",
+        daten: daten.aerials,
+        farbe: farbwert("grau-700", "#363e3a"),
+        sichtbar: sichtbar("luftbilder"),
+      },
+      {
         id: "flaechen",
         art: "flaechen",
         daten: daten.plots,
@@ -251,6 +315,14 @@ export function Erhebung() {
         farbe: farbe("daten-1"),
         deckkraft: deckkraft("kronen"),
         sichtbar: sichtbar("kronen"),
+      },
+      {
+        id: "unsicherheit",
+        art: "flaechen",
+        daten: kreisDaten,
+        farbe: farbwert("grau-700", "#363e3a"),
+        deckkraft: 0.1,
+        gestrichelt: true,
       },
       {
         id: "land-punkte",
@@ -273,9 +345,24 @@ export function Erhebung() {
         buendeln: true,
         klickbar: true,
         sichtbar: sichtbar("fotos"),
+        wahl: (eigenschaften) => {
+          const foto = eigenschaften as unknown as FotoMerkmal;
+          return {
+            schluessel: foto.id,
+            name: foto.file_name,
+            bild: `/api/v1/photos/${foto.id}/image/klein`,
+            zusatz: (
+              <>
+                <Symbolmarke symbol={fotoSymbol(foto.status, Boolean(foto.uncertain))} />
+                {t(`fotostatus.${foto.status}` as Schluessel)}
+                {foto.uncertain ? ` · ${t("foto.unsicher")}` : ""}
+              </>
+            ),
+          };
+        },
       },
     ];
-  }, [daten, gefiltert, schutz.data, sichtbar, deckkraft, landCodes]);
+  }, [daten, gefiltert, schutz.data, sichtbar, deckkraft, landCodes, luftbilder, kreisDaten, t]);
 
   if (erhebung.isPending) {
     return (
@@ -370,19 +457,27 @@ export function Erhebung() {
   // Ebenen ohne Inhalt sagen das, statt eingeschaltet nichts zu zeigen.
   const anzahlFlaechen = daten?.plots.features.length ?? 0;
   const anzahlKronen = daten?.crowns.features.length ?? 0;
+  const anzahlLuftbilder = daten?.aerials.features.length ?? 0;
   const hinweise: Record<string, string> = {
     ...(anzahlFlaechen ? {} : { flaechen: t("ebene.keineFlaechen") }),
     ...(anzahlKronen ? {} : { kronen: t("ebene.keineKronen") }),
+    ...(anzahlLuftbilder ? {} : { luftbilder: t("ebene.keineLuftbilder") }),
   };
   const legendeKarte: LegendenEintrag[] = [
     ...(daten?.area ? [{ text: t("legende.gebiet"), farbe: farbwert("akzent", "#2a4d80"), form: "strich" as const }] : []),
     ...(sichtbar("flaechen") && anzahlFlaechen ? [{ text: t("ebene.probeflaechen"), farbe: farbwert("akzent", "#2a4d80"), form: "rahmen" as const }] : []),
     ...(sichtbar("kronen") && anzahlKronen ? [{ text: t("ebene.kronen"), farbe: farbe("daten-1"), form: "flaeche" as const }] : []),
+    ...(sichtbar("luftbilder") && anzahlLuftbilder
+      ? [{ text: t("ebene.luftbilder"), farbe: farbwert("grau-700", "#363e3a"), form: "rahmen" as const }]
+      : []),
+    ...(unsicherheit ? [{ text: t("ort.kreis"), farbe: farbwert("grau-700", "#363e3a"), form: "umkreis" as const }] : []),
   ];
+  const ortHinweis = unsicherheit ? ortshinweis({ t, zahl }, unsicherheit.meter, unsicherheit.herkunft) : null;
   const namen: Record<string, string> = {
     fotos: t("ebene.fotos"),
     flaechen: t("ebene.probeflaechen"),
     kronen: t("ebene.kronen"),
+    luftbilder: t("ebene.luftbilder"),
     landbedeckung: t("ebene.landbedeckung"),
     schutzgebiete: t("ebene.schutzgebiete"),
   };
@@ -410,6 +505,38 @@ export function Erhebung() {
 
   const seitenleiste = (
     <aside className="karten-leiste" aria-label={t("karte.leiste")}>
+      {gewaehlt && (
+        <section className="karten-auswahl" aria-label={t("foto.auswahl")}>
+          <div ref={auswahlKopf} className="reihe-zwischen karten-auswahl-kopf">
+            <h2 className="titel-klein">{gewaehlt.file_name}</h2>
+            <Knopf art="leise" groesse="klein" nurSymbol symbol={<X aria-hidden="true" />} onClick={() => setzeGewaehlt(null)}>
+              {t("aktion.schliessen")}
+            </Knopf>
+          </div>
+          <img className="vorschaubild" src={`/api/v1/photos/${gewaehlt.id}/image/klein`} alt={t("foto.vorschau", { datei: gewaehlt.file_name })} />
+          {ortHinweis && (
+            <p className="ort-hinweis" role="note">
+              <Info aria-hidden="true" />
+              <span>
+                <strong>{ortHinweis}</strong> {t("ort.kreisHinweis")}
+              </span>
+            </p>
+          )}
+          <dl className="angaben">
+            <dt>{t("foto.status")}</dt>
+            <dd>{t(`fotostatus.${gewaehlt.status}` as Schluessel)}</dd>
+            <dt>{t("foto.aufnahmeart")}</dt>
+            <dd>{artName(gewaehlt.capture_kind)}</dd>
+            <dt>{t("foto.probeflaeche")}</dt>
+            <dd>{gewaehlt.plot ?? t("allgemein.keine")}</dd>
+            <dt>{t("ebene.landbedeckung")}</dt>
+            <dd>{landName(gewaehlt.landcover)}</dd>
+          </dl>
+          <Link className="knopf" data-art="haupt" data-groesse="klein" to={`/fotos/${gewaehlt.id}`}>
+            {t("foto.oeffnen")}
+          </Link>
+        </section>
+      )}
       <Ebenenwahl
         ebenen={ebenen.map((eb) => ({ ...eb, name: namen[eb.id] ?? eb.id, hinweis: hinweise[eb.id] }))}
         aendern={(id, aenderung) => setzeEbenen((alt) => alt.map((eb) => (eb.id === id ? { ...eb, ...aenderung } : eb)))}
@@ -427,30 +554,6 @@ export function Erhebung() {
               ? t("zustand.laden")
               : t("schutz.anzahl", { anzahl: zahl(schutz.data?.features.length ?? 0) })}
         </p>
-      )}
-      {gewaehlt && (
-        <section className="karten-auswahl" aria-label={t("foto.auswahl")}>
-          <div className="reihe-zwischen">
-            <h2 className="titel-klein">{gewaehlt.file_name}</h2>
-            <Knopf art="leise" groesse="klein" nurSymbol symbol={<X aria-hidden="true" />} onClick={() => setzeGewaehlt(null)}>
-              {t("aktion.schliessen")}
-            </Knopf>
-          </div>
-          <img className="vorschaubild" src={`/api/v1/photos/${gewaehlt.id}/image/klein`} alt={t("foto.vorschau", { datei: gewaehlt.file_name })} />
-          <dl className="angaben">
-            <dt>{t("foto.status")}</dt>
-            <dd>{t(`fotostatus.${gewaehlt.status}` as Schluessel)}</dd>
-            <dt>{t("foto.aufnahmeart")}</dt>
-            <dd>{artName(gewaehlt.capture_kind)}</dd>
-            <dt>{t("foto.probeflaeche")}</dt>
-            <dd>{gewaehlt.plot ?? t("allgemein.keine")}</dd>
-            <dt>{t("ebene.landbedeckung")}</dt>
-            <dd>{landName(gewaehlt.landcover)}</dd>
-          </dl>
-          <Link className="knopf" data-art="haupt" data-groesse="klein" to={`/fotos/${gewaehlt.id}`}>
-            {t("foto.oeffnen")}
-          </Link>
-        </section>
       )}
       {ohneOrt.length > 0 && offen && (
         <section className="ohne-ort" aria-label={t("ort.ohneTitel")}>
@@ -510,6 +613,8 @@ export function Erhebung() {
             if (ebene === "fotos") setzeGewaehlt(merkmal as unknown as FotoMerkmal);
           }}
           beiAusschnitt={(u, zoom) => setzeAusschnitt({ umfang: u, zoom })}
+          markiert={gewaehlt?.id ?? null}
+          blick={unsicherheit?.umfang ?? null}
         />
       </div>
       {seitenleiste}

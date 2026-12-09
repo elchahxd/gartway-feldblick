@@ -12,7 +12,7 @@ Alle Bausteine lesen ihre Werte aus `web/src/styles/tokens.css`.
 | Rollen | `--grund`, `--flaeche`, `--flaeche-zwei`, `--text`, `--text-zwei`, `--text-leise`, `--rand` |
 | Akzent | `--akzent` aus den Einstellungen der Instanz, Ableitungen über `color-mix` |
 | Status | Erfolg, Warnung, Fehler, Hinweis und unsicher, je Farbe und Fläche, immer mit Symbol und Text |
-| Kartensymbole | Status der Fotos als Form und Farbe, Ring für hochgeladen, Raute für in Auswertung, Kreis für ausgewertet, Dreieck für fehlgeschlagen, unsicher mit dunklem Rand (`karte/symbole.ts`) |
+| Kartensymbole | Status der Fotos als Form und Farbe, Ring für hochgeladen, Raute für in Auswertung, Kreis für ausgewertet, Dreieck für fehlgeschlagen, unsicher mit dunklem Rand (`karte/symbole.ts`). Bündel als dunkler Kreis mit Anzahl, mit doppeltem Rand, wenn sie sich durch Vergrößern nicht teilen lassen. Ortsunsicherheit als Kreis mit gestricheltem Rand und schwacher Füllung, in der Legende als gestrichelter Ring |
 | Modellwerte | Nicht kalibrierte Werte mit schraffierten Balken und einer Kopfzeile, kalibrierte mit vollen Balken |
 | Feldränder | `--rand-stark`, mindestens 3 zu 1 zur Fläche, wie es Bedienelemente brauchen |
 | Datenfarben | `--daten-1` bis `--daten-8` nach Okabe-Ito in fester Reihenfolge |
@@ -49,7 +49,7 @@ Alle Texte stehen in `web/src/i18n/de.ts` und `en.ts`. Fehlt ein Text, gilt die 
 
 ## Sicherheit und Datenschutz im Browser
 
-Die Content Security Policy erlaubt nur Quellen der Anwendung selbst. Ausnahmen sind `blob:` für die Worker von MapLibre und die Herkunft der eingestellten Grundkarte. Es gibt kein `unsafe-inline`. Stile stehen in Dateien, berechnete Werte setzt die Oberfläche über das CSS-Objektmodell.
+Die Content Security Policy erlaubt nur Quellen der Anwendung selbst. Ausnahmen sind `blob:` für die Worker von MapLibre, die Herkunft der eingestellten Grundkarte und die Herkunft der zweiten Grundkarte, sobald ihr Dienst `basemap_world` freigegeben ist. Es gibt kein `unsafe-inline`. Stile stehen in Dateien, berechnete Werte setzt die Oberfläche über das CSS-Objektmodell.
 
 ## Prüfung
 

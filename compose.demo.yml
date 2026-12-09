@@ -18,9 +18,23 @@
 
 name: feldblick-demo
 
+# Die Erhebungen der Demo liegen bei Leipzig, bei Eindhoven und in Kalifornien. Außerhalb
+# Deutschlands zeigt die Karte deshalb die zweite Grundkarte. Ihr Dienst basemap_world ist sonst
+# voreingestellt aus und hier freigegeben, solange EXTERNAL_SERVICES nichts anderes nennt.
+x-demo-dienste: &demo-dienste
+  EXTERNAL_SERVICES: ${EXTERNAL_SERVICES:-gbif,globi,eol,worldcover,basemap,basemap_world,bfn,webhooks}
+
 services:
+  app:
+    environment: *demo-dienste
+
+  app-worker:
+    environment: *demo-dienste
+
+  # Das Abbild baut der Dienst geheimnisse aus compose.yml, es steht in keiner Registry.
   demo:
-    image: feldblick-app:${FELDBLICK_VERSION:-0.1.1}
+    image: feldblick-app:${FELDBLICK_VERSION:-0.1.2}
+    pull_policy: never
     restart: "no"
     healthcheck:
       disable: true

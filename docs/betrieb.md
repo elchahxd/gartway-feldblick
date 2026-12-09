@@ -4,7 +4,7 @@ Die Seite **Betrieb** (`/betrieb`) steht nur der Administration offen. Sie bünd
 
 | Bereich | Adresse | Inhalt |
 |---|---|---|
-| GPU | `/betrieb/gpu` | Zustand, Start und Stopp von Hand, Leerlauf bis zum Stopp, Monatsbudget, Verlauf der Sitzungen, Kosten je Monat, Projekt und Auftrag |
+| GPU | `/betrieb/gpu` | Betriebsart der Analyse. Mit GPU nach Bedarf Zustand, Start und Stopp von Hand, Leerlauf bis zum Stopp, Monatsbudget, Verlauf der Sitzungen, Kosten je Monat, Projekt und Auftrag |
 | Warteschlange | `/betrieb/warteschlange` | Aufträge je Warteschlange und Status, Liste mit Wiederholen und Abbrechen, verbundene Worker |
 | Modelle | `/betrieb/modelle` | Modellsperre aus `deploy/modelle.lock`, Fassungen der Kalibrierung mit Wechsel, Schwellen der Begutachtung |
 | Externe Dienste | `/betrieb/dienste` | Schalter je Dienst, Offline-Betrieb, Zweck, gesendete Angaben, Lizenz, Zwischenspeicher, Prüfung der Verbindung |
@@ -13,11 +13,28 @@ Die Seite **Betrieb** (`/betrieb`) steht nur der Administration offen. Sie bünd
 | Konten und Schlüssel | `/betrieb/konten` | Konten anlegen, Rolle ändern, sperren, Passwort setzen, eigene API-Schlüssel anlegen, alle Schlüssel widerrufen |
 | Protokoll | `/betrieb/protokoll` | Filter nach Aktion, Objekt, Person und Zeitraum, Export als CSV |
 
-Die Anzeige der GPU im Kopf der Anwendung führt für die Administration direkt zum Bereich GPU.
+Die Anzeige der Analyse im Kopf der Anwendung führt für die Administration direkt zum Bereich GPU.
+
+## Anzeige der Analyse
+
+Kopf, Bereich GPU und Warteschlange verwenden dieselben Begriffe und dieselbe Zahl. `GET /api/v1/interface/gpu` und `GET /api/v1/operations/gpu` nennen im Feld `mode` die Betriebsart.
+
+| Betriebsart | `mode` | Wann | Anzeige im Kopf |
+|---|---|---|---|
+| Ohne GPU | `cpu` | `GPU_PROVIDER=none`, und jeder verbundene Worker an der Warteschlange GPU meldet eine CPU als Gerät | „Analyse auf der CPU“ |
+| Dauerhafte GPU | `dauerhaft` | `GPU_PROVIDER=none`, und ein verbundener Worker an der Warteschlange GPU meldet ein anderes Gerät | „GPU ohne Steuerung“ oder „GPU arbeitet“ |
+| GPU nach Bedarf | `bedarf` | `GPU_PROVIDER` nennt einen Anbieter | „GPU aus“, „startet“, „bereit“, „arbeitet“ oder „Budget erreicht“ |
+| Kein Worker | `kein_worker` | `GPU_PROVIDER=none`, und kein Worker an der Warteschlange GPU ist verbunden | „Analyse ohne Worker“ |
+
+Hinter dem Zustand steht die Zahl der wartenden Aufträge, etwa „Analyse auf der CPU, 27 Aufträge warten“. Sie zählt in jeder Betriebsart die wartenden Aufträge der Warteschlange GPU, vor allem Artbestimmung, Zählung, Kronenerkennung und die Strukturanalyse in voller Qualität. Dieselbe Zahl steht im Bereich GPU unter den Kennzahlen und im Bereich Warteschlange in der Zeile GPU, Spalte „wartet“. Unter 720 Pixel Breite zeigt der Kopf nur den Zustand.
+
+Das Gerät meldet der Worker selbst. Der Analyse-Worker nennt auf der CPU „cpu“ mit Prozessor, Threads und Arbeitsspeicher, mit GPU den Namen der Grafikkarte. Als verbunden gilt ein Worker, dessen letzter Herzschlag nicht länger als `GPU_HEARTBEAT_TIMEOUT_MINUTES` zurückliegt.
 
 ## GPU
 
-Die Steuerung selbst beschreibt `docs/architektur.md` im Abschnitt „GPU nach Bedarf“. Die Seite zeigt den Zustand der aktiven Sitzung mit Beginn und den bisher geschätzten Kosten. Im Zustand „Bereit“ läuft ein Countdown bis zum Stopp nach Leerlauf. Er beginnt mit dem letzten Auftrag, ohne letzten Auftrag mit der Bereitschaft.
+Ohne Steuerung (`GPU_PROVIDER=none`) zeigt die Seite die Betriebsart mit einer Erklärung, die wartenden und laufenden Aufträge der Warteschlange GPU und die verbundenen Worker mit ihrem Gerät. Start, Stopp, Budget, Sitzungen und Kosten gibt es nur für eine GPU, die die Anwendung selbst startet.
+
+Die Steuerung selbst beschreibt `docs/architektur.md` im Abschnitt „GPU nach Bedarf“. Mit einem Anbieter zeigt die Seite den Zustand der aktiven Sitzung mit Beginn und den bisher geschätzten Kosten. Im Zustand „Bereit“ läuft ein Countdown bis zum Stopp nach Leerlauf. Er beginnt mit dem letzten Auftrag, ohne letzten Auftrag mit der Bereitschaft.
 
 - **Start und Stopp von Hand.** `POST /api/v1/operations/gpu/start` und `/stop` gehen denselben Weg wie die Steuerung und stehen als `gpu.starten` und `gpu.stoppen` im Protokoll. Ist das Budget erreicht, ist der Start gesperrt und die Schnittstelle antwortet mit 409 und dem Code `gpu_budget`.
 - **Budget.** Der Monatswert kommt aus `GPU_BUDGET_EUR_MONTH`. Die Administration kann ihn mit `PUT /api/v1/operations/gpu/budget` überschreiben, `{"limit_eur": null}` stellt die Vorgabe wieder her. Der eigene Wert liegt in den Einstellungen der Instanz (`gpu_budget_eur_month`) und gilt sofort für Start, Warnung ab 80 Prozent und Stopp bei erreichtem Budget. Ohne Stundenpreis (`GPU_PRICE_EUR_HOUR=0`) gibt es keine Budgetsperre.
@@ -25,7 +42,7 @@ Die Steuerung selbst beschreibt `docs/architektur.md` im Abschnitt „GPU nach B
 
 ## Warteschlange
 
-`GET /api/v1/operations/queues` zählt offene Aufträge und die abgeschlossenen der letzten sieben Tage je Warteschlange und Status. Ein Klick auf eine Zahl filtert die Liste darunter, die in Seiten zu 50 Aufträgen blättert.
+`GET /api/v1/operations/queues` zählt offene Aufträge und die abgeschlossenen der letzten sieben Tage je Warteschlange und Status. Ein Klick auf eine Zahl filtert die Liste darunter, die in Seiten zu 50 Aufträgen blättert. Ist keine GPU eingerichtet oder kein Worker an der Warteschlange GPU verbunden, steht das unter der Tabelle, damit die Zeile GPU nicht als vorhandene GPU gelesen wird.
 
 - **Wiederholen.** `POST /api/v1/operations/jobs/{id}/retry` stellt einen gescheiterten oder abgebrochenen Auftrag neu ein, mit zurückgesetzten Versuchen und ohne Fehlermeldung. Ein gescheitertes Foto kehrt dabei in den passenden Zustand zurück, damit die Fotoansicht den neuen Lauf zeigt.
 - **Abbrechen.** `POST /api/v1/operations/jobs/{id}/cancel` bricht einen wartenden oder laufenden Auftrag ab. Der Worker eines laufenden Auftrags erfährt das beim nächsten Herzschlag und gibt ihn auf.
@@ -51,7 +68,7 @@ Die Schwellen der Begutachtung (Niveau der Vorhersagemengen, größte Menge ohne
 
 Welche Dienste eine Instanz überhaupt nutzen darf, legt `EXTERNAL_SERVICES` beim Start fest. Innerhalb dieser Auswahl schaltet die Administration jeden Dienst zur Laufzeit ab und wieder an (`PUT /api/v1/operations/services/{name}`). Der Offline-Betrieb (`PUT /api/v1/operations/offline`) sperrt alle Dienste auf einmal. Ist `OFFLINE_MODE=true` gesetzt, bleibt er an und lässt sich auf der Seite nicht abschalten.
 
-- **Wirkung.** Ein abgeschalteter Dienst und der Offline-Betrieb liefern nur Einträge aus dem Zwischenspeicher, auch abgelaufene. Fehlt ein Eintrag, trägt das Ergebnis den Hinweis „Dienst abgeschaltet“. Die Grundkarte verschwindet aus allen Karten, die Quellenangabe nennt „Grundkarte abgeschaltet“. Der Import der Schutzgebiete bricht mit einer Meldung ab.
+- **Wirkung.** Ein abgeschalteter Dienst und der Offline-Betrieb liefern nur Einträge aus dem Zwischenspeicher, auch abgelaufene. Fehlt ein Eintrag, trägt das Ergebnis den Hinweis „Dienst abgeschaltet“. Die Grundkarte verschwindet aus allen Karten, die Quellenangabe nennt „Grundkarte abgeschaltet“. Ohne die zweite Grundkarte (`basemap_world`) erklärt außerhalb des Gebiets der ersten ein Hinweis in der Karte die leere Fläche. Der Import der Schutzgebiete bricht mit einer Meldung ab.
 - **Anzeige.** Im Offline-Betrieb steht über jeder Seite ein Band mit Verweis auf die Verwaltung der Dienste.
 - **Prüfung der Verbindung.** Die Schaltfläche „Prüfen“ sendet eine HEAD-Anfrage ohne Pfad, Koordinaten oder Namen an den Host des Dienstes und zeigt Antwortzeit oder Fehler. Sie läuft nur von Hand und nur für eingeschaltete Dienste. Das Ergebnis gilt für den laufenden Serverprozess.
 

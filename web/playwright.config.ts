@@ -17,6 +17,8 @@ const DATENBANK = process.env.E2E_DATENBANK ?? TESTDB.replace(/\/[^/]+$/, "/feld
 const chromium = process.env.PLAYWRIGHT_CHROMIUM_PFAD;
 
 export const PASSWORT = "feldblick-e2e";
+// Attrappe der zweiten Grundkarte im Entwicklungsbetrieb, unter eigener Adresse wie ein fremder Dienst.
+export const WELTKARTE = `http://127.0.0.1:${PORT + 2}`;
 export { DATENBANK };
 
 /*

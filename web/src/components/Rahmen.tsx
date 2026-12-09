@@ -15,7 +15,7 @@ export function Kartenrahmen({
   grundkarteFehlt,
 }: {
   beschriftung: string;
-  quelle: string;
+  quelle: ReactNode;
   hoehe?: number | string;
   werkzeuge?: ReactNode;
   children?: ReactNode;

@@ -113,7 +113,7 @@ def _missing_worker(queue: str) -> str:
     if queue == Queue.CPU.value:
         return "Kein Analyse-Worker verbunden. Mit dem Profil analyse starten."
     return (
-        "Kein Worker für die GPU-Warteschlange. Ohne GPU ANALYSE_QUEUES=CPU,GPU setzen, "
+        "Kein Worker für die Warteschlange GPU. Ohne GPU ANALYSE_QUEUES=CPU,GPU setzen, "
         "sonst einen Worker mit GPU verbinden."
     )
 

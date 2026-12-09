@@ -42,8 +42,8 @@ async def gpu_state(db: AsyncSession, settings: Settings | None = None) -> dict[
     Ohne laufende Sitzung steht unter `hint` ein verständlicher Hinweis, warum
     GPU-Aufträge warten, etwa wegen des Budgets oder eines fehlgeschlagenen Starts.
     Ohne GPU-Anbieter bedient ein ständig laufender Worker die Warteschlange GPU, oft
-    auf der CPU. Der Zustand heißt dann `ungesteuert`, und die Oberfläche spricht von
-    der Warteschlange statt von der GPU."""
+    auf der CPU. Der Zustand heißt dann `ungesteuert`, auch wenn zurzeit kein Worker
+    verbunden ist, und die Oberfläche spricht von der Warteschlange statt von der GPU."""
     active = await db.scalar(
         select(GpuSession)
         .where(GpuSession.state.in_(ACTIVE_GPU))
@@ -58,7 +58,7 @@ async def gpu_state(db: AsyncSession, settings: Settings | None = None) -> dict[
         hint = await waiting_hint(db, settings, await queue.db_now(db))
         if hint is None and settings.gpu_provider != "none":
             return None
-        state = "aus" if hint is not None else "ungesteuert"
+        state = "ungesteuert" if settings.gpu_provider == "none" else "aus"
         return {"state": state, "requested_at": None, "expected_ready_at": None, "hint": hint}
     expected: datetime | None = None
     if active.state is GpuState.STARTING:

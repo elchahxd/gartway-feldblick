@@ -94,6 +94,14 @@ SERVICES: tuple[ServiceInfo, ...] = (
         "CC BY 4.0",
     ),
     ServiceInfo(
+        "basemap_world",
+        "Zweite Grundkarte im Browser für Ausschnitte außerhalb des Gebiets der ersten",
+        "Second base map in the browser for extents outside the area of the first",
+        "Kartenausschnitt der Ansicht",
+        "Map extent of the view",
+        "CC BY 4.0, außerhalb Deutschlands ODbL 1.0",
+    ),
+    ServiceInfo(
         "bfn",
         "Schutzgebiete, nur beim Import",
         "Protected areas, import only",
@@ -127,6 +135,7 @@ def service_bases(settings: Settings) -> dict[str, list[str]]:
         "eol": [base(EOL_API)],
         "worldcover": [base(settings.worldcover_url)],
         "basemap": [base(settings.basemap_url)] if "://" in settings.basemap_url else [],
+        "basemap_world": [base(settings.basemap_world_url.replace("{", "").replace("}", ""))],
         "bfn": [base(settings.bfn_wfs_url)],
         "webhooks": [f"https://{host}/" for host in settings.webhook_hosts],
     }

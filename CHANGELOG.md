@@ -2,6 +2,26 @@
 
 Alle Änderungen, die Nutzende oder den Betrieb betreffen. Die Versionen folgen SemVer, der Ablauf eines Releases steht in `docs/wartung-und-releases.md`.
 
+## 0.1.2 (09.12.2026)
+
+Fehlerbehebung der Oberfläche nach dem ersten Betrieb der öffentlichen Demo. Keine Migration, das Schema bleibt wie in 0.1.1. Ein Rückfall auf 0.1.1 braucht keine Sicherung.
+
+### Behoben
+
+- Die Anmeldeseite füllt in jeder Fenstergröße genau das Fenster, mit und ohne Hinweisband. Die Zeichnung des Stichprobenplans wird nicht mehr abgeschnitten, der Erklärtext bleibt sichtbar, bei geringer Höhe rollt nur die Formularspalte.
+- Liegt der Ausschnitt einer Karte ganz oder teilweise außerhalb des Gebiets der Grundkarte, nennt ein Hinweis in der Karte den Grund statt einer leeren Fläche. Das Gebiet ist für basemap.de voreingestellt und über `BASEMAP_COVERAGE` einstellbar.
+- Fotos mit derselben Koordinate liegen auf keiner Zoomstufe mehr unbemerkt übereinander. Ein Bündel, das sich durch Zoomen nicht teilen lässt, öffnet eine Auswahl seiner Fotos mit Vorschaubild, Name und Status, ganz mit der Tastatur bedienbar.
+- Ein Foto mit verallgemeinertem oder grobem Ort zeigt beim Auswählen seinen Unsicherheitskreis und in Seitenleiste und Fotoansicht einen Hinweis mit dem tatsächlichen Halbmesser, ab 100 m.
+- Ohne GPU nennt die Kopfzeile den tatsächlichen Zustand, etwa „Analyse auf der CPU, 27 Aufträge warten“. Die Ansicht Betrieb zeigt im Bereich GPU dieselbe Betriebsart und dieselbe Zahl wartender Aufträge wie die Kopfzeile und die Tabelle der Warteschlangen.
+- `make demo` meldet auf einem Rechner ohne vorhandene Abbilder keinen Fehler mehr beim Versuch, die selbst gebauten Abbilder aus dem Netz zu holen. Alle Dienste mit eigenem Abbild tragen `pull_policy: never`.
+
+### Geändert
+
+- Zweite, frei wählbare Grundkarte für Gebiete außerhalb der ersten, voreingestellt basemap.world des BKG. Sie ist voreingestellt aus und wird über den Dienst `basemap_world` in `EXTERNAL_SERVICES` freigegeben. Die Demo schaltet sie ein. Was der Browser dabei sendet, steht in `docs/datenlizenzen.md` und im Betriebshandbuch.
+- Georeferenzierte Luftbilder erscheinen auf der Karte der Erhebung mit Umriss und Vorschau in einer eigenen, zuschaltbaren Ebene.
+- Die Schnittstelle nennt das Gebiet der Grundkarte unter `GET /api/v1/interface/basemap-coverage`, die Kartenansicht je Foto `location_accuracy_m` und `location_source` und je Erhebung die Umrisse der Luftbilder.
+- Die Warteschlange heißt in Oberfläche und Dokumentation einheitlich „Warteschlange GPU“.
+
 ## 0.1.1 (07.12.2026)
 
 Fehlerbehebung mit Sicherheitsanteil. Die Migrationen 0008 bis 0011 erweitern das Schema und rechnen gespeicherte Werte nach oder bereinigen sie. Nach dem Update sind die Handgriffe unter Sicherheit zu prüfen.

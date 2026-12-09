@@ -19,15 +19,20 @@ name: feldblick
 # Jedes Abbild baut genau ein Dienst, die anderen nutzen es nur. Sonst entstünde dasselbe Abbild
 # mehrmals gleichzeitig, mit doppeltem Bedarf an Zeit und Platz. Alle Abbilder tragen die Version
 # im Namen, so bleibt nach einem Update die vorige Version für den Rückfall erhalten.
+#
+# Die eigenen Abbilder entstehen auf dem Rechner und stehen in keiner Registry. Jeder Dienst mit
+# einem eigenen Abbild trägt deshalb pull_policy never. Sonst suchte Compose ein fehlendes Abbild
+# zuerst im Netz und meldete vor dem Bau einen Fehler.
 x-app-bau: &app-bau
   context: .
   dockerfile: deploy/app/Dockerfile
   args:
-    VERSION: ${FELDBLICK_VERSION:-0.1.1}
+    VERSION: ${FELDBLICK_VERSION:-0.1.2}
     COMMIT: ${FELDBLICK_COMMIT:-unbekannt}
 
 x-app: &app
-  image: feldblick-app:${FELDBLICK_VERSION:-0.1.1}
+  image: feldblick-app:${FELDBLICK_VERSION:-0.1.2}
+  pull_policy: never
   read_only: true
   # Starlette puffert Uploads in /tmp. Die Größe begrenzt den Speicher bei parallelen Uploads.
   tmpfs:
@@ -78,6 +83,10 @@ x-app: &app
     BFN_WFS_URL:
     BASEMAP_URL:
     BASEMAP_ATTRIBUTION:
+    BASEMAP_COVERAGE:
+    BASEMAP_WORLD_URL:
+    BASEMAP_WORLD_ATTRIBUTION:
+    BASEMAP_WORLD_MAXZOOM:
     UPLOAD_MAX_BYTES:
     UPLOAD_MAX_PIXELS:
     REQUEST_LIMIT_PER_MINUTE:
@@ -100,7 +109,8 @@ x-app: &app
     - geheim:/geheim:ro
 
 x-analyse: &analyse
-  image: feldblick-analyse:${FELDBLICK_VERSION:-0.1.1}-cpu
+  image: feldblick-analyse:${FELDBLICK_VERSION:-0.1.2}-cpu
+  pull_policy: never
   read_only: true
   tmpfs:
     - /tmp
@@ -120,11 +130,12 @@ services:
       - geheim:/geheim
 
   db:
-    image: feldblick-db:16-${FELDBLICK_VERSION:-0.1.1}
+    image: feldblick-db:16-${FELDBLICK_VERSION:-0.1.2}
+    pull_policy: never
     build:
       context: deploy/db
       args:
-        VERSION: ${FELDBLICK_VERSION:-0.1.1}
+        VERSION: ${FELDBLICK_VERSION:-0.1.2}
         COMMIT: ${FELDBLICK_COMMIT:-unbekannt}
     restart: unless-stopped
     environment:
@@ -157,7 +168,6 @@ services:
 
   app:
     <<: *app
-    pull_policy: never
     ports:
       - 127.0.0.1:${FELDBLICK_PORT:-8000}:8000
     healthcheck:
@@ -173,7 +183,6 @@ services:
 
   app-worker:
     <<: *app
-    pull_policy: never
     entrypoint: [python, -m, feldblick.worker]
     command: []
     # Der App-Worker lauscht auf keinem Port, die Prüfung des Abbilds gilt nur der Anwendung.
@@ -191,7 +200,7 @@ services:
       dockerfile: deploy/analyse/Dockerfile
       args:
         VARIANTE: cpu
-        VERSION: ${FELDBLICK_VERSION:-0.1.1}
+        VERSION: ${FELDBLICK_VERSION:-0.1.2}
         COMMIT: ${FELDBLICK_COMMIT:-unbekannt}
     profiles: [analyse, sprachmodell]
     command: [laden]
@@ -200,7 +209,6 @@ services:
 
   analyse:
     <<: *analyse
-    pull_policy: never
     profiles: [analyse]
     restart: unless-stopped
     environment:

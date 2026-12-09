@@ -1,5 +1,7 @@
 /* Antworten der Schnittstelle für Betrieb und Verwaltung. */
 
+import type { Betriebsart } from "../shell/AnalyseAnzeige";
+
 export interface GpuSitzung {
   id: string;
   provider: string;
@@ -29,6 +31,7 @@ export interface Budget {
 export interface GpuZustand {
   provider: string;
   controlled: boolean;
+  mode: Betriebsart;
   idle_minutes: number;
   max_session_minutes: number;
   heartbeat_timeout_minutes: number;

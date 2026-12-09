@@ -780,10 +780,6 @@
   font-weight: 600;
 }
 
-.laufvergleich-tabelle tbody tr:last-child th {
-  border-bottom: 0;
-}
-
 .tafel > h2 + .tabelle-rahmen {
   margin-top: var(--r3);
 }

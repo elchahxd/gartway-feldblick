@@ -1,6 +1,6 @@
 [project]
 name = "feldblick-analyse-simulator"
-version = "0.1.1"
+version = "0.1.2"
 description = "Simulator des Analyse-Workers für Tests und Entwicklung"
 requires-python = ">=3.12,<3.13"
 license = "Apache-2.0"

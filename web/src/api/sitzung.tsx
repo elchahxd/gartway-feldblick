@@ -15,6 +15,39 @@ export interface Konto {
   csrf_token: string | null;
 }
 
+export interface Verweis {
+  text: string;
+  url: string;
+}
+
+/* Zweite Grundkarte für Ausschnitte außerhalb des Gebiets der ersten. */
+export interface Weltkarte {
+  kind: "style" | "raster";
+  url: string;
+  maxzoom: number;
+  attribution: string;
+  attribution_en: string;
+  attribution_links: Verweis[];
+  attribution_links_en: Verweis[];
+}
+
+export interface Grundkarte {
+  enabled: boolean;
+  style_url: string;
+  attribution: string;
+  attribution_links: Verweis[];
+  /* Name für den Hinweis außerhalb des Gebiets, null bei einer eigenen Grundkarte. */
+  name: string | null;
+  coverage: "welt" | "deutschland" | "eigene";
+  /* null, solange der Dienst nicht freigegeben ist. Der Browser kennt dann nicht einmal die Adresse. */
+  world: Weltkarte | null;
+}
+
+export interface Abdeckung {
+  region: "deutschland" | "eigene";
+  geometry: GeoJSON.MultiPolygon;
+}
+
 export interface Instanz {
   instance_name: string;
   logo_svg: string | null;
@@ -22,7 +55,7 @@ export interface Instanz {
   banner_text: string | null;
   banner_text_en: string | null;
   languages: string[];
-  basemap: { enabled: boolean; style_url: string; attribution: string };
+  basemap: Grundkarte;
   offline: boolean;
   services_off: string[];
 }
@@ -119,6 +152,16 @@ export function wendeAkzentAn(farbe: string): void {
   const weiss = kontrast(farbe, "#ffffff");
   const dunkel = kontrast(farbe, "#161a18");
   wurzel.setProperty("--akzent-text", weiss >= dunkel ? "#ffffff" : "#161a18");
+}
+
+/* Gebiet der Grundkarte. Es ändert sich nur mit der Konfiguration des Servers. */
+export function useAbdeckung(noetig: boolean) {
+  return useQuery({
+    queryKey: ["instanz", "abdeckung"],
+    queryFn: () => api<Abdeckung | null>("/api/v1/interface/basemap-coverage"),
+    enabled: noetig,
+    staleTime: 60 * 60_000,
+  });
 }
 
 export function useInstanz() {

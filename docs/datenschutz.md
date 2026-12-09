@@ -61,6 +61,7 @@ Jeder Dienst lässt sich in der Verwaltung abschalten. Im Offline-Betrieb geht k
 | Encyclopedia of Life | Steckbriefe | wissenschaftliche Namen |
 | ESA WorldCover | Landbedeckung | Bereichsanfragen auf Kacheln von 3 mal 3 Grad, daraus lässt sich nur die Kachel ablesen |
 | Grundkarte | Kartendarstellung im Browser | den sichtbaren Kartenausschnitt, wie jeder Kartendienst |
+| Zweite Grundkarte, voreingestellt aus | Kartendarstellung im Browser außerhalb des Gebiets der ersten Grundkarte | den sichtbaren Kartenausschnitt als Kachelnummern und die IP-Adresse des Browsers, nicht die Adresse der Instanz |
 | Schutzgebiete des BfN | Import der Schutzgebiete | nichts aus Projekten, der Import lädt ganze Gebiete |
 | Webhooks | Nachricht an eigene Systeme | Ereignis, Kennungen von Auftrag, Foto und Projekt, nur an freigegebene Hosts |
 | Sprachmodell | Entwurf der Beschreibung, Einbettungen für die Suche in Berichten | Belegpaket mit Namen, Zahlen und verallgemeinerten Orten, keine Fotos und keine Konten. Für Einbettungen die Abschnitte hochgeladener Berichte und Suchanfragen. |

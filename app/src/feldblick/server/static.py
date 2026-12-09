@@ -4,21 +4,12 @@ from __future__ import annotations
 
 import os
 from pathlib import Path
-from urllib.parse import urlsplit
 
 from starlette.responses import FileResponse, Response
 from starlette.staticfiles import StaticFiles
 from starlette.types import ASGIApp, Message, Receive, Scope, Send
 
 DEFAULT_DIST = Path(__file__).resolve().parents[4] / "web" / "dist"
-
-
-def basemap_origin(basemap_url: str) -> str | None:
-    """Herkunft der Grundkarte als einzige fremde Quelle, eine lokale Datei hat keine."""
-    parts = urlsplit(basemap_url)
-    if parts.scheme not in {"http", "https"} or not parts.netloc:
-        return None
-    return f"{parts.scheme}://{parts.netloc}"
 
 
 # OpenSeadragon legt beim Start genau dieses Stylesheet an (Fokusrahmen auf Touchgeräten).
@@ -38,8 +29,10 @@ CSP = b"content-security-policy"
 def content_security_policy(basemap: str | None, *, reference: bool = False) -> str:
     """Strenge Richtlinie ohne unsafe-inline. MapLibre braucht Worker aus blob:.
 
-    Nur die Referenz der Schnittstelle erlaubt Stilangaben im Dokument, weil RapiDoc seine
-    Darstellung so setzt. Skripte bleiben auch dort auf die eigene Herkunft beschränkt."""
+    `basemap` nennt die Herkünfte der Grundkarten, durch Leerzeichen getrennt. Sie sind die
+    einzigen fremden Quellen. Nur die Referenz der Schnittstelle erlaubt Stilangaben im
+    Dokument, weil RapiDoc seine Darstellung so setzt. Skripte bleiben auch dort auf die eigene
+    Herkunft beschränkt."""
     extra = f" {basemap}" if basemap else ""
     style = "'unsafe-inline'" if reference else f"'{OPENSEADRAGON_STYLE_HASH}'"
     return (

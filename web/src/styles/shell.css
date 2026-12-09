@@ -255,6 +255,10 @@
   background: var(--fehler);
 }
 
+.gpu-anzeige[data-betriebsart="kein_worker"] .gpu-punkt {
+  background: var(--warnung);
+}
+
 @keyframes puls {
   from {
     opacity: 0.8;
@@ -360,17 +364,29 @@
   box-shadow: var(--fokus);
 }
 
-/* Anmeldung */
+/* Anmeldung. Die Seite füllt genau das Fenster. Die erste Zeile gehört dem Hinweisband und ist
+   ohne Band leer, die zweite teilt sich in Zeichnung und Formular. Die Zeichnung passt sich
+   der verfügbaren Höhe an. Reicht die Höhe für das Formular nicht, rollt nur seine Spalte. */
 .anmeldung {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(360px, 480px);
-  min-height: 100dvh;
+  grid-template-rows: auto minmax(0, 1fr);
+  height: 100dvh;
+  overflow: hidden;
+}
+
+.anmeldung-band {
+  grid-row: 1;
+  grid-column: 1 / -1;
 }
 
 .anmeldung-bild {
   display: grid;
+  grid-row: 2;
+  grid-column: 1;
   grid-template-rows: minmax(0, 1fr) auto;
   gap: var(--r8);
+  min-height: 0;
   padding: var(--r8) var(--r12) var(--r12);
   overflow: hidden;
   background: var(--lichttisch);
@@ -392,22 +408,36 @@
 }
 
 .anmeldung-form {
-  display: grid;
-  align-content: center;
+  display: flex;
+  grid-row: 2;
+  grid-column: 2;
+  flex-direction: column;
+  align-items: center;
   gap: var(--r6);
+  min-height: 0;
   padding: var(--r12) var(--r10);
+  overflow-y: auto;
   background: var(--flaeche);
+}
+
+/* Die Ränder oben und unten teilen sich den freien Platz und setzen Marke und Formular in die
+   Mitte der Spalte. Fehlt der Platz, beginnt der Inhalt oben und bleibt beim Rollen erreichbar. */
+.anmeldung-form > * {
+  flex: none;
+  width: min(100%, 400px);
 }
 
 .anmeldung-form form {
   display: grid;
   gap: var(--r4);
+  margin-bottom: auto;
 }
 
 .anmeldung-marke {
   display: flex;
   align-items: center;
   gap: var(--r2);
+  margin-top: auto;
   font-size: var(--text-xl);
   font-weight: 650;
   letter-spacing: -0.01em;
@@ -498,6 +528,14 @@
     padding: 0 var(--r4);
   }
 
+  .anmeldung-form {
+    padding: var(--r10) var(--r4);
+  }
+}
+
+/* In schmalen und in sehr niedrigen Fenstern steht das Formular allein. Die Zeichnung erscheint
+   erst, wenn neben dem Erklärtext genug Höhe für sie bleibt. */
+@media (width < 1024px), (height < 480px) {
   .anmeldung {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -507,7 +545,7 @@
   }
 
   .anmeldung-form {
-    padding: var(--r10) var(--r4);
+    grid-column: 1;
   }
 }
 
@@ -517,14 +555,6 @@
   background: none;
   font: inherit;
   cursor: pointer;
-}
-
-.anmeldung-band {
-  grid-column: 1 / -1;
-}
-
-.anmeldung:has(.anmeldung-band) {
-  grid-template-rows: auto minmax(0, 1fr);
 }
 
 .plan-flaeche {

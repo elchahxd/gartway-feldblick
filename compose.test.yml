@@ -12,6 +12,7 @@ name: feldblick-test
 services:
   db:
     image: feldblick-db:16
+    pull_policy: never
     build:
       context: deploy/db
     environment:
@@ -32,6 +33,7 @@ services:
       start_interval: 2s
 
   e2e:
+    pull_policy: never
     build:
       context: .
       dockerfile: deploy/test/Dockerfile

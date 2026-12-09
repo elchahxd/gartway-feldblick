@@ -2,3 +2,6 @@
 instance_name: Feldblick
 banner_text: Entwicklungsbetrieb. Ergebnisse stammen aus dem Simulator, externe Dienste aus Aufzeichnungen und Attrappen.
 banner_text_en: Development mode. Results come from the simulator, external services from recordings and mocks.
+# Die Attrappe der zweiten Grundkarte ist freigegeben, aber abgeschaltet, wie im Betrieb ohne
+# Freigabe. Unter Betrieb, Dienste lässt sie sich zuschalten.
+services_off: [basemap_world]

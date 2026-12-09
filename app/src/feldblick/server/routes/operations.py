@@ -62,6 +62,7 @@ class GpuSessionInfo(BaseModel):
 class GpuStatus(BaseModel):
     provider: str
     controlled: bool
+    mode: controller.AnalysisMode
     idle_minutes: int
     max_session_minutes: int
     heartbeat_timeout_minutes: int
@@ -144,6 +145,7 @@ async def gpu_status(db: AsyncSession, settings: Settings) -> GpuStatus:
     return GpuStatus(
         provider=settings.gpu_provider,
         controlled=settings.gpu_provider != "none",
+        mode=await controller.analysis_mode(db, settings, now),
         idle_minutes=settings.gpu_idle_minutes,
         max_session_minutes=settings.gpu_max_session_minutes,
         heartbeat_timeout_minutes=settings.gpu_heartbeat_timeout_minutes,
@@ -177,7 +179,7 @@ def _provider(settings: Settings, http: httpx.AsyncClient) -> GpuProvider:
 
 @router.get("/gpu", dependencies=[access(Access.ADMIN)])
 async def get_gpu(db: DbSession, settings: AppSettings) -> GpuStatus:
-    """Zustand der GPU-Steuerung mit Budget, aktiver Sitzung, Kaltstart und Warteschlange."""
+    """Zustand der GPU-Steuerung mit Betriebsart, Budget, aktiver Sitzung und Warteschlange."""
     return await gpu_status(db, settings)
 
 

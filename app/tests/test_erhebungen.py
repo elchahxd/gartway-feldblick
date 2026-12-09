@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import importlib.util
+import io
 import itertools
 import math
 import uuid
@@ -11,8 +12,10 @@ from pathlib import Path
 from typing import Any
 
 import httpx
+import numpy as np
 import pytest
 from geoalchemy2 import WKTElement
+from PIL import Image
 from pyproj import Transformer
 
 import feldblick
@@ -31,7 +34,7 @@ from feldblick.db.models import (
 )
 from feldblick.surveys import geometry, sampling
 
-from .bilder import jpeg_mit_exif
+from .bilder import _bild, geotiff, jpeg_mit_exif
 from .hilfen import baue_app, client_fuer, einstellungen, konto, projekt, sitzung
 from .worker_hilfen import TOKEN, Anlage
 
@@ -638,6 +641,7 @@ async def test_karte_der_erhebung(anlage: Anlage) -> None:
     [flaeche] = karte["plots"]["features"]
     assert (flaeche["properties"]["code"], flaeche["properties"]["landcover"]) == ("A", 40)
     assert len(karte["crowns"]["features"]) == 1
+    assert karte["aerials"] == {"type": "FeatureCollection", "features": []}
     assert karte["landcover"]["classes"] == {
         "30": {"de": "Grünland", "en": "Grassland"},
         "40": {"de": "Ackerland", "en": "Cropland"},
@@ -650,6 +654,103 @@ async def test_karte_der_erhebung(anlage: Anlage) -> None:
             f"/api/v1/surveys/{erhebung['id']}/map", headers=await sitzung(anlage.app, fremd)
         )
     assert antwort.status_code == 403
+
+
+@pytest.mark.db
+async def test_karte_nennt_genauigkeit_und_herkunft_des_orts(anlage: Anlage) -> None:
+    """Die Karte erfährt je Foto den Halbmesser der Ortsunsicherheit und die Herkunft des Orts."""
+    erhebung = await _erhebung(anlage)
+    genau = await _foto(anlage, erhebung["id"], (705_011, 5_706_011), 5.0)
+    grob = await _foto(anlage, erhebung["id"], (705_011, 5_706_011), 6000.0)
+    ohne = await _foto(anlage, erhebung["id"], (705_011, 5_706_011))
+    async with db_session.session_scope() as db:
+        foto = await db.get(Photo, grob)
+        assert foto is not None
+        foto.location_source = Provenance.IMPORT
+    # Ein Ort von der Karte trägt keine Genauigkeit, die frühere Angabe entfällt.
+    await _anfrage(anlage, "PATCH", f"/photos/{ohne}", 200, json={"lat": 51.5, "lon": 11.9})
+
+    karte = await _anfrage(anlage, "GET", f"/surveys/{erhebung['id']}/map", 200)
+    angaben = {
+        f["id"]: (f["properties"]["location_accuracy_m"], f["properties"]["location_source"])
+        for f in karte["photos"]["features"]
+    }
+    assert angaben == {
+        str(genau): (5.0, "EXIF"),
+        str(grob): (6000.0, "IMPORT"),
+        str(ohne): (None, "MAP"),
+    }
+
+
+@pytest.mark.db
+async def test_karte_nennt_umrisse_georeferenzierter_luftbilder(
+    anlage: Anlage, tmp_path: Path
+) -> None:
+    """Der Umriss eines Luftbilds nennt die Ecken in der Reihenfolge des Bildes, auch gedreht."""
+    erhebung = await _erhebung(anlage)
+    ecke = (705_020.0, 5_706_080.0)
+    # Ein nach Norden ausgerichtetes Bild und eines, das um 30 Grad gedreht im Raster liegt.
+    winkel = math.radians(30)
+    gedreht = (
+        0.5 * math.cos(winkel),
+        0.5 * math.sin(winkel),
+        705_100.0,
+        -0.5 * math.sin(winkel),
+        0.5 * math.cos(winkel) * -1,
+        5_706_060.0,
+    )
+    fotos: dict[str, str] = {}
+    for name, lage in (("nord.tif", {"ecke": ecke}), ("gedreht.tif", {"transformation": gedreht})):
+        pfad = tmp_path / name
+        geotiff(pfad, aufloesung=0.5, daten=np.asarray(_bild(300, 200, len(fotos) + 3)), **lage)
+        async with client_fuer(anlage.app) as client:
+            antwort = await client.post(
+                f"/api/v1/projects/{anlage.projekt_id}/photos",
+                files=[("files", (name, pfad.read_bytes()))],
+                data={"survey_id": erhebung["id"]},
+                headers=anlage.kopf,
+            )
+        assert antwort.status_code == 201, antwort.text
+        fotos[name] = str(antwort.json()["results"][0]["photo_id"])
+    ohne_bezug = await _foto(anlage, erhebung["id"], (705_011, 5_706_011))
+
+    karte = await _anfrage(anlage, "GET", f"/surveys/{erhebung['id']}/map", 200)
+    umrisse = {f["id"]: f for f in karte["aerials"]["features"]}
+    assert set(umrisse) == set(fotos.values())
+    assert str(ohne_bezug) not in umrisse
+    assert len(karte["photos"]["features"]) == 3
+
+    nord = umrisse[fotos["nord.tif"]]
+    assert nord["properties"] == {"id": fotos["nord.tif"], "file_name": "nord.tif"}
+    assert nord["geometry"]["type"] == "Polygon"
+    [ring] = nord["geometry"]["coordinates"]
+    assert len(ring) == 5
+    assert ring[0] == ring[-1]
+    # 300 mal 200 Pixel mit 0,5 m: oben links die Ecke der Datei, dann im Uhrzeigersinn.
+    erwartet = [(0, 0), (150, 0), (150, -100), (0, -100)]
+    for punkt, (dx, dy) in zip(ring[:4], erwartet, strict=True):
+        x, y = ZU_UTM.transform(punkt[0], punkt[1])
+        assert (x, y) == pytest.approx((ecke[0] + dx, ecke[1] + dy), abs=0.01)
+
+    [ring] = umrisse[fotos["gedreht.tif"]]["geometry"]["coordinates"]
+    a, b, c, d, e, f = gedreht
+    for punkt, (spalte, zeile) in zip(
+        ring[:4], [(0, 0), (300, 0), (300, 200), (0, 200)], strict=True
+    ):
+        x, y = ZU_UTM.transform(punkt[0], punkt[1])
+        assert (x, y) == pytest.approx(
+            (a * spalte + b * zeile + c, d * spalte + e * zeile + f), abs=0.01
+        )
+
+    # Die Vorschau, die die Karte auf den Umriss legt, zeigt das ganze Bild im selben Seitenmaß.
+    async with client_fuer(anlage.app) as client:
+        vorschau = await client.get(
+            f"/api/v1/photos/{fotos['nord.tif']}/image/klein", headers=anlage.kopf
+        )
+    assert vorschau.status_code == 200
+    assert vorschau.headers["content-type"] == "image/webp"
+    with Image.open(io.BytesIO(vorschau.content)) as bild:
+        assert bild.size == (300, 200)
 
 
 # --- Geometrien mit Höhe, überlappende Flächen, große Erhebungen ----------------------------

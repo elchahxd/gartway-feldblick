@@ -8,6 +8,9 @@ Oberfläche kommt aus `web/dist` (`pnpm build`) oder aus dem Vite-Server (`pnpm 
 dev`), der `/api` an diesen Prozess weiterreicht. Externe Dienste antworten aus
 Aufzeichnungen und Attrappen, nichts verlässt den Rechner, die Grundkarte eingeschlossen.
 Landbedeckung und Schutzgebiete sind synthetisch und decken nur die Gegend der Testfotos ab.
+Die Anwendung lauscht auf `ENTWICKLUNG_PORT`, der Sprachmodell-Simulator auf dem nächsten
+Port und die Attrappe der zweiten Grundkarte auf dem übernächsten. Die zweite Grundkarte ist
+freigegeben, aber in den Einstellungen der Instanz abgeschaltet, wie im Betrieb ohne sie.
 
 Dieser Betrieb ist nur für Entwicklung und End-to-End-Tests gedacht. Die Voreinstellungen
 für Passwort, Sitzungsgeheimnis und Worker-Token sind öffentlich und taugen nicht für einen
@@ -72,7 +75,20 @@ def _environment(port: int, worker_token: str) -> None:
         "GPU_SIMULATOR_START_SECONDS": "8",
         "BASEMAP_URL": f"http://127.0.0.1:{port}/karten/{basemap_style}",
         "BASEMAP_ATTRIBUTION": basemap_attribution,
-        "EXTERNAL_SERVICES": "gbif,globi,eol,worldcover,bfn,basemap,webhooks",
+        # Der Auszug steht für basemap.de und deckt wie sie nur Deutschland ab. Die zweite
+        # Grundkarte ist eine Attrappe unter eigener Adresse und zu Beginn abgeschaltet
+        # (`services_off` in den Startwerten der Instanz).
+        "BASEMAP_COVERAGE": "deutschland",
+        "BASEMAP_WORLD_URL": f"http://127.0.0.1:{port + 2}" + "/{z}/{x}/{y}.png",
+        # So lang wie die Namensnennung eines echten Dienstes und mit Verweis, damit die
+        # Oberfläche beides im Entwicklungsbetrieb zeigt.
+        "BASEMAP_WORLD_ATTRIBUTION": (
+            "Attrappe einer weltweiten Grundkarte im Entwicklungsbetrieb ({jahr}), Kacheln vom "
+            "eigenen Rechner, Namensnennung wie bei einem echten Dienst mit "
+            "[Verweis auf die Lizenz](https://creativecommons.org/licenses/by/4.0/)"
+        ),
+        "BASEMAP_WORLD_MAXZOOM": "19",
+        "EXTERNAL_SERVICES": "gbif,globi,eol,worldcover,bfn,basemap,basemap_world,webhooks",
         "WEBHOOK_HOSTS": f"{WEBHOOK_RECEIVER},127.0.0.1,localhost",
         "INSTANCE_CONFIG_FILE": str(ROOT / "config" / "entwicklung" / "instanz.yaml"),
         "ANALYSIS_PATHWAYS_FILE": str(ROOT / "config" / "analysewege.yaml"),
@@ -422,7 +438,7 @@ async def _simulator(url: str, token: str, stop: asyncio.Event) -> None:
     """Analyse-Simulator als Worker.
 
     Mit SIM_GPU_NACH_BEDARF=1 arbeiten zwei Worker wie im Betrieb: einer für die CPU-Warteschlange
-    läuft immer, einer für die GPU-Warteschlange nur, solange die simulierte GPU-Instanz läuft.
+    läuft immer, einer für die Warteschlange GPU nur, solange die simulierte GPU-Instanz läuft.
     GPU-Aufträge warten also, bis die Steuerung die Instanz nach Bedarf startet. Hat der GPU-Worker
     gearbeitet und ist danach SIM_LEERLAUF_SEKUNDEN ohne Auftrag, meldet er Leerlauf, und die
     Steuerung stoppt die Instanz. Ohne Arbeit seit dem Start meldet er nichts, ein Start von Hand
@@ -531,6 +547,7 @@ async def main() -> int:
     worker_token = os.environ.get("WORKER_TOKEN") or "fbw_entwicklung_" + secrets.token_hex(8)
     _environment(port, worker_token)
 
+    from dienst_attrappen.weltkarte import app as world_map_app
     from feldblick import external
     from feldblick import worker as app_worker
     from feldblick.config import load_or_exit
@@ -576,6 +593,7 @@ async def main() -> int:
         await asyncio.gather(
             _serve(app, port, stop),
             _serve(llm_app, port + 1, stop),
+            _serve(world_map_app, port + 2, stop),
             app_worker.run(settings, stop, "app-entwicklung"),
             _simulator(f"http://127.0.0.1:{port}", worker_token, stop),
         )

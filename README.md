@@ -112,7 +112,7 @@ Die Prüfsätze stammen aus offenen Quellen, Fotos aus Erhebungen im eigenen Ein
 - Beim Upload behält Feldblick nur die Metadaten, die die Auswertung braucht, Seriennummern und Namen fallen weg. Öffentlich freigegebene Fotos erscheinen ohne Metadaten und mit unkenntlich gemachten Personen und Kennzeichen, Orte sensibler Arten nur verallgemeinert. Wie zuverlässig die Erkennung von Personen und Kennzeichen ist, ist mit echtem Modell noch nicht gemessen.
 - Rollen je Konto, Zugriff je Projekt über die Mitgliedschaft, API-Schlüssel mit Rechten und Grenze je Minute, Sitzungen mit CSRF-Schutz, Protokoll jeder Änderung.
 - Container ohne Root-Rechte mit schreibgeschütztem Dateisystem, Geheimnisse als Dateien statt in der Umgebung, außer dem Schlüssel für Hugging Face im Dienst modelle, Stücklisten im Format CycloneDX.
-- Keine Schriften oder Skripte von fremden Servern und keine Telemetrie. Die Grundkarte lädt der Browser vom Kartendienst nach Wahl des Betreibers, voreingestellt basemap.de, oder aus einer lokalen Datei.
+- Keine Schriften oder Skripte von fremden Servern und keine Telemetrie. Die Grundkarte lädt der Browser vom Kartendienst nach Wahl des Betreibers, voreingestellt basemap.de, oder aus einer lokalen Datei. Außerhalb Deutschlands erklärt ein Hinweis in der Karte die leere Fläche. Wer dort arbeitet, gibt mit `basemap_world` in `EXTERNAL_SERVICES` eine zweite Grundkarte frei, voreingestellt basemap.world des BKG unter CC BY 4.0 mit Daten von OpenStreetMap unter ODbL 1.0. Der Browser sendet dem Kartendienst nur den Kartenausschnitt als Kachelnummern und seine IP-Adresse.
 
 Einzelheiten in [docs/datenschutz.md](docs/datenschutz.md) und [docs/sicherheit.md](docs/sicherheit.md). Sicherheitslücken bitte nach [SECURITY.md](SECURITY.md) melden.
 

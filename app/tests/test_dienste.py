@@ -377,10 +377,19 @@ async def test_systemstatus_der_dienste(anlage: Anlage, dienste: Dienste) -> Non
         "eol",
         "worldcover",
         "basemap",
+        "basemap_world",
         "bfn",
         "webhooks",
     }
     assert dienste_liste["webhooks"]["hosts"] == []
+    # Die zweite Grundkarte ist ein eigener Dienst und ohne Freigabe aus.
+    welt = dienste_liste["basemap_world"]
+    assert welt["configured"] is False
+    assert welt["enabled"] is False
+    assert welt["switched_off"] is False
+    assert welt["purpose"]["de"]
+    assert welt["sends"]["de"] == "Kartenausschnitt der Ansicht"
+    assert [h["host"] for h in welt["hosts"]] == ["sgx.geodatenzentrum.de"]
     gbif = dienste_liste["gbif"]
     assert gbif["enabled"] is True
     assert gbif["configured"] is True
@@ -411,7 +420,8 @@ async def test_schalter_zur_laufzeit_und_offline(anlage: Anlage, dienste: Dienst
         assert gbif["switched_off"] is True
         assert gbif["enabled"] is False
         instanz = (await client.get("/api/v1/interface/instance")).json()
-        assert instanz["services_off"] == ["gbif"]
+        # Neben dem abgeschalteten Dienst steht die zweite Grundkarte, die nicht freigegeben ist.
+        assert instanz["services_off"] == ["gbif", "basemap_world"]
         assert instanz["offline"] is False
         unbekannt = await client.put(
             "/api/v1/operations/services/fremd", json={"enabled": False}, headers=kopf
@@ -450,6 +460,7 @@ async def test_schalter_zur_laufzeit_und_offline(anlage: Anlage, dienste: Dienst
             "eol",
             "worldcover",
             "basemap",
+            "basemap_world",
             "bfn",
             "webhooks",
         }

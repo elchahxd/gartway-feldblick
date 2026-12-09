@@ -90,6 +90,8 @@ startet die Demo aus einem frischen Klon mit einem Befehl. Sie nutzt `compose.ym
 | Blühflächen im Raum Eindhoven | 8 Draufsichten | Eindhoven Wildflower Dataset |
 | Baumkronen am Standort San Joaquin | 8 Luftbilder als GeoTIFF mit Probeflächen | NeonTreeEvaluation Benchmark |
 
+Zwei der drei Erhebungen liegen außerhalb Deutschlands. Die Demo gibt deshalb die zweite Grundkarte frei (`basemap_world`, voreingestellt basemap.world des BKG), solange `EXTERNAL_SERVICES` in `.env` nichts anderes nennt. Ohne sie steht in diesen Karten der Hinweis, dass basemap.de nur Deutschland abdeckt.
+
 Jedes Foto zeigt Lizenz und Urheber. Über jeder Seite steht das Band „Demonstration mit Fotos aus offenen Quellen“. Die Orte stehen so, wie die Quelle sie liefert. Nennt sie nur ein Gebiet, steht der Ort verallgemeinert auf der Mitte einer Rasterzelle, die Genauigkeit sagt, wie grob.
 
 Es gibt drei Demokonten mit zufälligen Passwörtern.

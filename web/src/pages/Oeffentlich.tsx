@@ -10,7 +10,7 @@ import { FehlerZustand, LeerZustand, Skelett } from "../components/Zustaende";
 import { useSprache, type Schluessel } from "../i18n";
 import { volksname } from "../i18n/artnamen";
 import { umfangVon } from "../karte/Gebiet";
-import { farbwert, Karte, type KartenEbene } from "../karte/Karte";
+import { farbwert, Karte, type MerkmalEbene } from "../karte/Karte";
 import { Signet, Sprachwahl } from "../shell/Rahmen";
 
 /* Antwort der öffentlichen Leseansicht. Namen folgen der Schnittstelle. */
@@ -106,7 +106,7 @@ function Fotokarte({ daten }: { daten: OeffentlicheErhebung }) {
         })),
     };
     const akzent = farbwert("akzent", "#2a4d80");
-    const liste: KartenEbene[] = [];
+    const liste: MerkmalEbene[] = [];
     if (daten.generalized && daten.grid_degrees) {
       liste.push({ id: "zellen", art: "flaechen", daten: zellen(daten.photos, daten.grid_degrees), farbe: akzent, deckkraft: 0.14 });
     } else {

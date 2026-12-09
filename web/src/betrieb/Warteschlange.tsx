@@ -8,6 +8,7 @@ import { Tabelle } from "../components/Struktur";
 import { FehlerZustand, fehlerText, Skelett } from "../components/Zustaende";
 import { uebersetzt } from "../foto/Ergebnisse";
 import { useSprache, type Schluessel } from "../i18n";
+import type { Analysezustand } from "../shell/AnalyseAnzeige";
 import type { Auftrag, AuftragsStatus, Warteschlangen, WorkerEintrag } from "./typen";
 
 const QUEUES = ["GPU", "CPU", "APP"] as const;
@@ -59,6 +60,13 @@ export function WarteschlangeBereich() {
     queryFn: () => api<Warteschlangen>(`/api/v1/operations/queues?${parameter.toString()}`),
     refetchInterval: 5000,
   });
+  // Dieselbe Abfrage wie die Anzeige im Kopf. Sie nennt, ob die Zeile GPU eine GPU hat.
+  const analyse = useQuery({
+    queryKey: ["gpu-anzeige"],
+    queryFn: () => api<Analysezustand>("/api/v1/interface/gpu"),
+    refetchInterval: 10_000,
+  });
+  const betriebsart = analyse.data?.mode;
   const aktion = useMutation({
     mutationFn: ({ id, art }: { id: string; art: "retry" | "cancel" }) => api<Auftrag>(`/api/v1/operations/jobs/${id}/${art}`, { methode: "POST" }),
     onSuccess: () => void client.invalidateQueries({ queryKey: ["betrieb", "warteschlange"] }),
@@ -107,7 +115,7 @@ export function WarteschlangeBereich() {
                             <span className="nur-vorleser"> {t("betrieb.filternNach", { queue: t(`betrieb.queue_${q}` as Schluessel), status: uebersetzt(t, `auftragsstatus.${s}`, s) })}</span>
                           </button>
                         ) : (
-                          <span className="ergebnis-fein">0</span>
+                          <span className="zahl-null">0</span>
                         )}
                       </td>
                     );
@@ -117,6 +125,11 @@ export function WarteschlangeBereich() {
             </tbody>
           </table>
         </div>
+        {(betriebsart === "cpu" || betriebsart === "kein_worker") && (
+          <p className="ergebnis-fein">
+            {t(betriebsart === "cpu" ? "betrieb.queueHinweisCpu" : "betrieb.queueHinweisKeinWorker")}
+          </p>
+        )}
       </section>
 
       <section className="tafel abschnitt" aria-labelledby="titel-auftraege">

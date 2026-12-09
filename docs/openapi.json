@@ -8,7 +8,7 @@
       "name": "Apache-2.0",
       "identifier": "Apache-2.0"
     },
-    "version": "0.1.1"
+    "version": "0.1.2"
   },
   "servers": [
     {
@@ -371,13 +371,107 @@
         "security": []
       }
     },
+    "/api/v1/interface/basemap-coverage": {
+      "get": {
+        "tags": [
+          "Oberfläche"
+        ],
+        "summary": "Gebiet, das die Grundkarte abdeckt, als Multipolygon in WGS 84",
+        "description": "Gebiet, das die Grundkarte abdeckt, als Multipolygon in WGS 84. Ohne Grenze null.\n\nAußerhalb dieses Gebiets zeigt die Karte einen Hinweis oder die zweite Grundkarte.",
+        "operationId": "basemap_coverage_api_v1_interface_basemap_coverage_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/BasemapCoverage"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "title": "Response Basemap Coverage Api V1 Interface Basemap Coverage Get"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Anfrage nicht lesbar",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Fehler"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Nicht gefunden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Fehler"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Datei zu groß",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Fehler"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Eingabe ungültig, `fields` nennt die Felder",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Fehler"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Zu viele Anfragen, `Retry-After` nennt die Wartezeit",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Fehler"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Abhängiger Dienst nicht verfügbar",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Fehler"
+                }
+              }
+            }
+          },
+          "304": {
+            "description": "Unverändert seit dem ETag in If-None-Match"
+          }
+        },
+        "security": []
+      }
+    },
     "/api/v1/interface/gpu": {
       "get": {
         "tags": [
           "Oberfläche"
         ],
-        "summary": "Zustand der GPU für die Anzeige im Rahmen, ohne Kosten und Anbieter",
-        "description": "Zustand der GPU für die Anzeige im Rahmen, ohne Kosten und Anbieter.",
+        "summary": "Zustand der Bildanalyse für die Anzeige im Rahmen, ohne Kosten und Anbieter",
+        "description": "Zustand der Bildanalyse für die Anzeige im Rahmen, ohne Kosten und Anbieter.\n\n`mode` nennt die Betriebsart. `bedarf` steht für eine GPU, die die Steuerung startet und\nstoppt, `dauerhaft` für einen ständig verbundenen Worker mit GPU, `cpu` für die Analyse auf\nder CPU ohne GPU und `kein_worker` für eine Warteschlange GPU, die niemand bedient. `queued`\nund `running` zählen in jeder Betriebsart die Aufträge der Warteschlange GPU.",
         "operationId": "gpu_api_v1_interface_gpu_get",
         "responses": {
           "200": {
@@ -494,8 +588,8 @@
         "tags": [
           "Erhebungen"
         ],
-        "summary": "Fotos, Probeflächen, Kronen und Landbedeckung einer Erhebung als GeoJSON",
-        "description": "Fotos, Probeflächen, Kronen und Landbedeckung einer Erhebung als GeoJSON.",
+        "summary": "Fotos, Probeflächen, Kronen, Luftbildumrisse und Landbedeckung einer Erhebung als GeoJSON",
+        "description": "Fotos, Probeflächen, Kronen, Luftbildumrisse und Landbedeckung einer Erhebung als GeoJSON.\n\nDer Umriss eines Luftbilds nennt seine Ecken in der Reihenfolge des Bildes: oben links, oben\nrechts, unten rechts, unten links. So lässt sich die Vorschau lagerichtig auf die Karte legen.\nJedes Foto nennt mit `location_accuracy_m` den Halbmesser seiner Ortsunsicherheit in Metern\nund mit `location_source` die Herkunft des Orts.",
         "operationId": "survey_map_api_v1_surveys__survey_id__map_get",
         "parameters": [
           {
@@ -4056,8 +4150,8 @@
         "tags": [
           "Betrieb"
         ],
-        "summary": "Zustand der GPU-Steuerung mit Budget, aktiver Sitzung, Kaltstart und Warteschlange",
-        "description": "Zustand der GPU-Steuerung mit Budget, aktiver Sitzung, Kaltstart und Warteschlange.",
+        "summary": "Zustand der GPU-Steuerung mit Betriebsart, Budget, aktiver Sitzung und Warteschlange",
+        "description": "Zustand der GPU-Steuerung mit Betriebsart, Budget, aktiver Sitzung und Warteschlange.",
         "operationId": "get_gpu_api_v1_operations_gpu_get",
         "responses": {
           "200": {
@@ -24639,6 +24733,24 @@
         ],
         "title": "AssignmentReport"
       },
+      "AttributionLink": {
+        "properties": {
+          "text": {
+            "type": "string",
+            "title": "Text"
+          },
+          "url": {
+            "type": "string",
+            "title": "Url"
+          }
+        },
+        "type": "object",
+        "required": [
+          "text",
+          "url"
+        ],
+        "title": "AttributionLink"
+      },
       "AuditPage": {
         "properties": {
           "events": {
@@ -24792,15 +24904,79 @@
           "attribution": {
             "type": "string",
             "title": "Attribution"
+          },
+          "attribution_links": {
+            "items": {
+              "$ref": "#/components/schemas/AttributionLink"
+            },
+            "type": "array",
+            "title": "Attribution Links"
+          },
+          "name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Name"
+          },
+          "coverage": {
+            "type": "string",
+            "enum": [
+              "welt",
+              "deutschland",
+              "eigene"
+            ],
+            "title": "Coverage"
+          },
+          "world": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/WorldBasemap"
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         },
         "type": "object",
         "required": [
           "enabled",
           "style_url",
-          "attribution"
+          "attribution",
+          "attribution_links",
+          "name",
+          "coverage",
+          "world"
         ],
         "title": "Basemap"
+      },
+      "BasemapCoverage": {
+        "properties": {
+          "region": {
+            "type": "string",
+            "enum": [
+              "deutschland",
+              "eigene"
+            ],
+            "title": "Region"
+          },
+          "geometry": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Geometry"
+          }
+        },
+        "type": "object",
+        "required": [
+          "region",
+          "geometry"
+        ],
+        "title": "BasemapCoverage"
       },
       "Body_import_sensitive_api_v1_admin_sensitive_taxa_import_post": {
         "properties": {
@@ -27220,6 +27396,16 @@
             ],
             "title": "State"
           },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "bedarf",
+              "dauerhaft",
+              "cpu",
+              "kein_worker"
+            ],
+            "title": "Mode"
+          },
           "queued": {
             "type": "integer",
             "title": "Queued"
@@ -27258,6 +27444,7 @@
         "type": "object",
         "required": [
           "state",
+          "mode",
           "queued",
           "running",
           "expected_ready_at",
@@ -27405,6 +27592,16 @@
             "type": "boolean",
             "title": "Controlled"
           },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "bedarf",
+              "dauerhaft",
+              "cpu",
+              "kein_worker"
+            ],
+            "title": "Mode"
+          },
           "idle_minutes": {
             "type": "integer",
             "title": "Idle Minutes"
@@ -27492,6 +27689,7 @@
         "required": [
           "provider",
           "controlled",
+          "mode",
           "idle_minutes",
           "max_session_minutes",
           "heartbeat_timeout_minutes",
@@ -34966,6 +35164,60 @@
           "dataset_kinds"
         ],
         "title": "WorkflowInfo"
+      },
+      "WorldBasemap": {
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "style",
+              "raster"
+            ],
+            "title": "Kind"
+          },
+          "url": {
+            "type": "string",
+            "title": "Url"
+          },
+          "maxzoom": {
+            "type": "integer",
+            "title": "Maxzoom"
+          },
+          "attribution": {
+            "type": "string",
+            "title": "Attribution"
+          },
+          "attribution_en": {
+            "type": "string",
+            "title": "Attribution En"
+          },
+          "attribution_links": {
+            "items": {
+              "$ref": "#/components/schemas/AttributionLink"
+            },
+            "type": "array",
+            "title": "Attribution Links"
+          },
+          "attribution_links_en": {
+            "items": {
+              "$ref": "#/components/schemas/AttributionLink"
+            },
+            "type": "array",
+            "title": "Attribution Links En"
+          }
+        },
+        "type": "object",
+        "required": [
+          "kind",
+          "url",
+          "maxzoom",
+          "attribution",
+          "attribution_en",
+          "attribution_links",
+          "attribution_links_en"
+        ],
+        "title": "WorldBasemap",
+        "description": "Zweite Grundkarte für Ausschnitte außerhalb des Gebiets der ersten."
       },
       "feldblick__server__routes__learning__Retest": {
         "properties": {

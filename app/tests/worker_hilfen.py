@@ -38,13 +38,14 @@ class Anlage:
         queues: tuple[str, ...] = ("CPU",),
         token: str = TOKEN,
         transport: httpx.AsyncBaseTransport | None = None,
+        device: str = "cpu",
     ) -> WorkerClient:
         caps = Capabilities(
             worker_id=worker_id,
             queues=list(queues),  # type: ignore[arg-type]
             kinds=["capture_kind", "species"],
             models={"siglip2-test": "abc"},
-            device="cpu",
+            device=device,
             code_version="test",
         )
         return WorkerClient("https://test", token, caps, transport=transport or self.transport)

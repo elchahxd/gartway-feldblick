@@ -13,7 +13,7 @@ COPY --chmod=0644 init/ /docker-entrypoint-initdb.d/
 # Volume übernimmt diese Rechte.
 USER postgres
 
-ARG VERSION=0.1.1
+ARG VERSION=0.1.2
 ARG COMMIT=unbekannt
 LABEL org.opencontainers.image.title="feldblick-db" \
       org.opencontainers.image.description="PostgreSQL 16 mit PostGIS und pgvector für Feldblick" \

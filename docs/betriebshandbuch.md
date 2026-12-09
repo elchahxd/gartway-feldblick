@@ -45,6 +45,8 @@ Der Platzbedarf setzt sich zusammen aus etwa 5 GB für die Abbilder, etwa 7,9 GB
 
 In allen Varianten läuft die gesamte Anwendung auch ohne GPU. Leichte Analysen wie Aufnahmeart und Lebensraumkontext laufen immer auf der CPU. Artbestimmung, Zählung und Strukturanalyse stehen in der Warteschlange GPU. Ohne GPU übernimmt sie der Worker auf der CPU, deutlich langsamer. Wie lange ein Foto auf der CPU braucht, steht in `docs/validierung/messung-cpu.md`.
 
+Die Anzeige im Kopf der Anwendung nennt die Variante. Ohne GPU steht dort „Analyse auf der CPU“, mit dauerhafter GPU „GPU ohne Steuerung“ oder „GPU arbeitet“ und mit GPU nach Bedarf der Zustand der Instanz. „Analyse ohne Worker“ heißt, dass kein Worker die Warteschlange GPU bedient. Hinter dem Zustand steht die Zahl der wartenden Aufträge dieser Warteschlange, dieselbe wie unter Betrieb. Die Zuordnung beschreibt `docs/betrieb.md` im Abschnitt „Anzeige der Analyse“.
+
 ### Variante ohne GPU
 
 1. Ein leeres Verzeichnis anlegen und den Quellstand eines Releases hineinlegen, entweder als Archiv
@@ -244,7 +246,7 @@ Diese Variablen wertet nur Compose aus, die Anwendung sieht sie nicht.
 | Variable | Voreinstellung | Bedeutung |
 |---|---|---|
 | `FELDBLICK_PORT` | `8000` | Port auf `127.0.0.1`, an den die Anwendung gebunden ist |
-| `FELDBLICK_VERSION` | `0.1.1` | Version im Namen und Label der Abbilder, Grundlage für Update und Rückfall. Die Seite Betrieb und `/metrics` zeigen diesen Wert |
+| `FELDBLICK_VERSION` | `0.1.2` | Version im Namen und Label der Abbilder, Grundlage für Update und Rückfall. Die Seite Betrieb und `/metrics` zeigen diesen Wert |
 | `FELDBLICK_COMMIT` | `unbekannt` | Commit als Label der Abbilder, angezeigt auf der Seite Betrieb. `deploy/update.sh` und `deploy/rollback.sh` setzen ihn selbst. Bei der ersten Installation `git rev-parse --short HEAD` eintragen |
 | `ANALYSE_THREADS` | `4` | Kerne für den Analyse-Worker auf der CPU |
 | `ANALYSE_QUEUES` | `CPU,GPU` | Warteschlangen des Workers auf der CPU, mit GPU nach Bedarf oder eigenem GPU-Worker `CPU` |
@@ -310,7 +312,7 @@ Externe Dienste und Grenzen
 
 | Variable | Voreinstellung | Bedeutung |
 |---|---|---|
-| `EXTERNAL_SERVICES` | alle | erlaubte Dienste aus `gbif`, `globi`, `eol`, `worldcover`, `basemap`, `bfn`, `webhooks`, durch Kommas getrennt, oder `keine` |
+| `EXTERNAL_SERVICES` | alle außer `basemap_world` | erlaubte Dienste aus `gbif`, `globi`, `eol`, `worldcover`, `basemap`, `basemap_world`, `bfn`, `webhooks`, durch Kommas getrennt, oder `keine` |
 | `OFFLINE_MODE` | `false` | nur der Zwischenspeicher wird genutzt, lässt sich auf der Seite Betrieb nicht abschalten |
 | `WEBHOOK_HOSTS` | leer | Hosts, an die Webhooks gehen dürfen. Leer heißt keine Webhooks |
 | `BETREIBER_KONTAKT` | leer | Kontakt des Betreibers im User-Agent aller Anfragen an externe Dienste, etwa eine E-Mail-Adresse. Leer nennt der User-Agent nur das Projekt |
@@ -318,7 +320,11 @@ Externe Dienste und Grenzen
 | `WORLDCOVER_URL` | ESA WorldCover 2021 auf AWS | Kacheln der Landbedeckung, `{tile}` steht für die Kachel |
 | `BFN_WFS_URL` | WFS des BfN | Schutzgebiete, nur für den Import |
 | `BASEMAP_URL` | Stil von basemap.de | Stil der Grundkarte oder eine lokale Datei als `pmtiles://` |
-| `BASEMAP_ATTRIBUTION` | Angabe für basemap.de | Quellenangabe einer anderen Grundkarte |
+| `BASEMAP_ATTRIBUTION` | Angabe für basemap.de | Quellenangabe einer anderen Grundkarte. `[Text](https://…)` wird zu einem Verweis, `{jahr}` zum laufenden Jahr |
+| `BASEMAP_COVERAGE` | für basemap.de der Umriss Deutschlands, sonst keine Grenze | Gebiet der Grundkarte: `deutschland`, `welt`, vier Zahlen `West,Süd,Ost,Nord` in Grad oder der Pfad einer GeoJSON-Datei mit einem Polygon in WGS 84, höchstens 2 MB und 20 000 Punkte |
+| `BASEMAP_WORLD_URL` | Stil von basemap.world | zweite Grundkarte für Ausschnitte außerhalb des Gebiets der ersten, als Stildatei oder als Vorlage für Rasterkacheln mit `{z}`, `{x}` und `{y}`. Sie wirkt nur mit `basemap_world` in `EXTERNAL_SERVICES` |
+| `BASEMAP_WORLD_ATTRIBUTION` | Angabe für basemap.world | Quellenangabe einer anderen zweiten Grundkarte, dann Pflicht |
+| `BASEMAP_WORLD_MAXZOOM` | `19` | höchste Zoomstufe der Rasterkacheln einer anderen zweiten Grundkarte, 0 bis 22 |
 | `UPLOAD_MAX_BYTES` | `209715200` | größte Datei beim Upload in Byte |
 | `UPLOAD_MAX_PIXELS` | `400000000` | größte Pixelzahl je Bild |
 | `REQUEST_LIMIT_PER_MINUTE` | `600` | Anfragen je Minute und Adresse, 0 schaltet die Grenze ab |
@@ -458,10 +464,13 @@ Feldblick fragt nur freigegebene Informationsdienste an. Jeder Dienst lässt sic
 | `eol` | Beschreibungen von Arten | Taxonnamen |
 | `worldcover` | Landbedeckung | Name der 3-Grad-Kachel |
 | `basemap` | Grundkarte im Browser | Kachelnummern, aus dem Browser der Person |
+| `basemap_world` | zweite Grundkarte im Browser außerhalb des Gebiets der ersten | Kachelnummern, aus dem Browser der Person |
 | `bfn` | Schutzgebiete, nur beim Import | Abfrage des ganzen Datensatzes |
 | `webhooks` | Benachrichtigung eigener Systeme | Ereignis mit Kennungen, nur an `WEBHOOK_HOSTS` |
 
 `EXTERNAL_SERVICES` legt beim Start fest, welche Dienste überhaupt erlaubt sind. Innerhalb dieser Auswahl schaltet die Administration jeden Dienst auf der Seite Betrieb unter Externe Dienste ab und an. Der Offline-Betrieb sperrt alle auf einmal und zeigt über jeder Seite ein Band. Abgeschaltete Dienste liefern nur Einträge aus dem Zwischenspeicher, auch abgelaufene. Fehlt ein Eintrag, nennt das Ergebnis „Dienst abgeschaltet“.
+
+Die Grundkarte basemap.de deckt nur Deutschland ab. Liegt ein Kartenausschnitt nicht ganz in diesem Gebiet, steht in der Karte der Hinweis „Die Grundkarte basemap.de deckt nur Deutschland ab.“, und Gebiet, Fotos und Probeflächen erscheinen vor einer leeren Fläche. Für Erhebungen außerhalb Deutschlands gibt `basemap_world` in `EXTERNAL_SERVICES` die zweite Grundkarte frei. Voreingestellt ist basemap.world des BKG, ohne Schlüssel und vom selben Anbieter und Host wie basemap.de. Die Karte lädt sie nur für Ausschnitte, die nicht ganz im Gebiet der ersten Grundkarte liegen, und nennt am Kartenrand die Quellen mit Verweisen auf die Lizenzen (CC BY 4.0, außerhalb Deutschlands Daten von OpenStreetMap unter ODbL 1.0). Der Browser sendet dem Dienst dabei die Nummern der Kacheln des Ausschnitts und wie bei jedem Abruf seine IP-Adresse. Die Adresse der Instanz geht nicht mit, weil die Anwendung den Verweis auf die Herkunftsseite unterdrückt. Ohne die Freigabe sperrt auch die Richtlinie des Browsers jede Anfrage an eine andere zweite Grundkarte. Eine eigene Grundkarte mit anderem Gebiet beschreibt `BASEMAP_COVERAGE`, eine andere zweite Grundkarte `BASEMAP_WORLD_URL` mit `BASEMAP_WORLD_ATTRIBUTION`.
 
 Für einen Betrieb ganz ohne Netz `OFFLINE_MODE=true` setzen, die Modelle wie im Abschnitt Modelle übernehmen und als Grundkarte eine lokale Datei über `BASEMAP_URL=pmtiles://…` angeben. Schutzgebiete importiert `docker compose exec app feldblick geodaten schutzgebiete` einmalig mit Netz, das Manifest mit Quelle und Abrufzeit liegt danach unter `DATA_DIR/geodaten/schutzgebiete/manifest.json`. Welche Daten welcher Dienst erhält, beschreibt `docs/datenschutz.md` ausführlich.
 
@@ -743,7 +752,7 @@ Eine Sicherung zählt für die Regel `sicherung`, wenn sie im Protokoll vermerkt
 | `sprachmodell` startet immer wieder neu, Protokoll meldet `Permission denied` | Modellordner für den Nutzer 65534 nicht lesbar | `sudo chmod -R a+rX <Ordner>` wie in Schritt 3 |
 | `modelle` endet mit Fehler, Prüfsumme weicht ab | Download abgebrochen oder Datei verändert | `docker compose --profile analyse up modelle` lädt die Datei erneut |
 | `modelle` meldet fehlenden Zugang zu DINOv3 | kein oder ungültiges `HF_TOKEN`, Bedingungen nicht akzeptiert | ohne Schlüssel läuft die Strukturanalyse mit DINOv2, sonst Schlüssel prüfen |
-| Fotos bleiben auf „Wartet auf die GPU“ | kein Worker bedient die Warteschlange GPU, oder die GPU nach Bedarf startet nicht | Die Fotoansicht nennt den Grund. `feldblick pruefen` aufrufen. Ohne GPU `ANALYSE_QUEUES=CPU,GPU` setzen, mit GPU nach Bedarf Budget und Zustand auf der Seite GPU prüfen. Bedient ein Worker die Warteschlange, zeigt die Fotoansicht nur die Position in der Warteschlange |
+| Fotos bleiben auf „Analyse wartet“ oder „Wartet auf die GPU“ | kein Worker bedient die Warteschlange GPU, oder die GPU nach Bedarf startet nicht | Die Fotoansicht nennt den Grund. Ohne Anbieter steht im Kopf dann „Analyse ohne Worker“. `feldblick pruefen` aufrufen. Ohne GPU `ANALYSE_QUEUES=CPU,GPU` setzen, mit GPU nach Bedarf Budget und Zustand auf der Seite GPU prüfen. Bedient ein Worker die Warteschlange, zeigt die Fotoansicht nur die Position in der Warteschlange |
 | Analyse fehlgeschlagen mit „Der Worker hat sich nicht rechtzeitig gemeldet“ | Analyse-Worker während des Auftrags neu gestartet, etwa durch ein Update | in der Fotoansicht „Erneut versuchen“ wählen |
 | GPU startet nicht, Seite zeigt Budget erreicht | Monatsbudget verbraucht | Budget auf der Seite GPU erhöhen oder Monatswechsel abwarten |
 | GPU startet, Worker meldet sich nicht | Worker-Token falsch, Adresse nicht erreichbar, Abbild fehlt | auf der GPU-Instanz das Protokoll von `feldblick-instanz-start` prüfen, Token und `FELDBLICK_URL` abgleichen |
@@ -753,6 +762,7 @@ Eine Sicherung zählt für die Regel `sicherung`, wenn sie im Protokoll vermerkt
 | Anmeldung im Browser schlägt ohne Meldung fehl, schreibende Aktionen werden abgewiesen | `APP_URL` stimmt nicht mit der Adresse im Browser überein, oder Aufruf über HTTP statt HTTPS | `APP_URL` exakt auf die Adresse des Proxys mit `https://` setzen |
 | Upload bricht bei großen Dateien ab | Grenze des Proxys oder `UPLOAD_MAX_BYTES` | `UPLOAD_MAX_BYTES` anheben und die Grenze im Proxy auf mindestens denselben Wert plus 1 MiB setzen |
 | Karte zeigt „Grundkarte abgeschaltet“ | Dienst `basemap` abgeschaltet oder Offline-Betrieb | Dienst einschalten oder lokale Grundkarte über `BASEMAP_URL` |
+| Karte zeigt „Die Grundkarte basemap.de deckt nur Deutschland ab.“ und eine leere Fläche | Der Ausschnitt liegt nicht ganz im Gebiet der Grundkarte, und die zweite Grundkarte ist nicht freigegeben | `basemap_world` in `EXTERNAL_SERVICES` aufnehmen und die Anwendung neu starten, oder eine Grundkarte für das Gebiet über `BASEMAP_URL` mit `BASEMAP_COVERAGE` einstellen |
 | Karte zeigt „Grundkarte nicht erreichbar“ | Der Browser erreicht die Adresse aus `BASEMAP_URL` nicht, etwa weil ein Proxy sie sperrt oder der Browser dessen Zertifizierungsstelle nicht kennt | Adresse im Browser aufrufen, Freigabe im Proxy oder lokale Grundkarte über `BASEMAP_URL` |
 | Lebensraumkontext zeigt „Dienst abgeschaltet“ | Offline-Betrieb ohne Eintrag im Zwischenspeicher | Dienst einschalten und auf der Fotoseite „Neu erheben“ wählen |
 | Seite Betrieb warnt vor wenig Platz | Fotos, Exporte oder Zwischenspeicher füllen die Platte | Fristen der Aufbewahrung prüfen, `docker system df` ansehen, Platte erweitern |

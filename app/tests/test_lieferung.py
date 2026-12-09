@@ -58,6 +58,47 @@ def test_abbilder_ohne_root() -> None:
     assert "--read-only" in start
 
 
+def _dienste(datei: Path) -> dict[str, dict[str, object]]:
+    inhalt = yaml.safe_load(datei.read_text(encoding="utf-8")) or {}
+    return dict(inhalt.get("services") or {})
+
+
+def test_selbst_gebaute_abbilder_holt_compose_nie_aus_dem_netz() -> None:
+    """Dienste mit einem Abbild, das auf dem Rechner entsteht, tragen pull_policy never.
+
+    Fehlt ein solches Abbild, sucht Compose es sonst zuerst in einer Registry und meldet für
+    den Dienst einen Fehler, bevor der Bau beginnt. Ergänzungen, die ein Abbild aus einer
+    Registry einsetzen, müssen das Holen dagegen ausdrücklich erlauben, sonst bliebe das
+    never aus compose.yml wirksam.
+    """
+    dateien = sorted(
+        datei
+        for datei in (*WURZEL.glob("*.yml"), *(WURZEL / "deploy").rglob("*.yml"))
+        if _dienste(datei)
+    )
+    basis = _dienste(WURZEL / "compose.yml")
+    lokal: set[str] = set()
+    registry: set[str] = set()
+    for datei in dateien:
+        ergaenzung = datei.name not in {"compose.yml", "compose.test.yml"}
+        for name, dienst in _dienste(datei).items():
+            wirksam = {**basis.get(name, {}), **dienst} if ergaenzung else dict(dienst)
+            # Variablen wie ${REGISTRY:?...} enthalten selbst Doppelpunkte und Schrägstriche.
+            abbild = re.sub(r"\$\{[^}]*\}", "wert", str(wirksam.get("image", "")))
+            ort = f"{datei.relative_to(WURZEL)}: {name}"
+            if "/" in abbild.split(":")[0]:
+                # Mit Registry im Namen. Feste fremde Abbilder holt Compose wie voreingestellt.
+                if "feldblick-" in abbild:
+                    registry.add(name)
+                    assert wirksam.get("pull_policy") == "always", ort
+                continue
+            if "build" in wirksam or abbild.startswith("feldblick-"):
+                lokal.add(name)
+                assert wirksam.get("pull_policy") == "never", ort
+    assert {"geheimnisse", "db", "app", "app-worker", "modelle", "analyse"} <= lokal & registry
+    assert {"demo", "analyse-gpu", "e2e"} <= lokal
+
+
 def _stufen(datei: Path) -> list[tuple[str, list[str]]]:
     """Stufen eines Dockerfiles als (Name, Anweisungen), Fortsetzungszeilen zusammengefügt."""
     text = re.sub(r"\\\n\s*", " ", datei.read_text(encoding="utf-8"))

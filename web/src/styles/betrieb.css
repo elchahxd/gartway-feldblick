@@ -132,6 +132,14 @@
   color: var(--fehler);
 }
 
+.gpu-zustand[data-rechnet] .gpu-zustand-symbol {
+  color: var(--erfolg);
+}
+
+.gpu-zustand[data-betriebsart="kein_worker"] .gpu-zustand-symbol {
+  color: var(--warnung);
+}
+
 .gpu-zustand-symbol[data-dreht] {
   animation: gpu-dreht 1.4s linear infinite;
 }
@@ -236,17 +244,33 @@
   text-align: left;
 }
 
-.zahl-knopf {
+/* Eine Zahl mit Filter ist ein Knopf, eine Null nicht. Beide stehen im selben Kasten, damit die
+   Ziffern einer Spalte in einer Flucht unter ihrer Überschrift stehen und jede Zeile gleich hoch
+   ist. Die Überschrift rückt um den Innenabstand des Kastens ein. */
+.queue-matrix thead th[data-zahl] {
+  padding-right: calc(var(--r3) + var(--r2) + 1px);
+}
+
+.zahl-knopf,
+.zahl-null {
+  display: inline-block;
   min-width: 40px;
   padding: 2px var(--r2);
   border: 1px solid transparent;
   border-radius: var(--radius-s);
-  background: none;
-  color: var(--akzent-auf-hell);
   font: inherit;
-  font-weight: 600;
   font-variant-numeric: tabular-nums;
   text-align: right;
+}
+
+.zahl-null {
+  color: var(--text-zwei);
+}
+
+.zahl-knopf {
+  background: none;
+  color: var(--akzent-auf-hell);
+  font-weight: 600;
   text-decoration: underline;
   text-decoration-color: var(--akzent-mittel);
   text-underline-offset: 3px;

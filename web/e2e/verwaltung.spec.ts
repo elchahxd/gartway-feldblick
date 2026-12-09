@@ -11,6 +11,8 @@ test("GPU von Hand starten, Budgetsperre, Dienst abschalten, Offline-Betrieb und
   const fehler = konsolenfehler(page);
   await anmelden(page, "administration");
   await gpuAus(page);
+  // Andere Tests derselben Datenbank schalten ebenfalls Dienste. Gezählt werden nur die eigenen.
+  const geschaltetVorher = (await schnittstelle<{ events: unknown[] }>(page, "GET", "/api/v1/admin/audit?action=dienst.schalten")).events.length;
 
   // Der Eintrag in der Navigation führt zum ersten Bereich.
   await page.getByRole("navigation", { name: "Hauptnavigation" }).getByRole("link", { name: "Betrieb" }).click();
@@ -60,8 +62,8 @@ test("GPU von Hand starten, Budgetsperre, Dienst abschalten, Offline-Betrieb und
   const erhebung = await schnittstelle<{ id: string }>(page, "POST", `/api/v1/projects/${projekt.id}/surveys`, { name: "Kontrolle", area: gebiet.geometry });
   await fotoHochladen(page, projekt.id, erhebung.id, join(DATEN, "wiese-1.jpg"));
   await bereiche.getByRole("link", { name: "Externe Dienste" }).click();
-  const grundkarte = page.getByRole("listitem").filter({ has: page.getByRole("heading", { name: "Grundkarte" }) });
-  const schalter = grundkarte.getByRole("switch", { name: "Grundkarte nutzen" });
+  const grundkarte = page.getByRole("listitem").filter({ has: page.getByRole("heading", { name: "Grundkarte", exact: true }) });
+  const schalter = grundkarte.getByRole("switch", { name: "Grundkarte nutzen", exact: true });
   await expect(schalter).toHaveAttribute("aria-checked", "true");
   await schalter.click();
   await expect(schalter).toHaveAttribute("aria-checked", "false");
@@ -83,8 +85,8 @@ test("GPU von Hand starten, Budgetsperre, Dienst abschalten, Offline-Betrieb und
   await expect(page).toHaveURL(/\/betrieb\/dienste$/);
   await offline.getByRole("switch", { name: "Offline-Betrieb" }).click();
   await expect(band).toBeHidden();
-  await page.getByRole("switch", { name: "Grundkarte nutzen" }).click();
-  await expect(page.getByRole("switch", { name: "Grundkarte nutzen" })).toHaveAttribute("aria-checked", "true");
+  await page.getByRole("switch", { name: "Grundkarte nutzen", exact: true }).click();
+  await expect(page.getByRole("switch", { name: "Grundkarte nutzen", exact: true })).toHaveAttribute("aria-checked", "true");
 
   // Eine Akzentfarbe mit zu wenig Kontrast lässt sich nicht übernehmen.
   await bereiche.getByRole("link", { name: "Einstellungen" }).click();
@@ -101,7 +103,8 @@ test("GPU von Hand starten, Budgetsperre, Dienst abschalten, Offline-Betrieb und
   // Die Tabelle darunter hat eine sortierbare Spalte „Aktion“. Gemeint ist das Auswahlfeld des Filters.
   await page.getByRole("combobox", { name: "Aktion", exact: true }).selectOption({ label: "Dienst geschaltet" });
   const tabelle = page.getByRole("table", { name: "Protokoll" });
-  await expect(tabelle.getByRole("row")).toHaveCount(5);
+  // Vier Schaltungen dieses Tests und die Kopfzeile.
+  await expect(tabelle.getByRole("row")).toHaveCount(geschaltetVorher + 5);
   await expect(tabelle.getByText("administration@feldblick.test").first()).toBeVisible();
   await barrierefrei(page);
 

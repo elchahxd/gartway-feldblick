@@ -32,7 +32,8 @@ import {
 } from "../components/Zustaende";
 import { useSprache, type Schluessel } from "../i18n";
 import { datenfarbe, landfarbe } from "../karte/farben";
-import { Karte, type KartenEbene } from "../karte/Karte";
+import { farbwert, Karte, type Farbe, type KartenEbene, type MerkmalEbene, type Umfang } from "../karte/Karte";
+import { istGrob, kreis as ortskreis, kreisUmfang, ortshinweis } from "../karte/ortsunsicherheit";
 import { grundTexte, JE_ART, pruefSymbol } from "../begutachtung/Gruende";
 import { istUnsicher, pruefSchluessel } from "../begutachtung/typen";
 import { ganzeProzente } from "./anteile";
@@ -91,8 +92,10 @@ export function AnalyseStand({
 }) {
   const { t, zeit, prozent, sprache } = useSprache();
   /* Ohne GPU-Anbieter bedient ein ständiger Worker die Warteschlange GPU, oft auf der
-     CPU. Dann wartet der Auftrag wie jeder andere und nicht auf eine GPU. */
+     CPU. Dann wartet der Auftrag wie jeder andere und nicht auf eine GPU. Ist kein Worker
+     verbunden, steht der Hinweis des Servers im gewöhnlichen Wartezustand. */
   const gpuGesteuert = auftrag.gpu?.state !== "ungesteuert";
+  const ohneWorker = auftrag.status === "QUEUED" && !gpuGesteuert ? auftrag.gpu?.hint : null;
   if (auftrag.status === "QUEUED" && auftrag.queue === "GPU" && gpuGesteuert) {
     if (auftrag.gpu?.hint) {
       return (
@@ -144,9 +147,11 @@ export function AnalyseStand({
             : auftrag.started_at
               ? t("analyse.seit", { zeit: zeit(auftrag.started_at) })
               : null
-          : auftrag.position
-            ? t("zustand.gpuPosition", { position: auftrag.position })
-            : null}
+          : ohneWorker
+            ? (ohneWorker[sprache] ?? ohneWorker.de)
+            : auftrag.position
+              ? t("zustand.gpuPosition", { position: auftrag.position })
+              : null}
       </p>
       <div className="zustand-fortschritt" aria-hidden="true">
         <span
@@ -239,6 +244,7 @@ function Minikarte({
   quellen,
   spanne = 0.01,
   hoehe = 180,
+  umfang,
 }: {
   beschriftung: string;
   ebenen: KartenEbene[];
@@ -246,18 +252,22 @@ function Minikarte({
   quellen?: string[];
   spanne?: number;
   hoehe?: number | string;
+  /** Ausschnitt statt der Spanne um die Mitte, etwa der Kreis einer Ortsunsicherheit. */
+  umfang?: Umfang;
 }) {
   return (
     <div className="minikarte">
       <Karte
         beschriftung={beschriftung}
         ebenen={ebenen}
-        umfang={[
-          mitte.lon - spanne,
-          mitte.lat - spanne * 0.6,
-          mitte.lon + spanne,
-          mitte.lat + spanne * 0.6,
-        ]}
+        umfang={
+          umfang ?? [
+            mitte.lon - spanne,
+            mitte.lat - spanne * 0.6,
+            mitte.lon + spanne,
+            mitte.lat + spanne * 0.6,
+          ]
+        }
         quellen={quellen}
         hoehe={hoehe}
         gedaempft
@@ -389,8 +399,24 @@ export function Uebersicht({
   const kamera = foto.metadata?.kameramodell as string | undefined;
   const brennweite = foto.metadata?.brennweite_mm as number | undefined;
   const ort = foto.location;
+  // Ein verallgemeinerter oder ungenauer Ort erscheint mit seinem Kreis, und die Karte zeigt
+  // den ganzen Kreis statt der nächsten Umgebung des Punkts.
+  const grob = ort && istGrob(foto.location_accuracy_m) ? foto.location_accuracy_m : null;
+  const ortHinweis = grob === null ? null : ortshinweis({ t, zahl }, grob, foto.location_source);
   const punkt: KartenEbene[] = ort
     ? [
+        ...(grob === null
+          ? []
+          : [
+              {
+                id: "unsicherheit",
+                art: "flaechen" as const,
+                daten: ortskreis(ort.lon, ort.lat, grob),
+                farbe: farbwert("grau-700", "#363e3a"),
+                deckkraft: 0.1,
+                gestrichelt: true,
+              },
+            ]),
         {
           id: "foto",
           art: "punkte",
@@ -494,12 +520,22 @@ export function Uebersicht({
               ebenen={punkt}
               mitte={ort}
               spanne={0.006}
+              umfang={grob === null ? undefined : kreisUmfang(ort.lon, ort.lat, grob)}
             />
+            {ortHinweis && (
+              <p className="ort-hinweis" role="note">
+                <Info aria-hidden="true" />
+                <span>
+                  <strong>{ortHinweis}</strong> {t("ort.kreisHinweis")}
+                </span>
+              </p>
+            )}
             <p className="ergebnis-fein">
               {zahl(ort.lat, 5)}, {zahl(ort.lon, 5)}
               {foto.location_source &&
                 ` · ${uebersetzt(t, `ortsquelle.${foto.location_source}`, foto.location_source)}`}
               {foto.location_accuracy_m !== null &&
+                grob === null &&
                 ` · ${t("foto.genauigkeit", { meter: zahl(foto.location_accuracy_m) })}`}
             </p>
           </>
@@ -789,8 +825,8 @@ export function Abfragegebiet({
                   geometry: { type: "Point" as const, coordinates: [lon, lat] },
                 })),
             },
-            farbe: ["get", "farbe"] as KartenEbene["farbe"],
-            radius: ["case", ["get", "vorn"], 5, 3] as KartenEbene["radius"],
+            farbe: ["get", "farbe"] as Farbe,
+            radius: ["case", ["get", "vorn"], 5, 3] as MerkmalEbene["radius"],
             randbreite: 1,
           },
         ]

@@ -9,6 +9,7 @@ Feldblick spricht zur Laufzeit nur mit freigegebenen Informationsdiensten. `EXTE
 | `eol` | Seitenkennung und Verweis | wissenschaftliche Namen |
 | `worldcover` | Landbedeckung (`docs/lebensraum.md`) | Bytebereiche einer Kachel, keine Koordinaten |
 | `basemap` | Grundkarte im Browser | Kartenausschnitt |
+| `basemap_world` | zweite Grundkarte im Browser für Ausschnitte außerhalb des Gebiets der ersten, voreingestellt aus | Kartenausschnitt |
 | `bfn` | Schutzgebiete, nur beim Import | Ebenennamen |
 | `webhooks` | Meldung fertiger Aufträge an Hosts aus `WEBHOOK_HOSTS` (`docs/schnittstelle.md`) | Kennungen, Art und Status eines Auftrags, keine Orte und keine Fotos |
 

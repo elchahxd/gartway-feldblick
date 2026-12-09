@@ -129,6 +129,7 @@ flowchart LR
     CL -- Bereichsabfrage --> WC[ESA WorldCover Landbedeckung]
     CLI[Befehlszeile] -- WFS beim Import --> BFN[BfN Schutzgebiete]
     BR[Browser] -- Kacheln --> BM[Grundkarte nach Wahl des Betreibers]
+    BR -- Kacheln außerhalb ihres Gebiets, nur nach Freigabe --> BW[Zweite Grundkarte]
 ```
 
 Freigegeben sind nur diese Hosts. Die Schutzgebiete importiert `feldblick geodaten schutzgebiete` einmalig in die Datenbank. Fotos verlassen den Rechner nie, Koordinaten nur als Mitte einer Rasterzelle. Im Offline-Betrieb und bei Ausfall antwortet der Zwischenspeicher, eine fehlende Angabe bleibt mit Grund leer. Lizenzen und Quellenangaben stehen in `docs/datenlizenzen.md`, die Verfahren je Dienst in `docs/dienste.md`.
@@ -217,7 +218,7 @@ Der Lebensraumkontext aus Landbedeckung und Schutzgebieten am Ort folgt jeder Au
 
 ## Geodaten und Lebensraumkontext
 
-- **Paket `feldblick.geo`.** `worldcover` liest die Landbedeckung über Bereichsabfragen auf Cloud-optimierte GeoTIFFs, `protected` importiert Schutzgebiete aus dem WFS des BfN nach `protected_area` und sucht Gebiete am Ort und das nächste Gebiet. Abstände und Flächen rechnet das Paket in der UTM-Zone des Ortes.
+- **Paket `feldblick.geo`.** `worldcover` liest die Landbedeckung über Bereichsabfragen auf Cloud-optimierte GeoTIFFs, `protected` importiert Schutzgebiete aus dem WFS des BfN nach `protected_area` und sucht Gebiete am Ort und das nächste Gebiet. Abstände und Flächen rechnet das Paket in der UTM-Zone des Ortes. `coverage` kennt das Gebiet, das die Grundkarte abdeckt, voreingestellt den Umriss Deutschlands für basemap.de, und `basemap` die Namensnennung beider Grundkarten und die Herkünfte, die der Browser laden darf. Die Oberfläche liest das Gebiet über `GET /api/v1/interface/basemap-coverage` und prüft den Kartenausschnitt selbst (`web/src/karte/abdeckung.ts`).
 - **Aufgabe `habitat_context`.** Der App-Worker legt den Kontext je Foto mit Ort und je Probefläche an, mit Belegen in `evidence`. Ein ausgefallener Dienst lässt die Angabe mit Grund leer.
 - **Analyseart `habitat`.** SigLIP 2 stuft Schräg- und Landschaftsfotos in Lebensraumtypen ein. Die Übernahme gleicht den Vorschlag mit der Landbedeckung ab und hält einen Widerspruch fest. Verfahren in `docs/lebensraum.md`.
 
@@ -334,7 +335,7 @@ Die GPU-Instanz läuft nur, solange GPU-Aufträge anstehen. Die Steuerung ist ei
 
 | Anbieter | Steuerung |
 |---|---|
-| `none` | keine, ein GPU-Worker läuft ständig, etwa auf einem eigenen GPU-Server |
+| `none` | keine. Entweder rechnet der Analyse-Worker die Warteschlange GPU auf der CPU mit, oder ein Worker mit GPU läuft ständig, etwa auf einem eigenen GPU-Server |
 | `simulator` | simulierte Instanz mit einstellbarer Startzeit für Tests und Demo |
 | `gce` | Compute Engine über die REST-Schnittstelle, Anmeldung mit Dienstkonto (RS256) oder Metadatendienst |
 | `scaleway` | Instances-Schnittstelle mit `poweron` und `poweroff` |
@@ -358,7 +359,8 @@ stateDiagram-v2
 - **Kostenfallen.** Vor jedem Start prüft die Steuerung, ob das Restbudget des Monats eine Sitzung bis zum Leerlaufstopp trägt. Jede Sitzung endet nach `GPU_MAX_SESSION_MINUTES`. Ohne Herzschlag eines GPU-Workers innerhalb von `GPU_HEARTBEAT_TIMEOUT_MINUTES` stoppt sie die Instanz. Erreichen die geschätzten Kosten des Monats das Budget, stoppt sie die Instanz auch während der Arbeit, laufende Aufträge kehren über den Lease in die Warteschlange zurück. Ab 80 Prozent zeigt der Betrieb eine Warnung.
 - **Kosten.** Eine Sitzung kostet geschätzt die Dauer von der Startanforderung bis zur Stoppanforderung mal dem Stundenpreis, der beim Start in `GPU_PRICE_EUR_HOUR` stand und an der Sitzung gespeichert ist. Die Kosten verteilen sich anteilig nach GPU-Sekunden auf die Aufträge der Sitzung. Das Budget gilt je Kalendermonat in Europe/Berlin. Eine Sitzung über einen Monatswechsel zählt in jedem Monat mit dem Anteil ihrer Laufzeit in diesem Monat, bei einer laufenden Sitzung bis jetzt. Startfreigabe, Prüfung im Betrieb, Budgetanzeige und Kosten je Monat rechnen gleich (`controller.cost_between`, `controller.month_shares`). Der Verlauf der Sitzungen zeigt jede Sitzung am Tag ihrer Startanforderung in Europe/Berlin, auch wenn der Browser in einer anderen Zeitzone läuft.
 - **Wartende Aufträge.** Fehlt die GPU, laufen Analysen der Warteschlange `CPU` weiter. GPU-Aufträge bleiben in der Warteschlange und tragen einen Hinweis mit Code und Text auf Deutsch und Englisch: `gpu_budget`, `gpu_fehler` oder bei `GPU_PROVIDER=none` `gpu_kein_worker`.
-- **Betrieb.** `GET /api/v1/operations/gpu` zeigt Anbieter, Budget, aktive Sitzung, Median des Kaltstarts, Warteschlangen, verbundene GPU-Worker und die letzten Sitzungen. `POST /api/v1/operations/gpu/start` und `/stop` starten und stoppen von Hand, beides steht im Audit. Die Administration kann das Monatsbudget in den Einstellungen der Instanz überschreiben (`docs/betrieb.md`).
+- **Betriebsart.** `feldblick.gpu.controller.analysis_mode` leitet aus Anbieter und verbundenen Workern die Betriebsart ab. Mit einem Anbieter heißt sie `bedarf`, sonst `cpu`, wenn jeder verbundene Worker an der Warteschlange GPU eine CPU als Gerät meldet, `dauerhaft`, wenn einer ein anderes Gerät meldet, und `kein_worker` ohne verbundenen Worker. `GET /api/v1/interface/gpu` und `GET /api/v1/operations/gpu` liefern sie im Feld `mode`, die Anzeige im Kopf und der Bereich GPU wählen daraus ihre Wörter (`docs/betrieb.md`, Abschnitt „Anzeige der Analyse“).
+- **Betrieb.** `GET /api/v1/operations/gpu` zeigt Anbieter, Betriebsart, Budget, aktive Sitzung, Median des Kaltstarts, Warteschlangen, verbundene GPU-Worker und die letzten Sitzungen. `POST /api/v1/operations/gpu/start` und `/stop` starten und stoppen von Hand, beides steht im Audit. Die Administration kann das Monatsbudget in den Einstellungen der Instanz überschreiben (`docs/betrieb.md`).
 
 ## Datenmodell
 

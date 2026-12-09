@@ -7,6 +7,9 @@
 # Die Anwendung meldet sich ohne Schlüsseldatei über den Metadatendienst der Instanz mit dem
 # Dienstkonto feldblick-app an. Der Analyse-Worker der Web-Instanz bedient nur die
 # CPU-Warteschlange, Aufträge für die GPU übernimmt die GPU-Instanz.
+#
+# compose.yml verbietet für die eigenen Abbilder das Holen aus dem Netz, weil sie dort auf dem
+# Rechner entstehen. Hier kommen sie aus der Registry, jeder Dienst erlaubt es deshalb wieder.
 
 x-gpu: &gpu
   GPU_PROVIDER: gce
@@ -20,18 +23,24 @@ x-gpu: &gpu
 
 services:
   geheimnisse:
-    image: ${REGISTRY:?REGISTRY fehlt in .env}/feldblick-app:${FELDBLICK_VERSION:-0.1.1}
+    image: ${REGISTRY:?REGISTRY fehlt in .env}/feldblick-app:${FELDBLICK_VERSION:-0.1.2}
+    pull_policy: always
   db:
-    image: ${REGISTRY}/feldblick-db:16-${FELDBLICK_VERSION:-0.1.1}
+    image: ${REGISTRY}/feldblick-db:16-${FELDBLICK_VERSION:-0.1.2}
+    pull_policy: always
   app:
-    image: ${REGISTRY}/feldblick-app:${FELDBLICK_VERSION:-0.1.1}
+    image: ${REGISTRY}/feldblick-app:${FELDBLICK_VERSION:-0.1.2}
+    pull_policy: always
     environment: *gpu
   app-worker:
-    image: ${REGISTRY}/feldblick-app:${FELDBLICK_VERSION:-0.1.1}
+    image: ${REGISTRY}/feldblick-app:${FELDBLICK_VERSION:-0.1.2}
+    pull_policy: always
     environment: *gpu
   analyse:
-    image: ${REGISTRY}/feldblick-analyse:${FELDBLICK_VERSION:-0.1.1}-cpu
+    image: ${REGISTRY}/feldblick-analyse:${FELDBLICK_VERSION:-0.1.2}-cpu
+    pull_policy: always
     environment:
       ANALYSE_QUEUES: CPU
   modelle:
-    image: ${REGISTRY}/feldblick-analyse:${FELDBLICK_VERSION:-0.1.1}-cpu
+    image: ${REGISTRY}/feldblick-analyse:${FELDBLICK_VERSION:-0.1.2}-cpu
+    pull_policy: always

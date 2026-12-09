@@ -5,10 +5,11 @@ import { api } from "../api/client";
 import { bereitIn, useJetzt } from "../components/bereit";
 import { Abzeichen, Knopf, Meldung, Textfeld } from "../components/Grundbausteine";
 import { Tabelle } from "../components/Struktur";
-import { FehlerZustand, fehlerText, LeerZustand, Skelett } from "../components/Zustaende";
+import { FehlerZustand, fehlerText, Skelett } from "../components/Zustaende";
 import { achse, Diagramm, diagrammFarben, DiagrammTafel, tippZeilen, tooltip, type Option } from "../diagramme/Diagramm";
 import { useSprache, type Schluessel } from "../i18n";
 import { dauerText, euro, type GpuKosten, type GpuSitzung, type GpuZustand } from "./typen";
+import { GpuOhneSteuerung } from "./GpuOhneSteuerung";
 import { tagesreihe } from "./gpuTage";
 
 /* Eine laufende Sitzung kostet immer etwas. Sie zeigt deshalb nie „0,00 €“, sondern „unter 0,01 €“. */
@@ -302,9 +303,7 @@ export function GpuBereich() {
   if (zustand.isPending) return <Skelett zeilen={6} hoehe={24} />;
   if (zustand.isError) return <FehlerZustand fehler={zustand.error} erneut={() => void zustand.refetch()} />;
   const z = zustand.data;
-  if (!z.controlled) {
-    return <LeerZustand titel={t("betrieb.gpuOhneSteuerung")} text={t("betrieb.gpuOhneSteuerungText")} />;
-  }
+  if (!z.controlled) return <GpuOhneSteuerung zustand={z} />;
   const sitzung = z.active;
   const laufend = sitzung ? Math.max(0, (jetzt - Date.parse(sitzung.requested_at)) / 1000) : 0;
   const bereitSatz = (ziel: string, median: number) => {

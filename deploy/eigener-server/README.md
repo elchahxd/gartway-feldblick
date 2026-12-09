@@ -4,7 +4,7 @@ Zwei Varianten ohne Cloud-Anbieter. In beiden bleibt `GPU_PROVIDER=none`, die An
 
 ## Mit dauerhaft verfügbarer GPU
 
-Ein Server mit NVIDIA-GPU, Treiber und NVIDIA Container Toolkit. Neben dem Worker auf der CPU läuft dauernd ein Worker mit CUDA für die GPU-Warteschlange.
+Ein Server mit NVIDIA-GPU, Treiber und NVIDIA Container Toolkit. Neben dem Worker auf der CPU läuft dauernd ein Worker mit CUDA für die Warteschlange GPU.
 
 ```bash
 docker compose -f compose.yml -f deploy/eigener-server/compose.gpu.yml --profile analyse --profile sprachmodell up -d --build
@@ -20,7 +20,7 @@ Die Ansicht Betrieb zeigt den Worker `analyse-gpu` mit seinem letzten Herzschlag
 
 ## Ohne GPU
 
-Ein Rechner ohne GPU. Leichte Analysen wie Aufnahmeart und Lebensraumkontext laufen in der CPU-Warteschlange in Sekunden. Artbestimmung, Zählung und Strukturanalyse stehen in der GPU-Warteschlange. Es gibt zwei Wege.
+Ein Rechner ohne GPU. Leichte Analysen wie Aufnahmeart und Lebensraumkontext laufen in der Warteschlange CPU in Sekunden. Artbestimmung, Zählung und Strukturanalyse stehen in der Warteschlange GPU. Es gibt zwei Wege.
 
 | Einstellung | Verhalten |
 |---|---|

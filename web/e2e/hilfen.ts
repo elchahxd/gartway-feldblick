@@ -85,18 +85,38 @@ export interface Herkunft {
   urheber: string;
 }
 
-export async function fotoHochladen(seite: Page, projekt: string, erhebung: string, datei: string, herkunft?: Herkunft): Promise<string> {
+/* Ort aus der Ortung des Geräts. Er gilt für Dateien ohne eigenen Ort. */
+export interface Ort {
+  lat: number;
+  lon: number;
+  genauigkeit_m?: number;
+}
+
+export async function fotoHochladen(
+  seite: Page,
+  projekt: string,
+  erhebung: string,
+  datei: string,
+  herkunft?: Herkunft,
+  ort?: Ort,
+  alsName?: string,
+): Promise<string> {
   const inhalt = readFileSync(datei).toString("base64");
-  const name = basename(datei);
+  const name = alsName ?? basename(datei);
   return seite.evaluate(
-    async ({ projekt, erhebung, inhalt, name, herkunft }) => {
+    async ({ projekt, erhebung, inhalt, name, herkunft, ort }) => {
       const sitzung = (await (await fetch("/api/v1/interface/session")).json()) as { csrf_token: string };
       const bytes = Uint8Array.from(atob(inhalt), (z) => z.charCodeAt(0));
       const form = new FormData();
-      form.append("files", new Blob([bytes], { type: "image/jpeg" }), name);
+      form.append("files", new Blob([bytes], { type: /\.tiff?$/i.test(name) ? "image/tiff" : "image/jpeg" }), name);
       form.append("survey_id", erhebung);
       form.append("license", herkunft?.lizenz ?? "CC-BY-4.0");
       if (herkunft) form.append("creator", herkunft.urheber);
+      if (ort) {
+        form.append("lat", String(ort.lat));
+        form.append("lon", String(ort.lon));
+        if (ort.genauigkeit_m !== undefined) form.append("location_accuracy_m", String(ort.genauigkeit_m));
+      }
       const antwort = await fetch(`/api/v1/projects/${projekt}/photos`, {
         method: "POST",
         headers: { accept: "application/json", "x-csrf-token": sitzung.csrf_token },
@@ -105,7 +125,7 @@ export async function fotoHochladen(seite: Page, projekt: string, erhebung: stri
       const daten = (await antwort.json()) as { results: { photo_id: string }[] };
       return daten.results[0]?.photo_id ?? "";
     },
-    { projekt, erhebung, inhalt, name, herkunft: herkunft ?? null },
+    { projekt, erhebung, inhalt, name, herkunft: herkunft ?? null, ort: ort ?? null },
   );
 }
 

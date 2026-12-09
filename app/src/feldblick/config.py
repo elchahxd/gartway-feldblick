@@ -27,6 +27,7 @@ from pydantic import (
     Field,
     SecretStr,
     ValidationError,
+    ValidationInfo,
     field_validator,
     model_validator,
 )
@@ -224,7 +225,23 @@ LogLevel = Literal["DEBUG", "INFO", "WARNING", "ERROR"]
 GpuProvider = Literal["none", "simulator", "gce", "scaleway"]
 
 #: Externe Dienste, die einzeln freigegeben werden können.
-KNOWN_SERVICES = ("gbif", "globi", "eol", "worldcover", "basemap", "bfn", "webhooks")
+KNOWN_SERVICES = (
+    "gbif",
+    "globi",
+    "eol",
+    "worldcover",
+    "basemap",
+    "basemap_world",
+    "bfn",
+    "webhooks",
+)
+#: basemap.world des BKG als zweite Grundkarte für Gebiete außerhalb der ersten.
+BASEMAP_WORLD_URL = (
+    "https://sgx.geodatenzentrum.de/gdz_basemapworld_vektor/styles/bm_web_wld_col.json"
+)
+#: Dienste, die ohne ausdrückliche Nennung in EXTERNAL_SERVICES aus bleiben.
+OPT_IN_SERVICES = frozenset({"basemap_world"})
+DEFAULT_SERVICES = tuple(name for name in KNOWN_SERVICES if name not in OPT_IN_SERVICES)
 _LABEL = r"[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?"
 HOSTNAME = re.compile(rf"^(?=.{{1,253}}$){_LABEL}(\.{_LABEL})*$")
 EMAIL = re.compile(r"^[^@\s]{1,64}@[^@\s]{1,253}$")
@@ -286,7 +303,7 @@ class Settings(BaseModel):
     allow_external_llm: bool = Field(default=False, alias="ALLOW_EXTERNAL_LLM")
 
     external_services: StrList = Field(
-        default_factory=lambda: list(KNOWN_SERVICES), alias="EXTERNAL_SERVICES"
+        default_factory=lambda: list(DEFAULT_SERVICES), alias="EXTERNAL_SERVICES"
     )
     offline_mode: bool = Field(default=False, alias="OFFLINE_MODE")
     webhook_hosts: StrList = Field(default_factory=list, alias="WEBHOOK_HOSTS")
@@ -306,8 +323,17 @@ class Settings(BaseModel):
         alias="BASEMAP_URL",
     )
     basemap_attribution: str | None = Field(
-        default=None, alias="BASEMAP_ATTRIBUTION", max_length=300
+        default=None, alias="BASEMAP_ATTRIBUTION", max_length=600
     )
+    basemap_coverage: OptionalStr = Field(default=None, alias="BASEMAP_COVERAGE")
+    basemap_world_url: str = Field(
+        default=BASEMAP_WORLD_URL,
+        alias="BASEMAP_WORLD_URL",
+    )
+    basemap_world_attribution: str | None = Field(
+        default=None, alias="BASEMAP_WORLD_ATTRIBUTION", max_length=600
+    )
+    basemap_world_maxzoom: int = Field(default=19, alias="BASEMAP_WORLD_MAXZOOM", ge=0, le=22)
     upload_max_bytes: int = Field(
         default=200 * 1024 * 1024, alias="UPLOAD_MAX_BYTES", ge=1024, le=8 * 1024**3
     )
@@ -361,6 +387,27 @@ class Settings(BaseModel):
         if value.startswith("pmtiles://"):
             return value
         return _check_http_url(value)
+
+    @field_validator("basemap_world_url")
+    @classmethod
+    def _basemap_world(cls, value: str) -> str:
+        """Stildatei oder Vorlage für Rasterkacheln mit {z}, {x} und {y}."""
+        marks = [mark in value for mark in ("{z}", "{x}", "{y}")]
+        if any(marks) and not all(marks):
+            raise ValueError("tile_template")
+        plain = value.replace("{z}", "0").replace("{x}", "0").replace("{y}", "0")
+        if "{" in plain or "}" in plain:
+            raise ValueError("tile_template")
+        _check_http_url(plain)
+        return value
+
+    @field_validator("basemap_coverage")
+    @classmethod
+    def _basemap_coverage(cls, value: str | None, info: ValidationInfo) -> str | None:
+        from feldblick.geo import coverage
+
+        coverage.resolve(value, str(info.data.get("basemap_url", "")))
+        return value
 
     @field_validator("database_url")
     @classmethod
@@ -442,6 +489,13 @@ class Settings(BaseModel):
             ]
             if missing:
                 raise ValueError("scaleway:" + ",".join(missing))
+        # Eine eigene zweite Grundkarte braucht ihre eigene Namensnennung am Kartenrand.
+        if (
+            "basemap_world" in self.external_services
+            and self.basemap_world_url != BASEMAP_WORLD_URL
+            and not (self.basemap_world_attribution or "").strip()
+        ):
+            raise ValueError("world_attribution")
         return self
 
     @field_validator("worldcover_url")
@@ -479,7 +533,18 @@ _MESSAGES = {
     "database_scheme": "muss mit postgresql:// oder postgresql+asyncpg:// beginnen",
     "secret_length": "muss mindestens 32 Zeichen lang sein",
     "token_hash": "muss eine durch Kommas getrennte Liste von SHA-256-Hashes (64 Hexzeichen) sein",
-    "service_list": "darf nur gbif, globi, eol, worldcover, basemap und bfn enthalten",
+    "service_list": (
+        "darf nur gbif, globi, eol, worldcover, basemap, basemap_world, bfn, webhooks "
+        "und keine enthalten"
+    ),
+    "tile_template": (
+        "muss eine Stildatei nennen oder eine Vorlage für Kacheln mit {z}, {x} und {y}"
+    ),
+    "basemap_coverage": (
+        "muss deutschland, welt, vier Zahlen West,Süd,Ost,Nord in Grad oder der Pfad "
+        "einer GeoJSON-Datei mit einem Polygon oder Multipolygon in WGS 84 sein"
+    ),
+    "basemap_coverage_size": ("nennt ein zu großes Gebiet, erlaubt sind 2 MB und 20000 Punkte"),
     "worldcover_tile": "muss den Platzhalter {tile} für die Kachel enthalten",
     "email": "muss eine durch Kommas getrennte Liste von E-Mail-Adressen sein",
     "int_parsing": "muss eine ganze Zahl sein",
@@ -517,6 +582,11 @@ def _describe(error: Mapping[str, Any]) -> list[str]:
         return [
             f"Die Umgebungsvariable {name} fehlt, sie ist für GPU_PROVIDER={provider} nötig."
             for name in names.split(",")
+        ]
+    if kind == "world_attribution":
+        return [
+            "Die Umgebungsvariable BASEMAP_WORLD_ATTRIBUTION fehlt, sie ist für eine eigene "
+            "zweite Grundkarte in BASEMAP_WORLD_URL nötig."
         ]
     text = _MESSAGES.get(kind, "ist ungültig")
     if kind == "literal_error" and variable in _ALLOWED_LITERALS:

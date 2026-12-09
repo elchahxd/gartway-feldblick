@@ -487,6 +487,9 @@ async def test_ohne_steuerung_hinweis_ohne_gpu_worker(tmp_path: Path) -> None:
     async with client_fuer(app) as client:
         info = (await client.get(f"/api/v1/jobs/{job_id}", headers=kopf)).json()
         assert info["gpu"]["hint"]["code"] == "gpu_kein_worker"
+        # Ohne Anbieter gibt es keine GPU, die aus sein könnte. Der Auftrag wartet auf einen Worker.
+        assert info["gpu"]["state"] == "ungesteuert"
+        assert "GPU" not in info["gpu"]["hint"]["de"] + info["gpu"]["hint"]["en"]
         gpu = anlage.worker("gpu-dauer", queues=("GPU",))
         assert await gpu.claim() is not None
         info = (await client.get(f"/api/v1/jobs/{job_id}", headers=kopf)).json()
@@ -506,6 +509,128 @@ def controller_none() -> Any:
     from feldblick.gpu.providers import NoProvider
 
     return NoProvider()
+
+
+CPU_GERAET = "cpu AMD EPYC 7B13 (4 Threads, 16 GB)"
+GPU_GERAET = "Tesla T4 (fp16)"
+
+
+async def _anzeigen(anlage: Anlage) -> tuple[dict[str, Any], dict[str, Any], int]:
+    """Anzeige im Kopf, Ansicht Betrieb und die Zelle GPU wartend der Warteschlangen."""
+    async with client_fuer(anlage.app) as client:
+        kopfzeile = (await client.get("/api/v1/interface/gpu", headers=anlage.kopf)).json()
+        betrieb = (await client.get("/api/v1/operations/gpu", headers=anlage.kopf)).json()
+        schlangen = (await client.get("/api/v1/operations/queues", headers=anlage.kopf)).json()
+    zelle = sum(
+        z["count"] for z in schlangen["counts"] if z["queue"] == "GPU" and z["status"] == "QUEUED"
+    )
+    return kopfzeile, betrieb, zelle
+
+
+@pytest.mark.db
+@pytest.mark.parametrize("wartend", [0, 27])
+@pytest.mark.parametrize(
+    ("anbieter", "worker", "betriebsart"),
+    [
+        ("none", [("analyse", ("CPU", "GPU"), CPU_GERAET)], "cpu"),
+        (
+            "none",
+            [("analyse", ("CPU",), CPU_GERAET), ("analyse-gpu", ("GPU",), GPU_GERAET)],
+            "dauerhaft",
+        ),
+        ("simulator", [], "bedarf"),
+    ],
+    ids=["ohne_gpu", "dauerhafte_gpu", "gpu_nach_bedarf"],
+)
+async def test_anzeige_nennt_die_betriebsart_und_dieselbe_zahl_wie_der_betrieb(
+    tmp_path: Path,
+    anbieter: str,
+    worker: list[tuple[str, tuple[str, ...], str]],
+    betriebsart: str,
+    wartend: int,
+) -> None:
+    anlage = await _anlage(tmp_path, GPU_PROVIDER=anbieter)
+    verbunden = [
+        anlage.worker(kennung, queues=queues, device=geraet) for kennung, queues, geraet in worker
+    ]
+    for einer in verbunden:
+        assert await einer.claim() is None
+    rechnet = 0
+    if wartend:
+        await gpu_auftraege(anlage, wartend + len(verbunden[-1:]))
+        for einer in verbunden[-1:]:
+            assert await einer.claim() is not None
+            rechnet = 1
+    if anbieter == "simulator" and wartend:
+        uhr = Uhr(await db_jetzt())
+        assert await takt(anlage.settings, SimulatorProvider(30, clock=uhr), uhr) == "gestartet"
+
+    kopfzeile, betrieb, zelle = await _anzeigen(anlage)
+
+    assert kopfzeile["mode"] == betriebsart
+    assert betrieb["mode"] == betriebsart
+    assert kopfzeile["queued"] == wartend
+    assert kopfzeile["running"] == rechnet
+    assert betrieb["queue"]["gpu_queued"] == wartend
+    assert betrieb["queue"]["gpu_running"] == rechnet
+    assert zelle == wartend
+    if anbieter == "none":
+        assert kopfzeile["state"] == ("arbeitet" if rechnet else "ungesteuert")
+        assert kopfzeile["hint"] is None
+        assert betrieb["controlled"] is False
+        assert [w["device"] for w in betrieb["workers"]] == [worker[-1][2]]
+    else:
+        assert kopfzeile["state"] == ("startet" if wartend else "aus")
+        assert (kopfzeile["expected_ready_at"] is not None) == bool(wartend)
+        assert betrieb["controlled"] is True
+
+
+@pytest.mark.db
+async def test_anzeige_ohne_verbundenen_worker(tmp_path: Path) -> None:
+    anlage = await _anlage(tmp_path, GPU_PROVIDER="none", GPU_HEARTBEAT_TIMEOUT_MINUTES="15")
+    await gpu_auftraege(anlage, 3)
+    kopfzeile, betrieb, zelle = await _anzeigen(anlage)
+    assert (kopfzeile["mode"], betrieb["mode"]) == ("kein_worker", "kein_worker")
+    assert kopfzeile["state"] == "ungesteuert"
+    assert kopfzeile["hint"]["code"] == "gpu_kein_worker"
+    assert (kopfzeile["queued"], betrieb["queue"]["gpu_queued"], zelle) == (3, 3, 3)
+
+    # Ein Worker, der nur die CPU-Warteschlange bedient, ändert daran nichts.
+    assert await anlage.worker("analyse", queues=("CPU",), device=CPU_GERAET).claim() is None
+    assert (await _anzeigen(anlage))[0]["mode"] == "kein_worker"
+
+    # Ein Worker rechnet und verstummt dann. Sein Auftrag gilt nicht mehr als Arbeit der Analyse.
+    still = anlage.worker("analyse-alt", queues=("CPU", "GPU"), device=CPU_GERAET)
+    assert await still.claim() is not None
+    assert (await _anzeigen(anlage))[0]["mode"] == "cpu"
+    async with db_session.session_scope() as db:
+        await db.execute(
+            text("UPDATE worker SET last_seen_at = now() - interval '16 minutes' WHERE id = :id"),
+            {"id": "analyse-alt"},
+        )
+    kopfzeile, betrieb, _ = await _anzeigen(anlage)
+    assert (kopfzeile["mode"], betrieb["mode"]) == ("kein_worker", "kein_worker")
+    assert kopfzeile["state"] == "ungesteuert"
+    assert kopfzeile["running"] == 1
+    assert betrieb["workers"] == []
+
+
+@pytest.mark.parametrize(
+    ("geraet", "erwartet"),
+    [
+        ("cpu", True),
+        (CPU_GERAET, True),
+        ("CPU Apple M3", True),
+        (GPU_GERAET, False),
+        ("NVIDIA L4 (fp16)", False),
+        ("", False),
+        (None, False),
+    ],
+)
+def test_geraet_eines_workers_gilt_nur_mit_cpu_angabe_als_cpu(
+    geraet: str | None, erwartet: bool
+) -> None:
+    assert controller.is_cpu_device(geraet) is erwartet
 
 
 @pytest.mark.db

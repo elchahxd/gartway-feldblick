@@ -443,7 +443,7 @@ wheels = [
 
 [[package]]
 name = "feldblick"
-version = "0.1.1"
+version = "0.1.2"
 source = { editable = "app" }
 dependencies = [
     { name = "alembic" },
@@ -498,7 +498,7 @@ requires-dist = [
 
 [[package]]
 name = "feldblick-analyse"
-version = "0.1.1"
+version = "0.1.2"
 source = { editable = "analyse" }
 dependencies = [
     { name = "feldblick-protokoll" },
@@ -531,7 +531,7 @@ requires-dist = [
 
 [[package]]
 name = "feldblick-analyse-simulator"
-version = "0.1.1"
+version = "0.1.2"
 source = { editable = "tools/analyse-simulator" }
 dependencies = [
     { name = "feldblick-protokoll" },
@@ -548,7 +548,7 @@ requires-dist = [
 
 [[package]]
 name = "feldblick-arbeitsbereich"
-version = "0.1.1"
+version = "0.1.2"
 source = { virtual = "." }
 dependencies = [
     { name = "feldblick" },
@@ -605,7 +605,7 @@ dev = [
 
 [[package]]
 name = "feldblick-dienst-attrappen"
-version = "0.1.1"
+version = "0.1.2"
 source = { editable = "tools/dienst-attrappen" }
 dependencies = [
     { name = "httpx" },
@@ -622,7 +622,7 @@ requires-dist = [
 
 [[package]]
 name = "feldblick-llm-simulator"
-version = "0.1.1"
+version = "0.1.2"
 source = { editable = "tools/llm-simulator" }
 dependencies = [
     { name = "httpx" },
@@ -633,7 +633,7 @@ requires-dist = [{ name = "httpx" }]
 
 [[package]]
 name = "feldblick-protokoll"
-version = "0.1.1"
+version = "0.1.2"
 source = { editable = "protokoll" }
 dependencies = [
     { name = "httpx" },
